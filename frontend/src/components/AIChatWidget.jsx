@@ -215,7 +215,7 @@ export default function AIChatWidget({ isAdmin, isDark }) {
       {/* Chat Window */}
       {open && (
         <div
-          className={`fixed bottom-52 right-6 z-50 w-80 sm:w-96 rounded-2xl shadow-2xl border flex flex-col overflow-hidden ${bg}`}
+          className={`fixed bottom-38 right-6 z-50 w-80 sm:w-96 rounded-2xl shadow-2xl border flex flex-col overflow-hidden ${bg}`}
           style={{ height: '520px', maxHeight: 'calc(100vh - 160px)' }}
         >
           {/* Header */}
@@ -327,7 +327,7 @@ export default function AIChatWidget({ isAdmin, isDark }) {
       {/* Floating Button */}
       <button
         onClick={() => setOpen(o => !o)}
-        className="fixed bottom-36 right-6 z-50 w-13 h-13 rounded-full bg-[#0094ff] text-white shadow-2xl flex items-center justify-center cursor-pointer hover:bg-blue-600 transition-all hover:scale-110 active:scale-95"
+        className="fixed bottom-22 right-6 z-50 w-13 h-13 rounded-full bg-[#0094ff] text-white shadow-2xl flex items-center justify-center cursor-pointer hover:bg-blue-600 transition-all hover:scale-110 active:scale-95"
         style={{ width: '52px', height: '52px' }}
         aria-label="Open AI Chat"
       >

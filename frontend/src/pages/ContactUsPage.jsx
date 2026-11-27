@@ -150,7 +150,7 @@ export default function ContactUsPage({
             {lang === 'si' ? 'සම්බන්ධ වන්න' : lang === 'ta' ? 'எங்களைத் தொடர்பு கொள்ள' : 'Get In Touch'}
           </span>
 
-          <h1 className={`text-3xl sm:text-4xl md:text-5xl font-black tracking-tight leading-tight mb-4 ${
+          <h1 className={`text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight leading-tight mb-4 ${
             isDark ? 'text-white' : 'text-[#0a0827]'
           }`}>
             {lang === 'si' ? 'ඔබගේ ව්‍යාපාරික අවශ්‍යතා සාකච්ඡා කරන්න' : lang === 'ta' ? 'உங்கள் வணிகத் தேவைகளைப் பற்றி விவாதிக்கவும்' : 'Discuss Your Business Requirements'}
@@ -350,7 +350,7 @@ export default function ContactUsPage({
             }`}>
               
               <div className="mb-8">
-                <h2 className={`text-2xl sm:text-3xl font-black tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                <h2 className={`text-2xl sm:text-2xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
                   {lang === 'si' ? 'අපට පණිවිඩයක් එවන්න' : lang === 'ta' ? 'எங்களுக்கு ஒரு செய்தி அனுப்பவும்' : 'Send Us a Message'}
                 </h2>
                 <p className={`text-sm mt-2 leading-relaxed ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
@@ -880,7 +880,7 @@ export default function ContactUsPage({
             }`}>
               {lang === 'si' ? 'පොදු ප්‍රශ්න' : lang === 'ta' ? 'பொதுவான கேள்விகள்' : 'FAQ'}
             </span>
-            <h2 className={`text-2xl sm:text-3xl md:text-4xl font-black tracking-tight leading-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
+            <h2 className={`text-2xl sm:text-2xl md:text-3xl font-bold tracking-tight leading-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
               {lang === 'si' ? 'නිතර අසන' : lang === 'ta' ? 'அடிக்கடி கேட்கப்படும்' : 'Frequently Asked'}
               <span className="text-[#0094ff] block mt-1">
                 {lang === 'si' ? 'ප්‍රශ්න සහ පිළිතුරු' : lang === 'ta' ? 'கேள்விகள் மற்றும் பதில்கள்' : 'Questions & Answers'}

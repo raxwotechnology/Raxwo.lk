@@ -738,14 +738,14 @@ app.get('/api/currencies', async (req, res) => {
 
 app.post('/api/inquiries', async (req, res) => {
   const { name, phone, email, businessType, requirements, preferredErp } = req.body;
-  if (!name || !phone) {
-    return res.status(400).json({ success: false, message: "Name and phone number are required." });
+  if (!name || (!phone && !email)) {
+    return res.status(400).json({ success: false, message: "Name and either a phone number or email address are required." });
   }
 
   const inquiry = {
     id: `INQ-${Date.now()}`,
     name,
-    phone,
+    phone: phone || "N/A",
     email: email || "N/A",
     businessType: businessType || "Retail",
     requirements: requirements || "Custom ERP configuration",

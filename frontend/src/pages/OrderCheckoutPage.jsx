@@ -141,7 +141,7 @@ export default function OrderCheckoutPage({
         </div>
 
         {/* Two-Tone Heading */}
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-2">
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight mb-2">
           <span className={isDark ? 'text-white' : 'text-slate-900'}>
             {lang === 'si' ? 'ඔබගේ ' : lang === 'ta' ? 'உங்கள் ' : 'Your '}
           </span>
@@ -203,7 +203,7 @@ export default function OrderCheckoutPage({
                   )}
 
                   <div>
-                    <h3 className={`text-lg sm:text-xl font-extrabold ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                    <h3 className={`text-lg sm:text-xl font-semibold ${isDark ? 'text-white' : 'text-slate-900'}`}>
                       {item.name}
                     </h3>
                     <span className="text-xs text-slate-400 block mt-0.5 font-medium">
@@ -289,7 +289,7 @@ export default function OrderCheckoutPage({
                 : 'bg-white border-slate-200 shadow-sm'
             }`}>
               
-              <h2 className="text-lg font-extrabold tracking-tight mb-6">
+              <h2 className="text-lg font-bold tracking-tight mb-6">
                 <span className={isDark ? 'text-white' : 'text-slate-900'}>Order </span>
                 <span className="text-[#0094ff]">Summary</span>
               </h2>

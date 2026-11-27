@@ -59,7 +59,7 @@ export default function CheckoutPaymentPage({
 
       {/* Heading section */}
       <div className="max-w-4xl mb-10 text-left">
-        <h1 className={`text-3xl sm:text-4xl font-extrabold tracking-tight mb-2 ${
+        <h1 className={`text-2xl sm:text-3xl font-bold tracking-tight mb-2 ${
           isDark ? 'text-white' : 'text-slate-900'
         }`}>
           Payment Method

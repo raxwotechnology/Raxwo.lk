@@ -114,7 +114,7 @@ export default function CustomizePage({
         }`}>
           {lang === 'si' ? 'ඔබගේ ව්‍යාපාරයට ගැළපෙන පරිදි සකසන්න' : lang === 'ta' ? 'உங்கள் வணிகத்திற்கு ஏற்ப அமைக்கவும்' : 'MAKE IT FIT YOUR BUSINESS'}
         </span>
-        <h1 className={`text-3xl sm:text-4xl font-extrabold tracking-tight mb-3 ${
+        <h1 className={`text-2xl sm:text-3xl font-bold tracking-tight mb-3 ${
           isDark ? 'text-white' : 'text-slate-900'
         }`}>
           {lang === 'si' ? `${p.name} ඔබගේ අවශ්‍යතාවයට සකසන්න` : lang === 'ta' ? `உங்கள் ${p.name}-ஐ தனிப்பயனாக்குங்கள்` : `Customize Your ${p.name}`}

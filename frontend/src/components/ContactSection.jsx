@@ -1,387 +1,132 @@
-import React, { useState } from 'react';
-import { Phone, Mail, MapPin, Send, CheckCircle, Clock, MessageSquare, ArrowRight, ExternalLink } from 'lucide-react';
-import { getTranslation } from '../i18n/translations';
+import React from 'react';
+import { CheckCircle, Mail, MapPin, Phone, Send } from 'lucide-react';
 
-export default function ContactSection({ 
-  onSubmitInquiry, 
-  isSubmitting, 
-  contactSuccess, 
-  inquiryResult,
-  theme = 'dark',
-  lang = 'en'
+const contacts = [
+  { icon: MapPin, label: ['Company', 'සමාගම', 'நிறுவனம்'], value: 'Raxwo Pvt Ltd' },
+  { icon: Phone, label: ['Phone', 'දුරකථනය', 'தொலைபேசி'], value: '0743573333', href: 'tel:+94743573333' },
+  { icon: Mail, label: ['Email', 'විද්‍යුත් තැපෑල', 'மின்னஞ்சல்'], value: 'contact@raxwo.net', href: 'mailto:contact@raxwo.net' },
+];
+
+export default function ContactSection({
+  onSubmitInquiry, isSubmitting, contactSuccess, inquiryResult, theme = 'dark', lang = 'en'
 }) {
-  const [formData, setFormData] = useState({
-    name: '',
-    phone: '',
-    email: '',
-    businessType: 'Retail & POS',
-    requirements: ''
-  });
-
   const isDark = theme === 'dark';
-  const t = (k) => getTranslation(lang, k);
+  const translate = (en, si, ta) => lang === 'si' ? si : lang === 'ta' ? ta : en;
+  const surface = isDark ? 'bg-[var(--brand-panel)] border-slate-700' : 'bg-white border-slate-200';
+  const muted = isDark ? 'text-slate-300' : 'text-slate-600';
+  const field = `mt-1.5 w-full rounded-xl border px-4 py-2.5 text-sm font-medium normal-case tracking-normal focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+    isDark ? 'border-slate-600 bg-[var(--brand-purple)] text-white placeholder:text-slate-400'
+      : 'border-slate-200 bg-slate-50 text-slate-900 placeholder:text-slate-400'
+  }`;
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (!formData.name || !formData.phone) return;
-    onSubmitInquiry(formData);
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    if (isSubmitting) return;
+    const data = new FormData(event.currentTarget);
+    onSubmitInquiry(Object.fromEntries(data));
   };
 
   return (
-    <section id="contact" className={`relative w-full py-16 sm:py-20 px-4 sm:px-8 lg:px-12 xl:px-16 border-t overflow-hidden ${
-      isDark ? 'border-slate-800/80 bg-[#080b18]' : 'border-slate-200 bg-slate-50/70'
+    <section id="contact" className={`px-5 py-12 sm:px-10 lg:px-12 ${
+      isDark ? 'bg-[var(--brand-purple)] text-slate-100' : 'bg-[#f5f7f9] text-slate-900'
     }`}>
-      
-
-
-      {/* Main Centered Container with strict responsive bounds */}
-      <div className="relative z-10 max-w-6xl mx-auto w-full">
-        
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
-          <h2 className={`text-3xl sm:text-4xl lg:text-[44px] font-black tracking-tight ${
-            isDark ? 'text-white' : 'text-[#0a0827]'
-          }`}>
-            Raxwo
-          </h2>
-
-          <h3 className="text-3xl sm:text-4xl lg:text-[44px] font-black text-[#0094ff] tracking-tight mt-1 mb-4">
-            {lang === 'si' ? 'ඔබගේ ව්‍යාපාරික අවශ්‍යතා සාකච්ඡා කරන්න' : lang === 'ta' ? 'உங்கள் வணிகத் தேவைகளைப் பற்றி விவாதிக்கவும்' : 'Discuss Your Business Requirements'}
-          </h3>
-
-          <p className={`text-sm sm:text-base leading-relaxed max-w-2xl mx-auto ${
-            isDark ? 'text-slate-300' : 'text-slate-600'
-          }`}>
-            {lang === 'si' ? (
-              <>
-                ඔබගේ <strong className={`font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>ව්‍යාපෘතිය, ව්‍යාපාරික අවශ්‍යතා, ඉලක්ක සහ අභියෝග</strong> අපට කියන්න. අපගේ කණ්ඩායම ඔබගේ අවශ්‍යතා හඳුනාගෙන ඔබගේ ව්‍යාපාරයට වඩාත් සුදුසු තාක්ෂණය සහ ඩිජිටල් විසඳුම නිර්දේශ කරනු ඇත.
-              </>
-            ) : lang === 'ta' ? (
-              <>
-                உங்கள் <strong className={`font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>திட்டம், வணிகத் தேவைகள், இலக்குகள் மற்றும் சவால்கள்</strong> பற்றி எங்களிடம் கூறுங்கள். எங்கள் குழு உங்கள் தேவைகளைப் புரிந்து கொண்டு உங்கள் வணிகத்திற்கான சரியான தொழில்நுட்ப தீர்வை பரிந்துரைக்கும்.
-              </>
-            ) : (
-              <>
-                Tell us about <strong className={`font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>your project, business requirements, goals, and challenges</strong>. Our team will understand your needs and recommend the right technology and digital solution for your business.
-              </>
-            )}
+      <div className="mx-auto grid max-w-[1320px] items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.1fr)] lg:gap-10">
+        <div>
+          <h2 className="text-2xl font-extrabold">{translate("Let's Talk", 'අපි කතා කරමු', 'பேசலாம்')}</h2>
+          <p className={`mt-3 mb-6 text-sm leading-relaxed sm:text-base ${muted}`}>
+            {translate('Fill out the form and our team will respond within one business day.', 'පෝරමය පුරවන්න. අපගේ කණ්ඩායම එක් වැඩ කරන දිනයක් ඇතුළත පිළිතුරු දෙනු ඇත.', 'படிவத்தை நிரப்புங்கள். எங்கள் குழு ஒரு வேலை நாளுக்குள் பதிலளிக்கும்.')}
           </p>
+          <div className="space-y-5">
+            {contacts.map(({ icon: Icon, label, value, href }) => (
+              <div key={value} className={`flex items-center gap-4 rounded-2xl border p-4 shadow-sm ${surface}`}>
+                <span className={`grid size-11 shrink-0 place-items-center rounded-xl ${isDark ? 'bg-blue-500/15 text-blue-300' : 'bg-blue-50 text-blue-600'}`}>
+                  <Icon size={20} aria-hidden="true" />
+                </span>
+                <div className="min-w-0">
+                  <p className={`text-xs font-medium tracking-wide uppercase ${isDark ? 'text-slate-300' : 'text-slate-500'}`}>{translate(...label)}</p>
+                  {href ? <a href={href} className="break-words text-sm font-medium hover:underline">{value}</a>
+                    : <p className="text-sm font-medium">{value}</p>}
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
 
-        {/* 2-Column Responsive Layout (100% Mobile & Desktop Safe, Zero Horizontal Overflow) */}
-        <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-          
-          {/* Left Column: Direct Channels (5 Cols) */}
-          <div className="lg:col-span-5 w-full min-w-0 flex flex-col justify-between gap-4">
-            
-            {/* Card 1: WhatsApp & Phone */}
-            <div className={`p-5 sm:p-6 rounded-3xl border transition-all duration-300 ${
-              isDark 
-                ? 'bg-[#0a0f24]/95 border-slate-800 shadow-xl hover:border-emerald-500/50' 
-                : 'bg-white border-slate-200/90 shadow-md hover:shadow-xl hover:border-emerald-500/50'
-            }`}>
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-500 flex items-center justify-center shrink-0">
-                  <MessageSquare className="w-6 h-6" />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className={`text-xs font-bold uppercase tracking-wider ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>
-                      {lang === 'si' ? 'WhatsApp සහ සෘජු ඇමතුම්' : lang === 'ta' ? 'WhatsApp & நேரடி தொலைபேசி' : 'WhatsApp & Direct Phone'}
-                    </span>
-                    <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500">
-                      {lang === 'si' ? 'ක්‍රියාකාරීයි' : lang === 'ta' ? 'செயலில் உள்ளது' : 'Active'}
-                    </span>
-                  </div>
-                  <span className={`text-base sm:text-lg font-black tracking-tight block mt-1 break-words ${isDark ? 'text-white' : 'text-slate-950'}`}>
-                    +94 77 123 4567 / +94 11 234 5678
-                  </span>
-                  <div className="flex flex-wrap items-center gap-2.5 mt-3.5">
-                    <a
-                      href="https://wa.me/94771234567?text=Hello%20Raxwo%20Team%2C%20I%20would%20like%20to%20inquire%20about%20your%20software."
-                      target="_blank"
-                      rel="noreferrer"
-                      className="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1.5 transition-all shadow-sm cursor-pointer"
-                    >
-                      <MessageSquare className="w-3.5 h-3.5" />
-                      <span>{lang === 'si' ? 'WhatsApp සංවාදය' : lang === 'ta' ? 'WhatsApp அரட்டை' : 'WhatsApp Chat'}</span>
-                    </a>
-                    <a
-                      href="tel:+94112345678"
-                      className={`px-3.5 py-2 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
-                        isDark 
-                          ? 'bg-slate-800 text-slate-200 border-slate-700 hover:bg-slate-700' 
-                          : 'bg-slate-100 text-slate-800 border-slate-300 hover:bg-slate-200'
-                      }`}
-                    >
-                      <Phone className="w-3.5 h-3.5" />
-                      <span>{lang === 'si' ? 'කාර්යාලය අමතන්න' : lang === 'ta' ? 'அழைக்கவும்' : 'Call Office'}</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
+        <div className={`min-w-0 rounded-3xl border p-6 shadow-xl sm:p-8 ${surface}`}>
+          <h3 className="text-2xl font-extrabold">{translate('Send Us a Message', 'අපට පණිවිඩයක් එවන්න', 'எங்களுக்கு ஒரு செய்தி அனுப்பவும்')}</h3>
+          <p className={`mt-3 mb-6 text-sm leading-relaxed sm:text-base ${muted}`}>
+            {translate('Fill out the form and our engineering team will respond within 24 hours.', 'පෝරමය පුරවන්න. අපගේ ඉංජිනේරු කණ්ඩායම පැය 24ක් ඇතුළත පිළිතුරු දෙනු ඇත.', 'படிவத்தை நிரப்புங்கள். எங்கள் பொறியியல் குழு 24 மணி நேரத்திற்குள் பதிலளிக்கும்.')}
+          </p>
+          {contactSuccess ? (
+            <div role="status" className="space-y-2 rounded-2xl border border-emerald-500/40 bg-emerald-500/10 p-5">
+              <CheckCircle className="text-emerald-500" aria-hidden="true" />
+              <p className="font-semibold">{translate('Message received', 'පණිවිඩය ලැබුණි', 'செய்தி பெறப்பட்டது')}</p>
+              {inquiryResult?.inquiryId && <p className={`text-sm ${muted}`}>{inquiryResult.inquiryId}</p>}
             </div>
-
-            {/* Card 2: Email & Official Proposals */}
-            <div className={`p-5 sm:p-6 rounded-3xl border transition-all duration-300 ${
-              isDark 
-                ? 'bg-[#0a0f24]/95 border-slate-800 shadow-xl hover:border-purple-500/50' 
-                : 'bg-white border-slate-200/90 shadow-md hover:shadow-xl hover:border-purple-500/50'
-            }`}>
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-2xl bg-purple-500/15 border border-purple-500/30 text-purple-400 flex items-center justify-center shrink-0">
-                  <Mail className="w-6 h-6" />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <span className={`text-xs font-bold uppercase tracking-wider block ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>
-                    {lang === 'si' ? 'විද්‍යුත් තැපැල් විමසීම් සහ යෝජනා' : lang === 'ta' ? 'மின்னஞ்சல் விசாரணைகள்' : 'Email Inquiries & RFP'}
-                  </span>
-                  <span className={`text-sm sm:text-base font-black block mt-1 break-words ${isDark ? 'text-white' : 'text-slate-950'}`}>
-                    sales@raxwo.lk / support@raxwo.lk
-                  </span>
-                  <div className="mt-3">
-                    <a
-                      href="mailto:sales@raxwo.lk?subject=Raxwo%20ERP%20Software%20Inquiry"
-                      className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
-                        isDark 
-                          ? 'bg-purple-950/40 text-purple-300 border-purple-800/60 hover:bg-purple-900/60' 
-                          : 'bg-purple-50 text-purple-700 border-purple-200 hover:bg-purple-100'
-                      }`}
-                    >
-                      <span>{lang === 'si' ? 'ඊමේල් පණිවිඩයක් එවන්න' : lang === 'ta' ? 'மின்னஞ்சல் அனுப்பவும்' : 'Send Official Email'}</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Card 3: Colombo HQ & Lab */}
-            <div className={`p-5 sm:p-6 rounded-3xl border transition-all duration-300 ${
-              isDark 
-                ? 'bg-[#0a0f24]/95 border-slate-800 shadow-xl hover:border-cyan-500/50' 
-                : 'bg-white border-slate-200/90 shadow-md hover:shadow-xl hover:border-cyan-500/50'
-            }`}>
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-2xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 flex items-center justify-center shrink-0">
-                  <MapPin className="w-6 h-6" />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <span className={`text-xs font-bold uppercase tracking-wider block ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>
-                    {lang === 'si' ? 'ප්‍රධාන කාර්යාලය සහ විද්‍යාගාරය' : lang === 'ta' ? 'தலைமை அலுவலகம் & ஆய்வகம்' : 'Head Office & Tech Lab'}
-                  </span>
-                  <span className={`text-xs sm:text-sm font-semibold leading-relaxed block mt-1 ${isDark ? 'text-slate-200' : 'text-slate-800'}`}>
-                    {lang === 'si' ? '71/1/4 වතුරගම පාර, ගම්පහ, ශ්‍රී ලංකාව' : lang === 'ta' ? '71/1/4 வதுருகம வீதி, கம்பஹா, இலங்கை' : '71/1/4 Wathurugama Rd, Gampaha, Sri Lanka'}
-                  </span>
-                  <div className="mt-3">
-                    <a
-                      href="https://www.google.com/maps/place/?q=place_id:ChIJsYkM3zr_4joRR7-Gq67e8rc"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
-                        isDark 
-                          ? 'bg-cyan-950/40 text-cyan-300 border-cyan-800/60 hover:bg-cyan-900/60' 
-                          : 'bg-cyan-50 text-cyan-700 border-cyan-200 hover:bg-cyan-100'
-                      }`}
-                    >
-                      <span>{lang === 'si' ? 'Google සිතියමෙන් බලන්න' : lang === 'ta' ? 'வரைபடத்தில் காண்க' : 'Open in Google Maps'}</span>
-                      <ExternalLink className="w-3.5 h-3.5" />
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-          </div>
-
-          {/* Right Column: Interactive Consultation & Request Form (7 Cols) */}
-          <div className="lg:col-span-7 w-full min-w-0">
-            <div className={`p-6 sm:p-9 rounded-3xl border shadow-2xl relative ${
-              isDark ? 'bg-[#0a0f24]/95 border-slate-800' : 'bg-white border-slate-200'
-            }`}>
-              <h3 className={`text-xl sm:text-2xl font-black mb-1.5 ${isDark ? 'text-white' : 'text-slate-950'}`}>
-                {lang === 'si' ? 'සජීවී ආදර්ශනයක් සහ මිල ඇස්තමේන්තුවක් ලබාගන්න' : lang === 'ta' ? 'நேரடி மாதிரி மற்றும் மேற்கோளைக் கோரவும்' : 'Request Live ERP Demo & Quotation'}
-              </h3>
-              <p className={`text-xs sm:text-sm mb-6 leading-relaxed ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>
-                {lang === 'si' 
-                  ? 'ඔබගේ විස්තර ඇතුළත් කරන්න. විනාඩි 15ක් ඇතුළත ඔබගේ ව්‍යාපාරයට ගැළපෙන පරිදි සජීවී ආදර්ශනයක් සූදානම් කර දෙනු ලැබේ.' 
-                  : lang === 'ta' 
-                  ? 'உங்கள் விவரங்களை நிரப்பவும். 15 நிமிடங்களுக்குள் உங்கள் வணிகத்திற்கு ஏற்ற நேரடி மாதிரியை நாங்கள் அமைப்போம்.' 
-                  : "Fill in your details. We will set up a customized live demo with your shop's item categories and hardware within 15 minutes."}
-              </p>
-
-              {contactSuccess ? (
-                <div className="p-8 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex flex-col items-center text-center gap-3">
-                  <CheckCircle className="w-12 h-12 text-emerald-400" />
-                  <h4 className={`text-xl font-black ${isDark ? 'text-white' : 'text-slate-950'}`}>Inquiry Received Successfully!</h4>
-                  <p className={`text-xs sm:text-sm max-w-md ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>
-                    {inquiryResult?.message || "Thank you! Our technical specialist will contact your phone number within 15 minutes."}
-                  </p>
-                  <span className="text-xs text-emerald-500 font-mono font-bold mt-1">
-                    Reference: {inquiryResult?.inquiryId}
-                  </span>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  
-                  {/* Row 1: Name & Phone */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="min-w-0">
-                      <label className={`text-xs font-bold block mb-1.5 ${isDark ? 'text-slate-200' : 'text-slate-900'}`}>
-                        {t('yourName')} *
-                      </label>
-                      <input
-                        type="text"
-                        required
-                        placeholder={lang === 'si' ? 'උදා: නිමල් පෙරේරා / පෙරේරා ස්ටෝර්ස්' : lang === 'ta' ? 'எ.கா: நிமல் பெரேரா / ஸ்டோர்ஸ்' : 'e.g. Nimal Perera / Perera Stores'}
-                        value={formData.name}
-                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className={`w-full px-4 py-3 rounded-xl text-sm font-medium border focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors ${
-                          isDark 
-                            ? 'bg-slate-900/90 border-slate-700 text-white placeholder-slate-500' 
-                            : 'bg-white border-slate-300 text-slate-950 placeholder-slate-400'
-                        }`}
-                      />
-                    </div>
-
-                    <div className="min-w-0">
-                      <label className={`text-xs font-bold block mb-1.5 ${isDark ? 'text-slate-200' : 'text-slate-900'}`}>
-                        {t('phoneWhatsApp')} *
-                      </label>
-                      <input
-                        type="tel"
-                        required
-                        placeholder="e.g. 077 123 4567"
-                        value={formData.phone}
-                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        className={`w-full px-4 py-3 rounded-xl text-sm font-medium border focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors ${
-                          isDark 
-                            ? 'bg-slate-900/90 border-slate-700 text-white placeholder-slate-500' 
-                            : 'bg-white border-slate-300 text-slate-950 placeholder-slate-400'
-                        }`}
-                      />
-                    </div>
-                  </div>
-
-                  {/* Row 2: Email & Solution */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="min-w-0">
-                      <label className={`text-xs font-bold block mb-1.5 ${isDark ? 'text-slate-200' : 'text-slate-900'}`}>
-                        {t('emailAddress')}
-                      </label>
-                      <input
-                        type="email"
-                        placeholder="e.g. nimal@gmail.com"
-                        value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className={`w-full px-4 py-3 rounded-xl text-sm font-medium border focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors ${
-                          isDark 
-                            ? 'bg-slate-900/90 border-slate-700 text-white placeholder-slate-500' 
-                            : 'bg-white border-slate-300 text-slate-950 placeholder-slate-400'
-                        }`}
-                      />
-                    </div>
-
-                    <div className="min-w-0">
-                      <label className={`text-xs font-bold block mb-1.5 ${isDark ? 'text-slate-200' : 'text-slate-900'}`}>
-                        {t('selectSolution')}
-                      </label>
-                      <select
-                        value={formData.businessType}
-                        onChange={(e) => setFormData({ ...formData, businessType: e.target.value })}
-                        className={`w-full px-4 py-3 rounded-xl text-sm font-semibold border focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors cursor-pointer ${
-                          isDark 
-                            ? 'bg-slate-900 border-slate-700 text-white' 
-                            : 'bg-white border-slate-300 text-slate-900'
-                        }`}
-                      >
-                        <option value="Retail & POS" className={isDark ? 'bg-slate-900 text-white' : 'bg-white text-slate-900'}>
-                          {lang === 'si' ? 'සිල්ලර වෙළඳාම සහ POS' : lang === 'ta' ? 'சில்லறை & POS' : 'Retail Store & POS (LankaPOS)'}
-                        </option>
-                        <option value="Mobile Shop & Repair" className={isDark ? 'bg-slate-900 text-white' : 'bg-white text-slate-900'}>
-                          {lang === 'si' ? 'ජංගම දුරකථන සහ අලුත්වැඩියා' : lang === 'ta' ? 'மொபைல் விற்பனை மற்றும் பழுது' : 'Mobile Shop & Repair (Mobixa)'}
-                        </option>
-                        <option value="Wholesale & Van Sale" className={isDark ? 'bg-slate-900 text-white' : 'bg-white text-slate-900'}>
-                          {lang === 'si' ? 'තොග සහ වෑන් රථ අලෙවිය' : lang === 'ta' ? 'மொத்த விற்பனை மற்றும் விநியோகம்' : 'Wholesale & Van Distribution (Exxplan)'}
-                        </option>
-                        <option value="Restaurant & Cafe" className={isDark ? 'bg-slate-900 text-white' : 'bg-white text-slate-900'}>
-                          {lang === 'si' ? 'ආපනශාලා සහ කැෆේ' : lang === 'ta' ? 'உணவகம் மற்றும் கஃபே' : 'Restaurant & Cafe POS (DineFlow)'}
-                        </option>
-                        <option value="Pharmacy & Healthcare" className={isDark ? 'bg-slate-900 text-white' : 'bg-white text-slate-900'}>
-                          {lang === 'si' ? 'ඖෂධසල් සහ සායන' : lang === 'ta' ? 'மருந்தகம் மற்றும் சுகாதாரப் பராமரிப்பு' : 'Pharmacy & Clinic (PharmaCare)'}
-                        </option>
-                        <option value="Garment & Apparel" className={isDark ? 'bg-slate-900 text-white' : 'bg-white text-slate-900'}>
-                          {lang === 'si' ? 'ඇඟලුම් සහ රෙදිපිළි' : lang === 'ta' ? 'ஆடை மற்றும் ஆடை வடிவமைப்பு' : 'Garment & Apparel (StitchERP)'}
-                        </option>
-                        <option value="Automotive & Spare Parts" className={isDark ? 'bg-slate-900 text-white' : 'bg-white text-slate-900'}>
-                          {lang === 'si' ? 'මෝටර් රථ සහ අමතර කොටස්' : lang === 'ta' ? 'வாகன மற்றும் உதிரி பாகங்கள்' : 'Auto Spares & Garage (GearMaster)'}
-                        </option>
-                        <option value="Hotel & Resort" className={isDark ? 'bg-slate-900 text-white' : 'bg-white text-slate-900'}>
-                          {lang === 'si' ? 'හෝටල් සහ නිවාඩු නිකේතන' : lang === 'ta' ? 'ஹோட்டல் & ரிசார்ட்' : 'Hotel & Resort PMS (VillaStay)'}
-                        </option>
-                        <option value="Hardware & Paint" className={isDark ? 'bg-slate-900 text-white' : 'bg-white text-slate-900'}>
-                          {lang === 'si' ? 'දෘඩාංග සහ තීන්ත' : lang === 'ta' ? 'வன்பொருள் மற்றும் வர்ணம்' : 'Hardware & Construction (BuildTrack)'}
-                        </option>
-                        <option value="Fitness & Gym" className={isDark ? 'bg-slate-900 text-white' : 'bg-white text-slate-900'}>
-                          {lang === 'si' ? 'ශාරීරික සුවතා සහ ජිම්' : lang === 'ta' ? 'உடற்தகுதி மற்றும் உடற்பயிற்சிக்கூடம்' : 'Fitness & Biometrics (Gymora)'}
-                        </option>
-                        <option value="Other Custom ERP" className={isDark ? 'bg-slate-900 text-white' : 'bg-white text-slate-900'}>
-                          {lang === 'si' ? 'වෙනත් විශේෂිත ERP පද්ධති' : lang === 'ta' ? 'பிற தனிப்பயன் ERP' : 'Custom Tailored ERP Architecture'}
-                        </option>
-                      </select>
-                    </div>
-                  </div>
-
-                  {/* Row 3: Message */}
-                  <div className="min-w-0">
-                    <label className={`text-xs font-bold block mb-1.5 ${isDark ? 'text-slate-200' : 'text-slate-900'}`}>
-                      {t('yourMessage')}
-                    </label>
-                    <textarea
-                      rows={3}
-                      placeholder={lang === 'si' ? 'ඔබගේ අවශ්‍යතාවය, පරිගණක ප්‍රමාණය හෝ ශාඛා ගණන මෙහි සඳහන් කරන්න...' : lang === 'ta' ? 'கிளைகள், பிரிண்டர்கள் அல்லது உங்களுக்கு தேவையான சிறப்பு அம்சங்களை விவரிக்கவும்...' : 'Tell us about how many branches, thermal printers, barcode scanners, or special features you need...'}
-                      value={formData.requirements}
-                      onChange={(e) => setFormData({ ...formData, requirements: e.target.value })}
-                      className={`w-full px-4 py-3 rounded-xl text-sm font-medium border focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors resize-none ${
-                        isDark 
-                          ? 'bg-slate-900/90 border-slate-700 text-white placeholder-slate-500' 
-                          : 'bg-white border-slate-300 text-slate-950 placeholder-slate-400'
-                      }`}
-                    ></textarea>
-                  </div>
-
-                  {/* Submit Button */}
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="w-full py-4 rounded-2xl font-black text-sm text-white bg-blue-600 hover:bg-blue-500 shadow-md transition-all flex items-center justify-center gap-2 hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50 cursor-pointer"
-                  >
-                    {isSubmitting ? (
-                      <Clock className="w-4 h-4 animate-spin" />
-                    ) : (
-                      <Send className="w-4 h-4" />
-                    )}
-                    <span>{isSubmitting ? (lang === 'si' ? 'යොමු වෙමින් පවතී...' : lang === 'ta' ? 'சமர்ப்பிக்கப்படுகிறது...' : 'Submitting to Engineers...') : t('sendInquiry')}</span>
-                  </button>
-
-                  <div className="flex flex-wrap items-center justify-between text-[11px] pt-1 gap-2">
-                    <span className={isDark ? 'text-slate-400' : 'text-slate-600'}>
-                      {lang === 'si' ? '🔒 ඉංජිනේරුවන්ගෙන් සෘජු ප්‍රතිචාර. අනවශ්‍ය කරදරකාරී ඇමතුම් නැත.' : lang === 'ta' ? '🔒 பொறியாளர்களிடமிருந்து நேரடி பதில். தேவையற்ற அழைப்புகள் இல்லை.' : '🔒 Direct engineer response. No pushy sales calls.'}
-                    </span>
-                    <span className="text-emerald-500 font-bold">
-                      {lang === 'si' ? 'සාමාන්‍ය ප්‍රතිචාර කාලය: මිනිත්තු 12යි' : lang === 'ta' ? 'சராசரி பதில் நேரம்: 12 நிமிடங்கள்' : 'Avg Response: 12 Mins'}
-                    </span>
-                  </div>
-                </form>
-              )}
-
-            </div>
-          </div>
-
+          ) : (
+            <form onSubmit={handleSubmit} className="grid gap-4 sm:grid-cols-2">
+              <label className="text-xs font-semibold tracking-wide uppercase">
+                {translate('Full Name', 'සම්පූර්ණ නම', 'முழுப் பெயர்')} *
+                <input className={field} name="name" autoComplete="name" placeholder="e.g. John Silva" required />
+              </label>
+              <label className="text-xs font-semibold tracking-wide uppercase">
+                {translate('Email Address', 'විද්‍යුත් තැපැල් ලිපිනය', 'மின்னஞ்சல் முகவரி')} *
+                <input className={field} name="email" type="email" autoComplete="email" placeholder="you@company.com" required />
+              </label>
+              <label className="text-xs font-semibold tracking-wide uppercase">
+                {translate('Phone Number', 'දුරකථන අංකය', 'தொலைபேசி எண்')}
+                <input className={field} name="phone" type="tel" autoComplete="tel" placeholder="+94 77 123 4567" />
+              </label>
+              <label className="min-w-0 text-xs font-semibold tracking-wide uppercase">
+                {translate('Subject / Interest', 'විෂය / උනන්දුව', 'பொருள் / ஆர்வம்')}
+                <select className={field} name="businessType" defaultValue="Fitness & Gym">
+                  <option value="Retail & POS">
+                    {lang === 'si' ? 'සිල්ලර වෙළඳාම සහ POS' : lang === 'ta' ? 'சில்லறை & POS' : 'Retail Store & POS (LankaPOS)'}
+                  </option>
+                  <option value="Mobile Shop & Repair">
+                    {lang === 'si' ? 'ජංගම දුරකථන සහ අලුත්වැඩියා' : lang === 'ta' ? 'மொபைல் விற்பனை மற்றும் பழுது' : 'Mobile Shop & Repair (Mobixa)'}
+                  </option>
+                  <option value="Wholesale & Van Sale">
+                    {lang === 'si' ? 'තොග සහ වෑන් රථ අලෙවිය' : lang === 'ta' ? 'மொத்த விற்பனை மற்றும் விநியோகம்' : 'Wholesale & Van Distribution (Exxplan)'}
+                  </option>
+                  <option value="Restaurant & Cafe">
+                    {lang === 'si' ? 'ආපනශාලා සහ කැෆේ' : lang === 'ta' ? 'உணவகம் மற்றும் கஃபே' : 'Restaurant & Cafe POS (DineFlow)'}
+                  </option>
+                  <option value="Pharmacy & Healthcare">
+                    {lang === 'si' ? 'ඖෂධසල් සහ සායන' : lang === 'ta' ? 'மருந்தகம் மற்றும் சுகாதாரப் பராமரிப்பு' : 'Pharmacy & Clinic (PharmaCare)'}
+                  </option>
+                  <option value="Garment & Apparel">
+                    {lang === 'si' ? 'ඇඟලුම් සහ රෙදිපිළි' : lang === 'ta' ? 'ஆடை மற்றும் ஆடை வடிவமைப்பு' : 'Garment & Apparel (StitchERP)'}
+                  </option>
+                  <option value="Automotive & Spare Parts">
+                    {lang === 'si' ? 'මෝටර් රථ සහ අමතර කොටස්' : lang === 'ta' ? 'வாகன மற்றும் உதிரி பாகங்கள்' : 'Auto Spares & Garage (GearMaster)'}
+                  </option>
+                  <option value="Hotel & Resort">
+                    {lang === 'si' ? 'හෝටල් සහ නිවාඩු නිකේතන' : lang === 'ta' ? 'ஹோட்டல் & ரிசார்ட்' : 'Hotel & Resort PMS (VillaStay)'}
+                  </option>
+                  <option value="Hardware & Paint">
+                    {lang === 'si' ? 'දෘඩාංග සහ තීන්ත' : lang === 'ta' ? 'வன்பொருள் மற்றும் வர்ணம்' : 'Hardware & Construction (BuildTrack)'}
+                  </option>
+                  <option value="Fitness & Gym">
+                    {lang === 'si' ? 'ශාරීරික සුවතා සහ ජිම්' : lang === 'ta' ? 'உடற்தகுதி மற்றும் உடற்பயிற்சிக்கூடம்' : 'Gym Management ERP Software'}
+                  </option>
+                  <option value="Other Custom ERP">
+                    {lang === 'si' ? 'වෙනත් විශේෂිත ERP පද්ධති' : lang === 'ta' ? 'பிற தனிப்பயன் ERP' : 'Custom Tailored ERP Architecture'}
+                  </option>
+                </select>
+              </label>
+              <label className="text-xs font-semibold tracking-wide uppercase sm:col-span-2">
+                {translate('Project Requirements / Message', 'ව්‍යාපෘති අවශ්‍යතා / පණිවිඩය', 'திட்டத் தேவைகள் / செய்தி')} *
+                <textarea className={field} name="requirements" rows={4} placeholder={translate('Tell us about your project requirements, goals, or timeline…', 'ඔබගේ ව්‍යාපෘති අවශ්‍යතා, ඉලක්ක හෝ කාලසීමාව ගැන අපට කියන්න…', 'உங்கள் திட்டத் தேவைகள், இலக்குகள் அல்லது காலக்கெடுவைப் பற்றிச் சொல்லுங்கள்…')} required />
+              </label>
+              <button type="submit" disabled={isSubmitting} className="mt-1 flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3 font-bold text-white shadow-lg hover:bg-blue-700 disabled:opacity-60 sm:col-span-2">
+                {isSubmitting ? translate('Sending…', 'යවමින්…', 'அனுப்புகிறது…') : translate('Send Message', 'පණිවිඩය යවන්න', 'செய்தி அனுப்பவும்')}
+                <Send size={17} aria-hidden="true" />
+              </button>
+            </form>
+          )}
         </div>
-
       </div>
-
     </section>
   );
 }

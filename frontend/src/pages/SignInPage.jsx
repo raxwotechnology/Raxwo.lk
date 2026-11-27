@@ -287,7 +287,7 @@ export default function SignInPage({
 
         {/* Title & Subtitle */}
         <div className="mb-6">
-          <h2 className="text-2xl sm:text-[28px] font-extrabold text-[#0a0827] tracking-tight">
+          <h2 className="text-2xl sm:text-2xl font-bold text-[#0a0827] tracking-tight">
             {mode === 'login' 
               ? (lang === 'si' ? 'නැවත සාදරයෙන් පිළිගනිමු' : lang === 'ta' ? 'மீண்டும் வருக' : 'Welcome back') 
               : (lang === 'si' ? 'ගිණුමක් සාදන්න' : lang === 'ta' ? 'கணக்கை உருவாக்கவும்' : 'Create Account')}

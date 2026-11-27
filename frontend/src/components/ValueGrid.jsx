@@ -33,7 +33,7 @@ export default function ValueGrid({ theme = 'dark', lang = 'en' }) {
     <section className="relative w-full px-6 sm:px-10 lg:px-16 xl:px-20 -mt-4 mb-20 z-20">
       <div className={`rounded-3xl backdrop-blur-xl shadow-2xl overflow-hidden transition-colors border ${
         isDark 
-          ? 'bg-[#0b0f24]/75 border-slate-800/80 shadow-[0_15px_40px_rgba(0,0,0,0.5)]' 
+          ? 'bg-[var(--brand-panel)]/75 border-slate-800/80 shadow-[0_15px_40px_rgba(0,0,0,0.5)]'
           : 'bg-white/90 border-slate-200 shadow-xl'
       }`}>
         <div className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x ${

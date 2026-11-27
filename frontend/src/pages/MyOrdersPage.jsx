@@ -122,7 +122,7 @@ export default function MyOrdersPage({
           <ShieldCheck className="w-3.5 h-3.5" />
           Raxwo Buyer License Portal
         </div>
-        <h1 className={`text-3xl sm:text-4xl font-extrabold tracking-tight mb-2 ${
+        <h1 className={`text-2xl sm:text-3xl font-bold tracking-tight mb-2 ${
           isDark ? 'text-white' : 'text-slate-900'
         }`}>
           My Orders & Licenses

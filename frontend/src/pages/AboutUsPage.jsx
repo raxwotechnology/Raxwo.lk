@@ -189,7 +189,7 @@ export default function AboutUsPage({
           </div>
 
           {/* Clean Main Title — Balanced, Refined Size */}
-          <h1 className={`text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight mb-3.5 leading-snug ${
+          <h1 className={`text-2xl sm:text-2xl md:text-3xl font-bold tracking-tight mb-3.5 leading-snug ${
             isDark ? 'text-white' : 'text-slate-950'
           }`}>
             {isSi ? 'ඔබගේ ව්‍යාපාරයට සරල හා විශ්වාසනීය' : isTa ? 'உங்கள் வணிகத்திற்கான எளிய & நம்பகமான' : 'Simple, Reliable Software That You'}{' '}
@@ -349,7 +349,7 @@ export default function AboutUsPage({
             <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#0094ff] block mb-1">
               {isSi ? 'අපගේ විශේෂත්වය' : isTa ? 'எங்கள் சிறப்பு' : 'WHY BUSINESSES CHOOSE US'}
             </span>
-            <h2 className={`text-2xl sm:text-3xl font-black tracking-tight ${isDark ? 'text-white' : 'text-slate-950'}`}>
+            <h2 className={`text-2xl sm:text-2xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-slate-950'}`}>
               {isSi ? 'Raxwo අනෙක් මෘදුකාංග වලින් වෙනස් වන්නේ ඇයි?' : isTa ? 'வணிகங்கள் Raxwo-வை விரும்புவதற்கான 4 காரணங்கள்' : 'Four Reasons Businesses Love Raxwo'}
             </h2>
             <p className={`text-xs sm:text-sm mt-2 ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
@@ -385,7 +385,7 @@ export default function AboutUsPage({
                       </span>
                     </div>
 
-                    <h3 className={`text-base sm:text-lg font-black mb-2 ${isDark ? 'text-white' : 'text-slate-950'}`}>
+                    <h3 className={`text-base sm:text-lg font-semibold mb-2 ${isDark ? 'text-white' : 'text-slate-950'}`}>
                       {feat.title}
                     </h3>
 
@@ -411,7 +411,7 @@ export default function AboutUsPage({
             <span className="text-[11px] font-extrabold uppercase tracking-widest text-emerald-500 block mb-1">
               {isSi ? 'සරල පියවර 4ක්' : isTa ? '4 எளிய படிகள்' : 'HOW IT WORKS'}
             </span>
-            <h2 className={`text-2xl sm:text-3xl font-black tracking-tight ${isDark ? 'text-white' : 'text-slate-950'}`}>
+            <h2 className={`text-2xl sm:text-2xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-slate-950'}`}>
               {isSi ? 'ඔබගේ වෙළඳසැලට පද්ධතිය සකසා දෙන සරල ක්‍රමය' : isTa ? 'உங்கள் கடைக்கு அமைப்பை அமைக்கும் 4 எளிய வழிகள்' : 'How We Set Up Your Store in 4 Simple Steps'}
             </h2>
             <p className={`text-xs sm:text-sm mt-2 ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
@@ -457,7 +457,7 @@ export default function AboutUsPage({
             <span className="text-[11px] font-extrabold uppercase tracking-widest text-indigo-500 block mb-1">
               {isSi ? 'අපගේ කණ්ඩායම' : isTa ? 'எங்கள் குழு' : 'MEET THE TEAM'}
             </span>
-            <h2 className={`text-2xl sm:text-3xl font-black tracking-tight ${isDark ? 'text-white' : 'text-slate-950'}`}>
+            <h2 className={`text-2xl sm:text-2xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-slate-950'}`}>
               {isSi ? 'ඔබට සහාය දෙන Raxwo ඉංජිනේරුවන්' : isTa ? 'Raxwo-வை இயக்கும் எங்கள் பொறியாளர்கள்' : 'The People Powering Raxwo'}
             </h2>
             <p className={`text-xs sm:text-sm mt-2 ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
@@ -518,7 +518,7 @@ export default function AboutUsPage({
             <span className="text-[11px] font-extrabold uppercase tracking-widest text-cyan-500 block mb-1">
               {isSi ? 'නිතර අසන ප්‍රශ්න' : isTa ? 'பொதுவான கேள்விகள்' : 'COMMON QUESTIONS'}
             </span>
-            <h2 className={`text-2xl font-black ${isDark ? 'text-white' : 'text-slate-950'}`}>
+            <h2 className={`text-2xl font-bold ${isDark ? 'text-white' : 'text-slate-950'}`}>
               {isSi ? 'ඔබට දැනගැනීමට අවශ්‍ය ප්‍රධාන කරුණු' : isTa ? 'வணிக உரிமையாளர்கள் அடிக்கடி கேட்கும் கேள்விகள்' : 'Questions Business Owners Often Ask Us'}
             </h2>
           </div>
@@ -601,7 +601,7 @@ export default function AboutUsPage({
             }`}>
               {isSi ? 'සජීවීව දැකබලා ගන්න' : isTa ? 'நேரடியாகப் பாருங்கள்' : 'SEE IT IN ACTION'}
             </span>
-            <h2 className={`text-2xl sm:text-3xl font-black tracking-tight mb-3 ${
+            <h2 className={`text-2xl sm:text-2xl font-bold tracking-tight mb-3 ${
               isDark ? 'text-white' : 'text-slate-950'
             }`}>
               {isSi ? 'පද්ධතිය ක්‍රියාත්මක වන අයුරු සජීවීව බලමුද?' : isTa ? 'இது எவ்வளவு எளிமையானது என்பதைப் பார்க்க வேண்டுமா?' : 'Want to See How Simple It Really Is?'}

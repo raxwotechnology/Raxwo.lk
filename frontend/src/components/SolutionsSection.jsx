@@ -110,7 +110,7 @@ export default function SolutionsSection({ onOpenInquiry, theme = 'dark', lang =
 
   return (
     <section id="solutions" className={`relative w-full py-20 px-6 sm:px-10 lg:px-16 xl:px-20 border-t transition-colors duration-300 ${
-      isDark ? 'border-slate-800/60 bg-[#0c1024]/50' : 'border-slate-200 bg-[#f8fafc]'
+      isDark ? 'border-slate-800/60 bg-[var(--brand-panel)]/50' : 'border-slate-200 bg-[#f8fafc]'
     }`}>
       
 
@@ -123,33 +123,33 @@ export default function SolutionsSection({ onOpenInquiry, theme = 'dark', lang =
         }`}>
           {lang === 'si' ? 'ශ්‍රී ලාංකීය සහ ගෝලීය ව්‍යාපාර සඳහාම විශේෂිතයි' : lang === 'ta' ? 'இலங்கை மற்றும் உலகளாவிய வணிகங்களுக்காக உருவாக்கப்பட்டது' : 'ENGINEERED FOR SRI LANKAN & GLOBAL WORKFLOWS'}
         </span>
-        <h2 className={`text-3xl sm:text-4xl font-extrabold tracking-tight ${
+        <h2 className={`home-heading font-extrabold ${
           isDark ? 'text-white' : 'text-slate-900'
         }`}>
           {lang === 'si' ? (
             <>
               Raxwo{' '}
-              <span className="text-[#0094ff]">
+              <span className="text-[var(--brand-link)]">
                 ඔබගේ ව්‍යාපාරික මෙහෙයුම් නව මඟකට යොමු කරන්නේ කෙසේද
               </span>
             </>
           ) : lang === 'ta' ? (
             <>
               Raxwo{' '}
-              <span className="text-[#0094ff]">
+              <span className="text-[var(--brand-link)]">
                 உங்கள் செயல்பாடுகளை எவ்வாறு மாற்றுகிறது
               </span>
             </>
           ) : (
             <>
               How Raxwo{' '}
-              <span className="text-[#0094ff]">
+              <span className="text-[var(--brand-link)]">
                 Transforms Your Operations
               </span>
             </>
           )}
         </h2>
-        <p className={`text-sm sm:text-base mt-3 ${
+        <p className={`home-copy mt-3 ${
           isDark ? 'text-slate-400' : 'text-slate-600'
         }`}>
           {lang === 'si' ? 'මාස ගණන් බලා නොසිට පැය 48ක් ඇතුළත ඔබේ ව්‍යාපාරයට ගැළපෙන පූර්ණ ERP පද්ධතියක් සක්‍රීය කරගත හැක.' : lang === 'ta' ? 'மாதக்கணக்கில் காத்திருக்காமல் 48 மணி நேரத்திற்குள் உங்கள் வணிகத்திற்கான முழுமையான ERP அமைப்பை செயல்படுத்தலாம்.' : 'We combine ready-made modular templates with tailored customization so you can deploy an enterprise ERP within 48 hours instead of months.'}
@@ -209,9 +209,10 @@ export default function SolutionsSection({ onOpenInquiry, theme = 'dark', lang =
           return (
             <div
               key={index}
-              className={`p-6 rounded-3xl transition-all duration-300 group flex flex-col justify-between border ${
+              style={{ '--reveal-delay': `${(index % 3) * 100}ms` }}
+              className={`reveal-on-scroll p-6 rounded-3xl transition-all duration-300 group flex flex-col justify-between border ${
                 isDark 
-                  ? `bg-[#0c1024]/70 border-slate-800 hover:bg-slate-800/40 ${themeColor.hoverBorder}` 
+                  ? `bg-[var(--brand-panel)]/70 border-slate-800 hover:bg-slate-800/40 ${themeColor.hoverBorder}`
                   : `bg-white border-slate-200 shadow-md hover:shadow-xl ${themeColor.hoverBorder}`
               }`}
             >
@@ -228,7 +229,7 @@ export default function SolutionsSection({ onOpenInquiry, theme = 'dark', lang =
                 }`}>
                   {item.title}
                 </h3>
-                <p className={`text-sm mt-2 leading-relaxed ${
+                <p className={`home-copy mt-2 ${
                   isDark ? 'text-slate-400' : 'text-slate-600'
                 }`}>
                   {item.description}

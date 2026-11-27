@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { 
-  Globe, ChevronDown, Menu, X, Sun, Moon, 
+  Globe, ChevronDown, Menu, X, Sun, Moon, House, Tags, Headphones, Info, Mail,
   User, ShieldCheck, LogOut, Package, Sparkles, Layers 
 } from 'lucide-react';
 import { getTranslation } from '../i18n/translations';
@@ -28,14 +28,14 @@ export default function Navbar({
   const t = (k) => getTranslation(currentLang, k);
 
   const navLinks = isAdmin ? [
-    { label: t('adminPortal'), route: 'admin', isSpecial: true }
+    { label: t('adminPortal'), route: 'admin', icon: ShieldCheck }
   ] : [
-    { label: t('home'), route: 'home' },
-    { label: t('products'), route: 'products' },
-    { label: t('pricing'), route: 'pricing' },
-    { label: t('support'), route: 'support' },
-    { label: t('about'), route: 'about' },
-    { label: t('contact'), route: 'contact' }
+    { label: t('home'), route: 'home', icon: House },
+    { label: t('products'), route: 'products', icon: Package },
+    { label: t('pricing'), route: 'pricing', icon: Tags },
+    { label: t('support'), route: 'support', icon: Headphones },
+    { label: t('about'), route: 'about', icon: Info },
+    { label: t('contact'), route: 'contact', icon: Mail }
   ];
 
 
@@ -63,9 +63,27 @@ export default function Navbar({
     setMobileMenuOpen(false);
   };
 
+  const navigationTabs = navLinks.map(({ icon: Icon, ...link }) => {
+    const active = currentRoute === link.route;
+    return (
+      <button
+        key={link.route}
+        type="button"
+        onClick={() => handleLinkClick(link)}
+        aria-current={active ? 'page' : undefined}
+        className={`inline-flex min-w-0 items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-[#24b4f3] transition-colors hover:bg-[#33284d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#24b4f3] ${
+          active ? 'bg-[#33284d] ring-1 ring-inset ring-[#24b4f3]/50' : 'bg-[#241c3c]'
+        }`}
+      >
+        <Icon size={16} aria-hidden="true" className="shrink-0" />
+        <span className="min-w-0 break-words">{link.label}</span>
+      </button>
+    );
+  });
+
   return (
-    <header className="relative z-50 w-full pt-3 px-6 sm:px-10 lg:px-16 xl:px-20 bg-[#0c0827]">
-      <nav className="w-full flex items-center justify-between py-2">
+    <header className="relative z-50 w-full pt-3 px-6 sm:px-10 lg:px-16 xl:px-20 bg-[var(--brand-purple)]">
+      <nav className="flex w-full flex-wrap items-center justify-between gap-2 py-2">
         
         {/* Brand Logo */}
         <button 
@@ -79,37 +97,8 @@ export default function Navbar({
           />
         </button>
 
-        {/* Center Pill Nav Bar */}
-        <div className={`hidden lg:flex items-center backdrop-blur-md rounded-full px-2.5 py-1.5 transition-colors ${
-          isDark 
-            ? 'bg-[#0d1226]/80 border border-slate-800/80 shadow-[0_4px_20px_rgba(0,0,0,0.3)]' 
-            : 'bg-white/90 border border-slate-200/90 shadow-sm'
-        }`}>
-          {navLinks.map((link) => {
-            const isActive = currentRoute === link.route && (!link.hash || link.label === 'Home');
-            return (
-              <button
-                key={link.label}
-                onClick={() => handleLinkClick(link)}
-                className={`px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-full cursor-pointer transition-all duration-200 flex items-center gap-1.5 ${
-                  link.isSpecial 
-                    ? isDark
-                      ? 'bg-purple-600/20 text-purple-300 border border-purple-500/30 hover:bg-purple-600/30 font-semibold'
-                      : 'bg-purple-50 text-purple-700 border border-purple-200 hover:bg-purple-100 font-semibold'
-                    : isActive 
-                      ? isDark
-                        ? 'bg-slate-800/90 text-white shadow-sm'
-                        : 'bg-blue-600 text-white shadow-sm shadow-blue-500/25 font-semibold'
-                      : isDark
-                        ? 'text-slate-300 hover:text-white hover:bg-slate-800/40'
-                        : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
-                }`}
-              >
-                {link.isSpecial && <ShieldCheck className={`w-3.5 h-3.5 ${isDark ? 'text-purple-400' : 'text-purple-600'}`} />}
-                <span>{link.label}</span>
-              </button>
-            );
-          })}
+        <div className="hidden lg:flex flex-wrap items-center justify-center gap-1.5">
+          {navigationTabs}
         </div>
 
         {/* Right CTA Actions */}
@@ -260,11 +249,12 @@ export default function Navbar({
         </div>
 
         {/* Mobile menu toggle */}
-        <div className="flex md:hidden items-center gap-2">
+        <div className="flex lg:hidden items-center gap-2">
           <button
             type="button"
             onClick={onToggleTheme}
-            className={`p-2 rounded-lg transition-colors cursor-pointer ${
+            aria-label={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+            className={`p-2 rounded-lg transition-colors cursor-pointer md:hidden ${
               isDark ? 'bg-slate-800 text-amber-300' : 'bg-slate-100 text-indigo-600'
             }`}
           >
@@ -283,24 +273,11 @@ export default function Navbar({
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className={`md:hidden mt-3 p-4 rounded-2xl backdrop-blur-xl shadow-2xl flex flex-col gap-3 ${
+        <div className={`lg:hidden mt-3 p-4 rounded-2xl backdrop-blur-xl shadow-2xl flex flex-col gap-3 ${
           isDark ? 'bg-slate-900/95 border border-slate-800' : 'bg-white/95 border border-slate-200'
         }`}>
-          <div className="flex flex-col gap-1 pb-3 border-b border-slate-800/20">
-            {navLinks.map((link) => (
-              <button
-                key={link.label}
-                onClick={() => handleLinkClick(link)}
-                className={`text-left px-3 py-2 text-sm rounded-lg cursor-pointer flex items-center justify-between ${
-                  currentRoute === link.route
-                    ? isDark ? 'bg-slate-800 text-white font-semibold' : 'bg-slate-100 text-slate-900 font-semibold'
-                    : isDark ? 'text-slate-300 hover:text-white hover:bg-slate-800/50' : 'text-slate-700 hover:text-slate-900 hover:bg-slate-100'
-                }`}
-              >
-                <span>{link.label}</span>
-                {link.isSpecial && <span className="text-[10px] bg-purple-500/20 text-purple-400 px-2 py-0.5 rounded font-bold">STAFF</span>}
-              </button>
-            ))}
+          <div className="grid grid-cols-2 gap-2 border-b border-slate-800/20 pb-3">
+            {navigationTabs}
           </div>
 
           <div className="flex items-center justify-between pt-2">

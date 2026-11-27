@@ -164,7 +164,7 @@ export default function ProductsPage({
         }`}>
           {lang === 'si' ? 'RAXWO ව්‍යවසාය ERP නාමාවලිය' : lang === 'ta' ? 'RAXWO நிறுவன ERP பட்டியல்' : 'RAXWO ENTERPRISE ERP CATALOG'}
         </span>
-        <h1 className={`text-3xl sm:text-4xl md:text-5xl lg:text-[44px] font-extrabold tracking-tight leading-[1.25] mb-4 ${
+        <h1 className={`text-2xl sm:text-3xl md:text-4xl lg:text-4xl font-bold tracking-tight leading-[1.25] mb-4 ${
           isDark ? 'text-white' : 'text-slate-900'
         }`}>
           {lang === 'si' ? 'අපගේ සූදානම් කළ ERP පද්ධති' : lang === 'ta' ? 'எங்கள் ஆயத்த ERP அமைப்புகள்' : 'Our Ready-Made ERP Systems'}
@@ -355,7 +355,7 @@ export default function ProductsPage({
 
                   {/* Bottom of Image: Name & Subtitle overlay */}
                   <div className="absolute bottom-3 left-4 right-4 z-10">
-                    <h3 className="text-xl font-black text-white tracking-tight drop-shadow-md">
+                    <h3 className="text-xl font-semibold text-white tracking-tight drop-shadow-md">
                       {product.name}
                     </h3>
                     <p className="text-xs font-semibold text-cyan-300 drop-shadow-sm truncate">
@@ -417,7 +417,7 @@ export default function ProductsPage({
                   }`}>
                     Full Source Code
                   </span>
-                  <span className={`text-base sm:text-lg font-black tracking-tight ${
+                  <span className={`text-base font-semibold tabular-nums ${
                     isDark ? 'text-white' : 'text-slate-900'
                   }`}>
                     {formatPrice(product.priceLKR)}

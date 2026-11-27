@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import ValueGrid from './components/ValueGrid';
-import SolutionsSection from './components/SolutionsSection';
+import HomeSections from './components/HomeSections';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
 import NewSaleModal from './components/NewSaleModal';
@@ -36,8 +35,15 @@ import AIChatWidget from './components/AIChatWidget';
 export default function App() {
   // Theme state: defaults to 'dark', persists in localStorage
   const [theme, setTheme] = useState(() => {
-    return localStorage.getItem('raxwo_theme') || 'dark';
+    return localStorage.getItem('raxwo_theme') === 'light' ? 'light' : 'dark';
   });
+
+  useEffect(() => {
+    const root = document.documentElement;
+    root.dataset.theme = theme;
+    root.classList.toggle('dark', theme === 'dark');
+    localStorage.setItem('raxwo_theme', theme);
+  }, [theme]);
 
   // Current User & JWT Auth State
   const [currentUser, setCurrentUser] = useState(() => {
@@ -141,6 +147,10 @@ export default function App() {
     return localStorage.getItem('raxwo_lang') || 'en';
   });
 
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+
   const handleLangChange = (nextLang) => {
     setLang(nextLang);
     localStorage.setItem('raxwo_lang', nextLang);
@@ -203,21 +213,24 @@ export default function App() {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add('is-revealed');
+            observer.unobserve(entry.target);
           }
         });
       },
       {
-        threshold: 0.1,
+        threshold: 0,
         rootMargin: '0px 0px -40px 0px'
       }
     );
 
     // Initial check and observation
     const elements = document.querySelectorAll('.reveal-on-scroll');
-    elements.forEach((el) => observer.observe(el));
+    elements.forEach((el) => {
+      el.classList.add('is-observed');
+      observer.observe(el);
+    });
 
     return () => {
-      elements.forEach((el) => observer.unobserve(el));
       observer.disconnect();
     };
   }, [currentRoute]);
@@ -422,11 +435,11 @@ export default function App() {
     handleRouteChange('customize');
   };
 
-  const handleSelectPricingPlan = (plan) => {
+  const handleSelectPricingPlan = (plan, product) => {
     setCartItem({
       product: {
-        id: selectedProduct?.id || 'mobixa',
-        name: selectedProduct?.name || 'Mobixa',
+        id: product.id,
+        name: product.name,
         subtitle: `${plan.name} Package`,
         priceLKR: plan.priceLKR
       },
@@ -587,11 +600,7 @@ export default function App() {
           onLangChange={handleLangChange}
           onOpenInquiry={() => setIsInquiryModalOpen(true)}
           theme={theme}
-          onToggleTheme={() => {
-            const next = isDark ? 'light' : 'dark';
-            setTheme(next);
-            localStorage.setItem('raxwo_theme', next);
-          }}
+          onToggleTheme={() => setTheme((current) => current === 'dark' ? 'light' : 'dark')}
           currentRoute={currentRoute}
           onRouteChange={handleRouteChange}
           cartCount={cartItem ? 1 : 0}
@@ -606,28 +615,12 @@ export default function App() {
           {/* 1. HOME ROUTE */}
           {currentRoute === 'home' && (
             <>
-              <div className="reveal-on-scroll">
-                <Hero 
-                  onExploreClick={() => handleRouteChange('products')}
-                  onOpenSaleModal={() => setIsNewSaleModalOpen(true)}
-                  stats={stats}
-                  products={products}
-                  onSelectProduct={handleSelectProduct}
-                  theme={theme}
-                  lang={lang}
-                />
-              </div>
-              <div className="reveal-on-scroll">
-                <ValueGrid theme={theme} lang={lang} />
-              </div>
-              <div id="solutions" className="reveal-on-scroll">
-                <SolutionsSection 
-                  onExploreClick={() => handleRouteChange('products')} 
-                  onOpenInquiry={() => setIsInquiryModalOpen(true)}
-                  theme={theme}
-                  lang={lang}
-                />
-              </div>
+              <Hero lang={lang} />
+              <HomeSections
+                catalog={products}
+                onProduct={handleSelectProduct}
+                onExploreProducts={() => handleRouteChange('products')}
+              />
               <div className="reveal-on-scroll">
                 <ContactSection 
                   onSubmitInquiry={handleSubmitInquiry}
@@ -672,10 +665,10 @@ export default function App() {
           {/* 4. PRICING PACKAGES */}
           {currentRoute === 'pricing' && (
             <PricingPage
-              product={selectedProduct || products[0]}
+              products={products}
+              product={selectedProduct}
+              onSelectProduct={setSelectedProduct}
               onSelectPlan={handleSelectPricingPlan}
-              currency={currency}
-              currencyRates={currencyRates}
               theme={theme}
               lang={lang}
             />

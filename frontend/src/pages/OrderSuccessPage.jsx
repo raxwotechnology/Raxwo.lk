@@ -43,7 +43,7 @@ export default function OrderSuccessPage({
       </span>
 
       {/* Heading & Subtitle */}
-      <h1 className={`text-4xl sm:text-5xl font-extrabold tracking-tight mb-3 text-center ${
+      <h1 className={`text-3xl sm:text-4xl font-bold tracking-tight mb-3 text-center ${
         isDark ? 'text-white' : 'text-slate-900'
       }`}>
         Thank You!

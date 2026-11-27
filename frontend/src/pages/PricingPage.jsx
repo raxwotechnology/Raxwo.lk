@@ -2,14 +2,17 @@ import React from 'react';
 import { Check, Sparkles } from 'lucide-react';
 
 export default function PricingPage({ 
-  currency = 'LKR', 
-  onCurrencyChange, 
-  currencyRates, 
+  products,
+  product,
+  onSelectProduct,
   onSelectPlan,
   theme = 'dark',
   lang = 'en'
 }) {
   const isDark = theme === 'dark';
+  const selectedProduct = products.find((item) => item.id === product?.id) || products[0];
+  const basePrice = Number(selectedProduct?.priceLKR);
+  const hasPrice = selectedProduct?.priceLKR != null && Number.isFinite(basePrice) && basePrice > 0;
 
   const formatPrice = (lkrAmount) => {
     return `LKR ${Number(lkrAmount).toLocaleString()}`;
@@ -24,7 +27,7 @@ export default function PricingPage({
         : lang === 'ta'
         ? "ஒரு இடத்திற்கான எளிய தொடக்கம்."
         : "A simple start for one location.",
-      priceLKR: 75000,
+      priceLKR: basePrice,
       popular: false,
       features: lang === 'si' ? [
         "මූලික ව්‍යාපාර මොඩියුල",
@@ -56,7 +59,7 @@ export default function PricingPage({
         : lang === 'ta'
         ? "வளரும் வணிகங்களுக்கு சிறந்த தேர்வு."
         : "The best fit for growing businesses.",
-      priceLKR: 120000,
+      priceLKR: basePrice + 45_000,
       popular: true,
       features: lang === 'si' ? [
         "සියලු මූලික මොඩියුල සහ අතිරේක අංග",
@@ -91,7 +94,7 @@ export default function PricingPage({
         : lang === 'ta'
         ? "கூடுதல் ஆதரவு மற்றும் தனிப்பயன் தொகுதிகள்."
         : "More support, custom modules & flexibility.",
-      priceLKR: 150000,
+      priceLKR: basePrice + 75_000,
       popular: false,
       features: lang === 'si' ? [
         "Professional පැකේජයේ සියල්ල ඇතුළත් වේ",
@@ -121,17 +124,17 @@ export default function PricingPage({
 
       {/* Header */}
       <div className="text-center max-w-4xl mx-auto mb-10">
-        <span className={`text-[11px] font-bold tracking-[0.25em] uppercase mb-4 inline-block ${
+        <span className={`text-xs font-bold tracking-[0.25em] uppercase mb-4 inline-block ${
           isDark ? 'text-cyan-400' : 'text-blue-700'
         }`}>
           {lang === 'si' ? 'පැහැදිලි මිල ගණන්, උපරිම වටිනාකම' : lang === 'ta' ? 'தெளிவான விலை, நீடித்த மதிப்பு' : 'CLEAR COSTS, LASTING VALUE'}
         </span>
-        <h1 className={`text-3xl sm:text-4xl md:text-5xl lg:text-[44px] font-extrabold tracking-tight leading-[1.25] mb-3 ${
+        <h1 className={`text-[26px] sm:text-[32px] md:text-[38px] font-bold tracking-tight leading-[1.25] mb-3 ${
           isDark ? 'text-white' : 'text-slate-900'
         }`}>
           {lang === 'si' ? 'සරල සහ විනිවිද පෙනෙන මිල ගණන්' : lang === 'ta' ? 'எளிய மற்றும் வெளிப்படையான விலை' : 'Simple & Transparent Pricing'}
         </h1>
-        <p className={`text-base sm:text-lg max-w-xl mx-auto ${
+        <p className={`text-[17px] sm:text-[19px] max-w-xl mx-auto ${
           isDark ? 'text-slate-400' : 'text-slate-600'
         }`}>
           {lang === 'si' 
@@ -140,6 +143,22 @@ export default function PricingPage({
             ? 'ஒரு முறை வாங்குதல். 100% மூலக் குறியீடு உரிமை. மாதாந்திர கட்டணங்கள் இல்லை.' 
             : 'One-time purchase. 100% full source code ownership. No recurring monthly fees.'}
         </p>
+        <label className="mt-6 block max-w-sm mx-auto text-left text-[15px] font-semibold">
+          {lang === 'si' ? 'නිෂ්පාදනය තෝරන්න' : lang === 'ta' ? 'தயாரிப்பைத் தேர்ந்தெடுக்கவும்' : 'Select product'}
+          <select
+            value={selectedProduct?.id || ''}
+            onChange={(event) => onSelectProduct(products.find((item) => item.id === event.target.value))}
+            disabled={products.length === 0}
+            className={`mt-2 block w-full rounded-xl border px-4 py-3 text-[15px] focus-visible:outline-2 focus-visible:outline-blue-500 ${
+              isDark ? 'border-slate-700 bg-slate-900 text-white' : 'border-slate-200 bg-white text-slate-900'
+            }`}
+          >
+            {products.length === 0 && (
+              <option value="">{lang === 'si' ? 'නිෂ්පාදන නොමැත' : lang === 'ta' ? 'தயாரிப்புகள் இல்லை' : 'No products available'}</option>
+            )}
+            {products.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
+          </select>
+        </label>
       </div>
 
       {/* Pricing Cards Grid */}
@@ -161,8 +180,8 @@ export default function PricingPage({
               }`}
             >
               {/* Plan name + badge */}
-              <div className="flex items-center justify-between mb-2">
-                <h3 className={`text-base font-extrabold tracking-wider uppercase ${
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h3 className={`text-[17px] font-semibold tracking-wider uppercase ${
                   isPop
                     ? isDark ? 'text-white' : 'text-blue-600'
                     : isDark ? 'text-white' : 'text-slate-900'
@@ -170,7 +189,7 @@ export default function PricingPage({
                   {plan.name}
                 </h3>
                 {plan.badge && (
-                  <span className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg flex items-center gap-1 ${
+                  <span className={`text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg flex items-center gap-1 ${
                     isPop
                       ? isDark 
                         ? 'text-cyan-300 bg-cyan-900/60 border border-cyan-700/50' 
@@ -186,7 +205,7 @@ export default function PricingPage({
               </div>
 
               {/* Tagline */}
-              <p className={`text-sm mb-6 min-h-[20px] ${
+              <p className={`text-[15px] mb-6 min-h-[20px] ${
                 isPop
                   ? isDark ? 'text-slate-300' : 'text-slate-600 font-medium'
                   : isDark ? 'text-slate-400' : 'text-slate-500'
@@ -203,14 +222,12 @@ export default function PricingPage({
 
               {/* Price */}
               <div className="mb-7">
-                <span className={`text-3xl sm:text-4xl font-black ${
-                  isPop
-                    ? isDark ? 'text-white' : 'text-slate-900'
-                    : isDark ? 'text-white' : 'text-slate-900'
+                <span className={`text-[22px] sm:text-[26px] font-semibold tabular-nums ${
+                  isDark ? 'text-white' : 'text-slate-900'
                 }`}>
-                  {formatPrice(plan.priceLKR)}
+                  {hasPrice ? formatPrice(plan.priceLKR) : (lang === 'si' ? 'මිල ලබා ගත නොහැක' : lang === 'ta' ? 'விலை கிடைக்கவில்லை' : 'Price unavailable')}
                 </span>
-                <span className={`text-xs block mt-1.5 font-medium ${
+                <span className={`text-[13px] block mt-1.5 font-medium ${
                   isPop
                     ? isDark ? 'text-slate-400' : 'text-blue-600 font-semibold'
                     : isDark ? 'text-slate-400' : 'text-slate-500'
@@ -222,7 +239,7 @@ export default function PricingPage({
               {/* Features — flex-1 so button always stays at bottom */}
               <div className="space-y-3 mb-8 flex-1">
                 {plan.features.map((feat, idx) => (
-                  <div key={idx} className="flex items-start gap-3 text-sm">
+                  <div key={idx} className="flex items-start gap-3 text-[15px]">
                     <Check className={`w-4 h-4 shrink-0 mt-0.5 ${
                       isPop
                         ? isDark ? 'text-cyan-400' : 'text-blue-600 font-bold'
@@ -241,8 +258,10 @@ export default function PricingPage({
 
               {/* CTA Button — pinned to bottom */}
               <button
-                onClick={() => onSelectPlan(plan)}
-                className={`w-full py-3.5 rounded-2xl font-bold text-sm cursor-pointer transition-all duration-200 ${
+                type="button"
+                disabled={!hasPrice}
+                onClick={() => onSelectPlan(plan, selectedProduct)}
+                className={`w-full disabled:opacity-50 disabled:cursor-not-allowed py-3.5 rounded-2xl font-bold text-[15px] cursor-pointer transition-all duration-200 ${
                   isPop
                     ? 'bg-blue-600 hover:bg-blue-500 text-white shadow-lg shadow-blue-500/30 hover:scale-[1.02] active:scale-[0.98]'
                     : isDark

@@ -423,7 +423,7 @@ export default function ProductDetailPage({
             </div>
 
             {/* Title & Tagline */}
-            <h1 className={`text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight ${
+            <h1 className={`text-2xl sm:text-2xl lg:text-3xl font-bold tracking-tight ${
               isDark ? 'text-white' : 'text-slate-900'
             }`}>
               {p.name} <span className="text-[#0094ff]">{p.subtitle ? `– ${p.subtitle}` : ''}</span>
@@ -468,7 +468,7 @@ export default function ProductDetailPage({
                 One-Time Perpetual Investment
               </span>
               <div className="flex items-baseline gap-2 mt-1">
-                <span className={`text-3xl sm:text-4xl font-black ${
+                <span className={`text-xl sm:text-2xl font-semibold tabular-nums ${
                   isDark ? 'text-white' : 'text-slate-900'
                 }`}>
                   {formatPrice(p.priceLKR)}
@@ -518,7 +518,7 @@ export default function ProductDetailPage({
             <span className="text-xs font-bold px-4 py-1.5 rounded-full bg-white text-black inline-block mb-4 shadow-sm">
               Our Advantages
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white leading-tight">
               Why Choose Raxwo’s
               <span className="text-[#0094ff] block mt-1.5">
                 {p.name} {p.name?.toLowerCase().includes('erp') || p.name?.toLowerCase().includes('pos') ? '' : 'ERP'}?
@@ -548,7 +548,7 @@ export default function ProductDetailPage({
         }`}>
           INTERACTIVE MODULE WALKTHROUGH
         </span>
-        <h2 className={`text-3xl sm:text-4xl font-extrabold tracking-tight ${
+        <h2 className={`text-2xl sm:text-3xl font-bold tracking-tight ${
           isDark ? 'text-white' : 'text-slate-900'
         }`}>
           Explore How {p.name} Powers Your Daily Operations
@@ -587,7 +587,7 @@ export default function ProductDetailPage({
                 </span>
 
                 {/* Main Module Title */}
-                <h3 className={`text-2xl sm:text-3xl lg:text-[34px] font-extrabold tracking-tight leading-[1.2] mb-4 ${
+                <h3 className={`text-2xl sm:text-2xl lg:text-2xl font-semibold tracking-tight leading-[1.2] mb-4 ${
                   isDark ? 'text-white' : 'text-slate-900'
                 }`}>
                   {mod.title}
@@ -1016,7 +1016,7 @@ export default function ProductDetailPage({
         <span className="text-xs font-bold uppercase tracking-widest text-[#0094ff] mb-2 inline-block">
           GET THIS PRODUCTION-READY SOLUTION
         </span>
-        <h3 className={`text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight mb-3 ${
+        <h3 className={`text-2xl sm:text-2xl lg:text-3xl font-semibold tracking-tight mb-3 ${
           isDark ? 'text-white' : 'text-slate-950'
         }`}>
           Ready to Deploy {p.name} for Your Business?

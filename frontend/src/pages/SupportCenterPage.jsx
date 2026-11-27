@@ -96,7 +96,7 @@ export default function SupportCenterPage({
         }`}>
           {lang === 'si' ? 'සුහදශීලී, විශ්වාසනීය මඟපෙන්වීම' : lang === 'ta' ? 'நட்பான, நம்பகமான வழிகாட்டுதல்' : 'Friendly, Reliable Guidance'}
         </span>
-        <h1 className={`text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-black tracking-tight leading-tight mb-4 ${
+        <h1 className={`text-2xl sm:text-3xl md:text-4xl lg:text-4xl font-bold tracking-tight leading-tight mb-4 ${
           isDark ? 'text-white' : 'text-slate-900'
         }`}>
           {lang === 'si' ? 'පාරිභෝගික සහාය' : lang === 'ta' ? 'வாடிக்கையாளர் ஆதரவு' : 'Customer Support &'}
@@ -122,7 +122,7 @@ export default function SupportCenterPage({
             }`}>
               {lang === 'si' ? 'පොදු ප්‍රශ්න' : lang === 'ta' ? 'பொதுவான கேள்விகள்' : 'Common Questions'}
             </span>
-            <h2 className={`text-2xl sm:text-3xl font-black tracking-tight leading-tight mb-2 ${
+            <h2 className={`text-2xl sm:text-2xl font-bold tracking-tight leading-tight mb-2 ${
               isDark ? 'text-white' : 'text-slate-900'
             }`}>
               {lang === 'si' ? 'අපට ඔබට උපකාර' : lang === 'ta' ? 'நாங்கள் உங்களுக்கு எப்படி' : 'How Can We'}
@@ -200,7 +200,7 @@ export default function SupportCenterPage({
               <Headphones className="w-7 h-7" />
             </div>
 
-            <h3 className={`text-xl font-extrabold mb-1.5 ${isDark ? 'text-white' : 'text-slate-900'}`}>
+            <h3 className={`text-xl font-semibold mb-1.5 ${isDark ? 'text-white' : 'text-slate-900'}`}>
               {lang === 'si' ? 'තවදුරටත් උදව් අවශ්‍යද?' : lang === 'ta' ? 'இன்னும் உதவி தேவையா?' : 'Still Need Help?'}
             </h3>
             <p className={`text-xs leading-relaxed mb-6 ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
