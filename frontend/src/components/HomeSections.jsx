@@ -1,0 +1,176 @@
+import React from 'react';
+import { ArrowRight, Eye, Flag, Handshake } from 'lucide-react';
+
+const services = [
+  {
+    label: 'Development Hub',
+    title: 'Custom Software, Web & ERP',
+    accent: 'Development',
+    description: <>
+      <strong>Custom software built around the way your business works.</strong>{' '}
+      We develop <strong>Java-based ERP and POS systems</strong>, <strong>responsive websites and apps</strong>, and{' '}
+      <strong>secure on-premises platforms</strong>. We also integrate with the tools you already use.
+    </>,
+    image: 'development.jpg',
+    alt: 'Software development workstation',
+    link: 'development-hub',
+    action: 'Explore Development Hub',
+  },
+  {
+    label: 'Creative & Design Studio',
+    title: 'Creative & Design',
+    accent: 'Studio',
+    description: <>
+      <strong>Turn your ideas into digital experiences people can use.</strong>{' '}
+      Our studio helps businesses with <strong>interface design</strong>, <strong>brand identity</strong>,{' '}
+      <strong>interactive prototypes</strong>, and <strong>digital content</strong>.
+    </>,
+    image: 'design.jpg',
+    alt: 'Creative design workspace',
+    link: 'creative-design-studio',
+    action: 'Visit Creative Studio',
+  },
+  {
+    label: 'Digital Growth & Marketing Lab',
+    title: 'Digital Growth & Marketing',
+    accent: 'Lab',
+    description: <>
+      <strong>At Raxwo Pvt Ltd’s Digital Growth & Marketing Lab, we deliver data-driven marketing strategies that amplify your brand’s online visibility and engagement.</strong>{' '}
+      Our expert team blends creative content with advanced analytics to increase website traffic, social media reach, and conversion rates—serving clients locally and worldwide.
+      Services include <strong>SEO content creation and website optimization</strong>,{' '}
+      <strong>social media management on Facebook, Instagram, and TikTok</strong>,{' '}
+      <strong>targeted advertising campaigns on Meta and Google platforms</strong>, and{' '}
+      <strong>comprehensive performance analytics and reporting</strong> to ensure measurable ROI.
+    </>,
+    image: 'marketing.jpg',
+    alt: 'Marketing analytics dashboard on a laptop',
+    link: 'marketing-lab',
+    action: 'Go to Marketing Lab',
+  },
+];
+
+const products = [
+  { id: 'mobixa', title: 'Mobile Shop Management ERP', image: 'mobile-erp.jpg', description: 'Manage inventory, IMEI tracking, billing, repairs, and installment payments.' },
+  { id: 'dineflow', title: 'Restaurant Management ERP', image: 'restaurant-erp.jpg', description: 'Connect orders, kitchen workflows, table management, and billing across branches.' },
+  { id: 'exxplan', title: 'Wholesale & Retail Shop ERP', image: 'retail-pos.jpg', description: 'Manage stock, barcode billing, customer credit, and reporting for multiple locations.' },
+];
+
+const process = [
+  { icon: Eye, title: 'Strategic Vision', description: 'Define where your business needs to go and which digital tools will help you get there.' },
+  { icon: Flag, title: 'Core Mission', description: 'Build software and digital campaigns around your business goals and how your teams work.' },
+  { icon: Handshake, title: 'Our Commitment', description: 'Deliver reliable systems that can adapt as your operations grow.' },
+];
+
+const testimonials = [
+  { name: 'Max Durakathana', image: 'max.jpg', feedback: 'Praised the mobile shop ERP for its billing, IMEI tracking, and stock controls.' },
+  { name: 'Zage (Pvt) Ltd', image: 'zage.jpg', feedback: 'Highlighted the salon system’s appointment, payment, loyalty, and staff features.' },
+  { name: 'Phone Plaza (Pvt) Ltd', image: 'phone-plaza.jpg', feedback: 'Highlighted efficient wholesale and retail billing, stock tracking, and repair management.' },
+];
+
+export default function HomeSections({ onExploreProducts, onProduct, catalog }) {
+  return (
+    <>
+      <div id="solutions">
+        {services.map((service, index) => (
+          <section key={service.link} className={`reference-section ${index % 2 ? 'reference-tint' : 'reference-white'}`}>
+            <div className={`reference-container reference-split reference-service ${index % 2 ? 'reference-service-reversed' : ''}`}>
+              <div>
+                <span className="reference-label">{service.label}</span>
+                <h2 className="reference-title">
+                  {service.title} <span className="reference-accent block">{service.accent}</span>
+                </h2>
+                <p className="home-copy">{service.description}</p>
+                <a className="reference-button" href={`https://raxwo.net/${service.link}/`}>{service.action}</a>
+              </div>
+              <img className="reference-media" src={`/homepage/${service.image}`} alt={service.alt} loading="lazy" />
+            </div>
+          </section>
+        ))}
+      </div>
+
+      <section className="reference-section reference-tint">
+        <div className="reference-container">
+          <div className="reference-heading">
+            <span className="reference-label">Digital Business Products</span>
+            <h2 className="reference-title">Custom-Built Systems to Manage, Grow & Streamline <span className="reference-accent">Your Business</span></h2>
+            <p className="home-copy">Explore ERP systems designed for mobile shops, restaurants, and retail businesses.</p>
+          </div>
+          <div className="reference-grid">
+            {products.map((item, index) => {
+              const product = catalog.find((entry) => entry.id === item.id);
+              return (
+                <article key={item.id} className="reference-card reveal-on-scroll" style={{ '--reveal-delay': `${index * 100}ms` }}>
+                  <img className="reference-card-image" src={`/homepage/${item.image}`} alt="" loading="lazy" />
+                  <div className="reference-card-content">
+                    <h3>{item.title}</h3>
+                    <p className="home-copy">{item.description}</p>
+                    <button type="button" className="reference-text-button" onClick={() => product ? onProduct(product) : onExploreProducts()}>
+                      Get details <ArrowRight size={16} aria-hidden="true" />
+                    </button>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="reference-section reference-team">
+        <div className="reference-container">
+          <div className="reference-heading">
+            <h2 className="reference-title">The Minds Behind the Machines <span className="reference-accent">Riding the Waves of Wonder</span></h2>
+            <p className="home-copy">We bring software, design, and marketing together to help businesses grow.</p>
+          </div>
+          <dl className="reference-metrics">
+            {[['Years of Experience', '4+'], ['Customers', '100+'], ['Projects', '150+']].map(([label, value]) => (
+              <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <section className="reference-section reference-white">
+        <div className="reference-container">
+          <div className="reference-heading">
+            <span className="reference-label">Our process</span>
+            <h2 className="reference-title">How We Assess Your <span className="reference-accent">Digital Assets</span></h2>
+          </div>
+          <div className="reference-grid">
+            {process.map(({ icon: Icon, title, description }, index) => (
+              <article key={title} className="reference-process reveal-on-scroll" style={{ '--reveal-delay': `${index * 200}ms` }}>
+                <Icon size={34} aria-hidden="true" />
+                <h3>{title}</h3>
+                <p className="home-copy">{description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="reference-section reference-technologies">
+        <div className="reference-container reference-technologies-layout">
+          <h2 className="reference-title">Technologies We Use to <span className="reference-accent">Power Scalable Solutions</span></h2>
+          <img src="/homepage/technologies.png" alt="PHP, MySQL, AWS, HTML, JavaScript, CSS, Spring Boot, React, Node.js, Laravel, MongoDB, WordPress, Docker, and Java" width="1410" height="290" loading="lazy" />
+        </div>
+      </section>
+
+      <section className="reference-section reference-tint">
+        <div className="reference-container">
+          <div className="reference-heading">
+            <span className="reference-label">Our feedback</span>
+            <h2 className="reference-title">Clients Are <span className="reference-accent">Talking</span></h2>
+          </div>
+          <div className="reference-grid">
+            {testimonials.map((item, index) => (
+              <article key={item.name} className="reference-testimonial reveal-on-scroll reveal-from-left" style={{ '--reveal-delay': `${(index + 1) * 100}ms` }}>
+                <img src={`/homepage/${item.image}`} alt="" width="90" height="90" loading="lazy" />
+                <p className="home-copy">{item.feedback}</p>
+                <h3>{item.name}</h3>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
