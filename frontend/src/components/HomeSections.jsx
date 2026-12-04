@@ -1,5 +1,5 @@
-import React from 'react';
-import { ArrowRight, Eye, Flag, Handshake } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { ArrowRight, Eye, Flag, Handshake, Star } from 'lucide-react';
 
 const services = [
   {
@@ -67,6 +67,65 @@ const testimonials = [
   { name: 'Phone Plaza (Pvt) Ltd', image: 'phone-plaza.jpg', feedback: 'Highlighted efficient wholesale and retail billing, stock tracking, and repair management.' },
 ];
 
+const metrics = [
+  ['Years of Experience', 4],
+  ['Customers', 100],
+  ['Projects', 150],
+];
+
+function HomeMetrics() {
+  const list = useRef(null);
+  const [progress, setProgress] = useState(1);
+
+  useEffect(() => {
+    if (!('IntersectionObserver' in window)) return;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let frame;
+    const stopMotion = () => {
+      if (motion.matches) {
+        window.cancelAnimationFrame(frame);
+        setProgress(1);
+      }
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      if (motion.matches) return;
+
+      const start = performance.now();
+      const tick = (now) => {
+        const elapsed = Math.min((now - start) / 850, 1);
+        setProgress(1 - (1 - elapsed) ** 3);
+        if (elapsed < 1) frame = window.requestAnimationFrame(tick);
+      };
+      setProgress(0);
+      frame = window.requestAnimationFrame(tick);
+    }, { threshold: 0.25 });
+
+    observer.observe(list.current);
+    motion.addEventListener('change', stopMotion);
+    return () => {
+      observer.disconnect();
+      motion.removeEventListener('change', stopMotion);
+      window.cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  return (
+    <dl ref={list} className="reference-metrics">
+      {metrics.map(([label, value]) => (
+        <div key={label}>
+          <dt>{label}</dt>
+          <dd>
+            <span className="sr-only">{value}+</span>
+            <span aria-hidden="true">{Math.round(value * progress)}<span className="text-red-400">+</span></span>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 export default function HomeSections({ onExploreProducts, onProduct, catalog }) {
   return (
     <>
@@ -74,7 +133,7 @@ export default function HomeSections({ onExploreProducts, onProduct, catalog }) 
         {services.map((service, index) => (
           <section key={service.link} className={`reference-section ${index % 2 ? 'reference-tint' : 'reference-white'}`}>
             <div className={`reference-container reference-split reference-service ${index % 2 ? 'reference-service-reversed' : ''}`}>
-              <div>
+              <div className="reveal-on-scroll">
                 <span className="reference-label">{service.label}</span>
                 <h2 className="reference-title">
                   {service.title} <span className="reference-accent block">{service.accent}</span>
@@ -82,7 +141,7 @@ export default function HomeSections({ onExploreProducts, onProduct, catalog }) 
                 <p className="home-copy">{service.description}</p>
                 <a className="reference-button" href={`https://raxwo.net/${service.link}/`}>{service.action}</a>
               </div>
-              <img className="reference-media" src={`/homepage/${service.image}`} alt={service.alt} loading="lazy" />
+              <img className={`reference-media reveal-on-scroll reveal-delay-100 ${index % 2 ? 'reveal-slide-left' : 'reveal-slide-right'}`} src={`/homepage/${service.image}`} alt={service.alt} loading="lazy" />
             </div>
           </section>
         ))}
@@ -90,7 +149,7 @@ export default function HomeSections({ onExploreProducts, onProduct, catalog }) 
 
       <section className="reference-section reference-tint">
         <div className="reference-container">
-          <div className="reference-heading">
+          <div className="reference-heading reveal-on-scroll">
             <span className="reference-label">Digital Business Products</span>
             <h2 className="reference-title">Custom-Built Systems to Manage, Grow & Streamline <span className="reference-accent">Your Business</span></h2>
             <p className="home-copy">Explore ERP systems designed for mobile shops, restaurants, and retail businesses.</p>
@@ -117,21 +176,17 @@ export default function HomeSections({ onExploreProducts, onProduct, catalog }) 
 
       <section className="reference-section reference-team">
         <div className="reference-container">
-          <div className="reference-heading">
+          <div className="reference-heading reveal-on-scroll">
             <h2 className="reference-title">The Minds Behind the Machines <span className="reference-accent">Riding the Waves of Wonder</span></h2>
             <p className="home-copy">We bring software, design, and marketing together to help businesses grow.</p>
           </div>
-          <dl className="reference-metrics">
-            {[['Years of Experience', '4+'], ['Customers', '100+'], ['Projects', '150+']].map(([label, value]) => (
-              <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
-            ))}
-          </dl>
+          <HomeMetrics />
         </div>
       </section>
 
       <section className="reference-section reference-white">
         <div className="reference-container">
-          <div className="reference-heading">
+          <div className="reference-heading reveal-on-scroll">
             <span className="reference-label">Our process</span>
             <h2 className="reference-title">How We Assess Your <span className="reference-accent">Digital Assets</span></h2>
           </div>
@@ -148,7 +203,7 @@ export default function HomeSections({ onExploreProducts, onProduct, catalog }) 
       </section>
 
       <section className="reference-section reference-technologies">
-        <div className="reference-container reference-technologies-layout">
+        <div className="reference-container reference-technologies-layout reveal-on-scroll">
           <h2 className="reference-title">Technologies We Use to <span className="reference-accent">Power Scalable Solutions</span></h2>
           <img src="/homepage/technologies.png" alt="PHP, MySQL, AWS, HTML, JavaScript, CSS, Spring Boot, React, Node.js, Laravel, MongoDB, WordPress, Docker, and Java" width="1410" height="290" loading="lazy" />
         </div>
@@ -156,16 +211,21 @@ export default function HomeSections({ onExploreProducts, onProduct, catalog }) 
 
       <section className="reference-section reference-tint">
         <div className="reference-container">
-          <div className="reference-heading">
+          <div className="reference-heading reveal-on-scroll">
             <span className="reference-label">Our feedback</span>
             <h2 className="reference-title">Clients Are <span className="reference-accent">Talking</span></h2>
           </div>
           <div className="reference-grid">
             {testimonials.map((item, index) => (
-              <article key={item.name} className="reference-testimonial reveal-on-scroll reveal-from-left" style={{ '--reveal-delay': `${(index + 1) * 100}ms` }}>
+              <article key={item.name} className="reference-testimonial reveal-on-scroll reveal-slide-left" style={{ '--reveal-delay': `${(index + 1) * 100}ms` }}>
                 <img src={`/homepage/${item.image}`} alt="" width="90" height="90" loading="lazy" />
                 <p className="home-copy">{item.feedback}</p>
                 <h3>{item.name}</h3>
+                <div aria-hidden="true" className="mt-auto flex items-center gap-1.5 pt-2 text-amber-500">
+                  <Star size={13} fill="currentColor" />
+                  <Star size={17} fill="currentColor" />
+                  <Star size={13} fill="currentColor" />
+                </div>
               </article>
             ))}
           </div>

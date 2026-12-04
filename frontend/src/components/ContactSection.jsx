@@ -32,8 +32,11 @@ export default function ContactSection({
     }`}>
       <div className="mx-auto grid max-w-[1320px] items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.1fr)] lg:gap-10">
         <div>
-          <h2 className="text-2xl font-extrabold">{translate("Let's Talk", 'අපි කතා කරමු', 'பேசலாம்')}</h2>
-          <p className={`mt-3 mb-6 text-sm leading-relaxed sm:text-base ${muted}`}>
+          <h2 className="reference-title text-[var(--text-main)]">
+            {translate("Let's", 'අපි', 'நாம்')}{' '}
+            <span className="reference-accent inline">{translate('Talk', 'කතා කරමු', 'பேசலாம்')}</span>
+          </h2>
+          <p className="home-copy mt-3 mb-6 text-[var(--text-muted)]">
             {translate('Fill out the form and our team will respond within one business day.', 'පෝරමය පුරවන්න. අපගේ කණ්ඩායම එක් වැඩ කරන දිනයක් ඇතුළත පිළිතුරු දෙනු ඇත.', 'படிவத்தை நிரப்புங்கள். எங்கள் குழு ஒரு வேலை நாளுக்குள் பதிலளிக்கும்.')}
           </p>
           <div className="space-y-5">
@@ -44,8 +47,8 @@ export default function ContactSection({
                 </span>
                 <div className="min-w-0">
                   <p className={`text-xs font-medium tracking-wide uppercase ${isDark ? 'text-slate-300' : 'text-slate-500'}`}>{translate(...label)}</p>
-                  {href ? <a href={href} className="break-words text-sm font-medium hover:underline">{value}</a>
-                    : <p className="text-sm font-medium">{value}</p>}
+                  {href ? <a href={href} className="break-words text-sm font-semibold hover:underline">{value}</a>
+                    : <p className="text-sm font-semibold">{value}</p>}
                 </div>
               </div>
             ))}
@@ -53,8 +56,12 @@ export default function ContactSection({
         </div>
 
         <div className={`min-w-0 rounded-3xl border p-6 shadow-xl sm:p-8 ${surface}`}>
-          <h3 className="text-2xl font-extrabold">{translate('Send Us a Message', 'අපට පණිවිඩයක් එවන්න', 'எங்களுக்கு ஒரு செய்தி அனுப்பவும்')}</h3>
-          <p className={`mt-3 mb-6 text-sm leading-relaxed sm:text-base ${muted}`}>
+          <h3 className="reference-title text-[var(--text-main)]">
+            {translate('Send Us a', 'අපට', 'எங்களுக்கு ஒரு')}{' '}
+            <span className="reference-accent inline">{translate('Message', 'පණිවිඩයක්', 'செய்தி')}</span>
+            {translate('', ' එවන්න', ' அனுப்பவும்')}
+          </h3>
+          <p className="home-copy mt-3 mb-6 text-[var(--text-muted)]">
             {translate('Fill out the form and our engineering team will respond within 24 hours.', 'පෝරමය පුරවන්න. අපගේ ඉංජිනේරු කණ්ඩායම පැය 24ක් ඇතුළත පිළිතුරු දෙනු ඇත.', 'படிவத்தை நிரப்புங்கள். எங்கள் பொறியியல் குழு 24 மணி நேரத்திற்குள் பதிலளிக்கும்.')}
           </p>
           {contactSuccess ? (

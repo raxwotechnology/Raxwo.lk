@@ -21,23 +21,23 @@ export default function Hero({ lang = 'en', onQuote }) {
       <section className="reference-hero">
         <div className="hero-layout">
           <div>
-            <p className="hero-location">
+            <p className="hero-location reveal-on-scroll reveal-fade">
               <span aria-hidden="true" className="size-2 rounded-full bg-current" />
               <strong>{lang === 'si' ? 'ශ්‍රී ලංකාව පදනම් කරගෙන' : lang === 'ta' ? 'இலங்கையைத் தளமாகக் கொண்டு' : 'Based in Sri Lanka'}</strong>
               <span className="text-white/80">— {lang === 'si' ? 'ලොව පුරා සේවය' : lang === 'ta' ? 'உலகளாவிய சேவை' : 'Serving Globally'}</span>
             </p>
-            <h1 className="hero-title">
+            <h1 className="hero-title reveal-on-scroll">
               <span className="block text-[var(--hero-blue)]">{lang === 'si' ? 'නව්‍ය' : lang === 'ta' ? 'புதுமையான' : 'Innovative'}</span>
               {lang === 'si' ? 'ශ්‍රී ලංකාවේ මෘදුකාංග විසඳුම්' : lang === 'ta' ? 'இலங்கையில் மென்பொருள் தீர்வுகள்' : <>Software Solutions<br />in Sri Lanka</>}
             </h1>
-            <p className="hero-description">
+            <p className="hero-description reveal-on-scroll reveal-delay-100">
               {lang === 'si'
                 ? 'ව්‍යාපාරවලට වර්ධනය වීමට උපකාර කරන වෙබ් සහ ජංගම යෙදුම් අපි නිර්මාණය කරමු. ආරම්භක ව්‍යාපාරවල සිට විශාල ආයතන දක්වා අපගේ විසඳුම් ගැළපේ.'
                 : lang === 'ta'
                 ? 'வணிகங்கள் வளர உதவும் இணைய மற்றும் மொபைல் செயலிகளை உருவாக்குகிறோம். தொடக்க நிறுவனங்கள் முதல் பெரிய நிறுவனங்கள் வரை எங்கள் தீர்வுகள் பொருந்தும்.'
                 : 'We build powerful, scalable web & mobile applications that transform businesses. From startups to enterprise — we deliver results that matter.'}
             </p>
-            <div className="hero-actions">
+            <div className="hero-actions reveal-on-scroll reveal-delay-200">
               <a href="#contact" onClick={(event) => {
                 event.preventDefault();
                 document.getElementById('contact')?.scrollIntoView();
