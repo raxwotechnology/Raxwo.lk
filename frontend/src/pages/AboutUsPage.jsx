@@ -1,4 +1,5 @@
 import React from 'react';
+import './AboutUsPage.css';
 import { 
   ShieldCheck, 
   Users, 
@@ -14,10 +15,15 @@ import {
   Store,
   Laptop,
   MessageSquare,
-  HelpCircle
+  HelpCircle,
+  Zap,
+  Heart,
+  Target,
+  Globe2,
+  UserRound
 } from 'lucide-react';
 
-export default function AboutUsPage({
+function LegacyAboutUsPage({
   theme = 'dark',
   lang = 'en',
   onExploreProducts,
@@ -653,4 +659,126 @@ export default function AboutUsPage({
 
     </div>
   );
+}
+
+const aboutValues = [
+  { icon: Zap, tone: 'gold', title: 'Innovation First', description: 'We embrace new technologies and creative approaches to solve complex problems.' },
+  { icon: Heart, tone: 'rose', title: 'Client-Centric', description: "Every decision we make starts with our clients' success and satisfaction in mind." },
+  { icon: ShieldCheck, tone: 'blue', title: 'Quality & Trust', description: 'We deliver robust, tested, and secure solutions you can depend on for years.' },
+  { icon: Users, tone: 'green', title: 'Collaborative Spirit', description: 'We believe the best work happens when talented people work together openly.' },
+  { icon: Target, tone: 'violet', title: 'Results-Driven', description: 'We measure success by the tangible impact our work has on your business.' },
+  { icon: Globe2, tone: 'teal', title: 'Global Mindset', description: 'Sri Lankan roots, global standards — we serve clients across 15+ countries.' },
+];
+
+const aboutMilestones = [
+  { year: '2020', title: 'Founded in Colombo', description: 'Raxwo was founded with a vision to bring world-class software development to Sri Lanka.' },
+  { year: '2021', title: 'First 10 Clients', description: 'Delivered 10 successful projects across e-commerce, healthcare, and finance verticals.' },
+  { year: '2022', title: 'Team of 20', description: 'Expanded to 20 engineers and designers, opened our first dedicated office in Colombo 03.' },
+  { year: '2023', title: 'ISO Certified & 50+ Projects', description: 'Achieved ISO 9001 certification and surpassed 50 completed projects milestone.' },
+  { year: '2024', title: 'International Expansion', description: 'Serving clients in UAE, UK, and Australia. Team grew to 35+ professionals.' },
+  { year: '2026', title: 'Raxwo Portal Launch', description: 'Launched our proprietary HRM platform to streamline internal operations.' },
+];
+
+function ReferenceAboutUsPage({ onContactClick }) {
+  return (
+    <div className="about-page">
+      <section className="about-hero" aria-labelledby="about-page-title">
+        <div className="about-container about-hero-inner">
+          <h1 id="about-page-title">Who We Are</h1>
+          <nav className="about-breadcrumb" aria-label="Breadcrumb">
+            <a href="#home"><Globe2 aria-hidden="true" />Home</a>
+            <span aria-hidden="true" className="about-breadcrumb-divider">|</span>
+            <span aria-current="page"><Users aria-hidden="true" />Who We Are</span>
+          </nav>
+        </div>
+      </section>
+
+      <section className="about-intro" aria-labelledby="about-company-title">
+        <div className="about-container about-intro-grid">
+          <img className="about-intro-image" src="/homepage/team-background.jpg" alt="Team members collaborating around a table with laptops" />
+          <div className="about-intro-copy">
+            <span className="about-badge about-badge-dark">Our Company</span>
+            <h2 id="about-company-title">About Raxwo Pvt Ltd</h2>
+            <h3>Your Trusted Software Development &amp; Digital Solutions Partner</h3>
+            <p>
+              At <strong>Raxwo Pvt Ltd</strong>, we are a forward-thinking <strong>software development company based in Sri Lanka</strong>, delivering <strong>custom software, product development, web design,</strong> and <strong>digital marketing solutions</strong> for businesses worldwide. Our mission is simple — to transform business challenges into scalable, digital-first solutions that generate real results.
+            </p>
+            <button className="about-primary-button" type="button" onClick={onContactClick}>Start Your Project <ArrowRight aria-hidden="true" /></button>
+          </div>
+        </div>
+      </section>
+
+      <section className="about-values" aria-labelledby="about-values-title">
+        <div className="about-container">
+          <div className="about-section-heading">
+            <span className="about-badge about-badge-green">Our Values</span>
+            <h2 id="about-values-title">What Drives Us</h2>
+            <p>Six core values that guide every decision, every line of code, and every client interaction.</p>
+          </div>
+          <div className="about-values-grid">
+            {aboutValues.map(({ icon: Icon, tone, title, description }) => (
+              <article className="about-card about-value-card" key={title}>
+                <span className={`about-value-icon about-value-icon-${tone}`}><Icon aria-hidden="true" /></span>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="about-journey" aria-labelledby="about-journey-title">
+        <div className="about-container">
+          <div className="about-section-heading">
+            <span className="about-badge about-badge-purple">Our Journey</span>
+            <h2 id="about-journey-title">Milestones &amp; Growth</h2>
+          </div>
+          <ol className="about-timeline">
+            {aboutMilestones.map(({ year, title, description }) => (
+              <li className="about-timeline-item" key={year}>
+                <span className="about-timeline-year">{year}</span>
+                <article className="about-card about-timeline-card">
+                  <h3>{title}</h3>
+                  <p>{description}</p>
+                </article>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="about-leaders" aria-labelledby="about-leaders-title">
+        <div className="about-container">
+          <div className="about-section-heading">
+            <span className="about-badge about-badge-blue">The Team</span>
+            <h2 id="about-leaders-title">Meet Our Leaders</h2>
+            <p>A diverse, talented group of professionals passionate about building great software.</p>
+          </div>
+          <article className="about-card about-leader-card">
+            <div className="about-leader-placeholder" role="img" aria-label="Portrait of H R Sheheran is unavailable"><UserRound aria-hidden="true" /><span>Portrait unavailable</span></div>
+            <h3>H R Sheheran</h3>
+            <p>CEO &amp; Founder</p>
+            <span className="about-department">Management</span>
+          </article>
+        </div>
+      </section>
+
+      <section className="about-cta" aria-labelledby="about-cta-title">
+        <div className="about-container about-cta-inner">
+          <h2 id="about-cta-title">Ready to Work With Us?</h2>
+          <p>Whether you need a new system built from scratch or want to modernize your existing platform, let's talk.</p>
+          <div className="about-cta-actions">
+            <button className="about-cta-primary" type="button" onClick={onContactClick}>Start a Project <ArrowRight aria-hidden="true" /></button>
+            <button className="about-cta-secondary" type="button" disabled title="Careers page is not available">Join Our Team</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+export default function AboutUsPage(props) {
+  return props.lang === 'si' || props.lang === 'ta'
+    ? <LegacyAboutUsPage {...props} />
+    : <ReferenceAboutUsPage onContactClick={props.onContactClick} />;
 }
