@@ -686,7 +686,7 @@ function ReferenceAboutUsPage({ onContactClick }) {
         <div className="about-container about-hero-inner">
           <h1 id="about-page-title">Who We Are</h1>
           <nav className="about-breadcrumb" aria-label="Breadcrumb">
-            <a href="#home"><Globe2 aria-hidden="true" />Home</a>
+            <a href="/"><Globe2 aria-hidden="true" />Home</a>
             <span aria-hidden="true" className="about-breadcrumb-divider">|</span>
             <span aria-current="page"><Users aria-hidden="true" />Who We Are</span>
           </nav>

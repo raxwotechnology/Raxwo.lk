@@ -28,6 +28,9 @@ import SupportCenterPage from './pages/SupportCenterPage';
 import ContactUsPage from './pages/ContactUsPage';
 import AboutUsPage from './pages/AboutUsPage';
 import SignInPage from './pages/SignInPage';
+import OurTeamPage from './pages/OurTeamPage';
+import CareersPage from './pages/CareersPage';
+import { navigate, redirectLegacyHash, routeFromPath } from './routes';
 
 import { CheckCircle2, X } from 'lucide-react';
 import AIChatWidget from './components/AIChatWidget';
@@ -45,45 +48,10 @@ export default function App() {
     }
   });
 
-  // Valid routes including 'admin'
-  const validRoutes = [
-    'home', 
-    'products', 
-    'product-detail', 
-    'pricing', 
-    'customize', 
-    'order', 
-    'checkout-customer', 
-    'checkout-payment', 
-    'order-success', 
-    'my-orders', 
-    'admin',
-    'support',
-    'about',
-    'contact',
-    'signin'
-  ];
-
-  // Route state
+  // One pathname-based source of truth for page navigation.
   const [currentRoute, setCurrentRoute] = useState(() => {
-    const hash = window.location.hash.replace('#', '');
-    if (hash === 'admin') {
-      try {
-        const saved = localStorage.getItem('raxwo_user');
-        const token = localStorage.getItem('raxwo_token');
-        if (saved && token) {
-          const u = JSON.parse(saved);
-          if (u.role === 'super_admin' || u.role === 'sales_admin') {
-            return 'admin';
-          }
-        }
-      } catch (e) {}
-      return 'signin';
-    }
-    if (validRoutes.includes(hash)) {
-      return hash;
-    }
-    return 'home';
+    redirectLegacyHash();
+    return routeFromPath();
   });
 
   const [stats, setStats] = useState({
@@ -134,7 +102,8 @@ export default function App() {
     LKR: { symbol: "LKR", rate: 1, name: "Sri Lankan Rupee" }
   });
   const [lang, setLang] = useState(() => {
-    return localStorage.getItem('raxwo_lang') || 'en';
+    const savedLang = localStorage.getItem('raxwo_lang');
+    return savedLang === 'si' ? 'si' : 'en';
   });
 
   useEffect(() => {
@@ -142,8 +111,9 @@ export default function App() {
   }, [lang]);
 
   const handleLangChange = (nextLang) => {
-    setLang(nextLang);
-    localStorage.setItem('raxwo_lang', nextLang);
+    const safeLang = nextLang === 'si' ? 'si' : 'en';
+    setLang(safeLang);
+    localStorage.setItem('raxwo_lang', safeLang);
   };
 
   // Enterprise Modals State
@@ -163,35 +133,44 @@ export default function App() {
   const [contactSuccess, setContactSuccess] = useState(false);
   const [inquiryResult, setInquiryResult] = useState(null);
 
-  // Sync route with window hash
+  // Keep Back/Forward and programmatic navigation in sync.
   useEffect(() => {
-    const handleHashChange = () => {
-      const hash = window.location.hash.replace('#', '');
-      if (validRoutes.includes(hash)) {
-        if (hash === 'admin') {
-          let user = currentUser;
-          if (!user) {
-            try {
-              const saved = localStorage.getItem('raxwo_user');
-              if (saved) user = JSON.parse(saved);
-            } catch (e) {}
-          }
-          const token = localStorage.getItem('raxwo_token');
-          const isAdmin = user && token && (user.role === 'super_admin' || user.role === 'sales_admin');
-          if (!isAdmin) {
-            setIsAuthModalOpen(false);
-            setCurrentRoute('signin');
-            window.location.hash = 'signin';
-            return;
-          }
-        }
-        setIsAuthModalOpen(false);
-        setCurrentRoute(hash);
+    const syncRoute = () => {
+      const route = routeFromPath();
+      let user = currentUser;
+      if (!user) {
+        try { user = JSON.parse(localStorage.getItem('raxwo_user')); } catch (e) {}
+      }
+      const isAdmin = user && localStorage.getItem('raxwo_token') &&
+        (user.role === 'super_admin' || user.role === 'sales_admin');
+      if (route === 'admin' && !isAdmin) {
+        navigate('signin', { replace: true });
+        return;
+      }
+      if (isAdmin && route !== 'admin') {
+        navigate('admin', { replace: true });
+        return;
+      }
+      setIsAuthModalOpen(false);
+      setCurrentRoute(route);
+      if (window.location.hash) {
+        const anchorId = window.location.hash.slice(1);
+        requestAnimationFrame(() => {
+          const anchor = document.getElementById(anchorId);
+          if (anchor) anchor.scrollIntoView();
+          else window.scrollTo(0, 0);
+        });
+      } else {
+        window.scrollTo(0, 0);
       }
     };
-    handleHashChange();
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    window.addEventListener('popstate', syncRoute);
+    window.addEventListener('routechange', syncRoute);
+    syncRoute();
+    return () => {
+      window.removeEventListener('popstate', syncRoute);
+      window.removeEventListener('routechange', syncRoute);
+    };
   }, [currentUser]);
 
   // Scroll reveal animation observer
@@ -238,8 +217,7 @@ export default function App() {
 
     // When logged in as admin, restrict view solely to admin portal (no other customer pages)
     if (isAdmin && newRoute !== 'admin') {
-      setCurrentRoute('admin');
-      window.location.hash = 'admin';
+      navigate('admin');
       return;
     }
 
@@ -247,16 +225,13 @@ export default function App() {
     if (newRoute === 'admin') {
       if (!isAdmin) {
         setIsAuthModalOpen(false);
-        setCurrentRoute('signin');
-        window.location.hash = 'signin';
+        navigate('signin');
         return;
       }
     }
 
     setIsAuthModalOpen(false);
-    setCurrentRoute(newRoute);
-    window.location.hash = newRoute === 'home' ? '' : newRoute;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    navigate(newRoute);
   };
 
   const triggerToast = (msg) => {
@@ -338,8 +313,8 @@ export default function App() {
     localStorage.removeItem('raxwo_user');
     setCurrentUser(null);
     if (currentRoute === 'admin') {
+      window.history.replaceState(null, '', '/');
       setCurrentRoute('home');
-      window.location.hash = '';
     }
     triggerToast('Signed out successfully.');
   };
@@ -647,6 +622,8 @@ export default function App() {
           {currentRoute === 'product-detail' && (
             <ProductDetailPage
               product={selectedProduct || products[0]}
+              onBackToHome={() => handleRouteChange('home')}
+              onBackToProducts={() => handleRouteChange('products')}
               onChoosePackage={handleChoosePackage}
               onRequestCustomize={handleRequestCustomize}
               onOpenSandbox={handleOpenSandbox}
@@ -784,6 +761,10 @@ export default function App() {
               onContactClick={() => handleRouteChange('contact')}
             />
           )}
+
+          {currentRoute === 'our-team' && <OurTeamPage />}
+
+          {currentRoute === 'careers' && <CareersPage />}
 
           {/* 14. CONTACT US */}
           {currentRoute === 'contact' && (
