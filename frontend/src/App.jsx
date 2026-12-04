@@ -33,17 +33,7 @@ import { CheckCircle2, X } from 'lucide-react';
 import AIChatWidget from './components/AIChatWidget';
 
 export default function App() {
-  // Theme state: defaults to 'dark', persists in localStorage
-  const [theme, setTheme] = useState(() => {
-    return localStorage.getItem('raxwo_theme') === 'light' ? 'light' : 'dark';
-  });
-
-  useEffect(() => {
-    const root = document.documentElement;
-    root.dataset.theme = theme;
-    root.classList.toggle('dark', theme === 'dark');
-    localStorage.setItem('raxwo_theme', theme);
-  }, [theme]);
+  const theme = 'light';
 
   // Current User & JWT Auth State
   const [currentUser, setCurrentUser] = useState(() => {
@@ -337,6 +327,12 @@ export default function App() {
     fetchMyOrders();
   };
 
+  const handlePortalLogin = (user) => {
+    handleLoginSuccess(user);
+    const isAdmin = user.role === 'super_admin' || user.role === 'sales_admin';
+    handleRouteChange(isAdmin ? 'admin' : 'home', user);
+  };
+
   const handleLogout = () => {
     localStorage.removeItem('raxwo_token');
     localStorage.removeItem('raxwo_user');
@@ -600,7 +596,6 @@ export default function App() {
           onLangChange={handleLangChange}
           onOpenInquiry={() => setIsInquiryModalOpen(true)}
           theme={theme}
-          onToggleTheme={() => setTheme((current) => current === 'dark' ? 'light' : 'dark')}
           currentRoute={currentRoute}
           onRouteChange={handleRouteChange}
           cartCount={cartItem ? 1 : 0}
@@ -615,7 +610,7 @@ export default function App() {
           {/* 1. HOME ROUTE */}
           {currentRoute === 'home' && (
             <>
-              <Hero lang={lang} />
+              <Hero lang={lang} onQuote={() => setIsInquiryModalOpen(true)} />
               <HomeSections
                 catalog={products}
                 onProduct={handleSelectProduct}
@@ -805,11 +800,7 @@ export default function App() {
             <SignInPage
               theme={theme}
               lang={lang}
-              onLoginSuccess={(user) => {
-                handleLoginSuccess(user);
-                const isAdmin = user.role === 'super_admin' || user.role === 'sales_admin';
-                handleRouteChange(isAdmin ? 'admin' : 'home', user);
-              }}
+              onLoginSuccess={handlePortalLogin}
               onBackToHome={() => handleRouteChange('home')}
             />
           )}

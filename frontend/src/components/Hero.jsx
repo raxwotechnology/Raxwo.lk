@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
+import { ArrowRight } from 'lucide-react';
 
-export default function Hero({ lang = 'en' }) {
+export default function Hero({ lang = 'en', onQuote }) {
   const videoRef = useRef(null);
 
   useEffect(() => {
@@ -18,37 +19,43 @@ export default function Hero({ lang = 'en' }) {
   return (
     <>
       <section className="reference-hero">
-        <div className="reference-heading">
-          <span className="reference-label reveal-on-scroll reveal-fade">
-            {lang === 'si' ? 'ඩිජිටල් ලෝකයට පිවිසෙන්න' : lang === 'ta' ? 'டிஜிட்டல் உலகிற்குள் நுழையுங்கள்' : 'Enter the digital world'}
-          </span>
-          <h1 className="hero-title font-extrabold">
-            {lang === 'si' ? 'විශේෂිත මෘදුකාංග සංවර්ධනය' : lang === 'ta' ? 'தனிப்பயன் மென்பொருள் உருவாக்கம்' : 'Custom Software Development in Sri Lanka & Worldwide'}
-          </h1>
-          <p className="home-heading font-extrabold reference-accent">Raxwo</p>
-          <p className="home-copy">
-            {lang === 'si' ? (
-              <>
-                Raxwo සමාගම ඔබගේ ව්‍යාපාරික ක්‍රියාවලීන්ට ගැළපෙන පරිදි විශේෂිත මෘදුකාංග සංවර්ධන සේවාවන් සපයයි. ව්‍යාපාර කළමනාකරණ පද්ධති සහ ERP විසඳුම්වල සිට වෙබ් හා ජංගම දුරකථන යෙදුම් දක්වා, ව්‍යාපාර වඩාත් කාර්යක්ෂමව මෙහෙයවීමට සහ වර්ධනය වීමට අවශ්‍ය විශ්වාසනීය විසඳුම් අප නිර්මාණය කරමු.
-              </>
-            ) : lang === 'ta' ? (
-              <>
-                Raxwo உங்கள் வணிக நடைமுறைகளுக்கு ஏற்ப தனிப்பயன் மென்பொருள் மேம்பாட்டு சேவைகளை வழங்குகிறது. வணிக மேலாண்மை அமைப்புகள் மற்றும் ERP தீர்வுகள் முதல் இணைய பயன்பாடுகள் மற்றும் மொபைல் ஆப்ஸ் வரை, வணிகங்கள் சிறப்பாக இயங்கவும் வளரவும் உதவும் தீர்வுகளை நாங்கள் உருவாக்குகிறோம்.
-              </>
-            ) : (
-              <>
-                Raxwo provides custom software development services designed around your business processes. From business management systems and ERP solutions to web applications and mobile apps, we build scalable solutions that help businesses work smarter and grow.
-              </>
-            )}
-          </p>
-
-          <button
-            type="button"
-            className="reference-button reference-button-light reveal-on-scroll reveal-fade reveal-delay-200"
-            onClick={() => document.getElementById('solutions')?.scrollIntoView()}
-          >
-            {lang === 'si' ? 'අපගේ සේවාවන් !' : lang === 'ta' ? 'எங்கள் சேவைகள் !' : 'What We Do !'}
-          </button>
+        <div className="hero-layout">
+          <div>
+            <p className="hero-location">
+              <span aria-hidden="true" className="size-2 rounded-full bg-current" />
+              <strong>{lang === 'si' ? 'ශ්‍රී ලංකාව පදනම් කරගෙන' : lang === 'ta' ? 'இலங்கையைத் தளமாகக் கொண்டு' : 'Based in Sri Lanka'}</strong>
+              <span className="text-white/80">— {lang === 'si' ? 'ලොව පුරා සේවය' : lang === 'ta' ? 'உலகளாவிய சேவை' : 'Serving Globally'}</span>
+            </p>
+            <h1 className="hero-title">
+              <span className="block text-[var(--hero-blue)]">{lang === 'si' ? 'නව්‍ය' : lang === 'ta' ? 'புதுமையான' : 'Innovative'}</span>
+              {lang === 'si' ? 'ශ්‍රී ලංකාවේ මෘදුකාංග විසඳුම්' : lang === 'ta' ? 'இலங்கையில் மென்பொருள் தீர்வுகள்' : <>Software Solutions<br />in Sri Lanka</>}
+            </h1>
+            <p className="hero-description">
+              {lang === 'si'
+                ? 'ව්‍යාපාරවලට වර්ධනය වීමට උපකාර කරන වෙබ් සහ ජංගම යෙදුම් අපි නිර්මාණය කරමු. ආරම්භක ව්‍යාපාරවල සිට විශාල ආයතන දක්වා අපගේ විසඳුම් ගැළපේ.'
+                : lang === 'ta'
+                ? 'வணிகங்கள் வளர உதவும் இணைய மற்றும் மொபைல் செயலிகளை உருவாக்குகிறோம். தொடக்க நிறுவனங்கள் முதல் பெரிய நிறுவனங்கள் வரை எங்கள் தீர்வுகள் பொருந்தும்.'
+                : 'We build powerful, scalable web & mobile applications that transform businesses. From startups to enterprise — we deliver results that matter.'}
+            </p>
+            <div className="hero-actions">
+              <a href="#contact" onClick={(event) => {
+                event.preventDefault();
+                document.getElementById('contact')?.scrollIntoView();
+              }}>
+                {lang === 'si' ? 'සේවාවක් වෙන්කරන්න' : lang === 'ta' ? 'சேவையை முன்பதிவு செய்க' : 'Book a Service'}
+                <ArrowRight size={16} aria-hidden="true" />
+              </a>
+              <button type="button" onClick={onQuote}>
+                {lang === 'si' ? 'නොමිලේ මිල ඇස්තමේන්තුවක්' : lang === 'ta' ? 'இலவச விலை மதிப்பீடு' : 'Get a Free Quote'}
+              </button>
+              <a href="#solutions" onClick={(event) => {
+                event.preventDefault();
+                document.getElementById('solutions')?.scrollIntoView();
+              }}>
+                {lang === 'si' ? 'අපගේ සේවා බලන්න' : lang === 'ta' ? 'எங்கள் சேவைகளைப் பாருங்கள்' : 'View Our Services'}
+              </a>
+            </div>
+          </div>
         </div>
       </section>
 

@@ -13,7 +13,7 @@ import {
 
 export default function SignInPage({ 
   onLoginSuccess, 
-  onBackToHome, 
+  onBackToHome,
   theme = 'dark',
   lang = 'en'
 }) {
@@ -266,7 +266,7 @@ export default function SignInPage({
             onClick={() => { setMode('login'); setError(''); setSuccess(''); }}
             className={`flex-1 py-2.5 sm:py-3 rounded-xl text-center font-bold text-sm sm:text-base transition-all cursor-pointer ${
               mode === 'login'
-                ? 'bg-white border-2 border-[#0062ff] text-slate-900 shadow-sm'
+                ? 'bg-white text-slate-900 shadow-sm'
                 : 'text-slate-500 hover:text-slate-800'
             }`}
           >
@@ -277,7 +277,7 @@ export default function SignInPage({
             onClick={() => { setMode('register'); setError(''); setSuccess(''); }}
             className={`flex-1 py-2.5 sm:py-3 rounded-xl text-center font-bold text-sm sm:text-base transition-all cursor-pointer ${
               mode === 'register'
-                ? 'bg-white border-2 border-[#0062ff] text-slate-900 shadow-sm'
+                ? 'bg-white text-slate-900 shadow-sm'
                 : 'text-slate-500 hover:text-slate-800'
             }`}
           >
@@ -348,6 +348,7 @@ export default function SignInPage({
               <input
                 type="email"
                 name="email"
+                autoComplete="email"
                 required
                 placeholder="you@example.com"
                 value={formData.email}
@@ -367,6 +368,7 @@ export default function SignInPage({
               <input
                 type={showPassword ? 'text' : 'password'}
                 name="password"
+                autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
                 required
                 placeholder="••••••••"
                 value={formData.password}
