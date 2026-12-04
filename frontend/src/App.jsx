@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import OurProducts from './components/OurProducts';
 import HomeSections from './components/HomeSections';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
@@ -586,6 +587,7 @@ export default function App() {
           {currentRoute === 'home' && (
             <>
               <Hero lang={lang} onQuote={() => setIsInquiryModalOpen(true)} />
+              <OurProducts />
               <HomeSections
                 catalog={products}
                 onProduct={handleSelectProduct}
