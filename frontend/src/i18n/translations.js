@@ -2,10 +2,11 @@ export const translations = {
   en: {
     // Navbar
     home: "Home",
-    products: "Products",
+    products: "Software Products",
     pricing: "Pricing",
     support: "Support",
     about: "About",
+    ourTeam: "Our Team",
     contact: "Contact",
     adminPortal: "Admin Portal",
     light: "Light",
@@ -105,6 +106,7 @@ export const translations = {
     pricing: "මිල ගණන්",
     support: "සහාය",
     about: "අප ගැන",
+    ourTeam: "අපගේ කණ්ඩායම",
     contact: "සම්බන්ධ වන්න",
     adminPortal: "පරිපාලක පුවරුව",
     light: "දිවා",
@@ -204,6 +206,7 @@ export const translations = {
     pricing: "விலைப்பட்டியல்",
     support: "ஆதரவு",
     about: "எங்களை பற்றி",
+    ourTeam: "எங்கள் குழு",
     contact: "தொடர்பு",
     adminPortal: "நிர்வாக போர்டல்",
     light: "பகல்",

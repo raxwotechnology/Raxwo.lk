@@ -53,7 +53,7 @@ const KB = [
 
   // Support
   { patterns: ['support', 'help', 'technical', 'issue', 'problem', 'assistance', 'contact support'],
-    answer: "We offer **friendly Sri Lankan support**! 🤝\n\n**Support Channels:**\n• 📞 WhatsApp: +94 76 123 4567\n• 📧 Email: support@raxwo.lk\n• 🌐 Online: Visit the Contact page\n• 🕐 Hours: Mon–Sat, 9 AM – 6 PM\n\nOur local team speaks **Sinhala, Tamil, and English**.\n\nWould you like to visit our [Contact page](#contact)?" },
+    answer: "We offer **friendly Sri Lankan support**! 🤝\n\n**Support Channels:**\n• 📞 WhatsApp: +94 76 123 4567\n• 📧 Email: support@raxwo.lk\n• 🌐 Online: Visit the Contact page\n• 🕐 Hours: Mon–Sat, 9 AM – 6 PM\n\nOur local team speaks **Sinhala, Tamil, and English**.\n\nWould you like to visit our [Contact page](/contact)?" },
 
   // Contact
   { patterns: ['contact', 'phone', 'email', 'address', 'reach', 'get in touch', 'whatsapp', 'call'],

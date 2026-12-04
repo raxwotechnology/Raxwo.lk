@@ -1,25 +1,21 @@
 import React from 'react';
 import { getTranslation } from '../i18n/translations';
+import { isPlainClick, navigate, routePath } from '../routes';
 
 export default function Footer({ theme = 'dark', onRouteChange, lang = 'en' }) {
   const t = (k) => getTranslation(lang, k);
-  const handleNav = (route, hash) => {
-    if (onRouteChange) {
-      onRouteChange(route);
-    }
-    if (hash) {
-      setTimeout(() => {
-        const el = document.querySelector(hash);
-        if (el) el.scrollIntoView({ behavior: 'smooth' });
-      }, 50);
-    }
+  const handleNav = (event, route, hash) => {
+    if (!isPlainClick(event)) return;
+    event.preventDefault();
+    if (hash) navigate(route, { hash });
+    else onRouteChange?.(route);
   };
 
   return (
     <footer className="relative w-full bg-black text-white pt-14 pb-8 px-6 sm:px-10 lg:px-16 xl:px-20 overflow-hidden font-sans">
-      
+
       {/* World Map Silhouette Background */}
-      <div 
+      <div
         className="absolute inset-0 pointer-events-none opacity-60 bg-center bg-no-repeat bg-cover select-none"
         style={{
           backgroundImage: `url('/world-map.svg')`
@@ -27,24 +23,24 @@ export default function Footer({ theme = 'dark', onRouteChange, lang = 'en' }) {
       />
 
       <div className="relative z-10 max-w-7xl mx-auto">
-        
+
         {/* 4 Columns Top Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 sm:gap-12 pb-12">
-          
+
           {/* Column 1: Brand Logo & Contact */}
           <div className="flex flex-col space-y-5">
             {/* Logo */}
             <div className="flex items-center">
-              <button 
-                onClick={() => onRouteChange && onRouteChange('home')}
+              <a href="/"
+                onClick={(event) => handleNav(event, 'home')}
                 className="text-left focus:outline-none cursor-pointer group"
               >
-                <img 
-                  src="/raxwo-logo.png" 
-                  alt="RAXWO - NEXT LEVEL TECH" 
-                  className="h-9 sm:h-10 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02]" 
+                <img
+                  src="/raxwo-logo.png"
+                  alt="RAXWO - NEXT LEVEL TECH"
+                  className="h-9 sm:h-10 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02]"
                 />
-              </button>
+              </a>
             </div>
 
             {/* Head Office */}
@@ -52,7 +48,7 @@ export default function Footer({ theme = 'dark', onRouteChange, lang = 'en' }) {
               <span className="text-[var(--brand-blue)] font-bold block text-sm sm:text-[15px]">
                 Head Office:
               </span>
-              <a 
+              <a
                 href="https://www.google.com/maps/place/?q=place_id:ChIJsYkM3zr_4joRR7-Gq67e8rc"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -67,8 +63,8 @@ export default function Footer({ theme = 'dark', onRouteChange, lang = 'en' }) {
               <span className="text-[var(--brand-blue)] font-bold block text-sm sm:text-[15px]">
                 Contact:
               </span>
-              <a 
-                href="tel:+94743573333" 
+              <a
+                href="tel:+94743573333"
                 className="text-white hover:text-[var(--brand-blue)] transition-colors font-bold block text-sm sm:text-[15px]"
               >
                 +94 74 357 3333
@@ -78,9 +74,9 @@ export default function Footer({ theme = 'dark', onRouteChange, lang = 'en' }) {
             {/* Social Icons (5 Cyan/Blue Circular Buttons) */}
             <div className="flex items-center gap-2.5 pt-2">
               {/* Facebook */}
-              <a 
-                href="https://facebook.com" 
-                target="_blank" 
+              <a
+                href="https://facebook.com"
+                target="_blank"
                 rel="noreferrer"
                 aria-label="Facebook"
                 className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[var(--brand-blue)] hover:bg-[#0080e0] flex items-center justify-center text-white transition-transform hover:scale-110 shadow-md shadow-blue-500/20"
@@ -91,9 +87,9 @@ export default function Footer({ theme = 'dark', onRouteChange, lang = 'en' }) {
               </a>
 
               {/* Instagram */}
-              <a 
-                href="https://instagram.com" 
-                target="_blank" 
+              <a
+                href="https://instagram.com"
+                target="_blank"
                 rel="noreferrer"
                 aria-label="Instagram"
                 className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[var(--brand-blue)] hover:bg-[#0080e0] flex items-center justify-center text-white transition-transform hover:scale-110 shadow-md shadow-blue-500/20"
@@ -106,9 +102,9 @@ export default function Footer({ theme = 'dark', onRouteChange, lang = 'en' }) {
               </a>
 
               {/* YouTube */}
-              <a 
-                href="https://youtube.com" 
-                target="_blank" 
+              <a
+                href="https://youtube.com"
+                target="_blank"
                 rel="noreferrer"
                 aria-label="YouTube"
                 className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[var(--brand-blue)] hover:bg-[#0080e0] flex items-center justify-center text-white transition-transform hover:scale-110 shadow-md shadow-blue-500/20"
@@ -119,9 +115,9 @@ export default function Footer({ theme = 'dark', onRouteChange, lang = 'en' }) {
               </a>
 
               {/* LinkedIn */}
-              <a 
-                href="https://linkedin.com" 
-                target="_blank" 
+              <a
+                href="https://linkedin.com"
+                target="_blank"
                 rel="noreferrer"
                 aria-label="LinkedIn"
                 className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[var(--brand-blue)] hover:bg-[#0080e0] flex items-center justify-center text-white transition-transform hover:scale-110 shadow-md shadow-blue-500/20"
@@ -132,9 +128,9 @@ export default function Footer({ theme = 'dark', onRouteChange, lang = 'en' }) {
               </a>
 
               {/* TikTok */}
-              <a 
-                href="https://tiktok.com" 
-                target="_blank" 
+              <a
+                href="https://tiktok.com"
+                target="_blank"
                 rel="noreferrer"
                 aria-label="TikTok"
                 className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[var(--brand-blue)] hover:bg-[#0080e0] flex items-center justify-center text-white transition-transform hover:scale-110 shadow-md shadow-blue-500/20"
@@ -153,44 +149,52 @@ export default function Footer({ theme = 'dark', onRouteChange, lang = 'en' }) {
             </h4>
             <ul className="space-y-3.5 text-sm sm:text-[15px] font-bold text-white">
               <li>
-                <button 
-                  onClick={() => handleNav('home')} 
+                <a href={routePath('home')}
+                  onClick={(event) => handleNav(event, 'home')}
                   className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-left"
                 >
                   {lang === 'si' ? t('home') : 'Home'}
-                </button>
+                </a>
               </li>
               <li>
-                <button 
-                  onClick={() => handleNav('about')} 
+                <a href={routePath('about')}
+                  onClick={(event) => handleNav(event, 'about')}
                   className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-left"
                 >
                   {lang === 'si' ? t('whoWeAre') : 'Who We Are'}
-                </button>
+                </a>
               </li>
               <li>
-                <button 
-                  onClick={() => handleNav('contact')} 
+                <a href={routePath('contact')}
+                  onClick={(event) => handleNav(event, 'contact')}
                   className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-left"
                 >
                   Let's Talk
-                </button>
+                </a>
               </li>
               <li>
-                <button 
-                  onClick={() => handleNav('contact', '#contact-faq')}
+                <a href={routePath('contact') + '#contact-faq'}
+                  onClick={(event) => handleNav(event, 'contact', '#contact-faq')}
                   className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-left"
                 >
                   {lang === 'si' ? t('faqs') : "FAQ's"}
-                </button>
+                </a>
               </li>
               <li>
-                <button 
-                  onClick={() => handleNav('about')} 
+                <a href={routePath('our-team')}
+                  onClick={(event) => handleNav(event, 'our-team')}
+                  className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-left"
+                >
+                  Our Team
+                </a>
+              </li>
+              <li>
+                <a href={routePath('careers')}
+                  onClick={(event) => handleNav(event, 'careers')}
                   className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-left"
                 >
                   {lang === 'si' ? t('careers') : 'Careers'}
-                </button>
+                </a>
               </li>
             </ul>
           </div>
@@ -202,44 +206,44 @@ export default function Footer({ theme = 'dark', onRouteChange, lang = 'en' }) {
             </h4>
             <ul className="space-y-3.5 text-sm sm:text-[15px] font-bold text-white">
               <li>
-                <button 
-                  onClick={() => handleNav('home', '#solutions')} 
+                <a href={routePath('home') + '#solutions'}
+                  onClick={(event) => handleNav(event, 'home', '#solutions')}
                   className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-left"
                 >
                   {lang === 'si' ? t('allServices') : 'All Services'}
-                </button>
+                </a>
               </li>
               <li>
-                <button 
-                  onClick={() => handleNav('products')} 
+                <a href={routePath('products')}
+                  onClick={(event) => handleNav(event, 'products')}
                   className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-left"
                 >
                   {lang === 'si' ? t('devHub') : 'Development Hub'}
-                </button>
+                </a>
               </li>
               <li>
-                <button 
-                  onClick={() => handleNav('customize')} 
+                <a href={routePath('customize')}
+                  onClick={(event) => handleNav(event, 'customize')}
                   className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-left"
                 >
                   {lang === 'si' ? t('designStudio') : 'Creative & Design Studio'}
-                </button>
+                </a>
               </li>
               <li>
-                <button 
-                  onClick={() => handleNav('home', '#solutions')} 
+                <a href={routePath('home') + '#solutions'}
+                  onClick={(event) => handleNav(event, 'home', '#solutions')}
                   className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-left"
                 >
                   {lang === 'si' ? t('marketingLab') : 'Marketing Lab'}
-                </button>
+                </a>
               </li>
               <li>
-                <button 
-                  onClick={() => handleNav('products')} 
+                <a href={routePath('products')}
+                  onClick={(event) => handleNav(event, 'products')}
                   className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-left"
                 >
                   {lang === 'si' ? t('servicesProducts') : 'Services & Products'}
-                </button>
+                </a>
               </li>
             </ul>
           </div>
@@ -251,48 +255,48 @@ export default function Footer({ theme = 'dark', onRouteChange, lang = 'en' }) {
             </h4>
             <ul className="space-y-3.5 text-sm sm:text-[15px] font-bold text-white">
               <li>
-                <button 
-                  onClick={() => handleNav('products')} 
+                <a href={routePath('products')}
+                  onClick={(event) => handleNav(event, 'products')}
                   className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-left"
                 >
                   Software Products
-                </button>
+                </a>
               </li>
               <li>
-                <button 
-                  onClick={() => handleNav('products')} 
+                <a href={routePath('products')}
+                  onClick={(event) => handleNav(event, 'products')}
                   className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-left flex items-center gap-1.5"
                 >
                   <span>Mobile Shop ERP</span>
                   <span>📱</span>
-                </button>
+                </a>
               </li>
               <li>
-                <button 
-                  onClick={() => handleNav('products')} 
+                <a href={routePath('products')}
+                  onClick={(event) => handleNav(event, 'products')}
                   className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-left flex items-center gap-1.5"
                 >
                   <span>Salon Management ERP</span>
                   <span>💇</span>
-                </button>
+                </a>
               </li>
               <li>
-                <button 
-                  onClick={() => handleNav('products')} 
+                <a href={routePath('products')}
+                  onClick={(event) => handleNav(event, 'products')}
                   className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-left flex items-center gap-1.5"
                 >
                   <span>Restaurant & Hotel ERP</span>
                   <span>🍽️</span>
-                </button>
+                </a>
               </li>
               <li>
-                <button 
-                  onClick={() => handleNav('products')} 
+                <a href={routePath('products')}
+                  onClick={(event) => handleNav(event, 'products')}
                   className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-left flex items-center gap-1.5"
                 >
                   <span>Hardware & Distribution ERP</span>
                   <span>🏗️</span>
-                </button>
+                </a>
               </li>
             </ul>
           </div>
@@ -305,28 +309,28 @@ export default function Footer({ theme = 'dark', onRouteChange, lang = 'en' }) {
         {/* Bottom Bar: Copyright & Privacy / Terms */}
         <div className="flex flex-col sm:flex-row items-center justify-between text-xs sm:text-sm font-bold text-white gap-3">
           <p>©2026 – Raxwo (Pvt) ltd. | All Rights Reserved</p>
-          
+
           <div className="flex items-center gap-3">
-            <button 
-              onClick={() => handleNav('about')} 
+            <a href={routePath('about')}
+              onClick={(event) => handleNav(event, 'about')}
               className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-white font-bold"
             >
               {lang === 'si' ? t('privacyPolicy') : 'Privacy Policy'}
-            </button>
+            </a>
             <span className="text-slate-600 font-normal">|</span>
-            <button 
-              onClick={() => handleNav('about')} 
+            <a href={routePath('about')}
+              onClick={(event) => handleNav(event, 'about')}
               className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-white font-bold"
             >
               {lang === 'si' ? t('termsConditions') : 'Terms & Conditions'}
-            </button>
+            </a>
           </div>
         </div>
 
       </div>
 
       {/* Floating Bottom-Right WhatsApp Button */}
-      <a 
+      <a
         href="https://wa.me/94743573333?text=Hi%20Raxwo%2C%20I%20would%20like%20to%20inquire%20about%20your%20ERP%20solutions."
         target="_blank"
         rel="noreferrer"
