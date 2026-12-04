@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { isPlainClick } from '../routes';
 import { 
   ArrowRight, 
   Wrench, 
@@ -28,6 +29,7 @@ import {
 
 export default function ProductDetailPage({ 
   product, 
+  onBackToHome,
   onBackToProducts, 
   onChoosePackage, 
   onRequestCustomize,
@@ -43,7 +45,7 @@ export default function ProductDetailPage({
     if (onBackToProducts) {
       onBackToProducts();
     } else {
-      window.location.hash = 'products';
+      window.location.assign('/software-products');
     }
   };
 
@@ -380,19 +382,21 @@ export default function ProductDetailPage({
       
       {/* 1. Breadcrumb Navigation */}
       <nav className="flex items-center gap-2 text-xs text-slate-400 mb-8 max-w-7xl mx-auto">
-        <button 
-          onClick={() => window.location.hash = 'home'}
+        <a
+          href="/"
+          onClick={(event) => { if (isPlainClick(event) && onBackToHome) { event.preventDefault(); onBackToHome(); } }}
           className={`cursor-pointer transition-colors ${isDark ? 'hover:text-cyan-400' : 'hover:text-blue-600'}`}
         >
           {lang === 'si' ? 'මුල් පිටුව' : lang === 'ta' ? 'முகப்பு' : 'Home'}
-        </button>
+        </a>
         <span>/</span>
-        <button 
-          onClick={handleBack}
+        <a
+          href="/software-products"
+          onClick={(event) => { if (isPlainClick(event) && onBackToProducts) { event.preventDefault(); handleBack(); } }}
           className={`cursor-pointer transition-colors ${isDark ? 'hover:text-cyan-400' : 'hover:text-blue-600'}`}
         >
           {lang === 'si' ? 'ERP පද්ධති' : lang === 'ta' ? 'ERP அமைப்புகள்' : 'ERP Solutions'}
-        </button>
+        </a>
         <span>/</span>
         <span className={isDark ? 'text-white font-medium' : 'text-slate-900 font-medium'}>
           {p.name}
