@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { 
-  Globe, ChevronDown, Menu, X, Sun, Moon, House, Tags, Headphones, Info, Mail,
+  Globe, ChevronDown, Menu, X, House, Tags, Headphones, Info, Mail,
   User, ShieldCheck, LogOut, Package, Sparkles, Layers 
 } from 'lucide-react';
 import { getTranslation } from '../i18n/translations';
@@ -12,7 +12,6 @@ export default function Navbar({
   onLangChange,
   onOpenInquiry,
   theme = 'dark',
-  onToggleTheme,
   currentRoute = 'home',
   onRouteChange,
   currentUser,
@@ -104,30 +103,6 @@ export default function Navbar({
         {/* Right CTA Actions */}
         <div className="hidden md:flex items-center gap-3">
           
-          {/* Theme Toggle (Dark / Light Mode) */}
-          <button
-            type="button"
-            onClick={onToggleTheme}
-            title={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-all duration-300 border ${
-              isDark 
-                ? 'bg-slate-900/90 text-amber-300 hover:bg-slate-800 border-slate-700/80 shadow-sm' 
-                : 'bg-white text-slate-800 hover:bg-slate-100 border-slate-300 shadow-sm'
-            }`}
-          >
-            {isDark ? (
-              <>
-                <Sun className="w-3.5 h-3.5 text-amber-400" />
-                <span>{t('light')}</span>
-              </>
-            ) : (
-              <>
-                <Moon className="w-3.5 h-3.5 text-indigo-600" />
-                <span>{t('dark')}</span>
-              </>
-            )}
-          </button>
-
           {/* Language Selector */}
           <div className="relative">
             <button
@@ -250,16 +225,6 @@ export default function Navbar({
 
         {/* Mobile menu toggle */}
         <div className="flex lg:hidden items-center gap-2">
-          <button
-            type="button"
-            onClick={onToggleTheme}
-            aria-label={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-            className={`p-2 rounded-lg transition-colors cursor-pointer md:hidden ${
-              isDark ? 'bg-slate-800 text-amber-300' : 'bg-slate-100 text-indigo-600'
-            }`}
-          >
-            {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-          </button>
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className={`p-2 rounded-lg cursor-pointer ${
