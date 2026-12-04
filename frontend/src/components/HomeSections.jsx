@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowRight, Eye, Flag, Handshake } from 'lucide-react';
+import './TechnologiesSection.css';
 
 const services = [
   {
@@ -65,6 +66,25 @@ const testimonials = [
   { name: 'Max Durakathana', image: 'max.jpg', feedback: 'Praised the mobile shop ERP for its billing, IMEI tracking, and stock controls.' },
   { name: 'Zage (Pvt) Ltd', image: 'zage.jpg', feedback: 'Highlighted the salon system’s appointment, payment, loyalty, and staff features.' },
   { name: 'Phone Plaza (Pvt) Ltd', image: 'phone-plaza.jpg', feedback: 'Highlighted efficient wholesale and retail billing, stock tracking, and repair management.' },
+];
+
+const technologies = [
+  { name: 'React', category: 'Frontend', logo: 'react' },
+  { name: 'Angular', category: 'Frontend', logo: 'angular', isNew: true },
+  { name: 'HTML5', category: 'Web', logo: 'html5' },
+  { name: 'CSS3', category: 'Web', logo: 'css3' },
+  { name: 'JavaScript', category: 'Language', logo: 'javascript' },
+  { name: 'Node.js', category: 'Backend', logo: 'nodejs' },
+  { name: 'PHP', category: 'Backend', logo: 'php' },
+  { name: 'Laravel', category: 'Framework', logo: 'laravel' },
+  { name: 'Java', category: 'Language', logo: 'java' },
+  { name: 'Spring Boot', category: 'Framework', logo: 'spring' },
+  { name: '.NET', category: 'Framework', logo: 'dotnet', isNew: true },
+  { name: 'WordPress', category: 'CMS', logo: 'wordpress' },
+  { name: 'MySQL', category: 'Database', logo: 'mysql' },
+  { name: 'MongoDB', category: 'Database', logo: 'mongodb' },
+  { name: 'AWS', category: 'Cloud', logo: 'aws' },
+  { name: 'Docker', category: 'DevOps', logo: 'docker' },
 ];
 
 export default function HomeSections({ onExploreProducts, onProduct, catalog }) {
@@ -147,10 +167,30 @@ export default function HomeSections({ onExploreProducts, onProduct, catalog }) 
         </div>
       </section>
 
-      <section className="reference-section reference-technologies">
-        <div className="reference-container reference-technologies-layout">
-          <h2 className="reference-title">Technologies We Use to <span className="reference-accent">Power Scalable Solutions</span></h2>
-          <img src="/homepage/technologies.png" alt="PHP, MySQL, AWS, HTML, JavaScript, CSS, Spring Boot, React, Node.js, Laravel, MongoDB, WordPress, Docker, and Java" width="1410" height="290" loading="lazy" />
+      <section className="raxwo-tech-stack" aria-labelledby="raxwo-tech-title">
+        <div className="raxwo-tech-stack__container">
+          <header className="raxwo-tech-stack__header">
+            <span className="raxwo-tech-stack__badge">OUR TECHNOLOGY STACK</span>
+            <h2 id="raxwo-tech-title">Technologies We Use to <span>Power Scalable Solutions</span></h2>
+            <p>The right tools. Built around your business.</p>
+          </header>
+          <div className="raxwo-tech-stack__grid">
+            {technologies.map(({ name, category, logo, isNew }) => (
+              <article className={`raxwo-tech-stack__card${isNew ? ' raxwo-tech-stack__card--new' : ''}`} key={name}>
+                {isNew && <span className="raxwo-tech-stack__new">NEW</span>}
+                <span className="raxwo-tech-stack__logo" aria-hidden="true">
+                  {logo === 'aws'
+                    ? <span className="raxwo-tech-stack__aws-logo" />
+                    : <img src={`/technology/${logo}.svg`} alt="" loading="lazy" />}
+                </span>
+                <span className="raxwo-tech-stack__copy">
+                  <strong>{name}</strong>
+                  <span>{category}</span>
+                </span>
+              </article>
+            ))}
+          </div>
+          <p className="raxwo-tech-stack__caption"><span aria-hidden="true" />Modern tools. Reliable engineering.</p>
         </div>
       </section>
 

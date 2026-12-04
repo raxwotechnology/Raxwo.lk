@@ -554,30 +554,6 @@ video.reference-media {
   border-radius: 50%;
 }
 
-.reference-technologies {
-  background: black;
-  color: white;
-}
-
-.reference-technologies-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  align-items: center;
-  gap: clamp(24px, 5vw, 88px);
-}
-
-.reference-technologies img {
-  width: 100%;
-  height: auto;
-}
-
-@media (max-width: 767px) {
-  .reference-technologies-layout {
-    grid-template-columns: minmax(0, 1fr);
-    text-align: center;
-  }
-}
-
 .reveal-from-left {
   --reveal-x: -100%;
   --reveal-y: 0%;
