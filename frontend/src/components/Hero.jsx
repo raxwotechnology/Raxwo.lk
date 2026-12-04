@@ -28,11 +28,11 @@ export default function Hero({ lang = 'en', onQuote }) {
             </p>
             <h1 className="hero-title reveal-on-scroll">
               <span className="block text-[var(--hero-blue)]">{lang === 'si' ? 'නව්‍ය' : lang === 'ta' ? 'புதுமையான' : 'Innovative'}</span>
-              {lang === 'si' ? 'ශ්‍රී ලංකාවේ මෘදුකාංග විසඳුම්' : lang === 'ta' ? 'இலங்கையில் மென்பொருள் தீர்வுகள்' : <>Software Solutions<br />in Sri Lanka</>}
+              {lang === 'si' ? 'ශ්‍රී ලංකාවේ Software Solutions' : lang === 'ta' ? 'இலங்கையில் மென்பொருள் தீர்வுகள்' : <>Software Solutions<br />in Sri Lanka</>}
             </h1>
             <p className="hero-description reveal-on-scroll reveal-delay-100">
               {lang === 'si'
-                ? 'ව්‍යාපාරවලට වර්ධනය වීමට උපකාර කරන වෙබ් සහ ජංගම යෙදුම් අපි නිර්මාණය කරමු. ආරම්භක ව්‍යාපාරවල සිට විශාල ආයතන දක්වා අපගේ විසඳුම් ගැළපේ.'
+                ? 'ඔබේ ව්‍යාපාරය වර්ධනය කරන්න අපි Web සහ Mobile Apps නිර්මාණය කරනවා. Startups සිට විශාල ආයතන දක්වා ගැළපෙන විසඳුම් අපි ලබා දෙනවා.'
                 : lang === 'ta'
                 ? 'வணிகங்கள் வளர உதவும் இணைய மற்றும் மொபைல் செயலிகளை உருவாக்குகிறோம். தொடக்க நிறுவனங்கள் முதல் பெரிய நிறுவனங்கள் வரை எங்கள் தீர்வுகள் பொருந்தும்.'
                 : 'We build powerful, scalable web & mobile applications that transform businesses. From startups to enterprise — we deliver results that matter.'}
@@ -46,13 +46,13 @@ export default function Hero({ lang = 'en', onQuote }) {
                 <ArrowRight size={16} aria-hidden="true" />
               </a>
               <button type="button" onClick={onQuote}>
-                {lang === 'si' ? 'නොමිලේ මිල ඇස්තමේන්තුවක්' : lang === 'ta' ? 'இலவச விலை மதிப்பீடு' : 'Get a Free Quote'}
+                {lang === 'si' ? 'Free Quote එකක් ගන්න' : lang === 'ta' ? 'இலவச விலை மதிப்பீடு' : 'Get a Free Quote'}
               </button>
               <a href="#solutions" onClick={(event) => {
                 event.preventDefault();
                 document.getElementById('solutions')?.scrollIntoView();
               }}>
-                {lang === 'si' ? 'අපගේ සේවා බලන්න' : lang === 'ta' ? 'எங்கள் சேவைகளைப் பாருங்கள்' : 'View Our Services'}
+                {lang === 'si' ? 'අපේ Services බලන්න' : lang === 'ta' ? 'எங்கள் சேவைகளைப் பாருங்கள்' : 'View Our Services'}
               </a>
             </div>
           </div>
@@ -85,7 +85,7 @@ export default function Hero({ lang = 'en', onQuote }) {
             <p className="home-copy">
               {lang === 'si' ? (
                 <>
-                  <strong>Raxwo Pvt Ltd</strong> ව්‍යාපාර සඳහා <strong>විශේෂිත මෘදුකාංග, වෙබ් විසඳුම් සහ ඩිජිටල් අලෙවිකරණ සේවා</strong> සපයයි.
+                  <strong>Raxwo Pvt Ltd</strong> ව්‍යාපාර සඳහා <strong>Custom Software, Web Solutions සහ Digital Marketing සේවා</strong> සපයයි.
                 </>
               ) : lang === 'ta' ? (
                 <>

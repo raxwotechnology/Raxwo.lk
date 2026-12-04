@@ -149,7 +149,7 @@ export default function Footer({ theme = 'dark', onRouteChange, lang = 'en' }) {
           {/* Column 2: Quick links */}
           <div className="space-y-4">
             <h4 className="text-[var(--brand-blue)] font-bold text-sm sm:text-[15px]">
-              Quick links
+              {lang === 'si' ? t('quickLinks') : 'Quick links'}
             </h4>
             <ul className="space-y-3.5 text-sm sm:text-[15px] font-bold text-white">
               <li>
@@ -157,7 +157,7 @@ export default function Footer({ theme = 'dark', onRouteChange, lang = 'en' }) {
                   onClick={() => handleNav('home')} 
                   className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-left"
                 >
-                  Home
+                  {lang === 'si' ? t('home') : 'Home'}
                 </button>
               </li>
               <li>
@@ -165,7 +165,7 @@ export default function Footer({ theme = 'dark', onRouteChange, lang = 'en' }) {
                   onClick={() => handleNav('about')} 
                   className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-left"
                 >
-                  Who We Are
+                  {lang === 'si' ? t('whoWeAre') : 'Who We Are'}
                 </button>
               </li>
               <li>
@@ -178,10 +178,10 @@ export default function Footer({ theme = 'dark', onRouteChange, lang = 'en' }) {
               </li>
               <li>
                 <button 
-                  onClick={() => handleNav('support')} 
+                  onClick={() => handleNav('contact', '#contact-faq')}
                   className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-left"
                 >
-                  FAQ's
+                  {lang === 'si' ? t('faqs') : "FAQ's"}
                 </button>
               </li>
               <li>
@@ -189,7 +189,7 @@ export default function Footer({ theme = 'dark', onRouteChange, lang = 'en' }) {
                   onClick={() => handleNav('about')} 
                   className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-left"
                 >
-                  Careers
+                  {lang === 'si' ? t('careers') : 'Careers'}
                 </button>
               </li>
             </ul>
@@ -198,7 +198,7 @@ export default function Footer({ theme = 'dark', onRouteChange, lang = 'en' }) {
           {/* Column 3: Services */}
           <div className="space-y-4">
             <h4 className="text-[var(--brand-blue)] font-bold text-sm sm:text-[15px]">
-              Services
+              {lang === 'si' ? t('services') : 'Services'}
             </h4>
             <ul className="space-y-3.5 text-sm sm:text-[15px] font-bold text-white">
               <li>
@@ -206,7 +206,7 @@ export default function Footer({ theme = 'dark', onRouteChange, lang = 'en' }) {
                   onClick={() => handleNav('home', '#solutions')} 
                   className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-left"
                 >
-                  All Services
+                  {lang === 'si' ? t('allServices') : 'All Services'}
                 </button>
               </li>
               <li>
@@ -214,7 +214,7 @@ export default function Footer({ theme = 'dark', onRouteChange, lang = 'en' }) {
                   onClick={() => handleNav('products')} 
                   className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-left"
                 >
-                  Development Hub
+                  {lang === 'si' ? t('devHub') : 'Development Hub'}
                 </button>
               </li>
               <li>
@@ -222,7 +222,7 @@ export default function Footer({ theme = 'dark', onRouteChange, lang = 'en' }) {
                   onClick={() => handleNav('customize')} 
                   className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-left"
                 >
-                  Creative & Design Studio
+                  {lang === 'si' ? t('designStudio') : 'Creative & Design Studio'}
                 </button>
               </li>
               <li>
@@ -230,7 +230,7 @@ export default function Footer({ theme = 'dark', onRouteChange, lang = 'en' }) {
                   onClick={() => handleNav('home', '#solutions')} 
                   className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-left"
                 >
-                  Marketing Lab
+                  {lang === 'si' ? t('marketingLab') : 'Marketing Lab'}
                 </button>
               </li>
               <li>
@@ -238,7 +238,7 @@ export default function Footer({ theme = 'dark', onRouteChange, lang = 'en' }) {
                   onClick={() => handleNav('products')} 
                   className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-left"
                 >
-                  Services & Products
+                  {lang === 'si' ? t('servicesProducts') : 'Services & Products'}
                 </button>
               </li>
             </ul>
@@ -247,7 +247,7 @@ export default function Footer({ theme = 'dark', onRouteChange, lang = 'en' }) {
           {/* Column 4: Products */}
           <div className="space-y-4">
             <h4 className="text-[var(--brand-blue)] font-bold text-sm sm:text-[15px]">
-              Products
+              {lang === 'si' ? t('products') : 'Products'}
             </h4>
             <ul className="space-y-3.5 text-sm sm:text-[15px] font-bold text-white">
               <li>
@@ -311,14 +311,14 @@ export default function Footer({ theme = 'dark', onRouteChange, lang = 'en' }) {
               onClick={() => handleNav('about')} 
               className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-white font-bold"
             >
-              Privacy Policy
+              {lang === 'si' ? t('privacyPolicy') : 'Privacy Policy'}
             </button>
             <span className="text-slate-600 font-normal">|</span>
             <button 
               onClick={() => handleNav('about')} 
               className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-white font-bold"
             >
-              Terms & Conditions
+              {lang === 'si' ? t('termsConditions') : 'Terms & Conditions'}
             </button>
           </div>
         </div>

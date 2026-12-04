@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Check, Sparkles } from 'lucide-react';
 
 export default function PricingPage({ 
@@ -9,8 +9,17 @@ export default function PricingPage({
   theme = 'dark',
   lang = 'en'
 }) {
+  const [category, setCategory] = useState('');
+  const [minPrice, setMinPrice] = useState('');
+  const [maxPrice, setMaxPrice] = useState('');
   const isDark = theme === 'dark';
-  const selectedProduct = products.find((item) => item.id === product?.id) || products[0];
+  const translate = (en, si, ta) => lang === 'si' ? si : lang === 'ta' ? ta : en;
+  const categories = [...new Set(products.map((item) => item.category).filter(Boolean))].sort();
+  const availableProducts = category ? products.filter((item) => item.category === category) : products;
+  const selectedProduct = availableProducts.find((item) => item.id === product?.id) || availableProducts[0];
+  const filterField = `mt-2 block w-full rounded-xl border px-4 py-3 text-[15px] font-medium focus-visible:outline-2 focus-visible:outline-blue-500 ${
+    isDark ? 'border-slate-700 bg-slate-900 text-white' : 'border-slate-200 bg-white text-slate-900'
+  }`;
   const basePrice = Number(selectedProduct?.priceLKR);
   const hasPrice = selectedProduct?.priceLKR != null && Number.isFinite(basePrice) && basePrice > 0;
 
@@ -119,6 +128,21 @@ export default function PricingPage({
     }
   ];
 
+  const hasPriceFilter = minPrice !== '' || maxPrice !== '';
+  const lowerLimit = minPrice === '' ? 0 : Number(minPrice);
+  const upperLimit = maxPrice === '' ? Infinity : Number(maxPrice);
+  const invalidRange = lowerLimit < 0 || upperLimit < lowerLimit;
+  const visiblePlans = hasPriceFilter
+    ? plans.filter((plan) => !invalidRange && hasPrice && plan.priceLKR >= lowerLimit && plan.priceLKR <= upperLimit)
+    : plans;
+  const resetFilters = () => {
+    setCategory('');
+    setMinPrice('');
+    setMaxPrice('');
+  };
+  const gridColumns = visiblePlans.length === 1 ? 'max-w-md'
+    : visiblePlans.length === 2 ? 'max-w-4xl md:grid-cols-2' : 'max-w-6xl lg:grid-cols-3';
+
   return (
     <div className="w-full pt-10 pb-28 px-6 sm:px-10 lg:px-16 xl:px-20">
 
@@ -132,38 +156,93 @@ export default function PricingPage({
         <h1 className={`text-[26px] sm:text-[32px] md:text-[38px] font-bold tracking-tight leading-[1.25] mb-3 ${
           isDark ? 'text-white' : 'text-slate-900'
         }`}>
-          {lang === 'si' ? 'සරල සහ විනිවිද පෙනෙන මිල ගණන්' : lang === 'ta' ? 'எளிய மற்றும் வெளிப்படையான விலை' : 'Simple & Transparent Pricing'}
+          {lang === 'si' ? 'සරල Pricing සහ පැහැදිලි මිල ගණන්' : lang === 'ta' ? 'எளிய மற்றும் வெளிப்படையான விலை' : 'Simple & Transparent Pricing'}
         </h1>
         <p className={`text-[17px] sm:text-[19px] max-w-xl mx-auto ${
           isDark ? 'text-slate-400' : 'text-slate-600'
         }`}>
           {lang === 'si' 
-            ? 'එක්වරක් පමණක් මිලදී ගැනීම. 100% මූල කේතයේ (Source Code) හිමිකාරිත්වය. මාසික ගාස්තු නැත.' 
+            ? 'එක් වරක් ගෙවන්න. Full Source Code එකේ 100% අයිතිය ඔබටයි. මාසික ගාස්තු නැහැ.'
             : lang === 'ta' 
             ? 'ஒரு முறை வாங்குதல். 100% மூலக் குறியீடு உரிமை. மாதாந்திர கட்டணங்கள் இல்லை.' 
             : 'One-time purchase. 100% full source code ownership. No recurring monthly fees.'}
         </p>
-        <label className="mt-6 block max-w-sm mx-auto text-left text-[15px] font-semibold">
-          {lang === 'si' ? 'නිෂ්පාදනය තෝරන්න' : lang === 'ta' ? 'தயாரிப்பைத் தேர்ந்தெடுக்கவும்' : 'Select product'}
-          <select
-            value={selectedProduct?.id || ''}
-            onChange={(event) => onSelectProduct(products.find((item) => item.id === event.target.value))}
-            disabled={products.length === 0}
-            className={`mt-2 block w-full rounded-xl border px-4 py-3 text-[15px] focus-visible:outline-2 focus-visible:outline-blue-500 ${
-              isDark ? 'border-slate-700 bg-slate-900 text-white' : 'border-slate-200 bg-white text-slate-900'
-            }`}
-          >
-            {products.length === 0 && (
-              <option value="">{lang === 'si' ? 'නිෂ්පාදන නොමැත' : lang === 'ta' ? 'தயாரிப்புகள் இல்லை' : 'No products available'}</option>
-            )}
-            {products.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
-          </select>
-        </label>
+        <div className="mt-6 grid gap-4 text-left sm:grid-cols-2 lg:grid-cols-4">
+          <label className="min-w-0 text-[15px] font-semibold">
+            {translate('Category', 'කාණ්ඩය', 'வகை')}
+            <select value={category} onChange={(event) => {
+              const nextCategory = event.target.value;
+              setCategory(nextCategory);
+              if (nextCategory && selectedProduct?.category !== nextCategory) {
+                onSelectProduct(products.find((item) => item.category === nextCategory));
+              }
+            }} className={filterField} disabled={categories.length === 0}>
+              <option value="">{translate('All categories', 'සියලු කාණ්ඩ', 'அனைத்து வகைகள்')}</option>
+              {categories.map((item) => <option key={item} value={item}>{item}</option>)}
+            </select>
+          </label>
+          <label className="min-w-0 text-[15px] font-semibold">
+            {translate('Select product', 'Product එක තෝරන්න', 'தயாரிப்பைத் தேர்ந்தெடுக்கவும்')}
+            <select
+              value={selectedProduct?.id || ''}
+              onChange={(event) => onSelectProduct(availableProducts.find((item) => item.id === event.target.value))}
+              disabled={availableProducts.length === 0}
+              className={filterField}
+            >
+              {availableProducts.length === 0 && (
+                <option value="">{translate('No products available', 'නිෂ්පාදන නොමැත', 'தயாரிப்புகள் இல்லை')}</option>
+              )}
+              {availableProducts.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
+            </select>
+          </label>
+          <label className="min-w-0 text-[15px] font-semibold">
+            {translate('Min plan price (LKR)', 'අවම Plan මිල (LKR)', 'குறைந்தபட்சத் திட்ட விலை (LKR)')}
+            <input
+              type="number"
+              min="0"
+              inputMode="numeric"
+              placeholder="0"
+              value={minPrice}
+              onChange={(event) => setMinPrice(event.target.value)}
+              aria-invalid={invalidRange || undefined}
+              className={filterField}
+            />
+          </label>
+          <label className="min-w-0 text-[15px] font-semibold">
+            {translate('Max plan price (LKR)', 'උපරිම Plan මිල (LKR)', 'அதிகபட்சத் திட்ட விலை (LKR)')}
+            <input
+              type="number"
+              min="0"
+              inputMode="numeric"
+              placeholder={translate('Any price', 'ඕනෑම මිලක්', 'எந்த விலையும்')}
+              value={maxPrice}
+              onChange={(event) => setMaxPrice(event.target.value)}
+              aria-invalid={invalidRange || undefined}
+              className={filterField}
+            />
+          </label>
+        </div>
+        {(category || hasPriceFilter) && (
+          <button type="button" onClick={resetFilters} className="mt-3 text-sm font-medium text-[var(--brand-link)] hover:underline">
+            {translate('Reset filters', 'Filters Reset කරන්න', 'வடிகட்டிகளை மீட்டமைக்கவும்')}
+          </button>
+        )}
       </div>
 
       {/* Pricing Cards Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch max-w-6xl mx-auto mt-12">
-        {plans.map((plan) => {
+      {visiblePlans.length === 0 && (
+        <p role="status" className="mx-auto mt-12 max-w-xl text-center text-[var(--text-muted)]">
+          {invalidRange
+            ? translate('Enter a valid price range. The minimum must be at least zero and no higher than the maximum.',
+              'වලංගු මිල පරාසයක් ඇතුළත් කරන්න. අවම මිල බිංදුවට අඩු හෝ උපරිම මිලට වැඩි විය නොහැක.',
+              'சரியான விலை வரம்பை உள்ளிடவும். குறைந்தபட்ச விலை பூஜ்ஜியத்திற்குக் குறைவாகவோ அதிகபட்ச விலையை விட அதிகமாகவோ இருக்கக்கூடாது.')
+            : translate('No plans match this price range. Adjust or reset the filters to see more plans.',
+              'මෙම මිල පරාසයට ගැළපෙන පැකේජ නොමැත. පෙරහන් වෙනස් කරන්න හෝ යළි සකසන්න.',
+              'இந்த விலை வரம்பில் திட்டங்கள் இல்லை. வடிகட்டிகளை மாற்றவும் அல்லது மீட்டமைக்கவும்.')}
+        </p>
+      )}
+      <div className={`mx-auto mt-12 grid grid-cols-1 items-stretch gap-6 sm:gap-8 ${gridColumns}`}>
+        {visiblePlans.map((plan) => {
           // In dark mode popular is dark navy; in light mode popular is emphasized white card with blue accents
           const isPop = plan.popular;
           return (

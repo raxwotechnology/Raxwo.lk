@@ -24,7 +24,6 @@ import CheckoutCustomerPage from './pages/CheckoutCustomerPage';
 import CheckoutPaymentPage from './pages/CheckoutPaymentPage';
 import OrderSuccessPage from './pages/OrderSuccessPage';
 import MyOrdersPage from './pages/MyOrdersPage';
-import SupportCenterPage from './pages/SupportCenterPage';
 import ContactUsPage from './pages/ContactUsPage';
 import AboutUsPage from './pages/AboutUsPage';
 import SignInPage from './pages/SignInPage';
@@ -58,7 +57,6 @@ export default function App() {
     'order-success', 
     'my-orders', 
     'admin',
-    'support',
     'about',
     'contact',
     'signin'
@@ -67,6 +65,7 @@ export default function App() {
   // Route state
   const [currentRoute, setCurrentRoute] = useState(() => {
     const hash = window.location.hash.replace('#', '');
+    if (hash === 'support') return 'contact';
     if (hash === 'admin') {
       try {
         const saved = localStorage.getItem('raxwo_user');
@@ -134,16 +133,16 @@ export default function App() {
     LKR: { symbol: "LKR", rate: 1, name: "Sri Lankan Rupee" }
   });
   const [lang, setLang] = useState(() => {
-    return localStorage.getItem('raxwo_lang') || 'en';
+    return localStorage.getItem('raxwo_lang') === 'si' ? 'si' : 'en';
   });
 
   useEffect(() => {
     document.documentElement.lang = lang;
+    localStorage.setItem('raxwo_lang', lang);
   }, [lang]);
 
   const handleLangChange = (nextLang) => {
-    setLang(nextLang);
-    localStorage.setItem('raxwo_lang', nextLang);
+    setLang(nextLang === 'si' ? 'si' : 'en');
   };
 
   // Enterprise Modals State
@@ -167,6 +166,12 @@ export default function App() {
   useEffect(() => {
     const handleHashChange = () => {
       const hash = window.location.hash.replace('#', '');
+      if (hash === 'support') {
+        window.history.replaceState(window.history.state, '', '#contact');
+        setIsAuthModalOpen(false);
+        setCurrentRoute('contact');
+        return;
+      }
       if (validRoutes.includes(hash)) {
         if (hash === 'admin') {
           let user = currentUser;
@@ -214,7 +219,7 @@ export default function App() {
     );
 
     // Initial check and observation
-    const elements = document.querySelectorAll('.reveal-on-scroll');
+    const elements = document.querySelectorAll('.reveal-on-scroll:not(.is-revealed)');
     elements.forEach((el) => {
       el.classList.add('is-observed');
       observer.observe(el);
@@ -223,7 +228,7 @@ export default function App() {
     return () => {
       observer.disconnect();
     };
-  }, [currentRoute]);
+  }, [currentRoute, products.length]);
 
   const handleRouteChange = (newRoute, targetUser = null) => {
     let effectiveUser = targetUser || currentUser;
@@ -615,6 +620,10 @@ export default function App() {
                 catalog={products}
                 onProduct={handleSelectProduct}
                 onExploreProducts={() => handleRouteChange('products')}
+                onOpenSandbox={handleOpenSandbox}
+                onOpenCompare={handleOpenCompare}
+                theme={theme}
+                lang={lang}
               />
               <div className="reveal-on-scroll">
                 <ContactSection 
@@ -762,15 +771,6 @@ export default function App() {
               theme={theme}
               currentUser={currentUser}
               onLogout={handleLogout}
-              lang={lang}
-            />
-          )}
-
-          {/* 12. SUPPORT & FAQ */}
-          {currentRoute === 'support' && (
-            <SupportCenterPage
-              theme={theme}
-              onContactClick={() => handleRouteChange('contact')}
               lang={lang}
             />
           )}

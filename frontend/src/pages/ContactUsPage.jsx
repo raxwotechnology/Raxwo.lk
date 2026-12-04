@@ -871,7 +871,7 @@ export default function ContactUsPage({
       </section>
 
       {/* 4. FREQUENTLY ASKED QUESTIONS (Clean & Spacious Accordion) */}
-      <section className="w-full px-4 sm:px-8 lg:px-16 xl:px-20">
+      <section id="contact-faq" className="w-full px-4 sm:px-8 lg:px-16 xl:px-20">
         <div className="max-w-3xl mx-auto">
           
           <div className="text-center mb-10">

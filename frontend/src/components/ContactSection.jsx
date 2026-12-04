@@ -37,7 +37,7 @@ export default function ContactSection({
             <span className="reference-accent inline">{translate('Talk', 'කතා කරමු', 'பேசலாம்')}</span>
           </h2>
           <p className="home-copy mt-3 mb-6 text-[var(--text-muted)]">
-            {translate('Fill out the form and our team will respond within one business day.', 'පෝරමය පුරවන්න. අපගේ කණ්ඩායම එක් වැඩ කරන දිනයක් ඇතුළත පිළිතුරු දෙනු ඇත.', 'படிவத்தை நிரப்புங்கள். எங்கள் குழு ஒரு வேலை நாளுக்குள் பதிலளிக்கும்.')}
+            {translate('Fill out the form and our team will respond within one business day.', 'Form එක පුරවන්න. අපේ Team එක වැඩ කරන දිනයක් ඇතුළත පිළිතුරු දෙනවා.', 'படிவத்தை நிரப்புங்கள். எங்கள் குழு ஒரு வேலை நாளுக்குள் பதிலளிக்கும்.')}
           </p>
           <div className="space-y-5">
             {contacts.map(({ icon: Icon, label, value, href }) => (
@@ -62,7 +62,7 @@ export default function ContactSection({
             {translate('', ' එවන්න', ' அனுப்பவும்')}
           </h3>
           <p className="home-copy mt-3 mb-6 text-[var(--text-muted)]">
-            {translate('Fill out the form and our engineering team will respond within 24 hours.', 'පෝරමය පුරවන්න. අපගේ ඉංජිනේරු කණ්ඩායම පැය 24ක් ඇතුළත පිළිතුරු දෙනු ඇත.', 'படிவத்தை நிரப்புங்கள். எங்கள் பொறியியல் குழு 24 மணி நேரத்திற்குள் பதிலளிக்கும்.')}
+            {translate('Fill out the form and our engineering team will respond within 24 hours.', 'Form එක පුරවන්න. අපේ Engineering Team එක පැය 24ක් ඇතුළත පිළිතුරු දෙනවා.', 'படிவத்தை நிரப்புங்கள். எங்கள் பொறியியல் குழு 24 மணி நேரத்திற்குள் பதிலளிக்கும்.')}
           </p>
           {contactSuccess ? (
             <div role="status" className="space-y-2 rounded-2xl border border-emerald-500/40 bg-emerald-500/10 p-5">
@@ -77,7 +77,7 @@ export default function ContactSection({
                 <input className={field} name="name" autoComplete="name" placeholder="e.g. John Silva" required />
               </label>
               <label className="text-xs font-semibold tracking-wide uppercase">
-                {translate('Email Address', 'විද්‍යුත් තැපැල් ලිපිනය', 'மின்னஞ்சல் முகவரி')} *
+                {translate('Email Address', 'Email ලිපිනය', 'மின்னஞ்சல் முகவரி')} *
                 <input className={field} name="email" type="email" autoComplete="email" placeholder="you@company.com" required />
               </label>
               <label className="text-xs font-semibold tracking-wide uppercase">
@@ -127,7 +127,7 @@ export default function ContactSection({
                 <textarea className={field} name="requirements" rows={4} placeholder={translate('Tell us about your project requirements, goals, or timeline…', 'ඔබගේ ව්‍යාපෘති අවශ්‍යතා, ඉලක්ක හෝ කාලසීමාව ගැන අපට කියන්න…', 'உங்கள் திட்டத் தேவைகள், இலக்குகள் அல்லது காலக்கெடுவைப் பற்றிச் சொல்லுங்கள்…')} required />
               </label>
               <button type="submit" disabled={isSubmitting} className="mt-1 flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3 font-bold text-white shadow-lg hover:bg-blue-700 disabled:opacity-60 sm:col-span-2">
-                {isSubmitting ? translate('Sending…', 'යවමින්…', 'அனுப்புகிறது…') : translate('Send Message', 'පණිවිඩය යවන්න', 'செய்தி அனுப்பவும்')}
+                {isSubmitting ? translate('Sending…', 'යවමින්…', 'அனுப்புகிறது…') : translate('Send Message', 'Message එක යවන්න', 'செய்தி அனுப்பவும்')}
                 <Send size={17} aria-hidden="true" />
               </button>
             </form>

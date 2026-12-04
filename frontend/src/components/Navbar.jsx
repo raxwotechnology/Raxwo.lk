@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { 
-  Globe, ChevronDown, Menu, X, House, Tags, Headphones, Info, Mail,
+  Globe, ChevronDown, Menu, X, House, Tags, Info, Mail, Users,
   User, ShieldCheck, LogOut, Package, Sparkles, Layers 
 } from 'lucide-react';
 import { getTranslation } from '../i18n/translations';
@@ -32,24 +32,23 @@ export default function Navbar({
     { label: t('home'), route: 'home', icon: House },
     { label: t('products'), route: 'products', icon: Package },
     { label: t('pricing'), route: 'pricing', icon: Tags },
-    { label: t('support'), route: 'support', icon: Headphones },
     { label: t('about'), route: 'about', icon: Info },
+    {
+      label: currentLang === 'si' ? 'අපගේ කණ්ඩායම' : currentLang === 'ta' ? 'எங்கள் குழு' : 'Our Team',
+      route: 'team',
+      icon: Users,
+      href: 'https://manage.raxwo.net/team'
+    },
     { label: t('contact'), route: 'contact', icon: Mail }
   ];
 
 
   const languages = [
     { code: 'en', label: 'English' },
-    { code: 'si', label: 'සිංහල' },
-    { code: 'ta', label: 'தமிழ்' }
+    { code: 'si', label: 'සිංහල' }
   ];
 
   const handleLinkClick = (link) => {
-    if (link.external) {
-      window.open(link.external, '_blank', 'noopener,noreferrer');
-      setMobileMenuOpen(false);
-      return;
-    }
     if (onRouteChange) {
       onRouteChange(link.route);
     }
@@ -64,18 +63,29 @@ export default function Navbar({
 
   const navigationTabs = navLinks.map(({ icon: Icon, ...link }) => {
     const active = currentRoute === link.route;
-    return (
+    const className = `inline-flex min-w-0 items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-[#24b4f3] transition-colors hover:bg-[#33284d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#24b4f3] ${
+      active ? 'bg-[#33284d] ring-1 ring-inset ring-[#24b4f3]/50' : 'bg-[#241c3c]'
+    }`;
+    const label = (
+      <>
+        <Icon size={16} aria-hidden="true" className="shrink-0" />
+        <span className="min-w-0 break-words">{link.label}</span>
+      </>
+    );
+
+    return link.href ? (
+      <a key={link.route} className={className} href={link.href} onClick={() => setMobileMenuOpen(false)}>
+        {label}
+      </a>
+    ) : (
       <button
         key={link.route}
         type="button"
         onClick={() => handleLinkClick(link)}
         aria-current={active ? 'page' : undefined}
-        className={`inline-flex min-w-0 items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-[#24b4f3] transition-colors hover:bg-[#33284d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#24b4f3] ${
-          active ? 'bg-[#33284d] ring-1 ring-inset ring-[#24b4f3]/50' : 'bg-[#241c3c]'
-        }`}
+        className={className}
       >
-        <Icon size={16} aria-hidden="true" className="shrink-0" />
-        <span className="min-w-0 break-words">{link.label}</span>
+        {label}
       </button>
     );
   });

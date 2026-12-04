@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Eye, Flag, Handshake, Star } from 'lucide-react';
+import ProductGrid from './ProductGrid';
 
 const services = [
   {
@@ -49,11 +50,37 @@ const services = [
   },
 ];
 
-const products = [
-  { id: 'mobixa', title: 'Mobile Shop Management ERP', image: 'mobile-erp.jpg', description: 'Manage inventory, IMEI tracking, billing, repairs, and installment payments.' },
-  { id: 'dineflow', title: 'Restaurant Management ERP', image: 'restaurant-erp.jpg', description: 'Connect orders, kitchen workflows, table management, and billing across branches.' },
-  { id: 'exxplan', title: 'Wholesale & Retail Shop ERP', image: 'retail-pos.jpg', description: 'Manage stock, barcode billing, customer credit, and reporting for multiple locations.' },
+const sinhalaServices = {
+  'development-hub': {
+    title: 'ඔබේ ව්‍යාපාරයට Custom Software',
+    description: <>ඔබේ වැඩ කරන ක්‍රමයට ගැළපෙන <strong>ERP සහ POS පද්ධති</strong>, <strong>Web සහ Mobile Apps</strong> සහ ආරක්ෂිත <strong>On-premises Solutions</strong> අපි නිර්මාණය කරනවා. ඒවා ඔබ දැනට භාවිත කරන Tools සමඟත් සම්බන්ධ කරන්න පුළුවන්.</>,
+    action: 'Development Hub බලන්න',
+  },
+  'creative-design-studio': {
+    title: 'ඔබේ අදහස්වලට Creative Design',
+    description: <>ඔබේ අදහස් භාවිතයට පහසු Digital Experiences බවට පත් කරමු. අපි <strong>UI/UX Design</strong>, <strong>Brand Identity</strong>, <strong>Interactive Prototypes</strong> සහ <strong>Digital Content</strong> සඳහා සහාය දෙනවා.</>,
+    action: 'Creative Studio බලන්න',
+  },
+  'marketing-lab': {
+    title: 'ව්‍යාපාර වර්ධනයට Digital Marketing',
+    description: <>ඔබේ Brand එක වැඩි පිරිසකට හඳුන්වා දෙන්න අපි <strong>SEO සහ Website Optimization</strong>, <strong>Social Media Management</strong> සහ <strong>Meta හා Google Ads</strong> භාවිත කරනවා. <strong>Analytics සහ Reports</strong> මඟින් ප්‍රතිඵල මැනගන්න පුළුවන්.</>,
+    action: 'Marketing Lab බලන්න',
+  },
+};
+
+const technologies = [
+  ['React', 'react'], ['Next.js', 'nextjs'], ['Vue.js', 'vuejs'], ['JavaScript', 'javascript'],
+  ['HTML5', 'html5'], ['CSS3', 'css3'], ['Tailwind CSS', 'tailwindcss'], ['Node.js', 'nodejs'], ['Electron', 'electron'],
+  ['PHP', 'php'], ['Laravel', 'laravel'], ['Java', 'java'], ['Spring Boot', 'spring'], ['WordPress', 'wordpress'],
+  ['PostgreSQL', 'postgresql'], ['MySQL', 'mysql'], ['MongoDB', 'mongodb'], ['SQLite', 'sqlite'], ['Docker', 'docker'], ['AWS', 'amazonwebservices'],
 ];
+
+const featuredProducts = ['mobixa', 'dineflow', 'exxplan', 'gymora'];
+const featuredImages = {
+  mobixa: '/homepage/mobile-erp.jpg',
+  dineflow: '/homepage/restaurant-erp.jpg',
+  exxplan: '/homepage/retail-pos.jpg',
+};
 
 const process = [
   { icon: Eye, title: 'Strategic Vision', description: 'Define where your business needs to go and which digital tools will help you get there.' },
@@ -68,12 +95,12 @@ const testimonials = [
 ];
 
 const metrics = [
-  ['Years of Experience', 4],
-  ['Customers', 100],
-  ['Projects', 150],
+  ['Years of Experience', 'පළපුරුද්ද (වසර)', 4],
+  ['Customers', 'පාරිභෝගිකයින්', 100],
+  ['Projects', 'Projects', 150],
 ];
 
-function HomeMetrics() {
+function HomeMetrics({ lang }) {
   const list = useRef(null);
   const [progress, setProgress] = useState(1);
 
@@ -113,9 +140,9 @@ function HomeMetrics() {
 
   return (
     <dl ref={list} className="reference-metrics">
-      {metrics.map(([label, value]) => (
+      {metrics.map(([label, sinhala, value]) => (
         <div key={label}>
-          <dt>{label}</dt>
+          <dt>{lang === 'si' ? sinhala : label}</dt>
           <dd>
             <span className="sr-only">{value}+</span>
             <span aria-hidden="true">{Math.round(value * progress)}<span className="text-red-400">+</span></span>
@@ -126,50 +153,66 @@ function HomeMetrics() {
   );
 }
 
-export default function HomeSections({ onExploreProducts, onProduct, catalog }) {
+export default function HomeSections({ onProduct, onExploreProducts, onOpenSandbox, onOpenCompare, catalog, theme, lang }) {
+  const copy = (english, sinhala) => lang === 'si' ? sinhala : english;
+  const products = featuredProducts.flatMap((id) => {
+    const product = catalog.find((item) => item.id === id);
+    return product ? [product] : [];
+  });
+
   return (
     <>
       <div id="solutions">
-        {services.map((service, index) => (
-          <section key={service.link} className={`reference-section ${index % 2 ? 'reference-tint' : 'reference-white'}`}>
-            <div className={`reference-container reference-split reference-service ${index % 2 ? 'reference-service-reversed' : ''}`}>
-              <div className="reveal-on-scroll">
-                <span className="reference-label">{service.label}</span>
-                <h2 className="reference-title">
-                  {service.title} <span className="reference-accent block">{service.accent}</span>
-                </h2>
-                <p className="home-copy">{service.description}</p>
-                <a className="reference-button" href={`https://raxwo.net/${service.link}/`}>{service.action}</a>
+        {services.map((service, index) => {
+          const content = copy(service, sinhalaServices[service.link]);
+          return (
+            <section key={service.link} className={`reference-section ${index % 2 ? 'reference-tint' : 'reference-white'}`}>
+              <div className={`reference-container reference-split reference-service ${index % 2 ? 'reference-service-reversed' : ''}`}>
+                <div className="reveal-on-scroll">
+                  <span className="reference-label">{service.label}</span>
+                  <h2 className="reference-title">
+                    {content.title} <span className="reference-accent block">{service.accent}</span>
+                  </h2>
+                  <p className="home-copy">{content.description}</p>
+                  <a className="reference-button" href={`https://raxwo.net/${service.link}/`}>{content.action}</a>
+                </div>
+                <img className={`reference-media reveal-on-scroll reveal-delay-100 ${index % 2 ? 'reveal-slide-left' : 'reveal-slide-right'}`} src={`/homepage/${service.image}`} alt={service.alt} loading="lazy" />
               </div>
-              <img className={`reference-media reveal-on-scroll reveal-delay-100 ${index % 2 ? 'reveal-slide-left' : 'reveal-slide-right'}`} src={`/homepage/${service.image}`} alt={service.alt} loading="lazy" />
-            </div>
-          </section>
-        ))}
+            </section>
+          );
+        })}
       </div>
 
       <section className="reference-section reference-tint">
         <div className="reference-container">
           <div className="reference-heading reveal-on-scroll">
-            <span className="reference-label">Digital Business Products</span>
-            <h2 className="reference-title">Custom-Built Systems to Manage, Grow & Streamline <span className="reference-accent">Your Business</span></h2>
-            <p className="home-copy">Explore ERP systems designed for mobile shops, restaurants, and retail businesses.</p>
+            <span className="reference-label">{copy('Digital Business Products', 'ව්‍යාපාරික Software Products')}</span>
+            <h2 className="reference-title">{copy('Custom-Built Systems to Manage, Grow & Streamline', 'ඔබේ ව්‍යාපාරය කළමනාකරණය කර වර්ධනය කරන්න')} <span className="reference-accent">{copy('Your Business', 'ERP Solutions')}</span></h2>
+            <p className="home-copy">{copy('Explore ERP systems designed for mobile shops, restaurants, retailers, and gyms.', 'Mobile shops, restaurants, retail stores සහ gyms සඳහා නිර්මාණය කළ ERP Systems බලන්න.')}</p>
           </div>
-          <div className="reference-grid">
-            {products.map((item, index) => {
-              const product = catalog.find((entry) => entry.id === item.id);
-              return (
-                <article key={item.id} className="reference-card reveal-on-scroll" style={{ '--reveal-delay': `${index * 100}ms` }}>
-                  <img className="reference-card-image" src={`/homepage/${item.image}`} alt="" loading="lazy" />
-                  <div className="reference-card-content">
-                    <h3>{item.title}</h3>
-                    <p className="home-copy">{item.description}</p>
-                    <button type="button" className="reference-text-button" onClick={() => product ? onProduct(product) : onExploreProducts()}>
-                      Get details <ArrowRight size={16} aria-hidden="true" />
-                    </button>
-                  </div>
-                </article>
-              );
-            })}
+          {products.length > 0 && (
+            <ProductGrid
+              products={products}
+              onSelectProduct={onProduct}
+              onOpenSandbox={onOpenSandbox}
+              onOpenCompare={onOpenCompare}
+              theme={theme}
+              lang={lang}
+              fallbackImages={featuredImages}
+              className="mx-auto mt-9 grid max-w-5xl grid-cols-1 gap-5 md:grid-cols-2"
+              reveal
+              compact
+            />
+          )}
+          <div className="mt-3 text-center">
+            <a href="#products" className="reference-button gap-2" onClick={(event) => {
+              if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+              event.preventDefault();
+              onExploreProducts();
+            }}>
+              {lang === 'si' ? 'තවත් නිෂ්පාදන බලන්න' : lang === 'ta' ? 'மேலும் தயாரிப்புகளைக் காண்க' : 'View More Products'}
+              <ArrowRight size={16} aria-hidden="true" />
+            </a>
           </div>
         </div>
       </section>
@@ -178,17 +221,17 @@ export default function HomeSections({ onExploreProducts, onProduct, catalog }) 
         <div className="reference-container">
           <div className="reference-heading reveal-on-scroll">
             <h2 className="reference-title">The Minds Behind the Machines <span className="reference-accent">Riding the Waves of Wonder</span></h2>
-            <p className="home-copy">We bring software, design, and marketing together to help businesses grow.</p>
+            <p className="home-copy">{copy('We bring software, design, and marketing together to help businesses grow.', 'ඔබේ ව්‍යාපාරය වර්ධනය කරන්න අපි Software, Design සහ Digital Marketing එකට ගෙන එනවා.')}</p>
           </div>
-          <HomeMetrics />
+          <HomeMetrics lang={lang} />
         </div>
       </section>
 
       <section className="reference-section reference-white">
         <div className="reference-container">
           <div className="reference-heading reveal-on-scroll">
-            <span className="reference-label">Our process</span>
-            <h2 className="reference-title">How We Assess Your <span className="reference-accent">Digital Assets</span></h2>
+            <span className="reference-label">{copy('Our process', 'අපේ ක්‍රියාවලිය')}</span>
+            <h2 className="reference-title">{copy('How We Assess Your', 'අපි ඔබේ ව්‍යාපාරය ඇගයීමට භාවිත කරන')} <span className="reference-accent">Digital Assets</span></h2>
           </div>
           <div className="reference-grid">
             {process.map(({ icon: Icon, title, description }, index) => (
@@ -204,16 +247,25 @@ export default function HomeSections({ onExploreProducts, onProduct, catalog }) 
 
       <section className="reference-section reference-technologies">
         <div className="reference-container reference-technologies-layout reveal-on-scroll">
-          <h2 className="reference-title">Technologies We Use to <span className="reference-accent">Power Scalable Solutions</span></h2>
-          <img src="/homepage/technologies.png" alt="PHP, MySQL, AWS, HTML, JavaScript, CSS, Spring Boot, React, Node.js, Laravel, MongoDB, WordPress, Docker, and Java" width="1410" height="290" loading="lazy" />
+          <h2 className="reference-title">{copy('Technologies We Use to', 'අපි භාවිත කරන Technologies')} <span className="reference-accent">{copy('Power Scalable Solutions', 'ව්‍යාපාරයට ගැළපෙන Solutions')}</span></h2>
+          <ul className="technology-grid">
+            {technologies.map(([name, icon]) => (
+              <li key={icon} className="technology-tile">
+                <span className="technology-icon">
+                  <img src={`/technologies/${icon}.svg`} alt="" width="24" height="24" loading="lazy" />
+                </span>
+                <span>{name}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
       <section className="reference-section reference-tint">
         <div className="reference-container">
           <div className="reference-heading reveal-on-scroll">
-            <span className="reference-label">Our feedback</span>
-            <h2 className="reference-title">Clients Are <span className="reference-accent">Talking</span></h2>
+            <span className="reference-label">{copy('Our feedback', 'Customer Feedback')}</span>
+            <h2 className="reference-title">{copy('Clients Are', 'අපේ Clients')} <span className="reference-accent">{copy('Talking', 'කියන දේ')}</span></h2>
           </div>
           <div className="reference-grid">
             {testimonials.map((item, index) => (
