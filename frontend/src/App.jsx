@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import OurProducts from './components/OurProducts';
+import WhyChooseRaxwo from './components/WhyChooseRaxwo';
 import HomeSections from './components/HomeSections';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
@@ -584,6 +586,7 @@ export default function App() {
           {currentRoute === 'home' && (
             <>
               <Hero lang={lang} onQuote={() => setIsInquiryModalOpen(true)} />
+              <OurProducts />
               <HomeSections
                 catalog={products}
                 onProduct={handleSelectProduct}
@@ -608,16 +611,20 @@ export default function App() {
 
           {/* 2. CATALOG & DISCOVERY (With Tech Stack, Price Filters & Comparison Tray) */}
           {currentRoute === 'products' && (
-            <ProductsPage
-              products={products}
-              currency={currency}
-              currencyRates={currencyRates}
-              onSelectProduct={handleSelectProduct}
-              onOpenSandbox={handleOpenSandbox}
-              onOpenCompare={handleOpenCompare}
-              theme={theme}
-              lang={lang}
-            />
+            <>
+              <ProductsPage
+                products={products}
+                currency={currency}
+                currencyRates={currencyRates}
+                onSelectProduct={handleSelectProduct}
+                onOpenSandbox={handleOpenSandbox}
+                onOpenCompare={handleOpenCompare}
+                theme={theme}
+                lang={lang}
+              />
+              <OurProducts />
+              <WhyChooseRaxwo onContactClick={() => handleRouteChange('contact')} />
+            </>
           )}
 
           {/* 3. PRODUCT DETAIL */}
@@ -638,14 +645,17 @@ export default function App() {
 
           {/* 4. PRICING PACKAGES */}
           {currentRoute === 'pricing' && (
-            <PricingPage
-              products={products}
-              product={selectedProduct}
-              onSelectProduct={setSelectedProduct}
-              onSelectPlan={handleSelectPricingPlan}
-              theme={theme}
-              lang={lang}
-            />
+            <>
+              <PricingPage
+                products={products}
+                product={selectedProduct}
+                onSelectProduct={setSelectedProduct}
+                onSelectPlan={handleSelectPricingPlan}
+                theme={theme}
+                lang={lang}
+              />
+              <OurProducts />
+            </>
           )}
 
           {/* 5. CUSTOMIZATION WIZARD */}

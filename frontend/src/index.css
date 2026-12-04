@@ -255,8 +255,21 @@ html.light .hero-glow-cyan {
 }
 
 .hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(24px, 3vw, 48px);
   width: min(100%, 1200px);
   margin-inline: auto;
+}
+
+.hero-illustration {
+  display: block;
+  width: 100%;
+  max-width: 650px;
+  height: auto;
+  object-fit: contain;
+  justify-self: center;
 }
 
 .hero-location {
@@ -536,6 +549,11 @@ video.reference-media {
 
   .reference-metrics { gap: 8px; }
   .reference-metrics dt { font-size: 12px; }
+}
+
+@media (max-width: 900px) {
+  .hero-layout { grid-template-columns: minmax(0, 1fr); }
+  .hero-illustration { max-width: 650px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

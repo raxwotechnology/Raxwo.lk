@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { ArrowRight } from 'lucide-react';
+import heroPosDevices from '../assets/hero-pos-devices.png';
 
 export default function Hero({ lang = 'en', onQuote }) {
   const videoRef = useRef(null);
@@ -56,6 +57,13 @@ export default function Hero({ lang = 'en', onQuote }) {
               </a>
             </div>
           </div>
+          <img
+            className="hero-illustration"
+            src={heroPosDevices}
+            alt="POS terminal, receipt printer, barcode scanner, and business dashboards"
+            width="1448"
+            height="1086"
+          />
         </div>
       </section>
 
