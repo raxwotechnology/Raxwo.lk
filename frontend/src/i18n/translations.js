@@ -111,10 +111,10 @@ export const translations = {
     adminPortal: "පරිපාලක පුවරුව",
     light: "දිවා",
     dark: "රාත්‍රී",
-    signIn: "ඇතුල් වන්න",
-    signOut: "පිටවන්න",
+    signIn: "Sign In කරන්න",
+    signOut: "Sign Out කරන්න",
     signedInAs: "ගිණුම:",
-    myOrders: "මගේ බලපත්‍ර සහ ඇණවුම්",
+    myOrders: "මගේ Licenses සහ Orders",
 
     // Hero Section
     trustedSoftwareBadge: "විශ්වාසදායී ව්‍යාපාරික මෘදුකාංග",
@@ -164,11 +164,11 @@ export const translations = {
     beautySalon: "රූපලාවණ්‍ය සහ සැලූන්",
     hardwareDist: "දෘඩාංග සහ බෙදාහැරීම්",
     servicesBooking: "සේවා සහ වෙන්කිරීම්",
-    viewDetails: "විස්තර බලන්න",
-    liveDemo: "සජීවී අත්හදාබැලීම",
+    viewDetails: "Details බලන්න",
+    liveDemo: "Live Demo බලන්න",
     compare: "සංසන්දනය",
     buyNow: "දැන් මිලදී ගන්න",
-    searchPlaceholder: "ERP නිෂ්පාදන සොයන්න...",
+    searchPlaceholder: "ERP Products සොයන්න...",
 
     // Contact
     letsTalkTitle: "ඔබගේ ව්‍යාපාරික අවශ්‍යතාවය අපට කියන්න",
@@ -176,9 +176,9 @@ export const translations = {
     yourName: "ඔබගේ නම",
     phoneWhatsApp: "දුරකථන / WhatsApp අංකය",
     emailAddress: "විද්‍යුත් තැපෑල (Email)",
-    selectSolution: "අවශ්‍ය පද්ධතිය තෝරන්න",
+    selectSolution: "අවශ්‍ය ERP එක තෝරන්න",
     yourMessage: "ඔබගේ පණිවිඩය",
-    sendInquiry: "විමසීම යොමු කරන්න",
+    sendInquiry: "Inquiry එක යවන්න",
 
     // Footer
     headOffice: "ප්‍රධාන කාර්යාලය:",

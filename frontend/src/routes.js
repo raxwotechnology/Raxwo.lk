@@ -10,7 +10,6 @@ export const routePaths = {
   'order-success': '/order-success',
   'my-orders': '/my-orders',
   admin: '/admin',
-  support: '/support',
   about: '/about',
   'our-team': '/our-team',
   careers: '/careers',
@@ -20,6 +19,7 @@ export const routePaths = {
 
 const pathRoutes = Object.fromEntries(Object.entries(routePaths).map(([route, path]) => [path, route]));
 pathRoutes['/products'] = 'products'; // Existing pathname bookmarks.
+pathRoutes['/support'] = 'contact';
 
 export function routeFromPath(pathname = window.location.pathname) {
   return pathRoutes[pathname.replace(/\/$/, '') || '/'] || 'home';
@@ -30,10 +30,15 @@ export function routePath(route) {
 }
 
 export function redirectLegacyHash() {
+  if (window.location.pathname.replace(/\/$/, '') === '/support') {
+    window.history.replaceState(null, '', `/contact${window.location.search}`);
+    return;
+  }
   if (window.location.pathname !== '/') return;
   const hash = decodeURIComponent(window.location.hash.slice(1)).replace(/^\//, '');
-  if (hash && routePaths[hash] && hash !== 'home') {
-    window.history.replaceState(null, '', `${routePath(hash)}${window.location.search}`);
+  const route = hash === 'support' ? 'contact' : hash;
+  if (route && routePaths[route] && route !== 'home') {
+    window.history.replaceState(null, '', `${routePath(route)}${window.location.search}`);
   }
 }
 

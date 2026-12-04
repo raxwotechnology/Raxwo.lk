@@ -26,7 +26,6 @@ import CheckoutCustomerPage from './pages/CheckoutCustomerPage';
 import CheckoutPaymentPage from './pages/CheckoutPaymentPage';
 import OrderSuccessPage from './pages/OrderSuccessPage';
 import MyOrdersPage from './pages/MyOrdersPage';
-import SupportCenterPage from './pages/SupportCenterPage';
 import ContactUsPage from './pages/ContactUsPage';
 import AboutUsPage from './pages/AboutUsPage';
 import SignInPage from './pages/SignInPage';
@@ -110,12 +109,11 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.lang = lang;
+    localStorage.setItem('raxwo_lang', lang);
   }, [lang]);
 
   const handleLangChange = (nextLang) => {
-    const safeLang = nextLang === 'si' ? 'si' : 'en';
-    setLang(safeLang);
-    localStorage.setItem('raxwo_lang', safeLang);
+    setLang(nextLang === 'si' ? 'si' : 'en');
   };
 
   // Enterprise Modals State
@@ -195,7 +193,7 @@ export default function App() {
     );
 
     // Initial check and observation
-    const elements = document.querySelectorAll('.reveal-on-scroll');
+    const elements = document.querySelectorAll('.reveal-on-scroll:not(.is-revealed)');
     elements.forEach((el) => {
       el.classList.add('is-observed');
       observer.observe(el);
@@ -204,7 +202,7 @@ export default function App() {
     return () => {
       observer.disconnect();
     };
-  }, [currentRoute]);
+  }, [currentRoute, products.length]);
 
   const handleRouteChange = (newRoute, targetUser = null) => {
     let effectiveUser = targetUser || currentUser;
@@ -593,6 +591,10 @@ export default function App() {
                 catalog={products}
                 onProduct={handleSelectProduct}
                 onExploreProducts={() => handleRouteChange('products')}
+                onOpenSandbox={handleOpenSandbox}
+                onOpenCompare={handleOpenCompare}
+                theme={theme}
+                lang={lang}
               />
               <div className="reveal-on-scroll">
                 <ContactSection 
@@ -749,15 +751,6 @@ export default function App() {
               theme={theme}
               currentUser={currentUser}
               onLogout={handleLogout}
-              lang={lang}
-            />
-          )}
-
-          {/* 12. SUPPORT & FAQ */}
-          {currentRoute === 'support' && (
-            <SupportCenterPage
-              theme={theme}
-              onContactClick={() => handleRouteChange('contact')}
               lang={lang}
             />
           )}
