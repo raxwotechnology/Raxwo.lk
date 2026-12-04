@@ -747,6 +747,38 @@ function ReferenceAboutUsPage({ onContactClick }) {
         </div>
       </section>
 
+      <section className="about-purpose-summary" aria-labelledby="about-purpose-summary-title">
+        <div className="about-container about-purpose-heading">
+          <span className="about-badge about-badge-dark">Our Purpose</span>
+          <h2 id="about-purpose-summary-title">Software Company in Sri Lanka &amp;{' '}<span>Colombo | Raxwo</span></h2>
+          <p>Raxwo is a software company in Sri Lanka providing custom software, ERP, POS, web development, digital marketing and business solutions for growing companies.</p>
+        </div>
+      </section>
+
+      <section className="about-purpose-direction" aria-labelledby="about-purpose-direction-title">
+        <div className="about-container">
+          <div className="about-purpose-heading">
+            <span className="about-badge about-badge-dark">Our Purpose</span>
+            <h2 id="about-purpose-direction-title">How We Evaluate{' '}<span>Your Digital Presence</span></h2>
+            <p>At <strong>Raxwo Pvt Ltd</strong>, we deliver custom software solutions that drive digital transformation and long-term success.<br className="about-purpose-desktop-break" /> Our mission is to help businesses grow with innovative, reliable, and globally competitive technology.</p>
+          </div>
+          <div className="about-purpose-cards">
+            <article className="about-purpose-card">
+              <h3>Strategic Vision</h3>
+              <p>To become a globally trusted software solutions provider known for innovation, reliability, and impact-driven technology.</p>
+            </article>
+            <article className="about-purpose-card">
+              <h3>Core Mission</h3>
+              <p>Empowering global businesses with innovative software and smart digital marketing.</p>
+            </article>
+            <article className="about-purpose-card">
+              <h3>Our Commitment</h3>
+              <p>To deliver scalable, future-ready digital solutions that solve real business problems and accelerate global growth.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <section className="about-leaders" aria-labelledby="about-leaders-title">
         <div className="about-container">
           <div className="about-section-heading">

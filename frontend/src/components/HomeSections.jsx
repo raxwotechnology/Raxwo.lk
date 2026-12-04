@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Eye, Flag, Handshake, Star } from 'lucide-react';
+import './TechnologiesSection.css';
+import './HomeFeedback.css';
 
 const services = [
   {
@@ -65,6 +67,26 @@ const testimonials = [
   { name: 'Max Durakathana', image: 'max.jpg', feedback: 'Praised the mobile shop ERP for its billing, IMEI tracking, and stock controls.' },
   { name: 'Zage (Pvt) Ltd', image: 'zage.jpg', feedback: 'Highlighted the salon system’s appointment, payment, loyalty, and staff features.' },
   { name: 'Phone Plaza (Pvt) Ltd', image: 'phone-plaza.jpg', feedback: 'Highlighted efficient wholesale and retail billing, stock tracking, and repair management.' },
+  { name: 'Kirula Mobile', image: '/feedback/kirula-mobile.png', service: 'Mobile shop ERP for billing, stock tracking, and day-to-day shop management.' },
+];
+
+const technologies = [
+  { name: 'React', category: 'Frontend', logo: 'react' },
+  { name: 'Angular', category: 'Frontend', logo: 'angular', isNew: true },
+  { name: 'HTML5', category: 'Web', logo: 'html5' },
+  { name: 'CSS3', category: 'Web', logo: 'css3' },
+  { name: 'JavaScript', category: 'Language', logo: 'javascript' },
+  { name: 'Node.js', category: 'Backend', logo: 'nodejs' },
+  { name: 'PHP', category: 'Backend', logo: 'php' },
+  { name: 'Laravel', category: 'Framework', logo: 'laravel' },
+  { name: 'Java', category: 'Language', logo: 'java' },
+  { name: 'Spring Boot', category: 'Framework', logo: 'spring' },
+  { name: '.NET', category: 'Framework', logo: 'dotnet', isNew: true },
+  { name: 'WordPress', category: 'CMS', logo: 'wordpress' },
+  { name: 'MySQL', category: 'Database', logo: 'mysql' },
+  { name: 'MongoDB', category: 'Database', logo: 'mongodb' },
+  { name: 'AWS', category: 'Cloud', logo: 'aws' },
+  { name: 'Docker', category: 'DevOps', logo: 'docker' },
 ];
 
 const metrics = [
@@ -202,29 +224,51 @@ export default function HomeSections({ onExploreProducts, onProduct, catalog }) 
         </div>
       </section>
 
-      <section className="reference-section reference-technologies">
-        <div className="reference-container reference-technologies-layout reveal-on-scroll">
-          <h2 className="reference-title">Technologies We Use to <span className="reference-accent">Power Scalable Solutions</span></h2>
-          <img src="/homepage/technologies.png" alt="PHP, MySQL, AWS, HTML, JavaScript, CSS, Spring Boot, React, Node.js, Laravel, MongoDB, WordPress, Docker, and Java" width="1410" height="290" loading="lazy" />
+      <section className="raxwo-tech-stack" aria-labelledby="raxwo-tech-title">
+        <div className="raxwo-tech-stack__container reveal-on-scroll">
+          <header className="raxwo-tech-stack__header">
+            <span className="raxwo-tech-stack__badge">OUR TECHNOLOGY STACK</span>
+            <h2 id="raxwo-tech-title">Technologies We Use to <span>Power Scalable Solutions</span></h2>
+            <p>The right tools. Built around your business.</p>
+          </header>
+          <div className="raxwo-tech-stack__grid">
+            {technologies.map(({ name, category, logo, isNew }) => (
+              <article className={`raxwo-tech-stack__card${isNew ? ' raxwo-tech-stack__card--new' : ''}`} key={name}>
+                {isNew && <span className="raxwo-tech-stack__new">NEW</span>}
+                <span className="raxwo-tech-stack__logo" aria-hidden="true">
+                  {logo === 'aws'
+                    ? <span className="raxwo-tech-stack__aws-logo" />
+                    : <img src={`/technology/${logo}.svg`} alt="" loading="lazy" />}
+                </span>
+                <span className="raxwo-tech-stack__copy">
+                  <strong>{name}</strong>
+                  <span>{category}</span>
+                </span>
+              </article>
+            ))}
+          </div>
+          <p className="raxwo-tech-stack__caption"><span aria-hidden="true" />Modern tools. Reliable engineering.</p>
         </div>
       </section>
 
-      <section className="reference-section reference-tint">
+      <section className="reference-section reference-tint home-feedback">
         <div className="reference-container">
           <div className="reference-heading reveal-on-scroll">
             <span className="reference-label">Our feedback</span>
             <h2 className="reference-title">Clients Are <span className="reference-accent">Talking</span></h2>
           </div>
-          <div className="reference-grid">
+          <div className="reference-grid home-feedback-grid">
             {testimonials.map((item, index) => (
-              <article key={item.name} className="reference-testimonial reveal-on-scroll reveal-slide-left" style={{ '--reveal-delay': `${(index + 1) * 100}ms` }}>
-                <img src={`/homepage/${item.image}`} alt="" width="90" height="90" loading="lazy" />
-                <p className="home-copy">{item.feedback}</p>
+              <article key={item.name} className="reference-testimonial home-feedback-card reveal-on-scroll reveal-slide-left" style={{ '--reveal-delay': `${(index + 1) * 100}ms` }}>
+                <div className="home-feedback-logo">
+                  <img src={item.image.startsWith('/') ? item.image : `/homepage/${item.image}`} alt={`${item.name} logo`} loading="lazy" />
+                </div>
+                <p className="home-copy home-feedback-copy">{item.feedback ?? item.service}</p>
                 <h3>{item.name}</h3>
-                <div aria-hidden="true" className="mt-auto flex items-center gap-1.5 pt-2 text-amber-500">
-                  <Star size={13} fill="currentColor" />
-                  <Star size={17} fill="currentColor" />
-                  <Star size={13} fill="currentColor" />
+                <div className="home-feedback-rating" role="img" aria-label="5 out of 5 stars">
+                  {Array.from({ length: 5 }, (_, starIndex) => (
+                    <Star key={starIndex} size={17} fill="currentColor" aria-hidden="true" />
+                  ))}
                 </div>
               </article>
             ))}
