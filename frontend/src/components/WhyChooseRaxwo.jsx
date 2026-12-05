@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Headphones, MessagesSquare, Puzzle, Rocket } from 'lucide-react';
+import { ArrowRight, ChevronDown, Headphones, MessagesSquare, Puzzle, Rocket } from 'lucide-react';
 import { isPlainClick, routePath } from '../routes';
 import whyChooseIllustration from '../assets/why-choose-raxwo-team.png';
 import './WhyChooseRaxwo.css';
@@ -7,25 +7,25 @@ import './WhyChooseRaxwo.css';
 const steps = [
   {
     number: '01',
-    title: 'We Understand Your Business',
+    title: 'How do you understand our business?',
     description: 'We listen to your goals and understand how your business works.',
     icon: MessagesSquare,
   },
   {
     number: '02',
-    title: 'A Solution That Fits',
+    title: 'How do you choose the right solution?',
     description: 'Choose the right product and plan the changes your business needs.',
     icon: Puzzle,
   },
   {
     number: '03',
-    title: 'Test & Launch',
+    title: 'How do you test and launch?',
     description: 'Check the solution, prepare your setup, and get ready to go live.',
     icon: Rocket,
   },
   {
     number: '04',
-    title: 'Support as You Grow',
+    title: 'How do you support our growth?',
     description: 'Discuss support and future improvements as your needs evolve.',
     icon: Headphones,
   },
@@ -61,14 +61,17 @@ export default function WhyChooseRaxwo({ onContactClick }) {
         </div>
 
         <div className="why-choose-steps" aria-label="The Raxwo approach">
-          {steps.map(({ number, title, description, icon: Icon }) => (
+          {steps.map(({ number, title, description, icon: Icon }, index) => (
             <article className="why-choose-step" key={number}>
               <div className="why-choose-marker" aria-hidden="true">{number}</div>
-              <div className="why-choose-card">
-                <Icon className="why-choose-icon" size={48} strokeWidth={1.8} aria-hidden="true" />
-                <h3>{title}</h3>
+              <details className="why-choose-card" open={index === 0}>
+                <summary className="why-choose-question">
+                  <Icon className="why-choose-icon" size={38} strokeWidth={1.8} aria-hidden="true" />
+                  <span className="why-choose-question-title">{title}</span>
+                  <ChevronDown className="why-choose-toggle" size={20} aria-hidden="true" />
+                </summary>
                 <p>{description}</p>
-              </div>
+              </details>
             </article>
           ))}
         </div>

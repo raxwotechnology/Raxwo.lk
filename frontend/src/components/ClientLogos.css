@@ -1,0 +1,54 @@
+.client-logos {
+  overflow: hidden;
+  padding: 88px 0;
+  background: #fff;
+  color: #14243c;
+  font-family: Poppins, system-ui, sans-serif;
+}
+
+.client-logos-intro { padding-inline: 20px; text-align: center; }
+.client-logos-intro h2 { margin: 0; font-size: clamp(30px, 3vw, 36px); font-weight: 700; line-height: 1.2; }
+.client-logos-intro h2 span { color: var(--brand-blue, #38b6ff); }
+.client-logos-underline { display: block; width: 48px; height: 4px; margin: 14px auto 0; border-radius: 999px; background: var(--brand-blue, #38b6ff); }
+.client-logos-intro p { margin: 16px 0 0; color: #596174; font-size: 16px; line-height: 1.5; }
+
+.client-logos-viewport { position: relative; overflow: hidden; margin-top: 48px; }
+.client-logos-viewport::before,
+.client-logos-viewport::after { position: absolute; z-index: 1; top: 0; bottom: 0; width: clamp(24px, 6vw, 96px); content: ''; pointer-events: none; }
+.client-logos-viewport::before { left: 0; background: linear-gradient(to right, #fff, #fff0); }
+.client-logos-viewport::after { right: 0; background: linear-gradient(to left, #fff, #fff0); }
+
+.client-logos-track { display: flex; width: max-content; animation: client-logos-scroll 40s linear infinite; }
+.client-logos-group { display: flex; flex: none; align-items: center; gap: 72px; padding-right: 72px; }
+.client-logo-placeholder {
+  display: grid;
+  flex: none;
+  width: 190px;
+  height: 74px;
+  place-items: center;
+  border: 1px solid #e4e9f2;
+  border-radius: 12px;
+  background: #fbfcff;
+  color: #7a8496;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: .01em;
+  box-shadow: 0 6px 16px rgb(16 38 76 / 5%);
+}
+
+.client-logos-viewport:hover .client-logos-track,
+.client-logos-viewport:focus-within .client-logos-track { animation-play-state: paused; }
+@keyframes client-logos-scroll { to { transform: translateX(-50%); } }
+
+@media (max-width: 767px) {
+  .client-logos { padding-block: 60px; }
+  .client-logos-viewport { margin-top: 44px; }
+  .client-logos-group { gap: 48px; padding-right: 48px; }
+  .client-logo-placeholder { width: 158px; height: 64px; font-size: 15px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .client-logos-viewport { overflow-x: auto; }
+  .client-logos-track { animation: none; }
+  .client-logos-group[aria-hidden] { display: none; }
+}

@@ -104,36 +104,48 @@
 
 .why-choose-card {
   width: 100%;
-  min-height: 246px;
+  min-height: 0;
   margin-top: 20px;
-  padding: 24px 24px 26px;
   border: 1px solid #ded8f3;
   border-radius: 16px;
   background: #fff;
   box-shadow: 0 12px 24px rgba(50, 38, 105, 0.08);
+  overflow: hidden;
 }
 
-.why-choose-icon {
-  display: block;
-  margin-bottom: 20px;
-  color: #0c1a57;
+.why-choose-question {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 108px;
+  padding: 22px 20px;
+  cursor: pointer;
+  list-style: none;
 }
 
+.why-choose-question::-webkit-details-marker { display: none; }
+.why-choose-question:focus-visible { outline: 3px solid #26b6f7; outline-offset: -3px; }
+.why-choose-icon { flex: none; color: #0c1a57; }
 .why-choose-step:nth-child(1) .why-choose-icon,
 .why-choose-step:nth-child(3) .why-choose-icon { color: #1eb4e8; }
 .why-choose-step:nth-child(2) .why-choose-icon,
 .why-choose-step:nth-child(4) .why-choose-icon { color: #0c1a57; }
 
-.why-choose-card h3 {
-  margin: 0 0 14px;
+.why-choose-question-title {
+  flex: 1;
   color: #0c0227;
   font-size: 18px;
   font-weight: 700;
   line-height: 1.25;
 }
 
+.why-choose-toggle { flex: none; color: #536075; transition: transform .2s ease, color .2s ease; }
+.why-choose-card[open] .why-choose-question-title { color: #0094ff; }
+.why-choose-card[open] .why-choose-toggle { color: #0094ff; transform: rotate(180deg); }
+
 .why-choose-card p {
   margin: 0;
+  padding: 0 20px 24px 72px;
   color: #4c5365;
   font-size: 14px;
   line-height: 1.55;
@@ -173,6 +185,9 @@
   .why-choose-copy > p { font-size: 16px; }
   .why-choose-illustration { width: min(100%, 380px); justify-self: center; }
   .why-choose-steps { grid-template-columns: minmax(0, 1fr); margin-top: 42px; row-gap: 20px; }
-  .why-choose-card { min-height: 0; margin-top: 16px; }
+  .why-choose-card { margin-top: 16px; }
+  .why-choose-question { min-height: 82px; padding: 18px 16px; gap: 10px; }
+  .why-choose-question-title { font-size: 16px; }
+  .why-choose-card p { padding: 0 16px 20px 64px; }
   .why-choose-cta { width: 100%; margin-top: 44px; padding-inline: 20px; font-size: 16px; }
 }

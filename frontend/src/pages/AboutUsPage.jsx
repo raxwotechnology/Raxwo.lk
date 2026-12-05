@@ -1,6 +1,7 @@
 import React from 'react';
 import './AboutUsPage.css';
 import OurProducts from '../components/OurProducts';
+import ClientLogos from '../components/ClientLogos';
 import { 
   ShieldCheck, 
   Users, 
@@ -818,6 +819,7 @@ function ReferenceAboutUsPage({ onContactClick }) {
         </div>
       </section>
 
+      <ClientLogos />
       <section className="about-cta" aria-labelledby="about-cta-title">
         <div className="about-container about-cta-inner">
           <h2 id="about-cta-title">Ready to Work With Us?</h2>

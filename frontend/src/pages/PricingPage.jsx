@@ -156,7 +156,11 @@ export default function PricingPage({
         <h1 className={`text-[26px] sm:text-[32px] md:text-[38px] font-bold tracking-tight leading-[1.25] mb-3 ${
           isDark ? 'text-white' : 'text-slate-900'
         }`}>
-          {lang === 'si' ? 'සරල Pricing සහ පැහැදිලි මිල ගණන්' : lang === 'ta' ? 'எளிய மற்றும் வெளிப்படையான விலை' : 'Simple & Transparent Pricing'}
+          {lang === 'si'
+            ? 'සරල Pricing සහ පැහැදිලි මිල ගණන්'
+            : lang === 'ta'
+              ? 'எளிய மற்றும் வெளிப்படையான விலை'
+              : <>Simple & <span className="text-[#0094ff]">Transparent Pricing</span></>}
         </h1>
         <p className={`text-[17px] sm:text-[19px] max-w-xl mx-auto ${
           isDark ? 'text-slate-400' : 'text-slate-600'
