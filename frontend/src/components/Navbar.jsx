@@ -34,9 +34,9 @@ export default function Navbar({
     { label: t('services'), route: 'home', icon: Layers, href: `${routePath('home')}#solutions` },
     { label: t('products'), route: 'products', icon: Package },
     { label: t('pricing'), route: 'pricing', icon: Tags },
-    { label: t('about'), route: 'about', icon: Info },
     { label: t('careers'), route: 'careers', icon: BriefcaseBusiness },
     { label: t('ourTeam'), route: 'our-team', icon: Users, href: 'https://manage.raxwo.net/team' },
+    { label: t('about'), route: 'about', icon: Info },
     { label: t('contact'), route: 'contact', icon: Mail }
   ];
 
