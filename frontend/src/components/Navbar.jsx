@@ -6,6 +6,8 @@ import {
 import { getTranslation } from '../i18n/translations';
 import { isPlainClick, routePath } from '../routes';
 
+const portalSignInUrl = 'https://manage.raxwo.net/';
+
 export default function Navbar({ 
   currentCurrency, 
   onCurrencyChange, 
@@ -16,7 +18,6 @@ export default function Navbar({
   currentRoute = 'home',
   onRouteChange,
   currentUser,
-  onOpenAuthModal,
   onLogout
 }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -204,15 +205,12 @@ export default function Navbar({
               )}
             </div>
           ) : (
-            <button
-              onClick={() => {
-                if (onRouteChange) onRouteChange('signin');
-                else onOpenAuthModal();
-              }}
+            <a
+              href={portalSignInUrl}
               className="px-4 py-1.5 rounded-lg text-xs font-semibold text-white border border-white/20 hover:border-white/60 hover:bg-white/10 transition-all cursor-pointer shadow-sm"
             >
-              Sign In
-            </button>
+              {t('signIn')}
+            </a>
           )}
         </div>
 
@@ -250,16 +248,13 @@ export default function Navbar({
                 </button>
               </div>
             ) : (
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  if (onRouteChange) onRouteChange('signin');
-                  else onOpenAuthModal();
-                }}
+              <a
+                href={portalSignInUrl}
+                onClick={() => setMobileMenuOpen(false)}
                 className="w-full py-2.5 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white text-center cursor-pointer shadow-md"
               >
                 {t('signIn')}
-              </button>
+              </a>
             )}
           </div>
         </div>

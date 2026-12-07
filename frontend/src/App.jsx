@@ -573,7 +573,6 @@ export default function App() {
           onRouteChange={handleRouteChange}
           cartCount={cartItem ? 1 : 0}
           currentUser={currentUser}
-          onOpenAuthModal={() => setIsAuthModalOpen(true)}
           onLogout={handleLogout}
         />
 
