@@ -1,5 +1,7 @@
 import React from 'react';
 import './AboutUsPage.css';
+import OurProducts from '../components/OurProducts';
+import ClientLogos from '../components/ClientLogos';
 import { 
   ShieldCheck, 
   Users, 
@@ -456,6 +458,7 @@ function LegacyAboutUsPage({
       </section>
 
       {/* 5. MEET OUR FRIENDLY LEADERSHIP TEAM (Compact & Clean) */}
+      <OurProducts />
       <section className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 mb-20">
         <div className="max-w-5xl mx-auto">
           
@@ -779,22 +782,44 @@ function ReferenceAboutUsPage({ onContactClick }) {
         </div>
       </section>
 
+      <OurProducts />
       <section className="about-leaders" aria-labelledby="about-leaders-title">
         <div className="about-container">
-          <div className="about-section-heading">
-            <span className="about-badge about-badge-blue">The Team</span>
-            <h2 id="about-leaders-title">Meet Our Leaders</h2>
-            <p>A diverse, talented group of professionals passionate about building great software.</p>
+          <div className="about-leaders-layout">
+            <div className="about-leaders-intro">
+              <span className="about-badge about-badge-dark">Leadership Team</span>
+              <h2 id="about-leaders-title">
+                <span>Who We Are</span>
+                <strong>Meet the<br />Raxwo Team</strong>
+              </h2>
+              <p>At Raxwo Pvt Ltd, we believe that great software starts with a great team. Our success is powered by a diverse group of skilled professionals.</p>
+            </div>
+
+            <article className="about-card about-leader-card">
+              <div className="about-leader-photo" role="img" aria-label="Leader image placeholder" />
+              <p className="about-leader-summary">Leading Raxwo Pvt Ltd toward global growth with innovative software and business solutions</p>
+              <h3>Rashin Sheheran</h3>
+              <p className="about-leader-role">Founder &amp; CEO</p>
+            </article>
+
+            <article className="about-card about-leader-card">
+              <div className="about-leader-photo" role="img" aria-label="Leader image placeholder" />
+              <p className="about-leader-summary">Expert in leading software development teams, ensuring high-quality and timely delivery of digital solutions.</p>
+              <h3>K R D Fernando</h3>
+              <p className="about-leader-role">Project Manager</p>
+            </article>
+
+            <article className="about-card about-leader-card">
+              <div className="about-leader-photo" role="img" aria-label="Leader image placeholder" />
+              <p className="about-leader-summary">Handles corporate compliance, ensuring Raxwo operates as a fully registered software company in Sri Lanka.</p>
+              <h3>SimpleBook (Pvt) Ltd</h3>
+              <p className="about-leader-role">Company Secretary</p>
+            </article>
           </div>
-          <article className="about-card about-leader-card">
-            <div className="about-leader-placeholder" role="img" aria-label="Portrait of H R Sheheran is unavailable"><UserRound aria-hidden="true" /><span>Portrait unavailable</span></div>
-            <h3>H R Sheheran</h3>
-            <p>CEO &amp; Founder</p>
-            <span className="about-department">Management</span>
-          </article>
         </div>
       </section>
 
+      <ClientLogos />
       <section className="about-cta" aria-labelledby="about-cta-title">
         <div className="about-container about-cta-inner">
           <h2 id="about-cta-title">Ready to Work With Us?</h2>

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Eye, Flag, Handshake, Star } from 'lucide-react';
 import ProductGrid from './ProductGrid';
+import ClientLogos from './ClientLogos';
 import { isPlainClick, routePath } from '../routes';
 import './TechnologiesSection.css';
 import './HomeFeedback.css';
@@ -248,6 +249,8 @@ export default function HomeSections({ onProduct, onExploreProducts, onOpenSandb
           <HomeMetrics lang={lang} />
         </div>
       </section>
+
+      <ClientLogos />
 
       <section className="reference-section reference-white">
         <div className="reference-container">

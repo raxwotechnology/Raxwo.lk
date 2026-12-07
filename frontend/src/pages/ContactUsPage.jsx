@@ -17,6 +17,8 @@ import {
   Navigation
 } from 'lucide-react';
 import { getTranslation } from '../i18n/translations';
+import OurProducts from '../components/OurProducts';
+import ClientLogos from '../components/ClientLogos';
 
 export default function ContactUsPage({
   theme = 'dark',
@@ -869,6 +871,9 @@ export default function ContactUsPage({
 
         </div>
       </section>
+
+      <OurProducts />
+      <ClientLogos />
 
       {/* 4. FREQUENTLY ASKED QUESTIONS (Clean & Spacious Accordion) */}
       <section id="contact-faq" className="w-full px-4 sm:px-8 lg:px-16 xl:px-20">

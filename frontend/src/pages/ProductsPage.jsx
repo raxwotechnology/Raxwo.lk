@@ -109,7 +109,11 @@ export default function ProductsPage({
         <h1 className={`text-2xl sm:text-3xl md:text-4xl lg:text-4xl font-bold tracking-tight leading-[1.25] mb-4 ${
           isDark ? 'text-white' : 'text-slate-900'
         }`}>
-          {lang === 'si' ? 'අපගේ සූදානම් කළ ERP පද්ධති' : lang === 'ta' ? 'எங்கள் ஆயத்த ERP அமைப்புகள்' : 'Our Ready-Made ERP Systems'}
+          {lang === 'si'
+            ? 'අපගේ සූදානම් කළ ERP පද්ධති'
+            : lang === 'ta'
+              ? 'எங்கள் ஆயத்த ERP அமைப்புகள்'
+              : <>Our Ready-Made <span className="text-[#0094ff]">ERP Systems</span></>}
         </h1>
         <p className={`text-base sm:text-lg max-w-2xl mx-auto leading-relaxed ${
           isDark ? 'text-slate-300' : 'text-slate-600'
