@@ -375,6 +375,10 @@ html.light .hero-glow-cyan {
   margin-inline: auto;
 }
 
+.digital-products-container {
+  width: min(100%, 1400px);
+}
+
 .reference-heading {
   max-width: 920px;
   margin-inline: auto;

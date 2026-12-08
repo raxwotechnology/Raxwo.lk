@@ -145,10 +145,10 @@ export default function ProductGrid({
               </div>
 
               {/* 3. Bottom Row: Price & Action Buttons */}
-              <div className={`${compact ? 'px-4 py-3' : 'px-6 pb-6 pt-4'} border-t flex flex-wrap items-center justify-between gap-3 ${
+              <div className={`${compact ? 'px-4 py-3' : 'px-6 pb-6 pt-4'} border-t flex flex-wrap items-center justify-between gap-3 xl:flex-nowrap ${
                 isDark ? 'border-slate-800/80 bg-slate-900/30' : 'border-slate-100 bg-slate-50/50'
               }`}>
-                <div>
+                <div className="shrink-0">
                   <span className={`text-[10px] uppercase font-bold tracking-wider block ${
                     isDark ? 'text-slate-400' : 'text-slate-500'
                   }`}>
@@ -161,11 +161,11 @@ export default function ProductGrid({
                   </span>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2 shrink-0 xl:flex-nowrap">
                   {/* Live Sandbox Button */}
                   <button
                     onClick={() => onOpenSandbox && onOpenSandbox(product)}
-                    className={`px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 border transition-all cursor-pointer ${
+                    className={`px-3 py-2 rounded-xl text-xs font-semibold whitespace-nowrap flex items-center gap-1.5 border transition-all cursor-pointer ${
                       isDark
                         ? 'bg-emerald-950/60 text-emerald-300 border-emerald-700/60 hover:bg-emerald-900/80'
                         : 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100 hover:shadow-xs'
@@ -178,7 +178,7 @@ export default function ProductGrid({
                   {/* View Details Button */}
                   <button
                     onClick={() => onSelectProduct(product)}
-                    className="px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-all bg-blue-600 hover:bg-blue-500 text-white shadow-md shadow-blue-500/25 hover:shadow-lg hover:scale-[1.02]"
+                    className="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap flex items-center gap-1.5 cursor-pointer transition-all bg-blue-600 hover:bg-blue-500 text-white shadow-md shadow-blue-500/25 hover:shadow-lg hover:scale-[1.02]"
                   >
                     <span>{t('viewDetails')}</span>
                     <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />

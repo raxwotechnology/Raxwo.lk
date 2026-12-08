@@ -72,7 +72,7 @@ const sinhalaServices = {
   },
 };
 
-const featuredProducts = ['mobixa', 'dineflow', 'exxplan', 'gymora'];
+const featuredProducts = ['mobixa', 'dineflow', 'exxplan', 'gymora', 'pharmacare', 'buildtrack'];
 const featuredImages = {
   mobixa: '/homepage/mobile-erp.jpg',
   dineflow: '/homepage/restaurant-erp.jpg',
@@ -220,7 +220,7 @@ export default function HomeSections({ onProduct, onExploreProducts, onOpenSandb
       </div>
 
       <section className="reference-section reference-tint">
-        <div className="reference-container">
+        <div className="reference-container digital-products-container">
           <div className="reference-heading reveal-on-scroll">
             <span className="reference-label">{copy('Digital Business Products', 'ව්‍යාපාරික Software Products')}</span>
             <h2 className="reference-title">{copy('Custom-Built Systems to Manage, Grow & Streamline', 'ඔබේ ව්‍යාපාරය කළමනාකරණය කර වර්ධනය කරන්න')} <span className="reference-accent">{copy('Your Business', 'ERP Solutions')}</span></h2>
@@ -235,7 +235,7 @@ export default function HomeSections({ onProduct, onExploreProducts, onOpenSandb
               theme={theme}
               lang={lang}
               fallbackImages={featuredImages}
-              className="mx-auto mt-9 grid max-w-5xl grid-cols-1 gap-5 md:grid-cols-2"
+              className="mx-auto mt-9 grid max-w-none grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3"
               reveal
               compact
             />
