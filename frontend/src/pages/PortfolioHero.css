@@ -1,0 +1,11 @@
+/* Match the portfolio hero typography to the homepage hero. */
+.portfolio-hero h1 {
+  font-size: clamp(28px, 3.3vw, 46px);
+  letter-spacing: -0.025em;
+  line-height: 1.04;
+}
+
+.portfolio-hero p {
+  font-size: clamp(14px, 1.4vw, 17px);
+  line-height: 1.5;
+}
