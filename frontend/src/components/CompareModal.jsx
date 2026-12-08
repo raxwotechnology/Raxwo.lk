@@ -27,13 +27,20 @@ export default function CompareModal({
       }`}>
 
         {/* Header */}
-        <div className="flex items-center justify-between pb-6 border-b border-slate-800/80">
+        <div className={`flex items-center justify-between pb-6 border-b ${isDark ? 'border-slate-800/80' : 'border-slate-200'}`}>
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 mb-2">
+            <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold mb-2 ${
+              isDark
+                ? 'bg-blue-500/10 text-blue-300 border border-blue-400/30'
+                : 'bg-[#e1f4ff] text-[#125cc7] border border-[#bfe4fb]'
+            }`}>
               <Layers className="w-3.5 h-3.5" />
               US1.2 ERP Comparison Matrix
             </div>
-            <h2 className="text-2xl font-bold tracking-tight">Compare ERP Solutions</h2>
+            <h2 className="text-2xl font-bold tracking-tight">
+              <span className={isDark ? 'text-white' : 'text-[#130b2b]'}>Compare</span>{' '}
+              <span className="text-[var(--brand-blue)]">ERP Solutions</span>
+            </h2>
             <p className={`text-sm mt-0.5 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
               Comparing {products.length} of 3 systems side-by-side to match your exact business requirements.
             </p>

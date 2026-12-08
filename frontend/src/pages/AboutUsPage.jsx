@@ -777,7 +777,7 @@ function ReferenceAboutUsPage({ onContactClick }) {
         </div>
       </section>
 
-      <OurProducts />
+      <OurProducts className="about-our-products" />
       <section className="about-leaders" aria-labelledby="about-leaders-title">
         <div className="about-container">
           <div className="about-leaders-layout">

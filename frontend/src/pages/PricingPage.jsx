@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Check, Sparkles } from 'lucide-react';
 import './PageHero.css';
+import './ProductsPage.css';
 
 export default function PricingPage({ 
   products,
@@ -32,6 +33,8 @@ export default function PricingPage({
     {
       id: "starter",
       name: "STARTER",
+      displayName: "Starter",
+      emoji: '🌱',
       tagline: lang === 'si' 
         ? "තනි වෙළඳසැලක් සඳහා වඩාත් සුදුසු ආරම්භය." 
         : lang === 'ta'
@@ -63,6 +66,8 @@ export default function PricingPage({
     {
       id: "professional",
       name: "PROFESSIONAL",
+      displayName: "Professional",
+      emoji: '🚀',
       badge: lang === 'si' ? "වඩාත් ජනප්‍රියයි" : lang === 'ta' ? "மிகவும் பிரபலமானது" : "MOST POPULAR",
       tagline: lang === 'si'
         ? "වර්ධනය වන ව්‍යාපාර සඳහා වඩාත් සුදුසු විසඳුම."
@@ -98,6 +103,8 @@ export default function PricingPage({
     {
       id: "premium",
       name: "PREMIUM",
+      displayName: "Premium",
+      emoji: '💎',
       badge: lang === 'si' ? "ආයතනික" : lang === 'ta' ? "நிறுவனம்" : "ENTERPRISE",
       tagline: lang === 'si'
         ? "විශේෂිත සහාය, අමතර මොඩියුල සහ පූර්ණ නම්‍යශීලී බව."
@@ -145,30 +152,29 @@ export default function PricingPage({
     : visiblePlans.length === 2 ? 'max-w-4xl md:grid-cols-2' : 'max-w-6xl lg:grid-cols-3';
 
   return (
-    <div className="w-full pt-10 pb-28 px-6 sm:px-10 lg:px-16 xl:px-20">
-
-      {/* Header */}
-      <div className={`text-center max-w-4xl mx-auto mb-10 ${isDark ? 'page-hero-dark' : ''}`}>
-        <span className={`text-xs font-bold tracking-[0.25em] uppercase mb-4 inline-block ${
-          isDark ? 'text-cyan-400' : 'text-blue-700'
-        }`}>
-          {lang === 'si' ? 'පැහැදිලි මිල ගණන්, උපරිම වටිනාකම' : lang === 'ta' ? 'தெளிவான விலை, நீடித்த மதிப்பு' : 'CLEAR COSTS, LASTING VALUE'}
-        </span>
-        <h1 className="page-hero-title mb-3">
+    <>
+      <section className="software-products-hero" aria-labelledby="pricing-hero-title">
+        <div className="software-products-hero-inner">
+          <h1 id="pricing-hero-title">
           {lang === 'si'
             ? 'සරල Pricing සහ පැහැදිලි මිල ගණන්'
             : lang === 'ta'
               ? 'எளிய மற்றும் வெளிப்படையான விலை'
-              : <>Simple & <span className="page-hero-accent">Transparent Pricing</span></>}
-        </h1>
-        <p className="page-hero-copy max-w-xl mx-auto">
+              : <> <span style={{ color: '#fff' }}>Simple &amp;</span>{' '}<span style={{ backgroundImage: 'linear-gradient(100deg, #25b6f7, #146fe8)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Transparent Pricing</span></>}
+          </h1>
+          <p>
           {lang === 'si' 
             ? 'එක් වරක් ගෙවන්න. Full Source Code එකේ 100% අයිතිය ඔබටයි. මාසික ගාස්තු නැහැ.'
             : lang === 'ta' 
             ? 'ஒரு முறை வாங்குதல். 100% மூலக் குறியீடு உரிமை. மாதாந்திர கட்டணங்கள் இல்லை.' 
             : 'One-time purchase. 100% full source code ownership. No recurring monthly fees.'}
-        </p>
-        <div className="mt-6 grid gap-4 text-left sm:grid-cols-2 lg:grid-cols-4">
+          </p>
+        </div>
+      </section>
+
+      <div className="w-full pt-8 pb-28 px-6 sm:px-10 lg:px-16 xl:px-20">
+        <div className="max-w-4xl mx-auto mb-8">
+          <div className="mt-6 grid gap-4 text-left sm:grid-cols-2 lg:grid-cols-4">
           <label className="min-w-0 text-[15px] font-semibold">
             {translate('Category', 'කාණ්ඩය', 'வகை')}
             <select value={category} onChange={(event) => {
@@ -242,50 +248,51 @@ export default function PricingPage({
               'இந்த விலை வரம்பில் திட்டங்கள் இல்லை. வடிகட்டிகளை மாற்றவும் அல்லது மீட்டமைக்கவும்.')}
         </p>
       )}
-      <div className={`mx-auto mt-12 grid grid-cols-1 items-stretch gap-6 sm:gap-8 ${gridColumns}`}>
+      <div className={`mx-auto mt-10 grid grid-cols-1 items-stretch gap-5 sm:gap-6 ${gridColumns}`}>
         {visiblePlans.map((plan) => {
-          // In dark mode popular is dark navy; in light mode popular is emphasized white card with blue accents
           const isPop = plan.popular;
           return (
             <div
               key={plan.id}
-              className={`relative rounded-3xl p-7 sm:p-8 flex flex-col transition-all duration-300 border ${
+              className={`relative h-full rounded-2xl p-5 sm:p-6 flex flex-col transition-all duration-300 border ${
                 isPop
                   ? isDark
-                    ? 'bg-gradient-to-b from-[#111938] via-[#0d132c] to-[#0a0f24] border-blue-500/80 shadow-[0_8px_40px_rgba(59,130,246,0.25)] scale-[1.02]'
-                    : 'bg-white border-2 border-blue-600 shadow-[0_12px_40px_rgba(37,99,235,0.15)] ring-4 ring-blue-500/10 scale-[1.02]'
+                    ? 'bg-gradient-to-b from-[#111938] via-[#0d132c] to-[#0a0f24] border-blue-500/80 shadow-[0_8px_32px_rgba(59,130,246,0.25)] lg:-translate-y-1'
+                    : 'bg-white border-2 border-blue-600 shadow-[0_10px_30px_rgba(37,99,235,0.18)] ring-2 ring-blue-500/10 lg:-translate-y-1'
                   : isDark
                     ? 'bg-[#0b1022]/85 border-slate-800/80 hover:border-slate-700 hover:shadow-lg'
-                    : 'bg-white/95 border-slate-200/90 shadow-md hover:shadow-xl hover:border-slate-300'
+                    : 'bg-white border-slate-200 shadow-sm hover:shadow-lg hover:border-blue-200'
               }`}
             >
-              {/* Plan name + badge */}
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                <h3 className={`text-[17px] font-semibold tracking-wider uppercase ${
-                  isPop
-                    ? isDark ? 'text-white' : 'text-blue-600'
-                    : isDark ? 'text-white' : 'text-slate-900'
+              {/* Most Popular badge overlaps the Professional card border. */}
+              {isPop && plan.badge && (
+                <span className="absolute left-1/2 top-0 z-10 flex -translate-x-1/2 -translate-y-1/2 items-center gap-1 whitespace-nowrap rounded-full border border-cyan-300/70 bg-gradient-to-r from-cyan-400 via-blue-600 to-indigo-700 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white shadow-[0_5px_12px_rgba(37,99,235,0.28)] ring-1 ring-inset ring-white/20">
+                  <Sparkles className="h-3 w-3" />
+                  <span>{plan.badge}</span>
+                </span>
+              )}
+
+              {/* Friendly icon and title */}
+              <div className="mb-3 flex min-h-[92px] flex-col items-start text-left">
+                <span className="mb-2 text-[36px] leading-none" role="img" aria-label={`${plan.displayName} plan`}>
+                  {plan.emoji}
+                </span>
+                <h3 className={`text-lg font-semibold tracking-tight ${
+                  isDark ? 'text-white' : 'text-[#101a3b]'
                 }`}>
-                  {plan.name}
+                  {plan.displayName}
                 </h3>
-                {plan.badge && (
-                  <span className={`text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg flex items-center gap-1 ${
-                    isPop
-                      ? isDark 
-                        ? 'text-cyan-300 bg-cyan-900/60 border border-cyan-700/50' 
-                        : 'text-white bg-blue-600 shadow-sm shadow-blue-500/30'
-                      : isDark
-                        ? 'text-slate-400 bg-slate-900 border border-slate-800'
-                        : 'text-blue-700 bg-blue-50 border border-blue-200/70'
+                {!isPop && plan.badge && (
+                  <span className={`mt-1 rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${
+                    isDark ? 'bg-slate-900 text-slate-400' : 'bg-slate-100 text-slate-500'
                   }`}>
-                    {isPop && <Sparkles className="w-3 h-3" />}
-                    <span>{plan.badge}</span>
+                    {plan.badge}
                   </span>
                 )}
               </div>
 
               {/* Tagline */}
-              <p className={`text-[15px] mb-6 min-h-[20px] ${
+              <p className={`mb-4 min-h-[40px] text-sm leading-5 ${
                 isPop
                   ? isDark ? 'text-slate-300' : 'text-slate-600 font-medium'
                   : isDark ? 'text-slate-400' : 'text-slate-500'
@@ -294,20 +301,22 @@ export default function PricingPage({
               </p>
 
               {/* Divider */}
-              <div className={`border-t mb-6 ${
+              <div className={`border-t mb-4 ${
                 isPop
                   ? isDark ? 'border-white/10' : 'border-blue-100'
                   : isDark ? 'border-slate-800' : 'border-slate-100'
               }`} />
 
               {/* Price */}
-              <div className="mb-7">
-                <span className={`text-[22px] sm:text-[26px] font-semibold tabular-nums ${
-                  isDark ? 'text-white' : 'text-slate-900'
+              <div className="mb-5">
+                <span className={`whitespace-nowrap text-[34px] font-extrabold leading-none tabular-nums sm:text-[38px] ${
+                  isPop
+                    ? isDark ? 'text-white' : 'text-blue-600'
+                    : isDark ? 'text-white' : 'text-[#101a3b]'
                 }`}>
                   {hasPrice ? formatPrice(plan.priceLKR) : (lang === 'si' ? 'මිල ලබා ගත නොහැක' : lang === 'ta' ? 'விலை கிடைக்கவில்லை' : 'Price unavailable')}
                 </span>
-                <span className={`text-[13px] block mt-1.5 font-medium ${
+                <span className={`text-xs block mt-1 font-medium ${
                   isPop
                     ? isDark ? 'text-slate-400' : 'text-blue-600 font-semibold'
                     : isDark ? 'text-slate-400' : 'text-slate-500'
@@ -317,9 +326,9 @@ export default function PricingPage({
               </div>
 
               {/* Features — flex-1 so button always stays at bottom */}
-              <div className="space-y-3 mb-8 flex-1">
+              <div className="mb-5 flex-1 space-y-2.5">
                 {plan.features.map((feat, idx) => (
-                  <div key={idx} className="flex items-start gap-3 text-[15px]">
+                  <div key={idx} className="flex items-start gap-2.5 text-sm leading-5">
                     <Check className={`w-4 h-4 shrink-0 mt-0.5 ${
                       isPop
                         ? isDark ? 'text-cyan-400' : 'text-blue-600 font-bold'
@@ -341,12 +350,12 @@ export default function PricingPage({
                 type="button"
                 disabled={!hasPrice}
                 onClick={() => onSelectPlan(plan, selectedProduct)}
-                className={`w-full disabled:opacity-50 disabled:cursor-not-allowed py-3.5 rounded-2xl font-bold text-[15px] cursor-pointer transition-all duration-200 ${
+                className={`w-full disabled:opacity-50 disabled:cursor-not-allowed rounded-full py-2.5 text-sm font-bold cursor-pointer transition-all duration-200 ${
                   isPop
-                    ? 'bg-blue-600 hover:bg-blue-500 text-white shadow-lg shadow-blue-500/30 hover:scale-[1.02] active:scale-[0.98]'
+                    ? 'bg-gradient-to-r from-sky-400 via-blue-600 to-blue-700 text-white'
                     : isDark
                       ? 'bg-slate-800 hover:bg-slate-700 text-white border border-slate-700'
-                      : 'bg-slate-900 hover:bg-slate-800 text-white shadow-sm hover:shadow-md'
+                      : 'bg-gradient-to-b from-white to-blue-50 hover:from-blue-50 hover:to-blue-100 text-blue-700 border border-blue-200'
                 }`}
               >
                 {plan.cta}
@@ -358,5 +367,6 @@ export default function PricingPage({
       </div>
 
     </div>
+    </>
   );
 }

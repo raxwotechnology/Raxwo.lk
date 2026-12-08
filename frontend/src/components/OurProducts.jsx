@@ -18,9 +18,9 @@ const productLogos = [
   { name: 'Toolix', src: '/product-logos/toolix.png' },
 ];
 
-export default function OurProducts() {
+export default function OurProducts({ className = '' }) {
   return (
-    <section className="our-products" aria-labelledby="our-products-title">
+    <section className={`our-products ${className}`.trim()} aria-labelledby="our-products-title">
       <div className="our-products-intro">
         <h2 id="our-products-title">Our <span>Products</span></h2>
         <span className="our-products-underline" aria-hidden="true" />

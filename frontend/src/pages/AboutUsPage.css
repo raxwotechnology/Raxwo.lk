@@ -45,9 +45,15 @@
 .about-intro h3 { margin-top: 0; }
 .about-intro p { margin-top: 14px; max-width: 565px; }
 .about-intro strong { font-weight: 700; }
-.about-primary-button { display: inline-flex; align-items: center; gap: 7px; margin-top: 27px; padding: 10px 15px; border: 0; border-radius: 7px; background: #22b1f3; color: white; font-size: 12px !important; font-weight: 600 !important; cursor: pointer; }
+.about-primary-button { display: inline-flex; align-items: center; gap: 7px; margin-top: 27px; padding: 10px 15px; border: 0; border-radius: 7px; background: #000; color: white; font-size: 12px !important; font-weight: 600 !important; cursor: pointer; }
 .about-primary-button svg, .about-cta-primary svg { width: 14px; height: 14px; }
-.about-primary-button:hover { background: #0799db; }
+.about-primary-button:hover { background: #1a1a1a; }
+
+/* Keep the carousel compact only where it follows the About page purpose cards. */
+.about-page .about-purpose { padding-bottom: 52px; }
+.about-page .about-our-products { padding-block: 44px; }
+.about-page .about-our-products .our-products-viewport { margin-top: 28px; }
+.about-page .about-our-products + .about-leaders { padding-top: 52px; }
 
 .about-values { padding-block: 105px 79px; }
 .about-section-heading { text-align: center; }
@@ -144,6 +150,10 @@
   .about-timeline-item { grid-template-columns: 48px minmax(0, 1fr); min-height: 0; }
   .about-timeline-card { padding: 17px; }
   .about-purpose { padding-block: 66px 58px; }
+  .about-page .about-purpose { padding-bottom: 44px; }
+  .about-page .about-our-products { padding-block: 36px; }
+  .about-page .about-our-products .our-products-viewport { margin-top: 24px; }
+  .about-page .about-our-products + .about-leaders { padding-top: 48px; }
   .about-purpose-heading h2 { margin-top: 23px; }
   .about-purpose-cards { grid-template-columns: 1fr; gap: 16px; margin-top: 34px; }
   .about-purpose-card { padding: 24px; }
