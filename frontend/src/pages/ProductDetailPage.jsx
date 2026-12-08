@@ -1,31 +1,8 @@
 import React, { useState } from 'react';
+import ProductModulePreview from '../components/ProductModulePreview';
+import { expandProductWalkthrough } from '../data/productWalkthrough';
 import { isPlainClick } from '../routes';
-import { 
-  ArrowRight, 
-  Wrench, 
-  Check, 
-  Star, 
-  Plus, 
-  CheckCircle2, 
-  ShieldCheck,
-  Play,
-  Monitor,
-  Smartphone,
-  Layers,
-  Sparkles,
-  ExternalLink,
-  ChevronRight,
-  Utensils,
-  Coffee,
-  CheckCircle,
-  Clock,
-  Printer,
-  QrCode,
-  Users,
-  Grid,
-  TrendingUp,
-  Tag
-} from 'lucide-react';
+import { ArrowRight, Check, CheckCircle2, Monitor, Star, Tablet, Wrench } from 'lucide-react';
 
 export default function ProductDetailPage({ 
   product, 
@@ -40,6 +17,7 @@ export default function ProductDetailPage({
   lang = 'en'
 }) {
   const isDark = theme === 'dark';
+  const [previewMode, setPreviewMode] = useState('pc');
 
   const handleBack = () => {
     if (onBackToProducts) {
@@ -90,7 +68,6 @@ export default function ProductDetailPage({
       {
         moduleNumber: "MODULE 01 — ORDER BILLING",
         title: "Fast Touch POS Terminal & Order Modes",
-        addressUrl: "possystem.lk / restaurant-touch-pos",
         description: "Designed for extreme speed during dinner rushes. Counter staff seamlessly toggle between Dine-In, Takeaway, and Delivery orders with photo item buttons, course sequencing, custom cooking modifiers, and rapid bill settlement.",
         bullets: [
           { label: "Multi-Mode Dining", text: "Select Dine-in with table assignment, Quick Takeaway counter billing, or Phone Delivery orders in one tap." },
@@ -103,7 +80,6 @@ export default function ProductDetailPage({
       {
         moduleNumber: "MODULE 02 — DINING ROOM FLOOR",
         title: "Interactive Table Layout & Waiter Tablet Panel",
-        addressUrl: "possystem.lk / interactive-table-floor-plan",
         description: "Full visual control over your dining area. Color-coded table layouts reflect real-time dining progress, while mobile tablet modes allow waiters to punch orders directly at tableside with zero handwriting mistakes.",
         bullets: [
           { label: "Color-Coded Table Status", text: "Real-time visual indicators for Available (Green), Occupied (Blue), Bill Printed (Yellow), and Cleaning (Gray)." },
@@ -116,7 +92,6 @@ export default function ProductDetailPage({
       {
         moduleNumber: "MODULE 03 — KITCHEN AUTOMATION",
         title: "Kitchen Display System (KDS) & Automated KOT Printing",
-        addressUrl: "possystem.lk / kitchen-display-kot-printer",
         description: "Connect front-of-house staff directly with kitchen chefs. Orders punched at the POS or waiter tablets instantly route to thermal KOT printers at designated kitchen prep stations or appear on interactive KDS kitchen screens.",
         bullets: [
           { label: "Multi-Station Routing", text: "Automatically route steaks to Grill station, fries to Fryer station, and cocktails to the Bar (BOT)." },
@@ -129,7 +104,6 @@ export default function ProductDetailPage({
       {
         moduleNumber: "MODULE 04 — CONTACTLESS DINING",
         title: "Contactless Digital QR Menu on Guest Mobile",
-        addressUrl: "possystem.lk / guest-qr-digital-menu",
         description: "Deliver a modern, contactless dining experience. Guests scan unique tabletop QR codes on their smartphones to view live food menus with rich dish photos, dietary badges, allergens, and multi-language translations.",
         bullets: [
           { label: "Instant Smartphone Access", text: "No mobile app download required; guests scan the table QR code to open the digital food menu." },
@@ -145,7 +119,6 @@ export default function ProductDetailPage({
       {
         moduleNumber: "MODULE 01 — COUNTER POS & IMEI",
         title: "IMEI Barcode Scanning & Handset Sales",
-        addressUrl: "raxwo.lk / mobixa-imei-pos",
         description: "High-speed mobile phone selling interface with individual 15-digit IMEI verification. Scan handset barcodes to instantly check warranty duration, supplier source, and accessory bundling.",
         bullets: [
           { label: "Dual-IMEI Validation", text: "Track both SIM 1 & SIM 2 IMEIs per phone with TRCSL legal registration verification." },
@@ -158,7 +131,6 @@ export default function ProductDetailPage({
       {
         moduleNumber: "MODULE 02 — REPAIR WORKSHOP",
         title: "Digital Job Cards & Technician Assignment",
-        addressUrl: "raxwo.lk / mobixa-repair-jobs",
         description: "Manage phone repair intake with customer fault checklists, initial diagnostic quotes, and technician job routing. Technicians track spare parts used and calculate job-level commissions.",
         bullets: [
           { label: "Intake Inspection Sheet", text: "Record screen condition, existing scratches, battery health, and PIN/pattern code with signature." },
@@ -171,7 +143,6 @@ export default function ProductDetailPage({
       {
         moduleNumber: "MODULE 03 — ACCESSORIES INVENTORY",
         title: "Multi-Bin Stock Control & Reorder Triggers",
-        addressUrl: "raxwo.lk / mobixa-stock-management",
         description: "Eliminate accessory shortages with visual low-stock alerts. Categorize products by phone brand and model (Apple, Samsung, Xiaomi) with bulk supplier purchase orders.",
         bullets: [
           { label: "Model Compatibility Matrix", text: "Find compatible cases and cables across different phone releases instantly." },
@@ -184,7 +155,6 @@ export default function ProductDetailPage({
       {
         moduleNumber: "MODULE 04 — OWNER MOBILE PORTAL",
         title: "CEO Live Dashboard & Cash Audit",
-        addressUrl: "raxwo.lk / mobixa-owner-portal",
         description: "Check your shop's revenue, cash register balances, and repair queue in real-time from anywhere using your smartphone.",
         bullets: [
           { label: "Real-Time Sales Feeds", text: "View today's counter cash, card transactions, and profit margins updated live." },
@@ -200,7 +170,6 @@ export default function ProductDetailPage({
       {
         moduleNumber: "MODULE 01 — MEMBER ACCESS",
         title: "Biometric Fingerprint & RFID Turnstile Gate",
-        addressUrl: "raxwo.lk / gymora-biometric-access",
         description: "Control gym floor entry with automated hardware integration. Members tap their RFID key fob or fingerprint scanner at turnstiles; the screen validates active subscriptions in 0.2 seconds.",
         bullets: [
           { label: "Turnstile Gate Relay", text: "Direct hardware trigger via LAN/USB relay board to unlock turnstiles for valid active members." },
@@ -213,7 +182,6 @@ export default function ProductDetailPage({
       {
         moduleNumber: "MODULE 02 — SUBSCRIPTION BILLING",
         title: "Recurring Membership Plans & WhatsApp Alerts",
-        addressUrl: "raxwo.lk / gymora-membership-billing",
         description: "Automate 1-month, 3-month, 6-month, and annual membership packages. Automated WhatsApp and SMS reminders keep renewal rates high and eliminate unpaid workouts.",
         bullets: [
           { label: "WhatsApp Expiry Alerts", text: "Send renewal messages with payment link 7 days and 1 day before plan expires." },
@@ -226,7 +194,6 @@ export default function ProductDetailPage({
       {
         moduleNumber: "MODULE 03 — TRAINERS & CLASSES",
         title: "Personal Trainer Schedules & Client Progress",
-        addressUrl: "raxwo.lk / gymora-trainer-schedule",
         description: "Empower fitness instructors to manage one-on-one PT slots, group spinning/Zumba classes, and record client body measurements and diet progress.",
         bullets: [
           { label: "PT Slot Booking", text: "Prevent trainer double-booking with interactive visual calendar for 1-hour workout sessions." },
@@ -239,7 +206,6 @@ export default function ProductDetailPage({
       {
         moduleNumber: "MODULE 04 — SUPPLEMENT BAR POS",
         title: "Juice Bar, Protein Shakes & Merchandise POS",
-        addressUrl: "raxwo.lk / gymora-supplement-pos",
         description: "Boost fitness center revenues with a high-speed supplement counter. Sell whey protein scoops, pre-workout drinks, water, and gym gear with barcode scanning.",
         bullets: [
           { label: "Quick Touch POS", text: "Big touch buttons for protein shakes, energy drinks, and bottled water for instant counter checkout." },
@@ -253,11 +219,10 @@ export default function ProductDetailPage({
   };
 
   // Generate modules for products not explicitly in dictionary
-  const currentModules = productModules[p.id] || [
+  const baseModules = productModules[p.id] || [
     {
       moduleNumber: "MODULE 01 — CORE OPERATIONS",
       title: `${p.name} High-Speed POS & Transaction Engine`,
-      addressUrl: `raxwo.lk / ${p.id}-pos-terminal`,
       description: `Engineered specifically for ${p.subtitle}. Process daily customer transactions with rapid barcode scanning, flexible tender methods, and compliance with Sri Lankan VAT & SSCL standards.`,
       bullets: [
         { label: "High-Speed Billing", text: "Process checkouts in under 2 seconds with keyboard shortcuts and touchscreen optimization." },
@@ -270,7 +235,6 @@ export default function ProductDetailPage({
     {
       moduleNumber: "MODULE 02 — INVENTORY & STOCK",
       title: "Real-Time Stock Depletion & Warehouse Control",
-      addressUrl: `raxwo.lk / ${p.id}-inventory-management`,
       description: "Complete visibility across all stock items, batch numbers, reorder thresholds, and multi-location warehouse distribution.",
       bullets: [
         { label: "Automatic Reorder Prompts", text: "Receive notifications before key inventory lines hit critical low stock." },
@@ -283,7 +247,6 @@ export default function ProductDetailPage({
     {
       moduleNumber: "MODULE 03 — MANAGEMENT ANALYTICS",
       title: "Executive Reports, Profit Margins & Staff Auditing",
-      addressUrl: `raxwo.lk / ${p.id}-analytics-dashboard`,
       description: "Turn raw transaction logs into clear, actionable business intelligence. Monitor gross profit margins, top-selling items, and shift drawer reconciliations.",
       bullets: [
         { label: "Daily Shift Reconciliations", text: "Match physical cash in drawer against system totals to prevent cash leakage." },
@@ -296,7 +259,6 @@ export default function ProductDetailPage({
     {
       moduleNumber: "MODULE 04 — CLIENT & DIGITAL PORTAL",
       title: "Customer Engagement, SMS Alerts & Digital Receipts",
-      addressUrl: `raxwo.lk / ${p.id}-customer-portal`,
       description: "Build lasting customer relationships with automated SMS order notifications, loyalty discount tiers, and digital e-receipt options.",
       bullets: [
         { label: "Automated SMS Updates", text: "Send instant branded SMS confirmations upon order placement and invoice generation." },
@@ -307,6 +269,7 @@ export default function ProductDetailPage({
       type: "generic-client"
     }
   ];
+  const currentModules = expandProductWalkthrough(p, baseModules);
 
   const getProductAdvantages = (prod) => {
     const id = prod?.id?.toLowerCase() || '';
@@ -560,8 +523,35 @@ export default function ProductDetailPage({
         <p className={`text-sm sm:text-base mt-3 max-w-xl mx-auto ${
           isDark ? 'text-slate-300' : 'text-slate-600'
         }`}>
-          Review the core operational modules below. Every module runs offline-first with high-speed POS hardware compatibility.
+          {lang === 'si'
+            ? 'පහත modules වල previews බලන්න PC හෝ Tablet තෝරන්න.'
+            : 'Choose PC or Tablet to see a different layout for each module preview.'}
         </p>
+        <div
+          role="group"
+          aria-label={lang === 'si' ? 'Preview එකේ device එක' : 'Module preview device'}
+          className={`mt-6 inline-flex gap-1 rounded-xl border p-1 shadow-sm ${isDark ? 'border-slate-700 bg-slate-900' : 'border-slate-200 bg-white'}`}
+        >
+          {[
+            { mode: 'pc', label: 'PC', Icon: Monitor },
+            { mode: 'tablet', label: 'Tablet', Icon: Tablet },
+          ].map(({ mode, label, Icon }) => (
+            <button
+              key={mode}
+              type="button"
+              aria-pressed={previewMode === mode}
+              onClick={() => setPreviewMode(mode)}
+              className={`inline-flex min-h-11 items-center gap-2 rounded-lg px-4 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 ${
+                previewMode === mode
+                  ? 'bg-blue-600 text-white'
+                  : isDark ? 'text-slate-300 hover:bg-slate-800' : 'text-slate-700 hover:bg-slate-100'
+              }`}
+            >
+              <Icon aria-hidden="true" className="h-4 w-4" />
+              {label}
+            </button>
+          ))}
+        </div>
       </div>
 
       {/* 4. Alternating Feature Modules (Exact Match to User Images 1, 2, 3, 4) */}
@@ -573,7 +563,7 @@ export default function ProductDetailPage({
 
           return (
             <div 
-              key={index}
+              key={mod.moduleNumber}
               className={`grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center ${
                 isReverse ? 'lg:flex-row-reverse' : ''
               }`}
@@ -584,9 +574,10 @@ export default function ProductDetailPage({
                 isReverse ? 'lg:order-2' : 'lg:order-1'
               }`}>
                 {/* Module Pill Badge (Exact match to Picture 1 "Our Advantages" pill style) */}
-                <span className={`text-[11px] font-bold tracking-wider uppercase px-3.5 py-1 rounded-full mb-3.5 inline-block shadow-sm ${
+                <span className={`text-[11px] font-bold tracking-wider uppercase px-3.5 py-1 rounded-full mb-3.5 inline-flex items-center gap-2 shadow-sm ${
                   isDark ? 'bg-white text-slate-950' : 'bg-slate-900 text-white'
                 }`}>
+                  <span aria-hidden="true" className="text-sm leading-none">{mod.emoji}</span>
                   {mod.moduleNumber}
                 </span>
 
@@ -598,11 +589,11 @@ export default function ProductDetailPage({
                 </h3>
 
                 {/* Paragraph Description */}
-                <p className={`text-sm sm:text-base leading-relaxed mb-6 ${
+                {mod.description && <p className={`text-sm sm:text-base leading-relaxed mb-6 ${
                   isDark ? 'text-slate-300' : 'text-slate-600'
                 }`}>
                   {mod.description}
-                </p>
+                </p>}
 
                 {/* Bullets with Circular Checkmark Icons (Exact match to Picture 1) */}
                 <div className="space-y-3.5 w-full">
@@ -611,7 +602,7 @@ export default function ProductDetailPage({
                       <CheckCircle2 className="w-5 h-5 text-[#0094ff] shrink-0 mt-0.5" />
                       <div className="text-xs sm:text-sm leading-relaxed">
                         <strong className={`font-bold mr-1.5 ${isDark ? 'text-white' : 'text-slate-900'}`}>
-                          {b.label}:
+                          {b.label}{b.text ? ':' : ''}
                         </strong>
                         <span className={isDark ? 'text-slate-300' : 'text-slate-600'}>
                           {b.text}
@@ -623,387 +614,16 @@ export default function ProductDetailPage({
 
               </div>
 
-              {/* Browser Window Mockup Frame Column (7 Cols) */}
-              <div className={`lg:col-span-7 w-full ${
+              {/* Module preview */}
+              <div className={`lg:col-span-7 w-full min-w-0 ${
                 isReverse ? 'lg:order-1' : 'lg:order-2'
               }`}>
-                <div className={`rounded-2xl sm:rounded-3xl border overflow-hidden shadow-2xl transition-all ${
-                  isDark 
-                    ? 'bg-[#0c1026] border-slate-800 shadow-[0_25px_60px_rgba(0,0,0,0.8)]' 
-                    : 'bg-slate-900 text-white border-slate-800 shadow-2xl'
-                }`}>
-                  
-                  {/* macOS Browser Header Bar (Exact match to Reference Photos) */}
-                  <div className="px-4 py-3 bg-[#080d1f] border-b border-slate-800 flex items-center gap-3">
-                    {/* Window Controls */}
-                    <div className="flex items-center gap-1.5 shrink-0">
-                      <span className="w-3 h-3 rounded-full bg-[#ff5f56] inline-block shadow-sm"></span>
-                      <span className="w-3 h-3 rounded-full bg-[#ffbd2e] inline-block shadow-sm"></span>
-                      <span className="w-3 h-3 rounded-full bg-[#27c93f] inline-block shadow-sm"></span>
-                    </div>
-
-                    {/* Address Bar Pill (Exact match to Reference Photos) */}
-                    <div className="flex-1 max-w-md mx-auto">
-                      <div className="w-full px-3 py-1 rounded-lg bg-slate-900/90 border border-slate-800 flex items-center justify-center text-[11px] font-mono text-slate-400">
-                        <span>{mod.addressUrl}</span>
-                      </div>
-                    </div>
-
-                    <div className="w-12 shrink-0"></div>
-                  </div>
-
-                  {/* High-Fidelity Interactive Screen Representation */}
-                  <div className="p-4 sm:p-6 bg-[#0a0e22] min-h-[300px] sm:min-h-[340px] flex flex-col justify-between select-none">
-                    
-                    {/* 1. DineFlow / Restaurant POS Screen (Image 1 match) */}
-                    {mod.type === 'pos-terminal' && (
-                      <div className="space-y-4">
-                        <div className="flex items-center justify-between border-b border-slate-800/80 pb-3">
-                          <div className="flex items-center gap-2">
-                            <span className="text-amber-400 font-extrabold text-sm tracking-wider">POSTERMINAL</span>
-                            <span className="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">MAIN RESTAURANT</span>
-                          </div>
-                          <div className="flex items-center gap-2">
-                            <span className="text-[10px] px-2.5 py-1 rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold">Dine-in</span>
-                            <span className="text-[10px] px-2.5 py-1 rounded-md bg-slate-800 text-slate-400">Takeaway</span>
-                            <span className="text-[10px] px-2.5 py-1 rounded-md bg-slate-800 text-slate-400">Delivery</span>
-                          </div>
-                        </div>
-
-                        {/* Food Category Quick Tabs */}
-                        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 text-[11px]">
-                          <span className="px-2.5 py-1 rounded bg-amber-500 text-slate-950 font-bold">All Items</span>
-                          <span className="px-2.5 py-1 rounded bg-slate-800 text-slate-300">Burgers</span>
-                          <span className="px-2.5 py-1 rounded bg-slate-800 text-slate-300">Rice &amp; Curries</span>
-                          <span className="px-2.5 py-1 rounded bg-slate-800 text-slate-300">Beverages</span>
-                          <span className="px-2.5 py-1 rounded bg-slate-800 text-slate-300">Desserts</span>
-                        </div>
-
-                        {/* Interactive Dish Cards Grid */}
-                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                          {[
-                            { name: 'Beef Burger', price: 'Rs. 950.00' },
-                            { name: 'Caesar Salad', price: 'Rs. 700.00' },
-                            { name: 'Cheese Kotthu', price: 'Rs. 1,100.00' },
-                            { name: 'Chicken Biryani', price: 'Rs. 1,350.00' }
-                          ].map((item, i) => (
-                            <div key={i} className="p-3 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-amber-400/40 transition-colors flex flex-col justify-between h-24">
-                              <span className="text-xs font-bold text-slate-200 line-clamp-1">{item.name}</span>
-                              <div className="flex items-baseline justify-between mt-2">
-                                <span className="text-xs font-bold text-amber-400">{item.price}</span>
-                                <span className="text-[10px] text-slate-400 bg-slate-800 px-1.5 py-0.5 rounded">+ Add</span>
-                              </div>
-                            </div>
-                          ))}
-                        </div>
-
-                        {/* Cart Summary Strip */}
-                        <div className="mt-3 p-3 rounded-xl bg-[#070b1a] border border-slate-800/80 flex items-center justify-between text-xs">
-                          <span className="text-slate-400">Current Order: Table 04 (4 Covers)</span>
-                          <span className="font-extrabold text-amber-400 text-sm">Total: Rs. 4,100.00</span>
-                        </div>
-                      </div>
-                    )}
-
-                    {/* 2. Interactive Floor Plan / Table Layout (Image 2 match) */}
-                    {mod.type === 'table-layout' && (
-                      <div className="space-y-4">
-                        <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-                          <div className="flex items-center gap-2">
-                            <Grid className="w-4 h-4 text-amber-400" />
-                            <span className="text-xs font-bold text-white uppercase tracking-wider">Select Table</span>
-                          </div>
-                          <div className="flex items-center gap-2">
-                            <span className="text-[10px] px-2 py-0.5 rounded bg-amber-500 text-slate-950 font-bold">REGULAR</span>
-                            <span className="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-400">VIP LOUNGE</span>
-                          </div>
-                        </div>
-
-                        {/* Table Status Legend */}
-                        <div className="flex items-center gap-4 text-[10px] text-slate-400">
-                          <div className="flex items-center gap-1.5">
-                            <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
-                            <span>Available</span>
-                          </div>
-                          <div className="flex items-center gap-1.5">
-                            <span className="w-2 h-2 rounded-full bg-rose-500"></span>
-                            <span>Occupied</span>
-                          </div>
-                          <div className="flex items-center gap-1.5">
-                            <span className="w-2 h-2 rounded-full bg-amber-400"></span>
-                            <span>Bill Printed</span>
-                          </div>
-                          <div className="flex items-center gap-1.5">
-                            <span className="w-2 h-2 rounded-full bg-blue-500"></span>
-                            <span>Selected</span>
-                          </div>
-                        </div>
-
-                        {/* Tables Visual Grid (Green available tables like Image 2) */}
-                        <div className="grid grid-cols-4 sm:grid-cols-6 gap-2.5">
-                          {['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12'].map((num, i) => (
-                            <div 
-                              key={num} 
-                              className={`p-3 rounded-xl border flex flex-col items-center justify-center transition-all ${
-                                i === 1 || i === 4
-                                  ? 'bg-rose-950/30 border-rose-600/40 text-rose-300'
-                                  : i === 3
-                                  ? 'bg-blue-950/40 border-blue-500 text-cyan-300'
-                                  : 'bg-emerald-950/30 border-emerald-600/40 text-emerald-300 hover:border-emerald-400'
-                              }`}
-                            >
-                              <span className="text-base font-extrabold">{num}</span>
-                              <span className="text-[9px] opacity-75 mt-0.5">4 SEATS</span>
-                              <span className={`w-1.5 h-1.5 rounded-full mt-1.5 ${
-                                i === 1 || i === 4 ? 'bg-rose-500' : i === 3 ? 'bg-blue-400' : 'bg-emerald-400'
-                              }`}></span>
-                            </div>
-                          ))}
-                        </div>
-
-                        <div className="p-2.5 rounded-lg bg-slate-900 text-[11px] text-slate-400 flex items-center justify-between">
-                          <span>Waiter: Suresh Perera (Station A)</span>
-                          <span className="text-cyan-400 font-semibold">T-04 Assigned</span>
-                        </div>
-                      </div>
-                    )}
-
-                    {/* 3. Kitchen Display System (KDS) Screen (Image 3 match) */}
-                    {mod.type === 'kds-screen' && (
-                      <div className="space-y-4">
-                        <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-                          <div className="flex items-center gap-2">
-                            <span className="text-xs font-black tracking-wider text-white">CENTRAL KITCHEN (KDS)</span>
-                            <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800/40 font-mono">LIVE SYNC</span>
-                          </div>
-                          <span className="text-xs font-mono text-slate-400">07:54:08 PM</span>
-                        </div>
-
-                        {/* KDS Station Columns */}
-                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                          {/* Col 1: New Orders */}
-                          <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
-                            <div className="flex items-center justify-between mb-2">
-                              <span className="text-[10px] font-bold text-rose-400 uppercase">NEW ORDERS</span>
-                              <span className="w-4 h-4 rounded-full bg-rose-500/20 text-rose-400 text-[10px] flex items-center justify-center font-bold">2</span>
-                            </div>
-                            <div className="p-2 rounded-lg bg-[#0e142e] border border-amber-500/30 text-[10px] space-y-1">
-                              <span className="font-bold text-amber-300 block">KOT #42 • T-04</span>
-                              <span className="text-slate-300 block">• 2x Chicken Biryani</span>
-                              <span className="text-slate-300 block">• 1x Cheese Kotthu</span>
-                              <span className="text-[9px] text-rose-400 block font-mono">02m 14s elapsed</span>
-                            </div>
-                          </div>
-
-                          {/* Col 2: Preparing */}
-                          <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
-                            <div className="flex items-center justify-between mb-2">
-                              <span className="text-[10px] font-bold text-amber-400 uppercase">PREPARING</span>
-                              <span className="w-4 h-4 rounded-full bg-amber-500/20 text-amber-400 text-[10px] flex items-center justify-center font-bold">2</span>
-                            </div>
-                            <div className="p-2 rounded-lg bg-[#0e142e] border border-slate-700 text-[10px] space-y-1">
-                              <span className="font-bold text-slate-200 block">KOT #41 • T-08</span>
-                              <span className="text-slate-300 block">• 1x Beef Burger (Well Done)</span>
-                              <span className="text-[9px] text-amber-400 block font-mono">08m 42s elapsed</span>
-                            </div>
-                          </div>
-
-                          {/* Col 3: Ready to Serve */}
-                          <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
-                            <div className="flex items-center justify-between mb-2">
-                              <span className="text-[10px] font-bold text-emerald-400 uppercase">READY</span>
-                              <span className="w-4 h-4 rounded-full bg-emerald-500/20 text-emerald-400 text-[10px] flex items-center justify-center font-bold">0</span>
-                            </div>
-                            <div className="h-20 flex items-center justify-center text-slate-600 text-[10px]">
-                              All clear
-                            </div>
-                          </div>
-
-                          {/* Col 4: Served */}
-                          <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
-                            <div className="flex items-center justify-between mb-2">
-                              <span className="text-[10px] font-bold text-blue-400 uppercase">SERVED</span>
-                              <span className="w-4 h-4 rounded-full bg-blue-500/20 text-blue-400 text-[10px] flex items-center justify-center font-bold">18</span>
-                            </div>
-                            <div className="p-2 rounded-lg bg-slate-900 text-[9px] text-slate-500 text-center">
-                              Order queue flowing
-                            </div>
-                          </div>
-                        </div>
-
-                        <div className="flex items-center justify-between text-[11px] pt-2 text-slate-400">
-                          <span>Thermal KOT Printer Status: Online (EPSON TM-T88)</span>
-                          <span className="text-emerald-400">100% Delivery Accuracy</span>
-                        </div>
-                      </div>
-                    )}
-
-                    {/* 4. Digital QR Menu on Guest Mobile (Image 4 match) */}
-                    {mod.type === 'qr-menu' && (
-                      <div className="space-y-4">
-                        <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-                          <div className="flex items-center gap-2">
-                            <QrCode className="w-4 h-4 text-amber-400" />
-                            <span className="text-xs font-black tracking-wider text-white">DIGITAL MENU • TABLE 06</span>
-                          </div>
-                          <span className="text-[10px] px-2 py-0.5 rounded bg-amber-500 text-slate-950 font-bold">GUEST VIEW</span>
-                        </div>
-
-                        {/* Search bar inside QR mobile */}
-                        <div className="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-[11px] text-slate-500 flex items-center gap-2">
-                          <span>🔍 Search delicious dishes...</span>
-                        </div>
-
-                        {/* Category selector */}
-                        <div className="flex items-center gap-1.5 text-[10px]">
-                          <span className="px-2 py-1 rounded bg-slate-800 text-slate-400">All Items</span>
-                          <span className="px-2 py-1 rounded bg-slate-800 text-slate-400">Rice Meals</span>
-                          <span className="px-2.5 py-1 rounded-full bg-amber-500 text-slate-950 font-bold">Non-Veg Addons</span>
-                        </div>
-
-                        {/* Dish items with price and fork icon like Image 4 */}
-                        <div className="grid grid-cols-3 gap-2.5">
-                          {[
-                            { name: 'Devilled Chicken', price: 'Rs. 230.00' },
-                            { name: 'Fried Fish Fillet', price: 'Rs. 140.00' },
-                            { name: 'Spicy Prawn Curry', price: 'Rs. 320.00' }
-                          ].map((d, i) => (
-                            <div key={i} className="p-3 rounded-xl bg-slate-900 border border-slate-800 text-center flex flex-col items-center justify-between h-28">
-                              <div className="w-8 h-8 rounded-full bg-amber-500/10 text-amber-400 flex items-center justify-center mt-1">
-                                <Utensils className="w-4 h-4" />
-                              </div>
-                              <div>
-                                <span className="text-xs font-bold text-slate-200 block">{d.name}</span>
-                                <span className="text-[10px] font-extrabold text-amber-400 mt-1 block">{d.price}</span>
-                              </div>
-                            </div>
-                          ))}
-                        </div>
-
-                        <div className="p-2.5 rounded-xl bg-gradient-to-r from-amber-600 to-orange-600 text-slate-950 font-bold text-xs text-center">
-                          Tap to Call Waiter or Request Bill
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Generic / Other Products Showcase Screen */}
-                    {mod.type.startsWith('generic-') && (
-                      <div className="space-y-4">
-                        <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-                          <span className="text-xs font-bold text-white uppercase tracking-wider">{p.name} {mod.title}</span>
-                          <span className="text-[10px] px-2 py-0.5 rounded bg-blue-600 text-white font-mono">ENTERPRISE</span>
-                        </div>
-
-                        <div className="grid grid-cols-3 gap-3">
-                          <div className="p-3 rounded-xl bg-slate-900 border border-slate-800">
-                            <span className="text-[10px] text-slate-400 uppercase block">Daily Activity</span>
-                            <span className="text-base font-bold text-white mt-1 block">1,420 Ops</span>
-                          </div>
-                          <div className="p-3 rounded-xl bg-slate-900 border border-slate-800">
-                            <span className="text-[10px] text-slate-400 uppercase block">Accuracy</span>
-                            <span className="text-base font-bold text-emerald-400 mt-1 block">99.98%</span>
-                          </div>
-                          <div className="p-3 rounded-xl bg-slate-900 border border-slate-800">
-                            <span className="text-[10px] text-slate-400 uppercase block">Latency</span>
-                            <span className="text-base font-bold text-cyan-400 mt-1 block">&lt; 100ms</span>
-                          </div>
-                        </div>
-
-                        <div className="p-4 rounded-xl bg-[#070b1a] border border-slate-800 space-y-2">
-                          <div className="flex items-center justify-between text-xs text-slate-300">
-                            <span>Hardware Device Integration</span>
-                            <span className="text-emerald-400 font-mono">Connected</span>
-                          </div>
-                          <div className="flex items-center justify-between text-xs text-slate-300">
-                            <span>Local Offline Data Database</span>
-                            <span className="text-cyan-400 font-mono">SQLite / Realm Ready</span>
-                          </div>
-                          <div className="flex items-center justify-between text-xs text-slate-300">
-                            <span>Cloud Failover Endpoint</span>
-                            <span className="text-blue-400 font-mono">Atlas Replication</span>
-                          </div>
-                        </div>
-
-                        <div className="text-[11px] text-slate-400 flex items-center justify-between">
-                          <span>Includes Full Documentation &amp; Git Repository</span>
-                          <span className="text-cyan-400 font-bold">100% Unminified Code</span>
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Mobixa / Phone Repair screens */}
-                    {mod.type.startsWith('mobixa-') && (
-                      <div className="space-y-4">
-                        <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-                          <span className="text-xs font-bold text-white uppercase tracking-wider">MOBIXA WORKSHOP &bull; {mod.title}</span>
-                          <span className="text-[10px] px-2 py-0.5 rounded bg-blue-600 text-white font-mono">IMEI ENGINE</span>
-                        </div>
-
-                        <div className="grid grid-cols-2 gap-3">
-                          <div className="p-3 rounded-xl bg-slate-900 border border-slate-800">
-                            <span className="text-[10px] text-slate-400 uppercase block">IMEI Checked</span>
-                            <span className="text-xs font-mono text-cyan-400 mt-1 block">354892019482104</span>
-                            <span className="text-[10px] text-emerald-400 mt-0.5 block">✓ TRCSL Approved</span>
-                          </div>
-                          <div className="p-3 rounded-xl bg-slate-900 border border-slate-800">
-                            <span className="text-[10px] text-slate-400 uppercase block">Active Job Cards</span>
-                            <span className="text-base font-bold text-amber-400 mt-1 block">14 in Workshop</span>
-                            <span className="text-[10px] text-slate-400 mt-0.5 block">3 Ready for SMS</span>
-                          </div>
-                        </div>
-
-                        <div className="p-3.5 rounded-xl bg-[#070b1a] border border-slate-800 text-xs space-y-1.5">
-                          <div className="flex justify-between text-slate-300">
-                            <span>Job #JOB-1082 (iPhone 13 Pro Screen Replacement)</span>
-                            <span className="text-amber-400 font-semibold">Tech: Kasun</span>
-                          </div>
-                          <div className="flex justify-between text-slate-400 text-[11px]">
-                            <span>Customer: Dinuka Senanayake (077 482 9102)</span>
-                            <span className="text-emerald-400">SMS Sent ✓</span>
-                          </div>
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Gymora / Gym screens */}
-                    {mod.type.startsWith('gymora-') && (
-                      <div className="space-y-4">
-                        <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-                          <span className="text-xs font-bold text-white uppercase tracking-wider">GYMORA ACCESS &bull; {mod.title}</span>
-                          <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800/40 font-mono">BIOMETRIC READY</span>
-                        </div>
-
-                        <div className="grid grid-cols-3 gap-2.5">
-                          <div className="p-3 rounded-xl bg-slate-900 border border-slate-800">
-                            <span className="text-[10px] text-slate-400 uppercase block">Floor Count</span>
-                            <span className="text-base font-extrabold text-white mt-1 block">42 Active</span>
-                          </div>
-                          <div className="p-3 rounded-xl bg-slate-900 border border-slate-800">
-                            <span className="text-[10px] text-slate-400 uppercase block">Check-ins</span>
-                            <span className="text-base font-extrabold text-cyan-400 mt-1 block">128 Today</span>
-                          </div>
-                          <div className="p-3 rounded-xl bg-slate-900 border border-slate-800">
-                            <span className="text-[10px] text-slate-400 uppercase block">Turnstile</span>
-                            <span className="text-base font-extrabold text-emerald-400 mt-1 block">Unlocked</span>
-                          </div>
-                        </div>
-
-                        <div className="p-3.5 rounded-xl bg-[#070b1a] border border-slate-800 text-xs space-y-1.5">
-                          <div className="flex justify-between text-slate-300">
-                            <span className="font-bold">Member: Nimal Perera (Card #8942)</span>
-                            <span className="text-emerald-400 font-semibold">Annual VIP</span>
-                          </div>
-                          <div className="flex justify-between text-slate-400 text-[11px]">
-                            <span>Valid until: 15 Dec 2027</span>
-                            <span className="text-cyan-400">Fingerprint Verified ✓</span>
-                          </div>
-                        </div>
-                      </div>
-                    )}
-
-                  </div>
-
-                </div>
+                <ProductModulePreview
+                  productName={p.name}
+                  module={mod}
+                  mode={previewMode}
+                  lang={lang}
+                />
               </div>
 
             </div>

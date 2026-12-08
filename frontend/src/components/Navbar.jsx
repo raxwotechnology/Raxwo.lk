@@ -1,8 +1,5 @@
 import React, { useState } from 'react';
-import { 
-  Globe, ChevronDown, Menu, X, House, Tags, Info, Mail,
-  User, ShieldCheck, LogOut, Package, Sparkles, Layers, Users, BriefcaseBusiness
-} from 'lucide-react';
+import { Globe, Menu, X, LogOut, Package, ShieldCheck } from 'lucide-react';
 import { getTranslation } from '../i18n/translations';
 import { isPlainClick, routePath } from '../routes';
 
@@ -29,16 +26,16 @@ export default function Navbar({
   const t = (k) => getTranslation(currentLang, k);
 
   const navLinks = isAdmin ? [
-    { label: t('adminPortal'), route: 'admin', icon: ShieldCheck }
+    { label: t('adminPortal'), route: 'admin' }
   ] : [
-    { label: t('home'), route: 'home', icon: House },
-    { label: t('services'), route: 'home', icon: Layers, href: `${routePath('home')}#solutions` },
-    { label: t('products'), route: 'products', icon: Package },
-    { label: t('pricing'), route: 'pricing', icon: Tags },
-    { label: t('careers'), route: 'careers', icon: BriefcaseBusiness },
-    { label: t('ourTeam'), route: 'our-team', icon: Users, href: 'https://manage.raxwo.net/team' },
-    { label: t('about'), route: 'about', icon: Info },
-    { label: t('contact'), route: 'contact', icon: Mail }
+    { label: t('home'), route: 'home' },
+    { label: t('services'), route: 'home', href: `${routePath('home')}#solutions` },
+    { label: t('products'), route: 'products' },
+    { label: t('pricing'), route: 'pricing' },
+    { label: t('careers'), route: 'careers' },
+    { label: t('ourTeam'), route: 'our-team', href: 'https://manage.raxwo.net/team' },
+    { label: t('about'), route: 'about' },
+    { label: t('contact'), route: 'contact' }
   ];
 
 
@@ -56,20 +53,19 @@ export default function Navbar({
     setMobileMenuOpen(false);
   };
 
-  const navigationTabs = navLinks.map(({ icon: Icon, ...link }) => {
+  const navigationTabs = navLinks.map((link) => {
     const active = currentRoute === link.route && !link.href;
     return (
       <a
-        key={link.route}
+        key={link.href || link.route}
         href={link.href || routePath(link.route)}
         onClick={(event) => link.href ? setMobileMenuOpen(false) : handleLinkClick(event, link)}
         aria-current={active && !link.href ? 'page' : undefined}
-        className={`inline-flex min-w-0 items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-[#24b4f3] transition-colors hover:bg-[#33284d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#24b4f3] ${
-          active ? 'bg-[#33284d] ring-1 ring-inset ring-[#24b4f3]/50' : 'bg-[#241c3c]'
+        className={`min-w-0 rounded-md px-2 py-2 text-[15px] font-semibold transition-colors lg:text-base hover:text-[var(--brand-blue)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-blue)] ${
+          active ? 'text-[var(--brand-blue)]' : 'text-white'
         }`}
       >
-        <Icon size={16} aria-hidden="true" className="shrink-0" />
-        <span className="min-w-0 break-words">{link.label}</span>
+        {link.label}
       </a>
     );
   });
@@ -91,7 +87,7 @@ export default function Navbar({
           />
         </a>
 
-        <div className="order-3 hidden w-full flex-wrap items-center justify-center gap-1.5 lg:flex">
+        <div className="order-3 hidden w-full flex-wrap items-center justify-center gap-x-3 gap-y-1 lg:flex xl:gap-x-4 2xl:order-none 2xl:w-auto">
           {navigationTabs}
         </div>
 
@@ -105,7 +101,7 @@ export default function Navbar({
                 setLangDropdown(!langDropdown);
                 setUserDropdown(false);
               }}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-colors ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium cursor-pointer transition-colors ${
                 isDark 
                   ? 'text-slate-300 hover:text-white hover:bg-slate-800/60' 
                   : 'text-white hover:text-white hover:bg-white/10 border border-slate-200'
@@ -125,7 +121,7 @@ export default function Navbar({
                       onLangChange(l.code);
                       setLangDropdown(false);
                     }}
-                    className={`w-full text-left px-3 py-1.5 text-xs transition-colors cursor-pointer ${
+                    className={`w-full text-left px-3 py-1.5 text-sm transition-colors cursor-pointer ${
                       currentLang === l.code 
                         ? 'bg-indigo-600/20 text-cyan-500 font-semibold' 
                         : isDark ? 'text-slate-300 hover:bg-slate-800' : 'text-slate-700 hover:bg-slate-50'
@@ -144,7 +140,7 @@ export default function Navbar({
             <div className="relative">
               <button
                 onClick={() => setUserDropdown(!userDropdown)}
-                className={`flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer border transition-all ${
+                className={`flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-semibold cursor-pointer border transition-all ${
                   isDark 
                     ? 'bg-slate-900 border-slate-700 text-white hover:border-blue-500' 
                     : 'bg-white border-slate-200 text-slate-900 hover:border-blue-500'
@@ -164,7 +160,7 @@ export default function Navbar({
                   isDark ? 'bg-slate-950 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'
                 }`}>
                   <div className="px-3 py-2 border-b border-slate-800/60 mb-1">
-                    <span className="text-xs font-bold block">{currentUser.name}</span>
+                    <span className="text-sm font-bold block">{currentUser.name}</span>
                     <span className="text-[10px] text-slate-400 block">{currentUser.email}</span>
                   </div>
 
@@ -174,7 +170,7 @@ export default function Navbar({
                         setUserDropdown(false);
                         if (onRouteChange) onRouteChange('admin');
                       }}
-                      className="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 hover:bg-blue-600/20 text-blue-300 transition-colors cursor-pointer"
+                      className="w-full text-left px-3 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 hover:bg-blue-600/20 text-blue-300 transition-colors cursor-pointer"
                     >
                       <ShieldCheck className="w-4 h-4 text-blue-400" />
                       <span>Admin Backoffice</span>
@@ -186,7 +182,7 @@ export default function Navbar({
                       setUserDropdown(false);
                       if (onRouteChange) onRouteChange('my-orders');
                     }}
-                    className="w-full text-left px-3 py-2 rounded-xl text-xs font-medium flex items-center gap-2 hover:bg-slate-800/60 transition-colors cursor-pointer"
+                    className="w-full text-left px-3 py-2 rounded-xl text-sm font-medium flex items-center gap-2 hover:bg-slate-800/60 transition-colors cursor-pointer"
                   >
                     <Package className="w-4 h-4 text-blue-400" />
                     <span>{t('myOrders')}</span>
@@ -197,7 +193,7 @@ export default function Navbar({
                       setUserDropdown(false);
                       if (onLogout) onLogout();
                     }}
-                    className="w-full text-left px-3 py-2 rounded-xl text-xs font-medium flex items-center gap-2 text-red-400 hover:bg-red-500/10 transition-colors cursor-pointer mt-1"
+                    className="w-full text-left px-3 py-2 rounded-xl text-sm font-medium flex items-center gap-2 text-red-400 hover:bg-red-500/10 transition-colors cursor-pointer mt-1"
                   >
                     <LogOut className="w-4 h-4" />
                     <span>{t('signOut')}</span>
@@ -208,7 +204,7 @@ export default function Navbar({
           ) : (
             <a
               href={portalSignInUrl}
-              className="px-4 py-1.5 rounded-lg text-xs font-semibold text-white border border-white/20 hover:border-white/60 hover:bg-white/10 transition-all cursor-pointer shadow-sm"
+              className="px-4 py-1.5 rounded-lg text-sm font-semibold text-white border border-white/20 hover:border-white/60 hover:bg-white/10 transition-all cursor-pointer shadow-sm"
             >
               {t('signIn')}
             </a>
@@ -230,20 +226,18 @@ export default function Navbar({
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className={`lg:hidden mt-3 p-4 rounded-2xl backdrop-blur-xl shadow-2xl flex flex-col gap-3 ${
-          isDark ? 'bg-slate-900/95 border border-slate-800' : 'bg-white/95 border border-slate-200'
-        }`}>
-          <div className="grid grid-cols-2 gap-2 border-b border-slate-800/20 pb-3">
+        <div className="mt-3 flex flex-col gap-3 rounded-2xl border border-white/15 bg-[var(--brand-purple)] p-4 shadow-2xl lg:hidden">
+          <div className="grid grid-cols-2 gap-2 border-b border-white/15 pb-3">
             {navigationTabs}
           </div>
 
           <div className="flex items-center justify-between pt-2">
             {currentUser ? (
               <div className="flex items-center justify-between w-full">
-                <span className="text-xs text-slate-300">Signed in as <strong>{currentUser.name}</strong></span>
+                <span className="text-sm text-slate-300">Signed in as <strong>{currentUser.name}</strong></span>
                 <button
                   onClick={onLogout}
-                  className="text-xs text-red-400 hover:underline"
+                  className="text-sm text-red-400 hover:underline"
                 >
                   {t('signOut')}
                 </button>
@@ -252,7 +246,7 @@ export default function Navbar({
               <a
                 href={portalSignInUrl}
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full py-2.5 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white text-center cursor-pointer shadow-md"
+                className="w-full py-2.5 rounded-xl text-sm font-bold bg-blue-600 hover:bg-blue-500 text-white text-center cursor-pointer shadow-md"
               >
                 {t('signIn')}
               </a>
