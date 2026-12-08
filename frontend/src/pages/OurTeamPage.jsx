@@ -15,7 +15,7 @@ export default function OurTeamPage() {
       </section>
       <section className="mx-auto max-w-7xl px-6 py-16 sm:px-10 lg:px-16">
         <span className="font-semibold uppercase tracking-wider text-[var(--brand-blue)]">The people behind Raxwo</span>
-        <h2 className="page-hero-title page-hero-accent mt-3">Building software together</h2>
+        <h2 className="page-hero-title mt-3">Building software together</h2>
         <p className="page-hero-copy mt-4 max-w-3xl">Our Sri Lankan team brings software engineering, design, and digital marketing together to help businesses grow. We build and maintain our software in house and work directly with customers to understand their needs.</p>
         <article className="mt-10 max-w-sm rounded-2xl border border-slate-200 bg-slate-50 p-8 shadow-sm">
           <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-[var(--brand-purple)] text-[var(--brand-blue)]"><UserRound size={38} aria-hidden="true" /></div>

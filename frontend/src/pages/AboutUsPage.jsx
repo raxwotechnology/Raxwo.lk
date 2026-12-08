@@ -1,5 +1,6 @@
 import React from 'react';
 import './AboutUsPage.css';
+import './PageHero.css';
 import OurProducts from '../components/OurProducts';
 import ClientLogos from '../components/ClientLogos';
 import { 
@@ -176,7 +177,7 @@ function LegacyAboutUsPage({
   ];
 
   return (
-    <div className={`w-full pt-4 sm:pt-6 pb-28 transition-colors overflow-hidden ${
+    <div className={`about-legacy-page w-full pt-4 sm:pt-6 pb-28 transition-colors overflow-hidden ${
       isDark ? 'text-white bg-[#080b18]' : 'text-slate-900 bg-slate-50/70'
     }`}>
       
@@ -197,19 +198,15 @@ function LegacyAboutUsPage({
           </div>
 
           {/* Clean Main Title — Balanced, Refined Size */}
-          <h1 className={`text-2xl sm:text-2xl md:text-3xl font-bold tracking-tight mb-3.5 leading-snug ${
-            isDark ? 'text-white' : 'text-slate-950'
-          }`}>
+          <h1 className={`mb-3.5 ${isDark ? 'type-dark-hero-title text-white' : 'type-light-heading text-slate-950'}`}>
             {isSi ? 'ඔබගේ ව්‍යාපාරයට සරල හා විශ්වාසනීය' : isTa ? 'உங்கள் வணிகத்திற்கான எளிய & நம்பகமான' : 'Simple, Reliable Software That You'}{' '}
-            <span className="text-[#0094ff]">
+            <span className={isDark ? 'type-dark-hero-accent' : 'type-light-accent'}>
               {isSi ? 'එක්වරක් පමණක් ගෙවන මෘදුකාංග' : isTa ? 'நிரந்தர மென்பொருள் தீர்வுகள்' : 'Truly Own Forever'}
             </span>
           </h1>
 
-          {/* Simple, Readable Subtitle with Semi-Bold Weight & Moderate Font Size */}
-          <p className={`text-[13px] sm:text-sm md:text-[15px] font-semibold max-w-3xl mx-auto leading-relaxed ${
-            isDark ? 'text-slate-200' : 'text-slate-800'
-          }`}>
+          {/* Introductory description */}
+          <p className={`max-w-3xl mx-auto ${isDark ? 'type-dark-hero-copy' : 'type-light-copy'}`}>
             {isSi
               ? 'අපගේ අරමුණ වන්නේ සිල්ලර කඩ, සුපිරි වෙළඳසැල්, ආපනශාලා හෝ කර්මාන්තශාලා පවත්වාගෙන යන ඕනෑම කෙනෙකුට මාසික ගාස්තු හෝ පරිගණක ගැටලු නැතිව, පහසුවෙන් බිල්පත් ගසමින් ව්‍යාපාරය දියුණු කරගැනීමට අවශ්‍ය මෘදුකාංග සාධාරණ මිලකට ලබාදීමයි.'
               : isTa
@@ -685,9 +682,9 @@ const aboutMilestones = [
 function ReferenceAboutUsPage({ onContactClick }) {
   return (
     <div className="about-page">
-      <section className="about-hero" aria-labelledby="about-page-title">
+      <section className="about-hero page-hero-dark" aria-labelledby="about-page-title">
         <div className="about-container about-hero-inner">
-          <h1 id="about-page-title">Who We Are</h1>
+          <h1 id="about-page-title" className="type-dark-hero-title">Who We Are</h1>
           <nav className="about-breadcrumb" aria-label="Breadcrumb">
             <a href="/"><Globe2 aria-hidden="true" />Home</a>
             <span aria-hidden="true" className="about-breadcrumb-divider">|</span>

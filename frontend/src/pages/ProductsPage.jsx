@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Search, X, Filter, Code2 } from 'lucide-react';
 import ProductGrid from '../components/ProductGrid';
+import './PageHero.css';
 import './ProductsPage.css';
 
 export default function ProductsPage({ 
@@ -97,14 +98,14 @@ export default function ProductsPage({
 
   return (
     <>
-      <section className="software-products-hero" aria-labelledby="software-products-hero-title">
+      <section className="software-products-hero page-hero-dark" aria-labelledby="software-products-hero-title">
         <div className="software-products-hero-inner">
           <h1 id="software-products-hero-title">
             {lang === 'si'
               ? 'අපගේ සූදානම් කළ ERP පද්ධති'
               : lang === 'ta'
                 ? 'எங்கள் ஆயத்த ERP அமைப்புகள்'
-                : <>Our Ready-Made <span>ERP Systems</span></>}
+                : <>Our Ready-Made <span className="page-hero-accent">ERP Systems</span></>}
           </h1>
           <p>{lang === 'si' ? 'ඔබේ ව්‍යාපාරයට ERP Solutions, 100% Source Code අයිතිය සහ මාසික Subscription ගාස්තු නැතිව.' : lang === 'ta' ? '100% முழு மூலக் குறியீடு உரிமை மற்றும் மாதாந்திர கட்டணங்கள் இல்லாத முழுமையான வணிக தீர்வுகள்.' : 'Complete business management solutions with 100% full source code ownership & zero subscription fees.'}</p>
         </div>

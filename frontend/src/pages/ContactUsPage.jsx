@@ -14,12 +14,17 @@ import {
   Copy,
   CheckCheck,
   Star,
-  Navigation
+  Navigation,
+  Zap,
+  Users,
+  Layers,
+  Headphones
 } from 'lucide-react';
 import { getTranslation } from '../i18n/translations';
 import OurProducts from '../components/OurProducts';
 import ClientLogos from '../components/ClientLogos';
 import './PageHero.css';
+import './ContactUsPage.css';
 
 export default function ContactUsPage({
   theme = 'dark',
@@ -141,26 +146,26 @@ export default function ContactUsPage({
   };
 
   return (
-    <div className={`w-full pt-10 pb-28 transition-colors ${isDark ? 'text-white' : 'text-slate-900'}`}>
+    <div className={`contact-page w-full pt-10 pb-28 transition-colors ${isDark ? 'contact-theme-dark text-white' : 'text-slate-900'}`}>
       
       {/* 1. HERO HEADER (Spacious & Clean) */}
-      <section className="w-full px-4 sm:px-8 lg:px-16 xl:px-20 mb-16 sm:mb-20">
-        <div className={`max-w-4xl mx-auto text-center ${isDark ? 'page-hero-dark' : ''}`}>
+      <section className="contact-hero page-hero-dark w-full px-4 sm:px-8 lg:px-16 xl:px-20 mb-16 sm:mb-20">
+        <div className={`contact-hero-inner max-w-4xl mx-auto text-center ${isDark ? 'page-hero-dark' : ''}`}>
           
-          <span className={`inline-block px-4 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase mb-5 shadow-sm ${
+          <span className={`contact-hero-badge inline-block px-4 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase mb-5 shadow-sm ${
             isDark ? 'bg-white text-slate-950' : 'bg-[#0a0f24] text-white'
           }`}>
             {lang === 'si' ? 'සම්බන්ධ වන්න' : lang === 'ta' ? 'எங்களைத் தொடர்பு கொள்ள' : 'Get In Touch'}
           </span>
 
-          <h1 className="page-hero-title mb-4">
+          <h1 className="contact-hero-title page-hero-title mb-4">
             {lang === 'si' ? 'ඔබගේ ව්‍යාපාරික අවශ්‍යතා සාකච්ඡා කරන්න' : lang === 'ta' ? 'உங்கள் வணிகத் தேவைகளைப் பற்றி விவாதிக்கவும்' : 'Discuss Your Business Requirements'}
-            <span className="page-hero-accent block mt-1.5">
+            <span className="contact-hero-accent page-hero-accent block mt-1.5">
               {lang === 'si' ? 'Raxwo ඉංජිනේරුවන් සමඟ' : lang === 'ta' ? 'Raxwo பொறியாளர்களுடன்' : 'with Raxwo Engineers'}
             </span>
           </h1>
 
-          <p className="page-hero-copy max-w-2xl mx-auto">
+          <p className="contact-hero-copy page-hero-copy max-w-2xl mx-auto">
             {lang === 'si' 
               ? 'ඔබගේ ව්‍යාපෘතිය, ව්‍යාපාරික අවශ්‍යතා, ඉලක්ක සහ අභියෝග අපට කියන්න. අපගේ කණ්ඩායම ඔබගේ අවශ්‍යතා හඳුනාගෙන ඔබගේ ව්‍යාපාරයට වඩාත් සුදුසු තාක්ෂණය සහ ඩිජිටල් විසඳුම නිර්දේශ කරනු ඇත.'
               : lang === 'ta'
@@ -172,17 +177,17 @@ export default function ContactUsPage({
       </section>
 
       {/* 2. DIRECT CONTACT CARDS (4 Spacious Cards) */}
-      <section className="w-full px-4 sm:px-8 lg:px-16 xl:px-20 mb-16 sm:mb-24">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <section className="contact-methods-section w-full px-4 sm:px-8 lg:px-16 xl:px-20 mb-16 sm:mb-24">
+        <div className="contact-methods-grid max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           
           {/* Card 1: WhatsApp */}
-          <div className={`p-7 rounded-3xl border transition-all duration-300 flex flex-col justify-between group hover:shadow-xl ${
+          <div className={`contact-method-card p-7 rounded-3xl border transition-all duration-300 flex flex-col justify-between group hover:shadow-xl ${
             isDark 
               ? 'bg-[#0b1226]/90 border-slate-800 hover:border-[#25D366]/60' 
               : 'bg-white border-slate-200 hover:border-[#25D366] shadow-sm'
           }`}>
             <div>
-              <div className="w-12 h-12 rounded-2xl bg-[#25D366]/15 text-[#25D366] flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
+              <div className="contact-method-icon w-12 h-12 rounded-2xl bg-[#25D366]/15 text-[#25D366] flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
                 <svg className="w-6 h-6 fill-[#25D366]" viewBox="0 0 24 24">
                   <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
                 </svg>
@@ -218,13 +223,13 @@ export default function ContactUsPage({
           </div>
 
           {/* Card 2: Phone Hotline */}
-          <div className={`p-7 rounded-3xl border transition-all duration-300 flex flex-col justify-between group hover:shadow-xl ${
+          <div className={`contact-method-card p-7 rounded-3xl border transition-all duration-300 flex flex-col justify-between group hover:shadow-xl ${
             isDark 
               ? 'bg-[#0b1226]/90 border-slate-800 hover:border-[#0094ff]/60' 
               : 'bg-white border-slate-200 hover:border-[#0094ff] shadow-sm'
           }`}>
             <div>
-              <div className="w-12 h-12 rounded-2xl bg-[#0094ff]/15 text-[#0094ff] flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
+              <div className="contact-method-icon w-12 h-12 rounded-2xl bg-[#0094ff]/15 text-[#0094ff] flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
                 <Phone className="w-6 h-6" />
               </div>
               <h3 className={`text-lg font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>
@@ -256,13 +261,13 @@ export default function ContactUsPage({
           </div>
 
           {/* Card 3: Email */}
-          <div className={`p-7 rounded-3xl border transition-all duration-300 flex flex-col justify-between group hover:shadow-xl ${
+          <div className={`contact-method-card p-7 rounded-3xl border transition-all duration-300 flex flex-col justify-between group hover:shadow-xl ${
             isDark 
               ? 'bg-[#0b1226]/90 border-slate-800 hover:border-purple-500/60' 
               : 'bg-white border-slate-200 hover:border-purple-500 shadow-sm'
           }`}>
             <div>
-              <div className="w-12 h-12 rounded-2xl bg-purple-500/15 text-purple-400 flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
+              <div className="contact-method-icon w-12 h-12 rounded-2xl bg-purple-500/15 text-purple-400 flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
                 <Mail className="w-6 h-6" />
               </div>
               <h3 className={`text-lg font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>
@@ -298,13 +303,13 @@ export default function ContactUsPage({
           </div>
 
           {/* Card 4: Location */}
-          <div className={`p-7 rounded-3xl border transition-all duration-300 flex flex-col justify-between group hover:shadow-xl ${
+          <div className={`contact-method-card p-7 rounded-3xl border transition-all duration-300 flex flex-col justify-between group hover:shadow-xl ${
             isDark 
               ? 'bg-[#0b1226]/90 border-slate-800 hover:border-amber-500/60' 
               : 'bg-white border-slate-200 hover:border-amber-500 shadow-sm'
           }`}>
             <div>
-              <div className="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
+              <div className="contact-method-icon w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
                 <MapPin className="w-6 h-6" />
               </div>
               <h3 className={`text-lg font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>
@@ -337,12 +342,12 @@ export default function ContactUsPage({
       </section>
 
       {/* 3. MAIN FORM & LOCATION SECTION (Comfortable 2-Column Grid) */}
-      <section className="w-full px-4 sm:px-8 lg:px-16 xl:px-20 mb-20">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+      <section className="contact-main-section w-full px-4 sm:px-8 lg:px-16 xl:px-20 mb-20">
+        <div className="contact-main-grid max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           
           {/* LEFT: Clean, Friendly Contact Form (7 Cols) */}
           <div className="lg:col-span-7 w-full">
-            <div className={`p-8 sm:p-10 rounded-3xl border shadow-xl transition-all ${
+            <div className={`contact-form-card p-8 sm:p-10 rounded-3xl border shadow-xl transition-all ${
               isDark 
                 ? 'bg-[#0a0f24]/95 border-slate-800' 
                 : 'bg-white border-slate-200'
@@ -528,11 +533,11 @@ export default function ContactUsPage({
           <div className="lg:col-span-5 w-full space-y-6">
             
             {/* 1. Google Map & Office Card */}
-            <div className={`rounded-3xl border overflow-hidden shadow-xl transition-all ${
+            <div className={`contact-map-card rounded-3xl border overflow-hidden shadow-xl transition-all ${
               isDark ? 'bg-[#0a0f24]/95 border-slate-800' : 'bg-white border-slate-200'
             }`}>
               
-              <div className="relative w-full h-72 sm:h-80 bg-slate-950 overflow-hidden">
+              <div className="contact-map-frame relative w-full h-72 sm:h-80 bg-slate-950 overflow-hidden">
                 <iframe
                   title="Raxwo (PVT) LTD Office Location Map"
                   src="https://maps.google.com/maps?q=Raxwo%20(PVT)%20LTD%2071%2F1%2F4%20Wathurugama%20Rd%20Gampaha&t=&z=14&ie=UTF8&iwloc=&output=embed"
@@ -652,7 +657,7 @@ export default function ContactUsPage({
             </div>
 
             {/* 2. Google Reviews Card (Exact Match to Reference Widget) */}
-            <div className={`p-6 sm:p-7 rounded-3xl border shadow-xl transition-all ${
+            <div className={`contact-review-card p-6 sm:p-7 rounded-3xl border shadow-xl transition-all ${
               isDark ? 'bg-[#0a0f24]/95 border-slate-800' : 'bg-white border-slate-200'
             }`}>
               
@@ -829,7 +834,7 @@ export default function ContactUsPage({
             </div>
 
             {/* Trust Highlights */}
-            <div className={`p-7 rounded-3xl border ${
+            <div className={`contact-trust-card p-7 rounded-3xl border ${
               isDark ? 'bg-[#0a0f24]/95 border-slate-800' : 'bg-white border-slate-200'
             }`}>
               <h4 className="text-sm font-bold uppercase tracking-wider mb-4 flex items-center gap-2 text-[#0094ff]">
@@ -869,6 +874,104 @@ export default function ContactUsPage({
         </div>
       </section>
 
+      {/* 4. WHY CONTACT RAXWO */}
+      <section className="contact-why-section w-full px-4 sm:px-8 lg:px-16 xl:px-20">
+        <div className="contact-why-inner max-w-6xl mx-auto">
+          <div className="text-center mb-8">
+            <h2 className={`contact-section-title text-2xl sm:text-3xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
+              {lang === 'si' ? 'Raxwo අමතන්නේ ඇයි?' : lang === 'ta' ? 'Raxwo-வை ஏன் தொடர்பு கொள்ள வேண்டும்?' : 'Why Contact '}
+              <span className="contact-section-accent">{lang === 'si' || lang === 'ta' ? '' : 'Raxwo?'}</span>
+            </h2>
+          </div>
+
+          <div className="contact-why-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              {
+                icon: Zap,
+                title: lang === 'si' ? 'කඩිනම් ප්‍රතිචාර' : lang === 'ta' ? 'விரைவான பதில்' : 'Quick Response',
+                desc: lang === 'si' ? 'සාමාන්‍යයෙන් පැය කිහිපයක් ඇතුළත ප්‍රතිචාර දක්වමු.' : lang === 'ta' ? 'பொதுவாக சில மணி நேரங்களுக்குள் பதிலளிப்போம்.' : 'We typically respond within a few hours.'
+              },
+              {
+                icon: Users,
+                title: lang === 'si' ? 'විශේෂඥ උපදේශනය' : lang === 'ta' ? 'நிபுணர் ஆலோசனை' : 'Expert Consultation',
+                desc: lang === 'si' ? 'පළපුරුදු මෘදුකාංග ඉංජිනේරුවන්ගෙන් නිවැරදි උපදෙස් ලබාගන්න.' : lang === 'ta' ? 'அனுபவம் வாய்ந்த மென்பொருள் பொறியாளர்களிடம் ஆலோசனை பெறுங்கள்.' : 'Get advice from experienced software engineers.'
+              },
+              {
+                icon: Layers,
+                title: lang === 'si' ? 'නිවැරදි විසඳුම' : lang === 'ta' ? 'சரியான தீர்வு' : 'Right Solution',
+                desc: lang === 'si' ? 'ඔබගේ ව්‍යාපාරික අවශ්‍යතාවයට ගැලපෙන විසඳුමක්.' : lang === 'ta' ? 'உங்கள் வணிகத் தேவைகளுக்கேற்ற தீர்வு.' : 'A solution tailored to your exact business needs.'
+              },
+              {
+                icon: Headphones,
+                title: lang === 'si' ? 'අඛණ්ඩ සහාය' : lang === 'ta' ? 'தொடர் ஆதரவு' : 'Ongoing Support',
+                desc: lang === 'si' ? 'ස්ථාපනයේ සිට දිගුකාලීන ක්‍රියාකාරීත්වය දක්වා මඟපෙන්වීම.' : lang === 'ta' ? 'அமைப்பிலிருந்து நீண்டகால இயக்கம் வரை வழிகாட்டுதல்.' : 'Guidance from setup to long-term operation.'
+              }
+            ].map(({ icon: Icon, title, desc }) => (
+              <article key={title} className={`contact-why-item ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                <div className="contact-why-icon"><Icon className="w-5 h-5" /></div>
+                <div>
+                  <h3 className="text-sm font-bold">{title}</h3>
+                  <p className={`mt-1 text-xs leading-relaxed ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>{desc}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 5. GOOGLE REVIEWS */}
+      <section className="contact-reviews-section w-full px-4 sm:px-8 lg:px-16 xl:px-20">
+        <div className="contact-reviews-panel max-w-6xl mx-auto">
+          <div className="contact-reviews-intro">
+            <div className="contact-google-mark" aria-hidden="true">G</div>
+            <div>
+              <h2 className={`text-xl font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>Google Reviews</h2>
+              <p className={`mt-1 text-xs leading-relaxed ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
+                {lang === 'si' ? 'Raxwo පිළිබඳ අපගේ ගනුදෙනුකරුවන්ගේ අදහස් බලන්න.' : lang === 'ta' ? 'Raxwo பற்றி எங்கள் வாடிக்கையாளர்கள் கூறுவதைப் பாருங்கள்.' : 'See what our clients say about Raxwo on Google Maps.'}
+              </p>
+              <a
+                href="https://www.google.com/maps/place/?q=place_id:ChIJsYkM3zr_4joRR7-Gq67e8rc"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="contact-reviews-link"
+              >
+                {lang === 'si' ? 'සියලු සමාලෝචන බලන්න' : lang === 'ta' ? 'அனைத்து மதிப்புரைகளையும் காண்க' : 'View verified reviews'}
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+              <a
+                href="https://search.google.com/local/writereview?placeid=ChIJsYkM3zr_4joRR7-Gq67e8rc"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="contact-reviews-write"
+              >
+                {lang === 'si' ? 'සමාලෝචනයක් ලියන්න' : lang === 'ta' ? 'விமர்சனம் எழுதவும்' : 'Write a review'}
+              </a>
+            </div>
+          </div>
+
+          <div className="contact-review-items">
+            {[
+              { name: 'Ashen Vishwajith', image: '/reviews/ashen-vishwajith.jpg', quote: 'This user only left a rating.' },
+              { name: 'Kaveesh Shaluka', image: '/reviews/kaveesh-shaluka.jpg', quote: 'Highly Recommended Services' }
+            ].map((review) => (
+              <article key={review.name} className={`contact-review-item ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                <div className="flex items-center gap-3">
+                  <img src={review.image} alt={review.name} className="contact-review-avatar" />
+                  <div>
+                    <h3 className="text-sm font-bold">{review.name}</h3>
+                    <p className="text-[11px] text-slate-400">{lang === 'si' ? 'වසර 2කට පෙර' : lang === 'ta' ? '2 ஆண்டுகளுக்கு முன்' : '2 years ago'}</p>
+                  </div>
+                </div>
+                <div className="contact-review-stars" aria-label="5 star review">
+                  {[...Array(5)].map((_, index) => <Star key={index} className="w-3.5 h-3.5 fill-current" />)}
+                </div>
+                <p className={`text-xs italic ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>{review.quote}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <OurProducts />
       <ClientLogos />
 
@@ -882,9 +985,9 @@ export default function ContactUsPage({
             }`}>
               {lang === 'si' ? 'පොදු ප්‍රශ්න' : lang === 'ta' ? 'பொதுவான கேள்விகள்' : 'FAQ'}
             </span>
-            <h2 className={`text-2xl sm:text-2xl md:text-3xl font-bold tracking-tight leading-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
+            <h2 className={`contact-faq-title ${isDark ? 'text-white' : 'text-slate-900'}`}>
               {lang === 'si' ? 'නිතර අසන' : lang === 'ta' ? 'அடிக்கடி கேட்கப்படும்' : 'Frequently Asked'}
-              <span className="text-[#0094ff] block mt-1">
+              <span className="contact-faq-accent block mt-1">
                 {lang === 'si' ? 'ප්‍රශ්න සහ පිළිතුරු' : lang === 'ta' ? 'கேள்விகள் மற்றும் பதில்கள்' : 'Questions & Answers'}
               </span>
             </h2>
