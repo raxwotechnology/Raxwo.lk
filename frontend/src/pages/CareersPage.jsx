@@ -15,7 +15,7 @@ export default function CareersPage() {
       </section>
       <section className="mx-auto max-w-7xl px-6 py-16 sm:px-10 lg:px-16">
         <span className="font-semibold uppercase tracking-wider text-[var(--brand-blue)]">Work with Raxwo</span>
-        <h2 className="page-hero-title page-hero-accent mt-3">Join our work in software and digital solutions</h2>
+        <h2 className="page-hero-title mt-3">Join our work in software and digital solutions</h2>
         <p className="page-hero-copy mt-4 max-w-3xl">Our team works across software development, design, and digital marketing for businesses in Sri Lanka and beyond. Information about current vacancies and how to apply has not been published yet.</p>
         <div className="mt-10 max-w-2xl rounded-2xl border border-slate-200 bg-slate-50 p-8 shadow-sm">
           <BriefcaseBusiness size={32} className="text-[var(--brand-blue)]" aria-hidden="true" />

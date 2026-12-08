@@ -153,14 +153,14 @@ export default function PricingPage({
 
   return (
     <>
-      <section className="software-products-hero" aria-labelledby="pricing-hero-title">
+      <section className="software-products-hero page-hero-dark" aria-labelledby="pricing-hero-title">
         <div className="software-products-hero-inner">
           <h1 id="pricing-hero-title">
           {lang === 'si'
             ? 'සරල Pricing සහ පැහැදිලි මිල ගණන්'
             : lang === 'ta'
               ? 'எளிய மற்றும் வெளிப்படையான விலை'
-              : <> <span style={{ color: '#fff' }}>Simple &amp;</span>{' '}<span style={{ backgroundImage: 'linear-gradient(100deg, #25b6f7, #146fe8)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Transparent Pricing</span></>}
+              : <> <span>Simple &amp;</span>{' '}<span className="page-hero-accent">Transparent Pricing</span></>}
           </h1>
           <p>
           {lang === 'si' 

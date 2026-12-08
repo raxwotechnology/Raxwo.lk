@@ -17,22 +17,23 @@
   margin: 0;
   color: #fff;
   font-family: var(--site-font);
-  font-size: 40px;
-  font-weight: 700;
-  line-height: 1.2;
+  font-size: clamp(28px, 3.3vw, 46px);
+  font-weight: 800;
+  line-height: 1.04;
   letter-spacing: -0.025em;
 }
 
-.software-products-hero h1 span { color: var(--brand-blue); }
+.software-products-hero h1 span { color: #fff; }
+.software-products-hero h1 .page-hero-accent { color: #1eb4e8; }
 
 .software-products-hero p {
   max-width: 700px;
   margin: 16px auto 0;
-  color: #cbd5e1;
+  color: #ffffffb8;
   font-family: var(--site-font);
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.8;
+  font-size: clamp(14px, 1.4vw, 17px);
+  font-weight: 400;
+  line-height: 1.5;
 }
 
 .software-products-catalog {
@@ -70,8 +71,6 @@
 @media (max-width: 767px) {
   .software-products-hero { min-height: 220px; }
   .software-products-hero-inner { width: min(100% - 36px, 520px); }
-  .software-products-hero h1 { font-size: 34px; }
-
   .software-products-route > .our-products {
     padding-block: 44px;
   }
