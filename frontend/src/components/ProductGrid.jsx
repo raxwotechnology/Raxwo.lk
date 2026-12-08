@@ -95,7 +95,7 @@ export default function ProductGrid({
                     <h3 className="text-xl font-semibold text-white tracking-tight drop-shadow-md">
                       {product.name}
                     </h3>
-                    <p className="text-xs font-semibold text-cyan-300 drop-shadow-sm truncate">
+                    <p className="text-xs font-medium text-[#E2E8F0] drop-shadow-sm truncate">
                       {product.subtitle || `${product.category} ERP System`}
                     </p>
                   </div>
