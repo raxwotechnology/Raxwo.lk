@@ -1,0 +1,60 @@
+/* Compact spacing for the Software Products route only. */
+.software-products-catalog {
+  padding-bottom: 72px !important;
+}
+
+.software-products-route > .our-products {
+  padding-block: 64px;
+}
+
+.software-products-route > .our-products .our-products-intro p {
+  margin-top: 12px;
+}
+
+.software-products-route > .our-products .our-products-viewport {
+  margin-top: 32px;
+}
+
+.software-products-route > .why-choose {
+  padding: 60px 20px 68px;
+}
+
+.software-products-route > .why-choose .why-choose-intro {
+  min-height: 240px;
+}
+
+.software-products-route > .why-choose .why-choose-steps {
+  margin-top: 44px;
+}
+
+.software-products-route > .why-choose .why-choose-cta {
+  margin-top: 44px;
+}
+
+@media (max-width: 767px) {
+  .software-products-route > .our-products {
+    padding-block: 44px;
+  }
+
+  .software-products-route > .our-products .our-products-viewport {
+    margin-top: 34px;
+  }
+}
+
+@media (max-width: 640px) {
+  .software-products-route > .why-choose {
+    padding-block: 48px 54px;
+  }
+
+  .software-products-route > .why-choose .why-choose-intro {
+    min-height: 0;
+  }
+
+  .software-products-route > .why-choose .why-choose-steps {
+    margin-top: 34px;
+  }
+
+  .software-products-route > .why-choose .why-choose-cta {
+    margin-top: 36px;
+  }
+}

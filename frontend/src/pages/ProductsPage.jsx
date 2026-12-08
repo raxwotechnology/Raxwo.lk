@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Search, X, Filter, Code2 } from 'lucide-react';
 import ProductGrid from '../components/ProductGrid';
 import './PageHero.css';
+import './ProductsPage.css';
 
 export default function ProductsPage({ 
   products = [], 
@@ -96,7 +97,7 @@ export default function ProductsPage({
   };
 
   return (
-    <div className={`w-full pt-10 pb-32 px-6 sm:px-10 lg:px-16 xl:px-20 relative transition-colors duration-300 ${
+    <div className={`software-products-catalog w-full pt-10 pb-32 px-6 sm:px-10 lg:px-16 xl:px-20 relative transition-colors duration-300 ${
       isDark ? 'text-white' : 'text-slate-900'
     }`}>
       

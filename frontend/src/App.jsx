@@ -611,7 +611,7 @@ export default function App() {
 
           {/* 2. CATALOG & DISCOVERY (With Tech Stack, Price Filters & Comparison Tray) */}
           {currentRoute === 'products' && (
-            <>
+            <div className="software-products-route">
               <ProductsPage
                 products={products}
                 currency={currency}
@@ -624,7 +624,7 @@ export default function App() {
               />
               <OurProducts />
               <WhyChooseRaxwo onContactClick={() => handleRouteChange('contact')} />
-            </>
+            </div>
           )}
 
           {/* 3. PRODUCT DETAIL */}
