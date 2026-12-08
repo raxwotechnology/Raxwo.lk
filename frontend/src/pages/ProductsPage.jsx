@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Search, X, Filter, Code2 } from 'lucide-react';
 import ProductGrid from '../components/ProductGrid';
-import './PageHero.css';
 import './ProductsPage.css';
 
 export default function ProductsPage({ 
@@ -97,27 +96,26 @@ export default function ProductsPage({
   };
 
   return (
+    <>
+      <section className="software-products-hero" aria-labelledby="software-products-hero-title">
+        <div className="software-products-hero-inner">
+          <h1 id="software-products-hero-title">
+            {lang === 'si'
+              ? 'අපගේ සූදානම් කළ ERP පද්ධති'
+              : lang === 'ta'
+                ? 'எங்கள் ஆயத்த ERP அமைப்புகள்'
+                : <>Our Ready-Made <span>ERP Systems</span></>}
+          </h1>
+          <p>{lang === 'si' ? 'ඔබේ ව්‍යාපාරයට ERP Solutions, 100% Source Code අයිතිය සහ මාසික Subscription ගාස්තු නැතිව.' : lang === 'ta' ? '100% முழு மூலக் குறியீடு உரிமை மற்றும் மாதாந்திர கட்டணங்கள் இல்லாத முழுமையான வணிக தீர்வுகள்.' : 'Complete business management solutions with 100% full source code ownership & zero subscription fees.'}</p>
+        </div>
+      </section>
+
     <div className={`software-products-catalog w-full pt-10 pb-32 px-6 sm:px-10 lg:px-16 xl:px-20 relative transition-colors duration-300 ${
       isDark ? 'text-white' : 'text-slate-900'
     }`}>
       
-      {/* Header Badge & Title */}
-      <div className={`text-center max-w-4xl mx-auto mb-10 ${isDark ? 'page-hero-dark' : ''}`}>
-        <span className={`text-[11px] font-bold tracking-[0.25em] uppercase mb-4 inline-block ${
-          isDark ? 'text-cyan-400' : 'text-blue-700'
-        }`}>
-          {lang === 'si' ? 'RAXWO ව්‍යවසාය ERP නාමාවලිය' : lang === 'ta' ? 'RAXWO நிறுவன ERP பட்டியல்' : 'RAXWO ENTERPRISE ERP CATALOG'}
-        </span>
-        <h1 className="page-hero-title mb-4">
-          {lang === 'si'
-            ? 'අපගේ සූදානම් කළ ERP පද්ධති'
-            : lang === 'ta'
-              ? 'எங்கள் ஆயத்த ERP அமைப்புகள்'
-              : <>Our Ready-Made <span className="page-hero-accent">ERP Systems</span></>}
-        </h1>
-        <p className="page-hero-copy max-w-2xl mx-auto">
-          {lang === 'si' ? 'ඔබේ ව්‍යාපාරයට ERP Solutions, 100% Source Code අයිතිය සහ මාසික Subscription ගාස්තු නැතිව.' : lang === 'ta' ? '100% முழு மூலக் குறியீடு உரிமை மற்றும் மாதாந்திர கட்டணங்கள் இல்லாத முழுமையான வணிக தீர்வுகள்.' : 'Complete business management solutions with 100% full source code ownership & zero subscription fees.'}
-        </p>
+      {/* Search and filters remain in the light catalog section. */}
+      <div className="text-center max-w-4xl mx-auto">
 
         {/* Search Bar */}
         <div className="relative max-w-xl mx-auto mt-8">
@@ -252,5 +250,6 @@ export default function ProductsPage({
         className="mt-12 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3"
       />
     </div>
+    </>
   );
 }

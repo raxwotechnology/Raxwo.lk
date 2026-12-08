@@ -1,4 +1,40 @@
 /* Compact spacing for the Software Products route only. */
+.software-products-hero {
+  display: grid;
+  min-height: 270px;
+  place-items: center;
+  background: var(--brand-purple);
+  color: #fff;
+  text-align: center;
+}
+
+.software-products-hero-inner {
+  width: min(1204px, calc(100% - 48px));
+  padding-block: 64px;
+}
+
+.software-products-hero h1 {
+  margin: 0;
+  color: #fff;
+  font-family: var(--site-font);
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.software-products-hero h1 span { color: var(--brand-blue); }
+
+.software-products-hero p {
+  max-width: 700px;
+  margin: 16px auto 0;
+  color: #cbd5e1;
+  font-family: var(--site-font);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.8;
+}
+
 .software-products-catalog {
   padding-bottom: 72px !important;
 }
@@ -32,6 +68,10 @@
 }
 
 @media (max-width: 767px) {
+  .software-products-hero { min-height: 220px; }
+  .software-products-hero-inner { width: min(100% - 36px, 520px); }
+  .software-products-hero h1 { font-size: 34px; }
+
   .software-products-route > .our-products {
     padding-block: 44px;
   }
