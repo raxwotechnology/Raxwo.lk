@@ -100,10 +100,10 @@ function LegacyAboutUsPage({
       badge: isSi ? 'සුහදශීලී සහාය' : isTa ? 'உள்ளூர் ஆதரவு' : 'LOCAL SUPPORT',
       title: isSi ? 'අපේම ශ්‍රී ලාංකීය ඉංජිනේරු සහාය' : isTa ? 'நட்பான இலங்கை வாட்ஸ்அப் & தொலைபேசி ஆதரவு' : 'Friendly Sri Lankan WhatsApp & Phone Care',
       desc: isSi 
-        ? 'විදේශීය රොබෝ පිළිතුරු නෑ. කොළඹ පිහිටි අපගේ ඉංජිනේරු කණ්ඩායම WhatsApp හෝ දුරකථනයෙන් සෘජුවම සම්බන්ධ වී ඔබට සහාය ලබාදේ.'
+        ? 'විදේශීය රොබෝ පිළිතුරු නෑ. ගම්පහ පිහිටි අපගේ ඉංජිනේරු කණ්ඩායම WhatsApp හෝ දුරකථනයෙන් සෘජුවම සම්බන්ධ වී ඔබට සහාය ලබාදේ.'
         : isTa
-        ? 'ரோபோ பதில்கள் இல்லை. உங்களுக்கு உதவி தேவைப்படும் போது எங்கள் கொழும்பு பொறியியல் குழு நேரடியாக WhatsApp அல்லது தொலைபேசி மூலம் உடனடியாக தீர்க்கிறது.'
-        : 'No frustrating foreign automated hotlines. When you need help, our Colombo engineering team connects directly via WhatsApp or phone to resolve any questions instantly.'
+        ? 'ரோபோ பதில்கள் இல்லை. உங்களுக்கு உதவி தேவைப்படும் போது எங்கள் கம்பஹா பொறியியல் குழு நேரடியாக WhatsApp அல்லது தொலைபேசி மூலம் உடனடியாக தீர்க்கிறது.'
+        : 'No frustrating foreign automated hotlines. When you need help, our Gampaha engineering team connects directly via WhatsApp or phone to resolve any questions instantly.'
     }
   ];
 
@@ -255,7 +255,7 @@ function LegacyAboutUsPage({
               <div className="relative w-full h-44 sm:h-48 overflow-hidden bg-slate-900">
                 <img 
                   src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80" 
-                  alt="Raxwo Software Team Colombo"
+                  alt="Raxwo Software Team Gampaha"
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   onError={(e) => {
                     e.currentTarget.src = "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=600&q=80";
@@ -264,10 +264,10 @@ function LegacyAboutUsPage({
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-transparent"></div>
                 <div className="absolute bottom-2.5 left-3 right-3 text-white">
                   <span className="text-[10px] font-extrabold uppercase tracking-wider text-cyan-400 block">
-                    {isSi ? 'අපගේ ඉංජිනේරු කණ්ඩායම' : isTa ? 'எங்கள் பொறியியல் குழு' : 'COLOMBO TECH LAB'}
+                    {isSi ? 'අපගේ ඉංජිනේරු කණ්ඩායම' : isTa ? 'எங்கள் பொறியியல் குழு' : 'GAMPAHA TECH LAB'}
                   </span>
                   <h4 className="text-xs sm:text-sm font-bold truncate">
-                    {isSi ? 'කොළඹ ප්‍රධාන තාක්ෂණික මධ්‍යස්ථානය' : isTa ? 'கொழும்பு மென்பொருள் பொறியாளர்கள்' : 'Local Software Engineers'}
+                    {isSi ? 'ගම්පහ ප්‍රධාන තාක්ෂණික මධ්‍යස්ථානය' : isTa ? 'கம்பஹா மென்பொருள் பொறியாளர்கள்' : 'Local Software Engineers'}
                   </h4>
                 </div>
               </div>
@@ -619,10 +619,10 @@ function LegacyAboutUsPage({
               isDark ? 'text-slate-300' : 'text-slate-600'
             }`}>
               {isSi 
-                ? 'විනාඩි 5ක සජීවී වීඩියෝවක් WhatsApp හරහා ලබාගැනීමට හෝ කොළඹ කාර්යාලයට පැමිණ අත්හදාබැලීමට අදම අප හා සම්බන්ධ වන්න.'
+                ? 'විනාඩි 5ක සජීවී වීඩියෝවක් WhatsApp හරහා ලබාගැනීමට හෝ ගම්පහ කාර්යාලයට පැමිණ අත්හදාබැලීමට අදම අප හා සම්බන්ධ වන්න.'
                 : isTa
-                ? 'வாட்ஸ்அப்பில் 5 நிமிட நேரடி டெமோவைக் காண அல்லது கொழும்பு அலுவலகத்தில் நேரில் சோதிக்க இன்றே தொடர்பு கொள்ளுங்கள்.'
-                : 'Watch a 5-minute live screen demo on WhatsApp or visit our Colombo demo room to test with your own products.'}
+                ? 'வாட்ஸ்அப்பில் 5 நிமிட நேரடி டெமோவைக் காண அல்லது கம்பஹா அலுவலகத்தில் நேரில் சோதிக்க இன்றே தொடர்பு கொள்ளுங்கள்.'
+                : 'Watch a 5-minute live screen demo on WhatsApp or visit our Gampaha demo room to test with your own products.'}
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-3">
@@ -674,9 +674,9 @@ const aboutValues = [
 ];
 
 const aboutMilestones = [
-  { year: '2020', title: 'Founded in Colombo', description: 'Raxwo was founded with a vision to bring world-class software development to Sri Lanka.' },
+  { year: '2020', title: 'Founded in Gampaha', description: 'Raxwo was founded with a vision to bring world-class software development to Sri Lanka.' },
   { year: '2021', title: 'First 10 Clients', description: 'Delivered 10 successful projects across e-commerce, healthcare, and finance verticals.' },
-  { year: '2022', title: 'Team of 20', description: 'Expanded to 20 engineers and designers, opened our first dedicated office in Colombo 03.' },
+  { year: '2022', title: 'Team of 20', description: 'Expanded to 20 engineers and designers, opened our first dedicated office in Gampaha.' },
   { year: '2023', title: 'ISO Certified & 50+ Projects', description: 'Achieved ISO 9001 certification and surpassed 50 completed projects milestone.' },
   { year: '2024', title: 'International Expansion', description: 'Serving clients in UAE, UK, and Australia. Team grew to 35+ professionals.' },
   { year: '2026', title: 'Raxwo Portal Launch', description: 'Launched our proprietary HRM platform to streamline internal operations.' },
@@ -700,9 +700,9 @@ function ReferenceAboutUsPage({ onContactClick }) {
         <div className="about-container about-intro-grid">
           <img className="about-intro-image" src="/homepage/team-background.jpg" alt="Team members collaborating around a table with laptops" />
           <div className="about-intro-copy">
-            <span className="about-badge about-badge-dark">Our Company</span>
+            <span className="about-badge">Our Company</span>
             <h2 id="about-company-title">About Raxwo Pvt Ltd</h2>
-            <h3>Your Trusted Software Development &amp; Digital Solutions Partner</h3>
+            <h3 className="reference-accent">Your Trusted Software Development &amp; Digital Solutions Partner</h3>
             <p>
               At <strong>Raxwo Pvt Ltd</strong>, we are a forward-thinking <strong>software development company based in Sri Lanka</strong>, delivering <strong>custom software, product development, web design,</strong> and <strong>digital marketing solutions</strong> for businesses worldwide. Our mission is simple — to transform business challenges into scalable, digital-first solutions that generate real results.
             </p>
@@ -714,8 +714,8 @@ function ReferenceAboutUsPage({ onContactClick }) {
       <section className="about-values" aria-labelledby="about-values-title">
         <div className="about-container">
           <div className="about-section-heading">
-            <span className="about-badge about-badge-green">Our Values</span>
-            <h2 id="about-values-title">What Drives Us</h2>
+            <span className="about-badge">Our Values</span>
+            <h2 id="about-values-title">What <span>Drives Us</span></h2>
             <p>Six core values that guide every decision, every line of code, and every client interaction.</p>
           </div>
           <div className="about-values-grid">
@@ -733,8 +733,8 @@ function ReferenceAboutUsPage({ onContactClick }) {
       <section className="about-journey" aria-labelledby="about-journey-title">
         <div className="about-container">
           <div className="about-section-heading">
-            <span className="about-badge about-badge-purple">Our Journey</span>
-            <h2 id="about-journey-title">Milestones &amp; Growth</h2>
+            <span className="about-badge">Our Journey</span>
+            <h2 id="about-journey-title">Milestones &amp; <span>Growth</span></h2>
           </div>
           <ol className="about-timeline">
             {aboutMilestones.map(({ year, title, description }) => (
@@ -750,31 +750,26 @@ function ReferenceAboutUsPage({ onContactClick }) {
         </div>
       </section>
 
-      <section className="about-purpose-summary" aria-labelledby="about-purpose-summary-title">
-        <div className="about-container about-purpose-heading">
-          <span className="about-badge about-badge-dark">Our Purpose</span>
-          <h2 id="about-purpose-summary-title">Software Company in Sri Lanka &amp;{' '}<span>Colombo | Raxwo</span></h2>
-          <p>Raxwo is a software company in Sri Lanka providing custom software, ERP, POS, web development, digital marketing and business solutions for growing companies.</p>
-        </div>
-      </section>
-
-      <section className="about-purpose-direction" aria-labelledby="about-purpose-direction-title">
+      <section className="about-purpose" aria-labelledby="about-purpose-title">
         <div className="about-container">
           <div className="about-purpose-heading">
-            <span className="about-badge about-badge-dark">Our Purpose</span>
-            <h2 id="about-purpose-direction-title">How We Evaluate{' '}<span>Your Digital Presence</span></h2>
-            <p>At <strong>Raxwo Pvt Ltd</strong>, we deliver custom software solutions that drive digital transformation and long-term success.<br className="about-purpose-desktop-break" /> Our mission is to help businesses grow with innovative, reliable, and globally competitive technology.</p>
+            <span className="about-badge">Our Purpose</span>
+            <h2 id="about-purpose-title">Software Company in Sri Lanka &amp;{' '}<span>Gampaha | Raxwo</span></h2>
+            <p>Raxwo is a software company in Sri Lanka providing custom software, ERP, POS, web development, digital marketing and business solutions for growing companies.</p>
           </div>
           <div className="about-purpose-cards">
             <article className="about-purpose-card">
+              <span className="about-purpose-icon about-purpose-icon-vision"><Globe2 aria-hidden="true" /></span>
               <h3>Strategic Vision</h3>
               <p>To become a globally trusted software solutions provider known for innovation, reliability, and impact-driven technology.</p>
             </article>
             <article className="about-purpose-card">
+              <span className="about-purpose-icon about-purpose-icon-mission"><Target aria-hidden="true" /></span>
               <h3>Core Mission</h3>
               <p>Empowering global businesses with innovative software and smart digital marketing.</p>
             </article>
             <article className="about-purpose-card">
+              <span className="about-purpose-icon about-purpose-icon-commitment"><ShieldCheck aria-hidden="true" /></span>
               <h3>Our Commitment</h3>
               <p>To deliver scalable, future-ready digital solutions that solve real business problems and accelerate global growth.</p>
             </article>
@@ -787,7 +782,7 @@ function ReferenceAboutUsPage({ onContactClick }) {
         <div className="about-container">
           <div className="about-leaders-layout">
             <div className="about-leaders-intro">
-              <span className="about-badge about-badge-dark">Leadership Team</span>
+              <span className="about-badge">Leadership Team</span>
               <h2 id="about-leaders-title">
                 <span>Who We Are</span>
                 <strong>Meet the<br />Raxwo Team</strong>
@@ -822,7 +817,7 @@ function ReferenceAboutUsPage({ onContactClick }) {
       <ClientLogos />
       <section className="about-cta" aria-labelledby="about-cta-title">
         <div className="about-container about-cta-inner">
-          <h2 id="about-cta-title">Ready to Work With Us?</h2>
+          <h2 id="about-cta-title">Ready to <span>Work With Us?</span></h2>
           <p>Whether you need a new system built from scratch or want to modernize your existing platform, let's talk.</p>
           <div className="about-cta-actions">
             <button className="about-cta-primary" type="button" onClick={onContactClick}>Start a Project <ArrowRight aria-hidden="true" /></button>

@@ -19,6 +19,7 @@ import {
 import { getTranslation } from '../i18n/translations';
 import OurProducts from '../components/OurProducts';
 import ClientLogos from '../components/ClientLogos';
+import './PageHero.css';
 
 export default function ContactUsPage({
   theme = 'dark',
@@ -144,7 +145,7 @@ export default function ContactUsPage({
       
       {/* 1. HERO HEADER (Spacious & Clean) */}
       <section className="w-full px-4 sm:px-8 lg:px-16 xl:px-20 mb-16 sm:mb-20">
-        <div className="max-w-4xl mx-auto text-center">
+        <div className={`max-w-4xl mx-auto text-center ${isDark ? 'page-hero-dark' : ''}`}>
           
           <span className={`inline-block px-4 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase mb-5 shadow-sm ${
             isDark ? 'bg-white text-slate-950' : 'bg-[#0a0f24] text-white'
@@ -152,18 +153,14 @@ export default function ContactUsPage({
             {lang === 'si' ? 'සම්බන්ධ වන්න' : lang === 'ta' ? 'எங்களைத் தொடர்பு கொள்ள' : 'Get In Touch'}
           </span>
 
-          <h1 className={`text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight leading-tight mb-4 ${
-            isDark ? 'text-white' : 'text-[#0a0827]'
-          }`}>
+          <h1 className="page-hero-title mb-4">
             {lang === 'si' ? 'ඔබගේ ව්‍යාපාරික අවශ්‍යතා සාකච්ඡා කරන්න' : lang === 'ta' ? 'உங்கள் வணிகத் தேவைகளைப் பற்றி விவாதிக்கவும்' : 'Discuss Your Business Requirements'}
-            <span className="text-[#0094ff] block mt-1.5">
+            <span className="page-hero-accent block mt-1.5">
               {lang === 'si' ? 'Raxwo ඉංජිනේරුවන් සමඟ' : lang === 'ta' ? 'Raxwo பொறியாளர்களுடன்' : 'with Raxwo Engineers'}
             </span>
           </h1>
 
-          <p className={`text-sm sm:text-base md:text-lg max-w-2xl mx-auto leading-relaxed ${
-            isDark ? 'text-slate-300' : 'text-slate-600'
-          }`}>
+          <p className="page-hero-copy max-w-2xl mx-auto">
             {lang === 'si' 
               ? 'ඔබගේ ව්‍යාපෘතිය, ව්‍යාපාරික අවශ්‍යතා, ඉලක්ක සහ අභියෝග අපට කියන්න. අපගේ කණ්ඩායම ඔබගේ අවශ්‍යතා හඳුනාගෙන ඔබගේ ව්‍යාපාරයට වඩාත් සුදුසු තාක්ෂණය සහ ඩිජිටල් විසඳුම නිර්දේශ කරනු ඇත.'
               : lang === 'ta'

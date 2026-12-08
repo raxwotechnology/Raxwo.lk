@@ -26,6 +26,7 @@ import {
   TrendingUp,
   Tag
 } from 'lucide-react';
+import './PageHero.css';
 
 export default function ProductDetailPage({ 
   product, 
@@ -411,7 +412,7 @@ export default function ProductDetailPage({
       }`}>
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           
-          <div className="max-w-3xl">
+          <div className={`max-w-3xl ${isDark ? 'page-hero-dark' : ''}`}>
             {/* Category Badge & Tech Tag */}
             <div className="flex flex-wrap items-center gap-2.5 mb-4">
               <span className={`text-[11px] font-bold uppercase tracking-wider px-3.5 py-1 rounded-full shadow-sm ${
@@ -427,15 +428,11 @@ export default function ProductDetailPage({
             </div>
 
             {/* Title & Tagline */}
-            <h1 className={`text-2xl sm:text-2xl lg:text-3xl font-bold tracking-tight ${
-              isDark ? 'text-white' : 'text-slate-900'
-            }`}>
-              {p.name} <span className="text-[#0094ff]">{p.subtitle ? `– ${p.subtitle}` : ''}</span>
+            <h1 className="page-hero-title">
+              {p.name} <span className="page-hero-accent">{p.subtitle ? `– ${p.subtitle}` : ''}</span>
             </h1>
 
-            <p className={`text-sm sm:text-base mt-3 leading-relaxed ${
-              isDark ? 'text-slate-300' : 'text-slate-600'
-            }`}>
+            <p className="page-hero-copy mt-3">
               {p.fullDescription || p.tagline}
             </p>
 

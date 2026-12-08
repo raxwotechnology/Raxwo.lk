@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Check, Sparkles } from 'lucide-react';
+import './PageHero.css';
 
 export default function PricingPage({ 
   products,
@@ -147,24 +148,20 @@ export default function PricingPage({
     <div className="w-full pt-10 pb-28 px-6 sm:px-10 lg:px-16 xl:px-20">
 
       {/* Header */}
-      <div className="text-center max-w-4xl mx-auto mb-10">
+      <div className={`text-center max-w-4xl mx-auto mb-10 ${isDark ? 'page-hero-dark' : ''}`}>
         <span className={`text-xs font-bold tracking-[0.25em] uppercase mb-4 inline-block ${
           isDark ? 'text-cyan-400' : 'text-blue-700'
         }`}>
           {lang === 'si' ? 'පැහැදිලි මිල ගණන්, උපරිම වටිනාකම' : lang === 'ta' ? 'தெளிவான விலை, நீடித்த மதிப்பு' : 'CLEAR COSTS, LASTING VALUE'}
         </span>
-        <h1 className={`text-[26px] sm:text-[32px] md:text-[38px] font-bold tracking-tight leading-[1.25] mb-3 ${
-          isDark ? 'text-white' : 'text-slate-900'
-        }`}>
+        <h1 className="page-hero-title mb-3">
           {lang === 'si'
             ? 'සරල Pricing සහ පැහැදිලි මිල ගණන්'
             : lang === 'ta'
               ? 'எளிய மற்றும் வெளிப்படையான விலை'
-              : <>Simple & <span className="text-[#0094ff]">Transparent Pricing</span></>}
+              : <>Simple & <span className="page-hero-accent">Transparent Pricing</span></>}
         </h1>
-        <p className={`text-[17px] sm:text-[19px] max-w-xl mx-auto ${
-          isDark ? 'text-slate-400' : 'text-slate-600'
-        }`}>
+        <p className="page-hero-copy max-w-xl mx-auto">
           {lang === 'si' 
             ? 'එක් වරක් ගෙවන්න. Full Source Code එකේ 100% අයිතිය ඔබටයි. මාසික ගාස්තු නැහැ.'
             : lang === 'ta' 
