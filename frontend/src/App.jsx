@@ -31,6 +31,7 @@ import AboutUsPage from './pages/AboutUsPage';
 import SignInPage from './pages/SignInPage';
 import OurTeamPage from './pages/OurTeamPage';
 import CareersPage from './pages/CareersPage';
+import PortfolioPage from './pages/PortfolioPage';
 import { navigate, redirectLegacyHash, routeFromPath } from './routes';
 
 import { CheckCircle2, X } from 'lucide-react';
@@ -767,6 +768,8 @@ export default function App() {
           {currentRoute === 'our-team' && <OurTeamPage />}
 
           {currentRoute === 'careers' && <CareersPage />}
+
+          {currentRoute === 'portfolio' && <PortfolioPage onContact={() => handleRouteChange('contact')} />}
 
           {/* 14. CONTACT US */}
           {currentRoute === 'contact' && (

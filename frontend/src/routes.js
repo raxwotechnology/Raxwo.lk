@@ -11,6 +11,7 @@ export const routePaths = {
   'my-orders': '/my-orders',
   admin: '/admin',
   about: '/about',
+  portfolio: '/portfolio',
   'our-team': '/our-team',
   careers: '/careers',
   contact: '/contact',

@@ -35,6 +35,7 @@ export default function Navbar({
     { label: t('careers'), route: 'careers' },
     { label: t('ourTeam'), route: 'our-team', href: 'https://manage.raxwo.net/team' },
     { label: t('about'), route: 'about' },
+    { label: t('portfolio'), route: 'portfolio' },
     { label: t('contact'), route: 'contact' }
   ];
 
@@ -61,7 +62,7 @@ export default function Navbar({
         href={link.href || routePath(link.route)}
         onClick={(event) => link.href ? setMobileMenuOpen(false) : handleLinkClick(event, link)}
         aria-current={active && !link.href ? 'page' : undefined}
-        className={`min-w-0 rounded-md px-2 py-2 text-[15px] font-semibold transition-colors lg:text-base hover:text-[var(--brand-blue)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-blue)] ${
+        className={`min-w-0 whitespace-nowrap rounded-md px-2 py-2 text-[15px] font-semibold transition-colors lg:text-base hover:text-[var(--brand-blue)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-blue)] ${
           active ? 'text-[var(--brand-blue)]' : 'text-white'
         }`}
       >
@@ -72,7 +73,7 @@ export default function Navbar({
 
   return (
     <header className="relative z-50 w-full pt-3 px-6 sm:px-10 lg:px-12 xl:px-16 bg-[var(--brand-purple)]">
-      <nav className="flex w-full flex-wrap items-center justify-between gap-2 py-2">
+      <nav className="flex w-full flex-wrap items-center justify-between gap-2 py-2 2xl:flex-nowrap">
         
         {/* Brand Logo */}
         <a
@@ -87,7 +88,7 @@ export default function Navbar({
           />
         </a>
 
-        <div className="order-3 hidden w-full flex-wrap items-center justify-center gap-x-3 gap-y-1 lg:flex xl:gap-x-4 2xl:order-none 2xl:w-auto">
+        <div className="order-3 hidden w-full flex-wrap items-center justify-center gap-x-3 gap-y-1 2xl:order-none 2xl:flex 2xl:w-auto 2xl:flex-nowrap 2xl:gap-x-4">
           {navigationTabs}
         </div>
 
@@ -212,7 +213,7 @@ export default function Navbar({
         </div>
 
         {/* Mobile menu toggle */}
-        <div className="flex lg:hidden items-center gap-2">
+        <div className="flex 2xl:hidden items-center gap-2">
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className={`p-2 rounded-lg cursor-pointer ${
@@ -226,8 +227,8 @@ export default function Navbar({
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="mt-3 flex flex-col gap-3 rounded-2xl border border-white/15 bg-[var(--brand-purple)] p-4 shadow-2xl lg:hidden">
-          <div className="grid grid-cols-2 gap-2 border-b border-white/15 pb-3">
+        <div className="mt-3 flex flex-col gap-3 rounded-2xl border border-white/15 bg-[var(--brand-purple)] p-4 shadow-2xl 2xl:hidden">
+          <div className="grid grid-cols-1 gap-2 border-b border-white/15 pb-3 sm:grid-cols-2">
             {navigationTabs}
           </div>
 
