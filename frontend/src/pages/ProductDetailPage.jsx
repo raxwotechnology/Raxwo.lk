@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import ProductModulePreview from '../components/ProductModulePreview';
 import { expandProductWalkthrough } from '../data/productWalkthrough';
 import { isPlainClick } from '../routes';
-import { ArrowRight, Check, CheckCircle2, Monitor, Star, Tablet, Wrench } from 'lucide-react';
+import { ArrowRight, Check, CheckCircle2, Monitor, Smartphone, Star, Tablet, Wrench } from 'lucide-react';
 import './PageHero.css';
 
 export default function ProductDetailPage({ 
@@ -521,24 +521,25 @@ export default function ProductDetailPage({
           isDark ? 'text-slate-300' : 'text-slate-600'
         }`}>
           {lang === 'si'
-            ? 'පහත modules වල previews බලන්න PC හෝ Tablet තෝරන්න.'
-            : 'Choose PC or Tablet to see a different layout for each module preview.'}
+            ? 'පහත modules වල previews බලන්න PC, Tablet හෝ Mobile තෝරන්න.'
+            : 'Choose PC, Tablet, or Mobile to see a different layout for each module preview.'}
         </p>
         <div
           role="group"
           aria-label={lang === 'si' ? 'Preview එකේ device එක' : 'Module preview device'}
-          className={`mt-6 inline-flex gap-1 rounded-xl border p-1 shadow-sm ${isDark ? 'border-slate-700 bg-slate-900' : 'border-slate-200 bg-white'}`}
+          className={`mt-6 inline-flex max-w-full flex-wrap justify-center gap-1 rounded-xl border p-1 shadow-sm ${isDark ? 'border-slate-700 bg-slate-900' : 'border-slate-200 bg-white'}`}
         >
           {[
             { mode: 'pc', label: 'PC', Icon: Monitor },
             { mode: 'tablet', label: 'Tablet', Icon: Tablet },
+            { mode: 'mobile', label: 'Mobile', Icon: Smartphone },
           ].map(({ mode, label, Icon }) => (
             <button
               key={mode}
               type="button"
               aria-pressed={previewMode === mode}
               onClick={() => setPreviewMode(mode)}
-              className={`inline-flex min-h-11 items-center gap-2 rounded-lg px-4 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 ${
+              className={`inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 sm:px-4 ${
                 previewMode === mode
                   ? 'bg-blue-600 text-white'
                   : isDark ? 'text-slate-300 hover:bg-slate-800' : 'text-slate-700 hover:bg-slate-100'

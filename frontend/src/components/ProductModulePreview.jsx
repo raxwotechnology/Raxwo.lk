@@ -1,8 +1,15 @@
-import { ArrowRight, Check, CheckCircle2, LayoutGrid, List, Monitor, Tablet } from 'lucide-react';
+import { ArrowRight, Check, CheckCircle2, LayoutGrid, List, Monitor, Smartphone, Tablet } from 'lucide-react';
+
+const previewDevices = {
+  pc: { label: 'PC', Icon: Monitor, width: 'max-w-[34rem]' },
+  tablet: { label: 'Tablet', Icon: Tablet, width: 'max-w-[30rem]' },
+  mobile: { label: 'Mobile', Icon: Smartphone, width: 'max-w-[19rem]' },
+};
 
 export default function ProductModulePreview({ productName, module, mode, lang }) {
-  const isTablet = mode === 'tablet';
-  const DeviceIcon = isTablet ? Tablet : Monitor;
+  const isMobile = mode === 'mobile';
+  const { label: deviceLabel, Icon: DeviceIcon, width } = previewDevices[mode] ?? previewDevices.pc;
+  const isTouch = mode === 'tablet' || isMobile;
   const previewLabel = lang === 'si' ? 'උදාහරණ Preview' : 'Sample workflow';
   const actionLabel = lang === 'si' ? 'කරන දේ' : 'What you do';
   const resultLabel = lang === 'si' ? 'ප්‍රතිඵලය' : 'What you get';
@@ -10,16 +17,16 @@ export default function ProductModulePreview({ productName, module, mode, lang }
   const rows = fields ?? module.bullets.map(({ label }) => [label]);
 
   return (
-    <figure className={`mx-auto w-full ${isTablet ? 'max-w-[30rem]' : 'max-w-[34rem]'}`}>
+    <figure className={`mx-auto w-full ${width}`}>
       <div className={`overflow-hidden bg-neutral-950 shadow-lg shadow-slate-900/10 ${
-        isTablet
+        isTouch
           ? 'rounded-[1.75rem] border border-neutral-700 px-2.5 py-2.5 ring-1 ring-black/10 sm:rounded-[2rem] sm:px-3.5'
           : 'rounded-2xl border border-neutral-700 pt-3.5 sm:rounded-[1.6rem] sm:pt-5'
       }`}>
-        <div aria-hidden="true" className="mx-auto mb-2 h-1.5 w-1.5 rounded-full bg-slate-600 ring-1 ring-slate-800" />
+        <div aria-hidden="true" className={`mx-auto mb-2 h-1.5 rounded-full bg-slate-600 ring-1 ring-slate-800 ${isMobile ? 'w-8' : 'w-1.5'}`} />
 
         <div className={`overflow-hidden border border-slate-700 bg-[#141827] text-slate-100 ${
-          isTablet ? 'rounded-[1.05rem]' : 'mx-2.5 mb-3 rounded-sm sm:mx-4 sm:mb-4'
+          isTouch ? 'rounded-[1.05rem]' : 'mx-2.5 mb-3 rounded-sm sm:mx-4 sm:mb-4'
         }`}>
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 bg-[#1b2235] px-3 py-2.5 sm:px-4">
             <span className="flex min-w-0 items-center gap-2 text-sm font-semibold">
@@ -28,12 +35,12 @@ export default function ProductModulePreview({ productName, module, mode, lang }
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-md bg-slate-700 px-2 py-1 text-[11px] font-medium text-slate-100">
               <DeviceIcon aria-hidden="true" className="h-3.5 w-3.5" />
-              {isTablet ? 'Tablet' : 'PC'}
+              {deviceLabel}
             </span>
           </div>
 
           <div className="flex">
-            {!isTablet && (
+            {!isTouch && (
               <div aria-hidden="true" className="hidden shrink-0 flex-col items-center gap-3 border-r border-slate-700 bg-[#1b2235] p-2.5 sm:flex">
                 <LayoutGrid className="box-content h-4 w-4 rounded-md bg-sky-400/15 p-1.5 text-sky-300" />
                 <List className="h-4 w-4 text-slate-400" />
@@ -45,22 +52,22 @@ export default function ProductModulePreview({ productName, module, mode, lang }
                 {task && <p className="mb-1 text-xs font-medium text-sky-200">{module.title}</p>}
                 <p className="text-base leading-snug font-semibold text-slate-50 sm:text-lg">{task || module.title}</p>
               </div>
-              <ul className={isTablet
-                ? 'grid grid-cols-2 gap-2'
+              <ul className={isTouch
+                ? `grid gap-2 ${isMobile ? 'grid-cols-1' : 'grid-cols-2'}`
                 : 'divide-y divide-slate-200 overflow-hidden rounded-lg border border-slate-200 bg-white'
               }>
                 {rows.map(([label, value]) => (
-                  <li key={label} className={isTablet
+                  <li key={label} className={isTouch
                     ? 'flex min-w-0 flex-col items-start gap-2 rounded-lg border border-slate-600 bg-[#212a40] p-2.5 text-slate-50'
                     : 'flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-1.5 px-3 py-2.5 text-slate-800'
                   }>
                     <span className="min-w-0 wrap-anywhere text-xs font-medium leading-snug sm:text-sm">{label}</span>
                     {value ? (
                       <span className={`max-w-full wrap-anywhere text-sm font-semibold leading-snug ${
-                        isTablet ? 'text-sky-200' : 'text-sky-900'
+                        isTouch ? 'text-sky-200' : 'text-sky-900'
                       }`}>{value}</span>
                     ) : (
-                      <Check aria-hidden="true" className={`h-4 w-4 shrink-0 ${isTablet ? 'text-sky-300' : 'text-sky-700'}`} />
+                      <Check aria-hidden="true" className={`h-4 w-4 shrink-0 ${isTouch ? 'text-sky-300' : 'text-sky-700'}`} />
                     )}
                   </li>
                 ))}
@@ -87,14 +94,14 @@ export default function ProductModulePreview({ productName, module, mode, lang }
           </div>
         </div>
 
-        {isTablet ? (
+        {isTouch ? (
           <div aria-hidden="true" className="mx-auto mt-2 h-1 w-14 rounded-full bg-slate-500" />
         ) : (
           <div aria-hidden="true" className="h-6 border-t border-white/50 bg-linear-to-b from-[#e5e7eb] to-[#b9bdc3] sm:h-9" />
         )}
       </div>
 
-      {!isTablet && (
+      {!isTouch && (
         <div aria-hidden="true" className="relative mx-auto h-9 w-[34%] sm:h-12">
           <div className="absolute inset-x-[17%] inset-y-0 bg-linear-to-b from-[#a3a8af] to-[#d2d5d8] [clip-path:polygon(12%_0,88%_0,100%_100%,0_100%)]" />
           <div className="absolute inset-x-0 bottom-0 h-1.5 rounded-[50%] bg-[#bec2c7]" />
