@@ -73,7 +73,13 @@
   padding-right: 10px;
   border-right: 1px solid #dcdaee;
 }
-.raxwo-tech-stack__logo img { display: block; width: 44px; height: 42px; object-fit: contain; }
+.raxwo-tech-stack__logo img { display: block; max-width: 44px; max-height: 42px; width: auto; height: auto; object-fit: contain; }
+.raxwo-tech-stack__aws-logo {
+  display: block;
+  width: 46px;
+  height: 42px;
+  background: url('/homepage/technologies.png') -156px 7px / 430px 89px no-repeat;
+}
 .raxwo-tech-stack__copy { display: flex; flex-direction: column; min-width: 0; gap: 2px; }
 .raxwo-tech-stack__copy strong { color: #130b2b; font-size: 16px; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
 .raxwo-tech-stack__copy > span { color: #73758b; font-size: 12px; line-height: 1.3; }
