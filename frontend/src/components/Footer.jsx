@@ -1,4 +1,5 @@
 import React from 'react';
+import { Lock } from 'lucide-react';
 import { getTranslation } from '../i18n/translations';
 import { careersPortalUrl, isPlainClick, navigate, routePath } from '../routes';
 
@@ -138,6 +139,14 @@ export default function Footer({ theme = 'dark', onRouteChange, lang = 'en' }) {
                 <svg className="w-3 h-3 fill-current" viewBox="0 0 24 24">
                   <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.29 0 .58.04.86.11V9.4a6.33 6.33 0 0 0-.86-.06A6.34 6.34 0 0 0 3 15.68a6.34 6.34 0 0 0 10.82 4.48 6.3 6.3 0 0 0 1.86-4.49v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-.86-.1z"/>
                 </svg>
+              </a>
+              <a
+                href={routePath('admin')}
+                onClick={(event) => handleNav(event, 'admin')}
+                aria-label={lang === 'si' ? 'Admin පිවිසුම' : 'Admin access'}
+                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-brand-accent text-brand-accent hover:bg-brand-accent hover:text-brand-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent sm:h-8 sm:w-8"
+              >
+                <Lock aria-hidden="true" className="h-3.5 w-3.5" />
               </a>
             </div>
           </div>

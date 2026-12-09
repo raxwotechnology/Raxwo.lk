@@ -1,3 +1,4 @@
+const { createHash } = require('node:crypto');
 const express = require('express');
 const router = express.Router();
 const jwt = require('jsonwebtoken');
@@ -5,7 +6,7 @@ const bcrypt = require('bcryptjs');
 const mongoose = require('mongoose');
 const rateLimit = require('express-rate-limit');
 const User = require('../models/User');
-const { verifyToken, JWT_SECRET } = require('../middleware/auth');
+const { verifyToken, JWT_SECRET, isAdminRole } = require('../middleware/auth');
 const { inMemoryUsers, addUser, findUserByEmail, saveStore } = require('../store');
 
 // Brute-force protection on login (generous limit for development/testing)
@@ -21,39 +22,34 @@ function isDBConnected() {
   return mongoose.connection && mongoose.connection.readyState === 1;
 }
 
-// Seed default users if none exist in MongoDB
-async function seedDefaultUsers() {
+// Reject previously shipped privileged demo passwords, including on existing installations.
+const retiredAdminPasswordHashes = new Set([
+  '6f2cb9dd8f4b65e24e1c3f3fa5bc57982349237f11abceacd45bbcb74d621c25',
+  '704ec7fbdd7c55fb71d4f3e5c9b0145036b46ca1899750f84d2ad14ecdcfc337',
+]);
+
+function canUsePassword(user, password) {
+  return user.active !== false && (
+    !isAdminRole(user.role) ||
+    !retiredAdminPasswordHashes.has(createHash('sha256').update(password).digest('hex'))
+  );
+}
+
+async function provisionAdmin() {
   if (!isDBConnected()) return;
+  const email = process.env.RAXWO_ADMIN_EMAIL?.trim().toLowerCase();
+  const password = process.env.RAXWO_ADMIN_PASSWORD;
+  if (!email || !password) return;
+  if (password.length < 16 || !canUsePassword({ role: 'super_admin' }, password)) {
+    console.warn('[Auth] The configured admin password must be at least 16 characters and unique to this installation.');
+    return;
+  }
   try {
-    const adminCount = await User.countDocuments({ role: 'super_admin' });
-    if (adminCount === 0) {
-      await User.create([
-        {
-          name: 'Super Administrator',
-          email: 'admin@raxwo.lk',
-          password: 'Admin@12345',
-          role: 'super_admin',
-          company: 'Raxwo Next Level Tech'
-        },
-        {
-          name: 'Sales Manager',
-          email: 'sales@raxwo.lk',
-          password: 'Sales@12345',
-          role: 'sales_admin',
-          company: 'Raxwo Enterprise Sales'
-        },
-        {
-          name: 'Sample Buyer',
-          email: 'buyer@raxwo.lk',
-          password: 'Buyer@12345',
-          role: 'buyer',
-          company: 'Lanka Retail Mart'
-        }
-      ]);
-      console.log('[Auth] Seeded initial demo users into MongoDB (admin@raxwo.lk, sales@raxwo.lk, buyer@raxwo.lk)');
+    if (!await User.exists({ email })) {
+      await User.create({ name: 'Raxwo Administrator', email, password, role: 'super_admin' });
     }
   } catch (err) {
-    console.warn('[Auth] Notice: Could not seed users into MongoDB:', err.message);
+    console.warn('[Auth] Could not provision the configured administrator:', err.message);
   }
 }
 
@@ -176,7 +172,7 @@ router.post('/register', async (req, res) => {
 router.post('/login', authLimiter, async (req, res) => {
   try {
     const { email, password } = req.body;
-    if (!email || !password) {
+    if (typeof email !== 'string' || typeof password !== 'string' || !email.trim() || !password) {
       return res.status(400).json({ success: false, message: 'Email and password are required.' });
     }
 
@@ -188,11 +184,11 @@ router.post('/login', authLimiter, async (req, res) => {
         const user = await User.findOne({ email: normalizedEmail }).maxTimeMS(2000);
         if (user) {
           const isMatch = await user.comparePassword(password);
-          if (isMatch) {
+          if (isMatch && canUsePassword(user, password)) {
             const token = jwt.sign(
-              { id: user._id.toString(), role: user.role, email: user.email, name: user.name },
+              { id: user._id.toString(), role: user.role, email: user.email, name: user.name, adminSession: isAdminRole(user.role) },
               JWT_SECRET,
-              { expiresIn: '7d' }
+              { expiresIn: isAdminRole(user.role) ? '8h' : '7d' }
             );
 
             return res.json({
@@ -223,14 +219,14 @@ router.post('/login', authLimiter, async (req, res) => {
     }
 
     const isMatch = await bcrypt.compare(password, memUser.password);
-    if (!isMatch) {
+    if (!isMatch || !canUsePassword(memUser, password)) {
       return res.status(401).json({ success: false, message: 'Invalid email or password.' });
     }
 
     const token = jwt.sign(
-      { id: memUser.id || memUser._id, role: memUser.role, email: memUser.email, name: memUser.name },
+      { id: memUser.id || memUser._id, role: memUser.role, email: memUser.email, name: memUser.name, adminSession: isAdminRole(memUser.role) },
       JWT_SECRET,
-      { expiresIn: '7d' }
+      { expiresIn: isAdminRole(memUser.role) ? '8h' : '7d' }
     );
 
     res.json({
@@ -258,6 +254,7 @@ router.get('/me', verifyToken, async (req, res) => {
       try {
         const user = await User.findById(req.user.id).select('-password').maxTimeMS(2000);
         if (user) {
+          if (user.active === false) return res.status(403).json({ success: false, message: 'Account is inactive.' });
           return res.json({
             success: true,
             user
@@ -268,6 +265,7 @@ router.get('/me', verifyToken, async (req, res) => {
 
     const memUser = inMemoryUsers.find(u => u.id === req.user.id || u._id === req.user.id || u.email === req.user.email);
     if (memUser) {
+      if (memUser.active === false) return res.status(403).json({ success: false, message: 'Account is inactive.' });
       const { password, ...safeUser } = memUser;
       return res.json({
         success: true,
@@ -281,4 +279,4 @@ router.get('/me', verifyToken, async (req, res) => {
   }
 });
 
-module.exports = { router, seedDefaultUsers };
+module.exports = { router, provisionAdmin };

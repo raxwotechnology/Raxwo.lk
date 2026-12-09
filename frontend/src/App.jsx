@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useCallback, useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import OurProducts from './components/OurProducts';
@@ -14,7 +14,7 @@ import AuthModal from './components/AuthModal';
 import CompareModal from './components/CompareModal';
 import SandboxModal from './components/SandboxModal';
 import InvoiceModal from './components/InvoiceModal';
-import AdminDashboardPage from './pages/AdminDashboardPage';
+import { AdminAccess, AdminSignInPage } from './pages/AdminAccess';
 
 // Dedicated Pages matching designs
 import ProductsPage from './pages/ProductsPage';
@@ -147,7 +147,7 @@ export default function App() {
       const isAdmin = user && localStorage.getItem('raxwo_token') &&
         (user.role === 'super_admin' || user.role === 'sales_admin');
       if (route === 'admin' && !isAdmin) {
-        navigate('signin', { replace: true });
+        navigate('admin-signin', { replace: true });
         return;
       }
       if (isAdmin && route !== 'admin') {
@@ -228,7 +228,7 @@ export default function App() {
     if (newRoute === 'admin') {
       if (!isAdmin) {
         setIsAuthModalOpen(false);
-        navigate('signin');
+        navigate('admin-signin');
         return;
       }
     }
@@ -311,11 +311,18 @@ export default function App() {
     handleRouteChange(isAdmin ? 'admin' : 'home', user);
   };
 
+  const handleAdminSessionExpired = useCallback(() => {
+    localStorage.removeItem('raxwo_token');
+    localStorage.removeItem('raxwo_user');
+    setCurrentUser(null);
+    navigate('admin-signin', { replace: true });
+  }, []);
+
   const handleLogout = () => {
     localStorage.removeItem('raxwo_token');
     localStorage.removeItem('raxwo_user');
     setCurrentUser(null);
-    if (currentRoute === 'admin') {
+    if (currentRoute === 'admin' || currentRoute === 'admin-signin') {
       window.history.replaceState(null, '', '/');
       setCurrentRoute('home');
     }
@@ -735,13 +742,13 @@ export default function App() {
 
           {/* 11. ADMIN BACKOFFICE PORTAL (Phase 2 & 5) */}
           {currentRoute === 'admin' && (
-            <AdminDashboardPage
+            <AdminAccess
               theme={theme}
-              currentUser={currentUser}
+              onSessionExpired={handleAdminSessionExpired}
               onLogout={handleLogout}
-              lang={lang}
             />
           )}
+          {currentRoute === 'admin-signin' && <AdminSignInPage lang={lang} onLoginSuccess={handlePortalLogin} />}
 
           {/* 13. ABOUT US */}
           {currentRoute === 'about' && (

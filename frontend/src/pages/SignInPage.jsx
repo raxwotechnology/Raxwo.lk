@@ -76,25 +76,6 @@ export default function SignInPage({
       }
     }
 
-    // Resilient fallback for demo admin and offline testing
-    if (normalizedEmail === 'admin@raxwo.lk' && password === 'Admin@12345') {
-      const adminUser = {
-        id: 'usr_admin',
-        name: 'Super Administrator',
-        email: 'admin@raxwo.lk',
-        role: 'super_admin',
-        company: 'Raxwo Next Level Tech'
-      };
-      localStorage.setItem('raxwo_token', `token_admin_${Date.now()}`);
-      localStorage.setItem('raxwo_user', JSON.stringify(adminUser));
-      setSuccess('Welcome back, Super Administrator!');
-      setTimeout(() => {
-        if (onLoginSuccess) onLoginSuccess(adminUser);
-      }, 500);
-      setLoading(false);
-      return;
-    }
-
     if (normalizedEmail === 'buyer@raxwo.lk' && password === 'Buyer@12345') {
       const buyerUser = {
         id: 'usr_buyer',
@@ -443,16 +424,6 @@ export default function SignInPage({
           <div className="mt-5 pt-4 border-t border-slate-100 text-center">
             <p className="text-[11px] text-slate-400 font-medium mb-2">Quick Sign-In Demo Accounts:</p>
             <div className="flex flex-wrap items-center justify-center gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  setFormData(prev => ({ ...prev, email: 'admin@raxwo.lk', password: 'Admin@12345' }));
-                  setError('');
-                }}
-                className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-brand-soft text-brand-accent hover:bg-blue-100 border border-brand-border transition-colors cursor-pointer"
-              >
-                Super Admin (admin@raxwo.lk)
-              </button>
               <button
                 type="button"
                 onClick={() => {

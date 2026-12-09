@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { 
   Users, DollarSign, ShoppingCart, ShieldCheck, 
   Search, Filter, CheckCircle2, FileText,
-  ArrowUpRight, RefreshCw,
+  ArrowUpRight, LogOut, RefreshCw,
   Package, Edit3, X, Lock, Check, Image as ImageIcon
 } from 'lucide-react';
 import { curatedPresets, defaultProductImages } from '../data/productImages';
@@ -285,30 +285,28 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
   });
 
   return (
-    <div className={`min-h-screen py-10 px-4 sm:px-8 lg:px-14 ${isDark ? 'bg-[#070a13] text-white' : 'bg-brand-tint text-brand-ink'}`}>
+    <div className="reference-section reference-tint reference-container min-h-screen">
       
       {/* Top Admin Header matching site-wide style */}
-      <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-800">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-brand-border pb-6">
         <div>
           {/* Solid Capsule Pill Badge */}
-          <div className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase shadow-sm mb-3 ${
-            isDark ? 'bg-white text-brand-ink' : 'bg-[#0a0f24] text-white'
-          }`}>
-            <ShieldCheck className="w-3.5 h-3.5 text-brand-accent" />
+          <div className="reference-label inline-flex! items-center gap-2">
+            <ShieldCheck aria-hidden="true" className="h-4 w-4 text-brand-accent" />
             <span>Raxwo Enterprise Backoffice</span>
           </div>
 
           {/* Two-Tone Heading */}
-          <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight">
+          <h1 className="reference-title">
             <span className={isDark ? 'text-white' : 'text-brand-ink'}>Admin &amp; Backoffice </span>
-            <span className="text-brand-accent">Portal</span>
+            <span className="reference-accent inline">Portal</span>
           </h1>
           <p className={`text-xs sm:text-sm mt-1.5 ${isDark ? 'text-slate-400' : 'text-brand-muted'}`}>
-            Logged in as <span className="font-semibold text-brand-accent">{currentUser?.name || 'Administrator'}</span>{' '}
+            Logged in as <span className="font-semibold text-brand-link">{currentUser?.name || 'Administrator'}</span>{' '}
             <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ml-1 ${
               isSuperAdmin 
-                ? 'bg-brand-link/10 text-brand-accent border border-[#0094ff]/20'
-                : 'bg-purple-500/10 text-purple-400 border border-purple-500/20'
+                ? 'border border-brand-border bg-brand-soft text-brand-link'
+                : 'border border-brand-border bg-brand-tint text-brand-ink'
             }`}>
               {isSuperAdmin ? 'Super Administrator' : 'Sales Admin'}
             </span>
@@ -317,6 +315,7 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
 
         <div className="flex items-center gap-3">
           <button
+            type="button"
             onClick={fetchAdminData}
             className={`p-2.5 rounded-xl border text-xs font-semibold cursor-pointer transition-all flex items-center gap-1.5 ${
               isDark 
@@ -326,6 +325,9 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
             <span>Refresh</span>
+          </button>
+          <button type="button" onClick={onLogout} className="reference-button mt-0! gap-2">
+            <LogOut aria-hidden="true" className="h-4 w-4" /> Sign out
           </button>
         </div>
       </div>
@@ -349,7 +351,7 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
       )}
 
       {/* Admin Navigation Tabs — Exactly 4 Requested Modules */}
-      <div className="flex flex-wrap gap-2 mt-6 pb-2 border-b border-slate-800">
+      <div role="group" aria-label="Admin sections" className="mt-6 flex flex-wrap gap-2 border-b border-brand-border pb-3">
         {[
           { id: 'orders', label: 'Orders & Payments', icon: ShoppingCart, badge: orders.length },
           { id: 'quotes', label: 'Quotation Builder', icon: FileText },
@@ -361,10 +363,12 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
           return (
             <button
               key={tab.id}
+              type="button"
+              aria-pressed={isActive}
               onClick={() => setActiveTab(tab.id)}
               className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                 isActive 
-                  ? 'bg-brand-link text-white shadow-lg shadow-[#0094ff]/25 font-bold'
+                  ? 'bg-brand-primary text-white shadow-sm font-bold'
                   : isDark 
                     ? 'bg-slate-900/60 text-slate-400 hover:text-white border border-slate-800' 
                     : 'bg-white text-brand-muted hover:text-brand-ink border border-brand-border'
@@ -389,7 +393,7 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
         <div className="mt-8 space-y-6 animate-fadeIn">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight">
+              <h2 className="text-xl sm:text-2xl font-bold">
                 <span className={isDark ? 'text-white' : 'text-brand-ink'}>Orders &amp; </span>
                 <span className="text-brand-accent">Payment Approvals</span>
               </h2>
@@ -476,7 +480,7 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
         <div className="mt-8 max-w-3xl mx-auto space-y-6 animate-fadeIn">
           <div className={`p-6 sm:p-8 rounded-3xl border ${isDark ? 'bg-[#0c101d] border-slate-800' : 'bg-white border-brand-border shadow-sm'}`}>
             <div className="mb-6">
-              <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight">
+              <h2 className="text-xl sm:text-2xl font-bold">
                 <span className={isDark ? 'text-white' : 'text-brand-ink'}>Commercial </span>
                 <span className="text-brand-accent">Quotation Builder</span>
               </h2>
@@ -575,7 +579,7 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
 
               <button
                 type="submit"
-                className="w-full py-3.5 rounded-xl font-bold text-sm bg-brand-link hover:bg-brand-primary text-white transition-all shadow-lg shadow-[#0094ff]/25 cursor-pointer active:scale-[0.99]"
+                className="w-full py-3.5 rounded-xl font-bold text-sm bg-brand-primary hover:bg-brand-link text-white transition-all shadow-lg shadow-brand-primary/15 cursor-pointer active:scale-[0.99]"
               >
                 Generate Official Quotation
               </button>
@@ -612,7 +616,7 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
         <div className="mt-8 space-y-6 animate-fadeIn">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight">
+              <h2 className="text-xl sm:text-2xl font-bold">
                 <span className={isDark ? 'text-white' : 'text-brand-ink'}>CRM Leads &amp; </span>
                 <span className="text-brand-accent">Sales Pipeline</span>
               </h2>
@@ -695,7 +699,7 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
                         <span className="text-[11px] text-slate-400">{inq.email}</span>
                       </td>
                       <td className="py-3.5 px-4">
-                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-brand-link/10 text-brand-accent border border-[#0094ff]/20">
+                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-brand-link/10 text-brand-accent border border-brand-border">
                           {inq.preferredErp}
                         </span>
                       </td>
@@ -755,11 +759,11 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
         <div className="mt-8 space-y-6 animate-fadeIn">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-brand-link/10 text-brand-accent border border-[#0094ff]/20 mb-2">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-brand-link/10 text-brand-accent border border-brand-border mb-2">
                 <DollarSign className="w-3.5 h-3.5" />
                 <span>Commercial Price Control</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight">
+              <h2 className="text-xl sm:text-2xl font-bold">
                 <span className={isDark ? 'text-white' : 'text-brand-ink'}>Product </span>
                 <span className="text-brand-accent">Pricing Manager</span>
               </h2>
@@ -858,7 +862,7 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
                           setEditingPriceProduct(prod);
                           setPriceInput(String(prod.priceLKR || 75000));
                         }}
-                        className="px-3.5 py-2 rounded-xl text-xs font-bold bg-brand-link hover:bg-brand-primary text-white shadow-md shadow-[#0094ff]/25 transition-all flex items-center gap-1.5 cursor-pointer active:scale-95"
+                        className="px-3.5 py-2 rounded-xl text-xs font-bold bg-brand-primary hover:bg-brand-link text-white shadow-md shadow-brand-primary/15 transition-all flex items-center gap-1.5 cursor-pointer active:scale-95"
                       >
                         <Edit3 className="w-3.5 h-3.5" />
                         <span>Change Price</span>
@@ -945,7 +949,7 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
                 </div>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-brand-link/10 border border-[#0094ff]/20 flex items-center justify-between text-xs">
+              <div className="p-3.5 rounded-xl bg-brand-link/10 border border-brand-border flex items-center justify-between text-xs">
                 <span className="text-slate-400">Effective New Price:</span>
                 <span className="text-base font-black text-brand-accent">
                   LKR {Number(priceInput || 0).toLocaleString()}
@@ -963,7 +967,7 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
                 <button
                   type="submit"
                   disabled={savingPrice}
-                  className="px-6 py-2.5 rounded-xl text-xs font-bold bg-brand-link hover:bg-brand-primary text-white shadow-lg shadow-[#0094ff]/25 transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                  className="px-6 py-2.5 rounded-xl text-xs font-bold bg-brand-primary hover:bg-brand-link text-white shadow-lg shadow-brand-primary/15 transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                 >
                   {savingPrice ? (
                     <RefreshCw className="w-3.5 h-3.5 animate-spin" />
@@ -986,7 +990,7 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
           }`}>
             <div className="flex items-center justify-between pb-3 border-b border-slate-800 mb-5">
               <div className="flex items-center gap-2.5">
-                <div className="p-2 rounded-xl bg-brand-link text-white shadow-md shadow-[#0094ff]/25">
+                <div className="p-2 rounded-xl bg-brand-link text-white shadow-md shadow-brand-primary/15">
                   <ImageIcon className="w-5 h-5" />
                 </div>
                 <div>
@@ -1085,7 +1089,7 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
                 <button
                   type="submit"
                   disabled={savingPhoto}
-                  className="px-5 py-2.5 rounded-xl text-xs font-bold bg-brand-link hover:bg-brand-primary text-white shadow-md shadow-[#0094ff]/25 transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                  className="px-5 py-2.5 rounded-xl text-xs font-bold bg-brand-primary hover:bg-brand-link text-white shadow-md shadow-brand-primary/15 transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                 >
                   {savingPhoto ? (
                     <RefreshCw className="w-3.5 h-3.5 animate-spin" />

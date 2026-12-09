@@ -146,20 +146,19 @@ export default function AIChatWidget({ isAdmin, isDark }) {
   const bottomRef = useRef(null);
   const inputRef = useRef(null);
 
-  // Don't show for admins
-  if (isAdmin) return null;
-
   const scrollToBottom = () => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
   };
 
   useEffect(() => {
-    if (open) {
+    if (open && !isAdmin) {
       scrollToBottom();
       setUnread(0);
       setTimeout(() => inputRef.current?.focus(), 100);
     }
-  }, [open, messages]);
+  }, [open, messages, isAdmin]);
+
+  if (isAdmin) return null;
 
   const sendMessage = (text) => {
     const userText = text || input.trim();

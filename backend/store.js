@@ -7,26 +7,6 @@ const STORE_PATH = path.join(__dirname, 'data', 'store.json');
 // Default initial seed data
 const DEFAULT_USERS = [
   {
-    id: 'usr_admin',
-    _id: 'usr_admin',
-    name: 'Super Administrator',
-    email: 'admin@raxwo.lk',
-    password: bcrypt.hashSync('Admin@12345', 10),
-    role: 'super_admin',
-    company: 'Raxwo Next Level Tech',
-    phone: '+94 77 123 4567'
-  },
-  {
-    id: 'usr_sales',
-    _id: 'usr_sales',
-    name: 'Sales Manager',
-    email: 'sales@raxwo.lk',
-    password: bcrypt.hashSync('Sales@12345', 10),
-    role: 'sales_admin',
-    company: 'Raxwo Enterprise Sales',
-    phone: '+94 77 234 5678'
-  },
-  {
     id: 'usr_buyer',
     _id: 'usr_buyer',
     name: 'Sample Buyer',

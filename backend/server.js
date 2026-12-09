@@ -12,7 +12,7 @@ const Inquiry = require('./models/Inquiry');
 
 const Sale = require('./models/Sale');
 
-const { router: authRouter, seedDefaultUsers } = require('./routes/auth');
+const { router: authRouter, provisionAdmin } = require('./routes/auth');
 const adminRouter = require('./routes/admin');
 const ordersRouter = require('./routes/orders');
 const { verifyToken, requireRole, optionalAuth } = require('./middleware/auth');
@@ -518,7 +518,7 @@ async function connectDB() {
     isMongoConnected = true;
     console.log(`[MongoDB] Connected successfully (${MONGODB_URI.split('@').pop()})`);
     await seedProductsIfEmpty();
-    await seedDefaultUsers();
+    await provisionAdmin();
   } catch (err) {
     isMongoConnected = false;
     console.warn(`[MongoDB] Notice: Could not connect to MongoDB (${err.message}). Using in-memory fallback store.`);
