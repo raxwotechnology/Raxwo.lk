@@ -63,6 +63,8 @@ export default function Hero({ lang = 'en', onQuote }) {
             alt="POS terminal, receipt printer, barcode scanner, and business dashboards"
             width="1448"
             height="1086"
+            loading="eager"
+            fetchPriority="high"
           />
         </div>
       </section>
