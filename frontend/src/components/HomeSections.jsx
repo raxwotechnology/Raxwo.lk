@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Eye, Flag, Handshake, Star } from 'lucide-react';
 import ProductGrid from './ProductGrid';
 import ClientLogos from './ClientLogos';
-import { isPlainClick, routePath } from '../routes';
+import { isPlainClick, navigate, routePath } from '../routes';
 import './TechnologiesSection.css';
 import './HomeFeedback.css';
 
@@ -210,7 +210,17 @@ export default function HomeSections({ onProduct, onExploreProducts, onOpenSandb
                     {content.title} <span className="reference-accent block">{service.accent}</span>
                   </h2>
                   <p className="home-copy">{content.description}</p>
-                  <a className="reference-button" href={`https://raxwo.net/${service.link}/`}>{content.action}</a>
+                  <a
+                    className="reference-button"
+                    href={routePath(service.link)}
+                    onClick={(event) => {
+                      if (!isPlainClick(event)) return;
+                      event.preventDefault();
+                      navigate(service.link);
+                    }}
+                  >
+                    {content.action}
+                  </a>
                 </div>
                 <img className={`reference-media reveal-on-scroll reveal-delay-100 ${index % 2 ? 'reveal-slide-left' : 'reveal-slide-right'}`} src={`/homepage/${service.image}`} alt={service.alt} loading="lazy" />
               </div>

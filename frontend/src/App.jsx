@@ -32,7 +32,8 @@ import SignInPage from './pages/SignInPage';
 import OurTeamPage from './pages/OurTeamPage';
 import CareersPage from './pages/CareersPage';
 import PortfolioPage from './pages/PortfolioPage';
-import { navigate, redirectLegacyHash, routeFromPath } from './routes';
+import ServicesPage from './pages/ServicesPage';
+import { isServiceRoute, navigate, redirectLegacyHash, routeFromPath } from './routes';
 
 import { CheckCircle2, X } from 'lucide-react';
 import AIChatWidget from './components/AIChatWidget';
@@ -607,6 +608,10 @@ export default function App() {
                 />
               </div>
             </>
+          )}
+
+          {isServiceRoute(currentRoute) && (
+            <ServicesPage route={currentRoute} lang={lang} onNavigate={handleRouteChange} />
           )}
 
           {/* 2. CATALOG & DISCOVERY (With Tech Stack, Price Filters & Comparison Tray) */}

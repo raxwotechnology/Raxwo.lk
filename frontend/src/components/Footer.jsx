@@ -1,6 +1,6 @@
 import React from 'react';
 import { getTranslation } from '../i18n/translations';
-import { isPlainClick, navigate, routePath } from '../routes';
+import { careersPortalUrl, isPlainClick, navigate, routePath } from '../routes';
 
 export default function Footer({ theme = 'dark', onRouteChange, lang = 'en' }) {
   const t = (k) => getTranslation(lang, k);
@@ -189,8 +189,7 @@ export default function Footer({ theme = 'dark', onRouteChange, lang = 'en' }) {
                 </a>
               </li>
               <li>
-                <a href={routePath('careers')}
-                  onClick={(event) => handleNav(event, 'careers')}
+                <a href={careersPortalUrl}
                   className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-left"
                 >
                   {lang === 'si' ? t('careers') : 'Careers'}
@@ -206,32 +205,32 @@ export default function Footer({ theme = 'dark', onRouteChange, lang = 'en' }) {
             </h4>
             <ul className="space-y-3.5 text-sm sm:text-[15px] font-bold text-white">
               <li>
-                <a href={routePath('home') + '#solutions'}
-                  onClick={(event) => handleNav(event, 'home', '#solutions')}
+                <a href={routePath('services')}
+                  onClick={(event) => handleNav(event, 'services')}
                   className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-left"
                 >
                   {lang === 'si' ? t('allServices') : 'All Services'}
                 </a>
               </li>
               <li>
-                <a href={routePath('products')}
-                  onClick={(event) => handleNav(event, 'products')}
+                <a href={routePath('development-hub')}
+                  onClick={(event) => handleNav(event, 'development-hub')}
                   className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-left"
                 >
                   {lang === 'si' ? t('devHub') : 'Development Hub'}
                 </a>
               </li>
               <li>
-                <a href={routePath('customize')}
-                  onClick={(event) => handleNav(event, 'customize')}
+                <a href={routePath('creative-design-studio')}
+                  onClick={(event) => handleNav(event, 'creative-design-studio')}
                   className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-left"
                 >
                   {lang === 'si' ? t('designStudio') : 'Creative & Design Studio'}
                 </a>
               </li>
               <li>
-                <a href={routePath('home') + '#solutions'}
-                  onClick={(event) => handleNav(event, 'home', '#solutions')}
+                <a href={routePath('marketing-lab')}
+                  onClick={(event) => handleNav(event, 'marketing-lab')}
                   className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-left"
                 >
                   {lang === 'si' ? t('marketingLab') : 'Marketing Lab'}

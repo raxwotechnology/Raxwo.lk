@@ -1,5 +1,17 @@
+const servicePaths = {
+  services: '/services',
+  'development-hub': '/development-hub',
+  'creative-design-studio': '/creative-design-studio',
+  'marketing-lab': '/marketing-lab',
+};
+
+export const careersPortalUrl = 'https://manage.raxwo.net/careers';
+
+export const isServiceRoute = (route) => Object.hasOwn(servicePaths, route);
+
 export const routePaths = {
   home: '/',
+  ...servicePaths,
   products: '/software-products',
   'product-detail': '/product-detail',
   pricing: '/pricing',

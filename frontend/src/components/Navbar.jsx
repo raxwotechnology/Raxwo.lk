@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { Globe, Menu, X, LogOut, Package, ShieldCheck } from 'lucide-react';
+import { Briefcase, FolderOpen, Globe, House, Info, Layers, LogOut, MessageSquare, Package, ShieldCheck, Tag, Users } from 'lucide-react';
 import { getTranslation } from '../i18n/translations';
-import { isPlainClick, routePath } from '../routes';
+import { careersPortalUrl, isPlainClick, isServiceRoute, routePath } from '../routes';
 
 const portalSignInUrl = 'https://manage.raxwo.net/';
 
@@ -17,7 +17,6 @@ export default function Navbar({
   currentUser,
   onLogout
 }) {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [langDropdown, setLangDropdown] = useState(false);
   const [userDropdown, setUserDropdown] = useState(false);
 
@@ -26,19 +25,18 @@ export default function Navbar({
   const t = (k) => getTranslation(currentLang, k);
 
   const navLinks = isAdmin ? [
-    { label: t('adminPortal'), route: 'admin' }
+    { label: t('adminPortal'), Icon: ShieldCheck, route: 'admin' }
   ] : [
-    { label: t('home'), route: 'home' },
-    { label: t('services'), route: 'home', href: `${routePath('home')}#solutions` },
-    { label: t('products'), route: 'products' },
-    { label: t('pricing'), route: 'pricing' },
-    { label: t('careers'), route: 'careers' },
-    { label: t('ourTeam'), route: 'our-team', href: 'https://manage.raxwo.net/team' },
-    { label: t('about'), route: 'about' },
-    { label: t('portfolio'), route: 'portfolio' },
-    { label: t('contact'), route: 'contact' }
+    { label: t('home'), Icon: House, route: 'home' },
+    { label: t('services'), Icon: Layers, route: 'services' },
+    { label: t('products'), Icon: Package, route: 'products' },
+    { label: t('pricing'), Icon: Tag, route: 'pricing' },
+    { label: t('careers'), Icon: Briefcase, href: careersPortalUrl },
+    { label: t('ourTeam'), Icon: Users, route: 'our-team', href: 'https://manage.raxwo.net/team' },
+    { label: t('about'), Icon: Info, route: 'about' },
+    { label: t('portfolio'), Icon: FolderOpen, route: 'portfolio' },
+    { label: t('contact'), Icon: MessageSquare, route: 'contact' }
   ];
-
 
   const languages = [
     { code: 'en', label: 'English' },
@@ -51,35 +49,37 @@ export default function Navbar({
     if (onRouteChange) {
       onRouteChange(link.route);
     }
-    setMobileMenuOpen(false);
   };
 
   const navigationTabs = navLinks.map((link) => {
-    const active = currentRoute === link.route && !link.href;
+    const { Icon } = link;
+    const active = (currentRoute === link.route && !link.href) ||
+      (link.route === 'services' && isServiceRoute(currentRoute));
     return (
       <a
         key={link.href || link.route}
         href={link.href || routePath(link.route)}
-        onClick={(event) => link.href ? setMobileMenuOpen(false) : handleLinkClick(event, link)}
-        aria-current={active && !link.href ? 'page' : undefined}
-        className={`min-w-0 whitespace-nowrap rounded-md px-2 py-2 text-[15px] font-semibold transition-colors lg:text-base hover:text-[var(--brand-blue)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-blue)] ${
-          active ? 'text-[var(--brand-blue)]' : 'text-white'
+        onClick={link.href ? undefined : (event) => handleLinkClick(event, link)}
+        aria-current={currentRoute === link.route && !link.href ? 'page' : undefined}
+        className={`flex min-w-0 items-center gap-2 rounded-xl px-2.5 py-2.5 text-[13px] sm:text-sm leading-snug font-semibold transition-colors hover:bg-white/15 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white focus-visible:ring-2 focus-visible:ring-[#0094ff] ${
+          active ? 'bg-white/15 text-white' : 'text-white/80'
         }`}
       >
+        <Icon aria-hidden="true" className="h-4 w-4 shrink-0" />
         {link.label}
       </a>
     );
   });
 
   return (
-    <header className="relative z-50 w-full pt-3 px-6 sm:px-10 lg:px-12 xl:px-16 bg-[var(--brand-purple)]">
-      <nav className="flex w-full flex-wrap items-center justify-between gap-2 py-2 2xl:flex-nowrap">
+    <header className="relative z-50 w-full border-b border-white/10 bg-[#19112f] px-5 sm:px-8 2xl:px-10">
+      <nav aria-label="Main navigation" className="flex min-h-[74px] w-full flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3 xl:flex-nowrap">
         
         {/* Brand Logo */}
         <a
           href="/"
           onClick={(event) => handleLinkClick(event, { route: 'home' })}
-          className="flex items-center group focus:outline-none cursor-pointer transition-all duration-200"
+          className="group flex shrink-0 items-center rounded cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
         >
           <img 
             src="/raxwo-logo.png" 
@@ -88,12 +88,12 @@ export default function Navbar({
           />
         </a>
 
-        <div className="order-3 hidden w-full flex-wrap items-center justify-center gap-x-3 gap-y-1 2xl:order-none 2xl:flex 2xl:w-auto 2xl:flex-nowrap 2xl:gap-x-4">
+        <div className="order-last flex w-full min-w-0 flex-wrap items-center justify-center gap-1 border-t border-white/10 pt-2 xl:order-none xl:w-auto xl:flex-1 xl:border-0 xl:pt-0">
           {navigationTabs}
         </div>
 
         {/* Right CTA Actions */}
-        <div className="hidden md:flex shrink-0 items-center gap-2">
+        <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
           
           {/* Language Selector */}
           <div className="relative">
@@ -212,49 +212,7 @@ export default function Navbar({
           )}
         </div>
 
-        {/* Mobile menu toggle */}
-        <div className="flex 2xl:hidden items-center gap-2">
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className={`p-2 rounded-lg cursor-pointer ${
-              isDark ? 'bg-slate-800/80 text-slate-300' : 'bg-slate-100 text-slate-700'
-            }`}
-          >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
-        </div>
       </nav>
-
-      {/* Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div className="mt-3 flex flex-col gap-3 rounded-2xl border border-white/15 bg-[var(--brand-purple)] p-4 shadow-2xl 2xl:hidden">
-          <div className="grid grid-cols-1 gap-2 border-b border-white/15 pb-3 sm:grid-cols-2">
-            {navigationTabs}
-          </div>
-
-          <div className="flex items-center justify-between pt-2">
-            {currentUser ? (
-              <div className="flex items-center justify-between w-full">
-                <span className="text-sm text-slate-300">Signed in as <strong>{currentUser.name}</strong></span>
-                <button
-                  onClick={onLogout}
-                  className="text-sm text-red-400 hover:underline"
-                >
-                  {t('signOut')}
-                </button>
-              </div>
-            ) : (
-              <a
-                href={portalSignInUrl}
-                onClick={() => setMobileMenuOpen(false)}
-                className="w-full py-2.5 rounded-xl text-sm font-bold bg-blue-600 hover:bg-blue-500 text-white text-center cursor-pointer shadow-md"
-              >
-                {t('signIn')}
-              </a>
-            )}
-          </div>
-        </div>
-      )}
     </header>
   );
 }
