@@ -32,9 +32,9 @@ export default function Navbar({
     { label: t('products'), Icon: Package, route: 'products' },
     { label: t('pricing'), Icon: Tag, route: 'pricing' },
     { label: t('careers'), Icon: Briefcase, href: careersPortalUrl },
+    { label: t('portfolio'), Icon: FolderOpen, route: 'portfolio' },
     { label: t('ourTeam'), Icon: Users, route: 'our-team', href: 'https://manage.raxwo.net/team' },
     { label: t('about'), Icon: Info, route: 'about' },
-    { label: t('portfolio'), Icon: FolderOpen, route: 'portfolio' },
     { label: t('contact'), Icon: MessageSquare, route: 'contact' }
   ];
 
