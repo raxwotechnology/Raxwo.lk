@@ -775,7 +775,7 @@ export default function App() {
 
           {currentRoute === 'careers' && <CareersPage />}
 
-          {currentRoute === 'portfolio' && <PortfolioPage onContact={() => handleRouteChange('contact')} />}
+          {currentRoute === 'portfolio' && <PortfolioPage onContact={() => handleRouteChange('contact')} lang={lang} />}
 
           {/* 14. CONTACT US */}
           {currentRoute === 'contact' && (

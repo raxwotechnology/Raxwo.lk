@@ -23,7 +23,7 @@ export default function OurProducts({ className = '', lang = 'en' }) {
     <section className={`our-products ${className}`.trim()} aria-labelledby="our-products-title">
       <div className="our-products-intro">
         <span className="reference-label">{lang === 'si' ? 'අපගේ විසඳුම්' : 'Our Solutions'}</span>
-        <h2 id="our-products-title">Our <span>Products</span></h2>
+        <h2 id="our-products-title">{lang === 'si' ? <>අපගේ <span>නිෂ්පාදන</span></> : <>Our <span>Products</span></>}</h2>
         <span className="our-products-underline" aria-hidden="true" />
         <p>Purpose-built software for growing businesses.</p>
       </div>

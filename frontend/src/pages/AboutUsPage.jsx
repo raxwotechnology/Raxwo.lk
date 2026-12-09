@@ -180,6 +180,16 @@ function LegacyAboutUsPage({
     <div className={`about-legacy-page w-full pt-4 sm:pt-6 pb-28 transition-colors overflow-hidden ${
       isDark ? 'text-white bg-[#080b18]' : 'text-slate-900 bg-slate-50/70'
     }`}>
+      <section className="about-hero page-hero-dark" aria-labelledby="about-page-title">
+        <div className="about-container about-hero-inner">
+          <h1 id="about-page-title" className="type-dark-hero-title">අපි <span className="type-dark-hero-accent">කවුද?</span></h1>
+          <nav className="about-breadcrumb" aria-label="පිටු මඟ">
+            <a href="/"><Globe2 aria-hidden="true" />මුල් පිටුව</a>
+            <span aria-hidden="true" className="about-breadcrumb-divider">|</span>
+            <span aria-current="page">අපි කවුද?</span>
+          </nav>
+        </div>
+      </section>
       
       {/* 1. TOP HERO SECTION */}
       <section className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 mb-12 sm:mb-16 reveal-on-scroll">
@@ -355,7 +365,7 @@ function LegacyAboutUsPage({
               {isSi ? 'අපගේ විශේෂත්වය' : isTa ? 'எங்கள் சிறப்பு' : 'WHY BUSINESSES CHOOSE US'}
             </span>
             <h2 className={`text-2xl sm:text-2xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-slate-950'}`}>
-              {isSi ? 'Raxwo අනෙක් මෘදුකාංග වලින් වෙනස් වන්නේ ඇයි?' : isTa ? 'வணிகங்கள் Raxwo-வை விரும்புவதற்கான 4 காரணங்கள்' : 'Four Reasons Businesses Love Raxwo'}
+              {isSi ? <>Raxwo අනෙක් මෘදුකාංග වලින් <span>වෙනස් වන්නේ ඇයි?</span></> : isTa ? 'வணிகங்கள் Raxwo-வை விரும்புவதற்கான 4 காரணங்கள்' : 'Four Reasons Businesses Love Raxwo'}
             </h2>
             <p className={`text-xs sm:text-sm mt-2 ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
               {isSi 
@@ -417,7 +427,7 @@ function LegacyAboutUsPage({
               {isSi ? 'සරල පියවර 4ක්' : isTa ? '4 எளிய படிகள்' : 'HOW IT WORKS'}
             </span>
             <h2 className={`text-2xl sm:text-2xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-slate-950'}`}>
-              {isSi ? 'ඔබගේ වෙළඳසැලට පද්ධතිය සකසා දෙන සරල ක්‍රමය' : isTa ? 'உங்கள் கடைக்கு அமைப்பை அமைக்கும் 4 எளிய வழிகள்' : 'How We Set Up Your Store in 4 Simple Steps'}
+              {isSi ? <>ඔබගේ වෙළඳසැලට පද්ධතිය සකසා දෙන <span>සරල ක්‍රමය</span></> : isTa ? 'உங்கள் கடைக்கு அமைப்பை அமைக்கும் 4 எளிய வழிகள்' : 'How We Set Up Your Store in 4 Simple Steps'}
             </h2>
             <p className={`text-xs sm:text-sm mt-2 ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
               {isSi 
@@ -464,7 +474,7 @@ function LegacyAboutUsPage({
               {isSi ? 'අපගේ කණ්ඩායම' : isTa ? 'எங்கள் குழு' : 'MEET THE TEAM'}
             </span>
             <h2 className={`text-2xl sm:text-2xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-slate-950'}`}>
-              {isSi ? 'ඔබට සහාය දෙන Raxwo ඉංජිනේරුවන්' : isTa ? 'Raxwo-வை இயக்கும் எங்கள் பொறியாளர்கள்' : 'The People Powering Raxwo'}
+              {isSi ? <>ඔබට සහාය දෙන <span>Raxwo ඉංජිනේරුවන්</span></> : isTa ? 'Raxwo-வை இயக்கும் எங்கள் பொறியாளர்கள்' : 'The People Powering Raxwo'}
             </h2>
             <p className={`text-xs sm:text-sm mt-2 ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
               {isSi 
@@ -525,7 +535,7 @@ function LegacyAboutUsPage({
               {isSi ? 'නිතර අසන ප්‍රශ්න' : isTa ? 'பொதுவான கேள்விகள்' : 'COMMON QUESTIONS'}
             </span>
             <h2 className={`text-2xl font-bold ${isDark ? 'text-white' : 'text-slate-950'}`}>
-              {isSi ? 'ඔබට දැනගැනීමට අවශ්‍ය ප්‍රධාන කරුණු' : isTa ? 'வணிக உரிமையாளர்கள் அடிக்கடி கேட்கும் கேள்விகள்' : 'Questions Business Owners Often Ask Us'}
+              {isSi ? <>ඔබට දැනගැනීමට අවශ්‍ය <span>ප්‍රධාන කරුණු</span></> : isTa ? 'வணிக உரிமையாளர்கள் அடிக்கடி கேட்கும் கேள்விகள்' : 'Questions Business Owners Often Ask Us'}
             </h2>
           </div>
 
@@ -610,7 +620,7 @@ function LegacyAboutUsPage({
             <h2 className={`text-2xl sm:text-2xl font-bold tracking-tight mb-3 ${
               isDark ? 'text-white' : 'text-slate-950'
             }`}>
-              {isSi ? 'පද්ධතිය ක්‍රියාත්මක වන අයුරු සජීවීව බලමුද?' : isTa ? 'இது எவ்வளவு எளிமையானது என்பதைப் பார்க்க வேண்டுமா?' : 'Want to See How Simple It Really Is?'}
+              {isSi ? <>පද්ධතිය ක්‍රියාත්මක වන අයුරු <span>සජීවීව බලමුද?</span></> : isTa ? 'இது எவ்வளவு எளிமையானது என்பதைப் பார்க்க வேண்டுமா?' : 'Want to See How Simple It Really Is?'}
             </h2>
             <p className={`text-xs sm:text-sm mb-6 leading-relaxed ${
               isDark ? 'text-slate-300' : 'text-slate-600'
@@ -684,7 +694,7 @@ function ReferenceAboutUsPage({ onContactClick }) {
     <div className="about-page">
       <section className="about-hero page-hero-dark" aria-labelledby="about-page-title">
         <div className="about-container about-hero-inner">
-          <h1 id="about-page-title" className="type-dark-hero-title">Who We Are</h1>
+          <h1 id="about-page-title" className="type-dark-hero-title">Who We <span className="type-dark-hero-accent">Are</span></h1>
           <nav className="about-breadcrumb" aria-label="Breadcrumb">
             <a href="/"><Globe2 aria-hidden="true" />Home</a>
             <span aria-hidden="true" className="about-breadcrumb-divider">|</span>

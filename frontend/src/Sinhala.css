@@ -66,6 +66,10 @@ html:lang(si) .service-hero h1 {
   color: var(--brand-panel);
 }
 
+html:lang(si) .about-legacy-page .about-hero h1 {
+  color: #fff;
+}
+
 html:lang(si) .about-legacy-page.text-white > section:first-child h1 {
   color: #fff;
 }
