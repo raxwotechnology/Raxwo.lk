@@ -70,6 +70,10 @@ html:lang(si) .about-legacy-page .about-hero h1 {
   color: #fff;
 }
 
+/* Shared About hero: Sinhala title remains high-contrast on the dark panel. */
+html:lang(si) .about-page .about-hero h1 { color: #fff; }
+html:lang(si) .about-page .about-hero h1 .type-dark-hero-accent { color: var(--brand-blue); }
+
 html:lang(si) .about-legacy-page.text-white > section:first-child h1 {
   color: #fff;
 }
