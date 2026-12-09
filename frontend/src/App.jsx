@@ -37,6 +37,7 @@ import { isServiceRoute, navigate, redirectLegacyHash, routeFromPath } from './r
 
 import { CheckCircle2, X } from 'lucide-react';
 import AIChatWidget from './components/AIChatWidget';
+import './Sinhala.css';
 
 export default function App() {
   const theme = 'light';

@@ -368,7 +368,7 @@ export default function ProductDetailPage({
       </nav>
 
       {/* 2. Top Product Header Showcase Card */}
-      <div className={`max-w-7xl mx-auto rounded-3xl p-6 sm:p-10 border mb-20 transition-all ${
+      <div className={`product-detail-hero max-w-7xl mx-auto rounded-3xl p-6 sm:p-10 border mb-20 transition-all ${
         isDark 
           ? 'bg-[#0a0f24]/95 border-slate-800 shadow-2xl' 
           : 'bg-white border-slate-200/90 shadow-xl'

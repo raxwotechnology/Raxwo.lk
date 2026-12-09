@@ -157,7 +157,7 @@ export default function PricingPage({
         <div className="software-products-hero-inner">
           <h1 id="pricing-hero-title">
           {lang === 'si'
-            ? 'සරල Pricing සහ පැහැදිලි මිල ගණන්'
+            ? <>සරල Pricing සහ <span className="page-hero-accent">පැහැදිලි මිල ගණන්</span></>
             : lang === 'ta'
               ? 'எளிய மற்றும் வெளிப்படையான விலை'
               : <> <span>Simple &amp;</span>{' '}<span className="page-hero-accent">Transparent Pricing</span></>}

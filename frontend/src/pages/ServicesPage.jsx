@@ -81,7 +81,7 @@ export default function ServicesPage({ route, lang, onNavigate }) {
         </nav>
       </div>
 
-      <section className={`mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16 ${service ? 'grid items-center gap-8 md:grid-cols-2 lg:gap-14' : 'text-center'}`}>
+      <section className={`service-hero mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16 ${service ? 'grid items-center gap-8 md:grid-cols-2 lg:gap-14' : 'text-center'}`}>
         <div>
           <p className="mb-3 text-sm font-semibold text-sky-700">{service ? service.label : copy(title, 'සියලු Services')}</p>
           <h1 className="page-hero-title">{heading[0]} <span className="text-sky-700">{heading[1]}</span></h1>
