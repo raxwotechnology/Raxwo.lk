@@ -1,0 +1,53 @@
+/* Match the portfolio hero typography to the homepage hero. */
+.portfolio-hero h1 {
+  font-family: var(--site-font);
+  font-size: clamp(28px, 3.3vw, 46px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.04;
+}
+
+.portfolio-hero h1 span {
+  color: #1eb4e8;
+  background: none;
+  -webkit-text-fill-color: #1eb4e8;
+}
+
+.portfolio-hero p {
+  color: #ffffffb8;
+  font-size: clamp(14px, 1.4vw, 17px);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.portfolio-section-heading h2,
+.portfolio-feedback-heading h2 {
+  color: var(--brand-panel);
+  font-family: var(--site-font);
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: normal;
+  line-height: 1.3;
+}
+
+.portfolio-section-heading h2 em,
+.portfolio-feedback-heading h2 em { color: var(--brand-blue); }
+
+.portfolio-section-heading p,
+.portfolio-feedback-heading p {
+  color: #595959;
+  font-family: var(--site-font);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.8;
+}
+
+@media (max-width: 1024px) {
+  .portfolio-section-heading h2,
+  .portfolio-feedback-heading h2 { font-size: 35.1px; }
+}
+
+@media (max-width: 880px) {
+  .portfolio-section-heading h2,
+  .portfolio-feedback-heading h2 { font-size: 29.47px; }
+}

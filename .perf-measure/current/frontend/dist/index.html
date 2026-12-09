@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate icon" type="image/png" href="/raxwo-symbol.png" />
+    <link rel="apple-touch-icon" href="/raxwo-badge.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RAXWO | Ready-Made ERP Solutions for Every Business</title>
+    <meta name="description" content="Choose from 14+ ready-made ERP solutions with source code included, customizable workflows, and one-time payment. Built for retail, manufacturing, logistics, and healthcare." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Poppins:wght@300;900&display=swap" rel="stylesheet">
+    <script type="module" crossorigin src="/assets/index-Cf5SCWaq.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-8KvDqxvu.css">
+  <script>
+(() => {
+  let lcp = 0;
+  try { new PerformanceObserver(list => { for (const e of list.getEntries()) lcp = e.startTime; }).observe({type:'largest-contentful-paint', buffered:true}); } catch {}
+  const save = () => {
+    const nav = performance.getEntriesByType('navigation')[0];
+    const resources = performance.getEntriesByType('resource').filter(e => /\.(png|jpe?g|svg|webp|avif)(\?|$)/i.test(e.name));
+    const report = {domContentLoaded:nav?.domContentLoadedEventEnd,load:nav?.loadEventEnd,lcp,imageRequests:resources.map(e=>({url:e.name.split('/').slice(-2).join('/'),duration:Math.round(e.duration),transferSize:e.transferSize,decodedBodySize:e.decodedBodySize})),bytes:resources.reduce((sum,e)=>sum+e.transferSize,0),uniqueImageUrls:new Set(resources.map(e=>e.name)).size};
+    document.documentElement.setAttribute('data-perf-report',JSON.stringify(report));
+  };
+  addEventListener('load',()=>{save();setTimeout(save,2000);setTimeout(save,4000);});
+  new PerformanceObserver(save).observe({type:'resource',buffered:true});
+})();
+</script>
+</head>
+  <body class="antialiased m-0 p-0 overflow-x-hidden transition-colors duration-300">
+    <div id="root"></div>
+  </body>
+</html>

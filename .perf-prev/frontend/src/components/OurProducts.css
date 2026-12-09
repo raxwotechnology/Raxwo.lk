@@ -1,0 +1,108 @@
+.our-products {
+  overflow: hidden;
+  padding: 104px 0;
+  background: #fff;
+  color: #14243c;
+  font-family: Poppins, system-ui, sans-serif;
+}
+
+.our-products-intro {
+  padding-inline: 20px;
+  text-align: center;
+}
+
+.our-products-intro h2 {
+  margin: 0;
+  font-size: clamp(30px, 3vw, 36px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.our-products-intro h2 span { color: var(--brand-blue, #38b6ff); }
+
+.our-products-underline {
+  display: block;
+  width: 48px;
+  height: 4px;
+  margin: 14px auto 0;
+  border-radius: 999px;
+  background: var(--brand-blue, #38b6ff);
+}
+
+.our-products-intro p {
+  margin: 16px 0 0;
+  color: #596174;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.our-products-viewport {
+  position: relative;
+  overflow: hidden;
+  margin-top: 52px;
+}
+
+.our-products-viewport::before,
+.our-products-viewport::after {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  bottom: 0;
+  width: clamp(24px, 6vw, 96px);
+  content: '';
+  pointer-events: none;
+}
+
+.our-products-viewport::before {
+  left: 0;
+  background: linear-gradient(to right, #fff, #fff0);
+}
+
+.our-products-viewport::after {
+  right: 0;
+  background: linear-gradient(to left, #fff, #fff0);
+}
+
+.our-products-track {
+  display: flex;
+  width: max-content;
+  animation: our-products-scroll 45s linear infinite;
+}
+
+.our-products-group {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 72px;
+  padding-right: 72px;
+}
+
+.our-products-group img {
+  display: block;
+  flex: none;
+  width: 240px;
+  height: 90px;
+  object-fit: contain;
+}
+
+.our-products-viewport:hover .our-products-track,
+.our-products-viewport:focus-within .our-products-track {
+  animation-play-state: paused;
+}
+
+@keyframes our-products-scroll {
+  to { transform: translateX(-50%); }
+}
+
+@media (max-width: 767px) {
+  .our-products { padding-block: 60px; }
+  .our-products-viewport { margin-top: 48px; }
+  .our-products-group { gap: 48px; padding-right: 48px; }
+  .our-products-group img { width: 200px; height: 75px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .our-products-viewport { overflow-x: auto; }
+  .our-products-track { animation: none; }
+  .our-products-group[aria-hidden] { display: none; }
+}

@@ -1,0 +1,99 @@
+/* Compact spacing for the Software Products route only. */
+.software-products-hero {
+  display: grid;
+  min-height: 270px;
+  place-items: center;
+  background: var(--brand-purple);
+  color: #fff;
+  text-align: center;
+}
+
+.software-products-hero-inner {
+  width: min(1204px, calc(100% - 48px));
+  padding-block: 64px;
+}
+
+.software-products-hero h1 {
+  margin: 0;
+  color: #fff;
+  font-family: var(--site-font);
+  font-size: clamp(28px, 3.3vw, 46px);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+}
+
+.software-products-hero h1 span { color: #fff; }
+.software-products-hero h1 .page-hero-accent { color: #1eb4e8; }
+
+.software-products-hero p {
+  max-width: 700px;
+  margin: 16px auto 0;
+  color: #ffffffb8;
+  font-family: var(--site-font);
+  font-size: clamp(14px, 1.4vw, 17px);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.software-products-catalog {
+  padding-bottom: 72px !important;
+}
+
+.software-products-route > .our-products {
+  padding-block: 64px;
+}
+
+.software-products-route > .our-products .our-products-intro p {
+  margin-top: 12px;
+}
+
+.software-products-route > .our-products .our-products-viewport {
+  margin-top: 32px;
+}
+
+.software-products-route > .why-choose {
+  padding: 60px 20px 68px;
+}
+
+.software-products-route > .why-choose .why-choose-intro {
+  min-height: 240px;
+}
+
+.software-products-route > .why-choose .why-choose-steps {
+  margin-top: 44px;
+}
+
+.software-products-route > .why-choose .why-choose-cta {
+  margin-top: 44px;
+}
+
+@media (max-width: 767px) {
+  .software-products-hero { min-height: 220px; }
+  .software-products-hero-inner { width: min(100% - 36px, 520px); }
+  .software-products-route > .our-products {
+    padding-block: 44px;
+  }
+
+  .software-products-route > .our-products .our-products-viewport {
+    margin-top: 34px;
+  }
+}
+
+@media (max-width: 640px) {
+  .software-products-route > .why-choose {
+    padding-block: 48px 54px;
+  }
+
+  .software-products-route > .why-choose .why-choose-intro {
+    min-height: 0;
+  }
+
+  .software-products-route > .why-choose .why-choose-steps {
+    margin-top: 34px;
+  }
+
+  .software-products-route > .why-choose .why-choose-cta {
+    margin-top: 36px;
+  }
+}

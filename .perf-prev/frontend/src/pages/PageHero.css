@@ -1,0 +1,69 @@
+/* Page-level typography derived from the approved Home hero and light sections. */
+.page-hero-title,
+.type-light-heading {
+  color: var(--brand-panel);
+  font-family: var(--site-font);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: normal;
+}
+
+.page-hero-accent,
+.type-light-accent { color: var(--brand-blue); }
+
+.page-hero-copy,
+.type-light-copy {
+  color: #595959;
+  font-family: var(--site-font);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.8;
+}
+
+.type-dark-hero-title {
+  color: #fff;
+  font-family: var(--site-font);
+  font-size: clamp(28px, 3.3vw, 46px);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+}
+
+.type-dark-hero-accent { color: #1eb4e8; }
+
+.type-dark-hero-copy {
+  color: #ffffffb8;
+  font-family: var(--site-font);
+  font-size: clamp(14px, 1.4vw, 17px);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.page-hero-dark .page-hero-title,
+.page-hero-dark .type-dark-hero-title {
+  color: #fff;
+  font-size: clamp(28px, 3.3vw, 46px);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+}
+
+.page-hero-dark .page-hero-accent { color: #1eb4e8; }
+
+.page-hero-dark .page-hero-copy {
+  color: #ffffffb8;
+  font-size: clamp(14px, 1.4vw, 17px);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+@media (max-width: 1024px) {
+  .page-hero-title,
+  .type-light-heading { font-size: 35.1px; }
+}
+
+@media (max-width: 880px) {
+  .page-hero-title,
+  .type-light-heading { font-size: 29.47px; }
+}

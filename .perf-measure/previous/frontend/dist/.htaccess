@@ -1,0 +1,17 @@
+<IfModule LiteSpeed>
+    LsRecaptcha 0
+    RewriteEngine On
+    RewriteRule .* - [E=verifycaptcha:off]
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  RewriteRule ^index\.html$ - [L]
+  RewriteRule ^api(?:/|$) - [L]
+  RewriteRule ^(?:assets|feedback|fonts|homepage|technology|technologies)(?:/|$) - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_URI} !\.[^/]+$
+  RewriteRule . /index.html [L]
+</IfModule>
