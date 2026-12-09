@@ -105,10 +105,10 @@ const technologies = [
   { name: 'HTML5', category: 'Web', logo: 'html5' },
   { name: 'CSS3', category: 'Web', logo: 'css3' },
   { name: 'JavaScript', category: 'Language', logo: 'javascript' },
-  { name: 'TypeScript', category: 'Language', logoUrl: 'https://cdn.simpleicons.org/typescript/3178C6' },
-  { name: 'Redux', category: 'State Management', logoUrl: 'https://cdn.simpleicons.org/redux/764ABC' },
+  { name: 'TypeScript', category: 'Language', logo: 'typescript' },
+  { name: 'Redux', category: 'State Management', logo: 'redux' },
   { name: 'Node.js', category: 'Backend', logo: 'nodejs' },
-  { name: 'Express.js', category: 'Backend Framework', logoUrl: 'https://cdn.simpleicons.org/express/000000' },
+  { name: 'Express.js', category: 'Backend Framework', logo: 'express' },
   { name: 'PHP', category: 'Backend', logo: 'php' },
   { name: 'Laravel', category: 'Framework', logo: 'laravel' },
   { name: 'Java', category: 'Language', logo: 'java' },
@@ -117,17 +117,17 @@ const technologies = [
   { name: 'WordPress', category: 'CMS', logo: 'wordpress' },
   { name: 'MySQL', category: 'Database', logo: 'mysql' },
   { name: 'MongoDB', category: 'Database', logo: 'mongodb' },
-  { name: 'Firebase', category: 'Backend Platform', logoUrl: 'https://cdn.simpleicons.org/firebase/FFCA28' },
-  { name: 'GraphQL', category: 'API', logoUrl: 'https://cdn.simpleicons.org/graphql/E10098' },
-  { name: 'AWS', category: 'Cloud', logo: 'aws' },
+  { name: 'Firebase', category: 'Backend Platform', logo: 'firebase' },
+  { name: 'GraphQL', category: 'API', logo: 'graphql' },
+  { name: 'AWS', category: 'Cloud', logo: 'amazonwebservices', local: true },
   { name: 'Docker', category: 'DevOps', logo: 'docker' },
-  { name: 'Kubernetes', category: 'DevOps', logoUrl: 'https://cdn.simpleicons.org/kubernetes/326CE5' },
-  { name: 'Figma', category: 'UI/UX Design', logoUrl: 'https://cdn.simpleicons.org/figma/F24E1E' },
-  { name: 'Canva', category: 'Design Tool', logoUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/canva/canva-original.svg' },
-  { name: 'CapCut', category: 'Video Editing', logoUrl: 'https://devicons.io/devicons/icons/capcut-icon.svg' },
-  { name: 'Draw.io', category: 'Diagramming Tool', logoUrl: 'https://cdn.simpleicons.org/diagramsdotnet/F08705' },
-  { name: 'Python', category: 'Language', logoUrl: 'https://cdn.simpleicons.org/python/3776AB' },
-  { name: 'Git', category: 'Version Control', logoUrl: 'https://cdn.simpleicons.org/git/F05032' },
+  { name: 'Kubernetes', category: 'DevOps', logo: 'kubernetes' },
+  { name: 'Figma', category: 'UI/UX Design', logo: 'figma' },
+  { name: 'Canva', category: 'Design Tool', logo: 'canva' },
+  { name: 'CapCut', category: 'Video Editing', logo: 'capcut' },
+  { name: 'Draw.io', category: 'Diagramming Tool', logo: 'diagramsdotnet' },
+  { name: 'Python', category: 'Language', logo: 'python' },
+  { name: 'Git', category: 'Version Control', logo: 'git' },
 ];
 
 const metrics = [
@@ -266,6 +266,7 @@ export default function HomeSections({ onProduct, onExploreProducts, onOpenSandb
       <section className="reference-section reference-team">
         <div className="reference-container">
           <div className="reference-heading reveal-on-scroll">
+            <span className="reference-label">{copy('Our Journey', 'අපගේ ගමන')}</span>
             <h2 className="reference-title">The Minds Behind the Machines <span className="reference-accent">Riding the Waves of Wonder</span></h2>
             <p className="home-copy">{copy('We bring software, design, and marketing together to help businesses grow.', 'ඔබේ ව්‍යාපාරය වර්ධනය කරන්න අපි Software, Design සහ Digital Marketing එකට ගෙන එනවා.')}</p>
           </div>
@@ -273,12 +274,12 @@ export default function HomeSections({ onProduct, onExploreProducts, onOpenSandb
         </div>
       </section>
 
-      <ClientLogos />
+      <ClientLogos lang={lang} />
 
-      <section className="reference-section reference-white">
+      <section className="reference-section reference-white reference-process-section">
         <div className="reference-container">
           <div className="reference-heading reveal-on-scroll">
-            <span className="reference-label">{copy('Our process', 'අපේ ක්‍රියාවලිය')}</span>
+            <span className="reference-label">{copy('Our Process', 'අපේ ක්‍රියාවලිය')}</span>
             <h2 className="reference-title">{copy('How We Assess Your', 'අපි ඔබේ ව්‍යාපාරය ඇගයීමට භාවිත කරන')} <span className="reference-accent">Digital Assets</span></h2>
           </div>
           <div className="reference-grid">
@@ -295,21 +296,17 @@ export default function HomeSections({ onProduct, onExploreProducts, onOpenSandb
 
       <section className="raxwo-tech-stack" aria-labelledby="raxwo-tech-title">
         <div className="raxwo-tech-stack__container reveal-on-scroll">
-          <header className="raxwo-tech-stack__header">
-            <span className="raxwo-tech-stack__badge">OUR TECHNOLOGY STACK</span>
-            <h2 id="raxwo-tech-title">{copy('Technologies We Use to', 'අපි භාවිත කරන Technologies')} <span>{copy('Power Scalable Solutions', 'ව්‍යාපාරයට ගැළපෙන Solutions')}</span></h2>
-            <p>The right tools. Built around your business.</p>
+          <header className="raxwo-tech-stack__header reference-heading">
+            <span className="reference-label">{copy('Our Technology Stack', 'අපගේ තාක්ෂණයන්')}</span>
+            <h2 id="raxwo-tech-title" className="reference-title">{copy('Technologies We Use to', 'අපි භාවිත කරන Technologies')} <span className="reference-accent">{copy('Power Scalable Solutions', 'ව්‍යාපාරයට ගැළපෙන Solutions')}</span></h2>
+            <p className="home-copy">The right tools. Built around your business.</p>
           </header>
           <div className="raxwo-tech-stack__grid">
-            {technologies.map(({ name, category, logo, logoUrl, isNew, local }) => (
+            {technologies.map(({ name, category, logo, isNew, local }) => (
               <article className={`raxwo-tech-stack__card${isNew ? ' raxwo-tech-stack__card--new' : ''}`} key={name}>
                 {isNew && <span className="raxwo-tech-stack__new">NEW</span>}
                 <span className="raxwo-tech-stack__logo" aria-hidden="true">
-                  {logo === 'aws'
-                    ? <span className="raxwo-tech-stack__aws-logo" />
-                    : logoUrl
-                      ? <img src={logoUrl} alt="" loading="lazy" />
-                    : <img src={`/${local ? 'technologies' : 'technology'}/${logo}.svg`} alt="" loading="lazy" />}
+                  <img src={`/${local ? 'technologies' : 'technology'}/${logo}.svg`} alt="" width="44" height="42" loading="lazy" decoding="async" />
                 </span>
                 <span className="raxwo-tech-stack__copy">
                   <strong>{name}</strong>

@@ -588,7 +588,7 @@ export default function App() {
           {currentRoute === 'home' && (
             <>
               <Hero lang={lang} onQuote={() => setIsInquiryModalOpen(true)} />
-              <OurProducts />
+              <OurProducts lang={lang} />
               <HomeSections
                 catalog={products}
                 onProduct={handleSelectProduct}
@@ -628,7 +628,7 @@ export default function App() {
                 theme={theme}
                 lang={lang}
               />
-              <OurProducts />
+              <OurProducts lang={lang} />
               <WhyChooseRaxwo onContactClick={() => handleRouteChange('contact')} />
             </div>
           )}
@@ -660,7 +660,7 @@ export default function App() {
                 theme={theme}
                 lang={lang}
               />
-              <OurProducts />
+              <OurProducts lang={lang} />
             </>
           )}
 

@@ -809,7 +809,14 @@ const distPath = candidateDistPaths.find(p => fs.existsSync(p));
 
 if (distPath) {
   console.log(`[Raxwo] Serving static frontend files from: ${distPath}`);
-  app.use(express.static(distPath));
+  app.use(express.static(distPath, {
+    setHeaders(res, filePath) {
+      const folder = path.basename(path.dirname(filePath));
+      if ((folder === 'technology' || folder === 'technologies') && path.extname(filePath) === '.svg') {
+        res.setHeader('Cache-Control', 'public, max-age=86400, stale-while-revalidate=604800');
+      }
+    }
+  }));
 
   // SPA fallback for client-side routing (React / Vite)
   app.get('*', (req, res, next) => {

@@ -455,7 +455,7 @@ function LegacyAboutUsPage({
       </section>
 
       {/* 5. MEET OUR FRIENDLY LEADERSHIP TEAM (Compact & Clean) */}
-      <OurProducts />
+      <OurProducts lang={lang} />
       <section className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 mb-20">
         <div className="max-w-5xl mx-auto">
           

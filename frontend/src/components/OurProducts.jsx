@@ -18,10 +18,11 @@ const productLogos = [
   { name: 'Toolix', src: '/product-logos/toolix.png' },
 ];
 
-export default function OurProducts({ className = '' }) {
+export default function OurProducts({ className = '', lang = 'en' }) {
   return (
     <section className={`our-products ${className}`.trim()} aria-labelledby="our-products-title">
       <div className="our-products-intro">
+        <span className="reference-label">{lang === 'si' ? 'අපගේ විසඳුම්' : 'Our Solutions'}</span>
         <h2 id="our-products-title">Our <span>Products</span></h2>
         <span className="our-products-underline" aria-hidden="true" />
         <p>Purpose-built software for growing businesses.</p>
