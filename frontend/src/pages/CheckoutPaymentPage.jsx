@@ -52,7 +52,7 @@ export default function CheckoutPaymentPage({
           Checkout
         </button>
         <span>/</span>
-        <span className={isDark ? 'text-white font-medium' : 'text-slate-900 font-medium'}>
+        <span className={isDark ? 'text-white font-medium' : 'text-brand-ink font-medium'}>
           Payment
         </span>
       </nav>
@@ -60,12 +60,12 @@ export default function CheckoutPaymentPage({
       {/* Heading section */}
       <div className="max-w-4xl mb-10 text-left">
         <h1 className={`text-2xl sm:text-3xl font-bold tracking-tight mb-2 ${
-          isDark ? 'text-white' : 'text-slate-900'
+          isDark ? 'text-white' : 'text-brand-ink'
         }`}>
           Payment Method
         </h1>
         <p className={`text-sm sm:text-base ${
-          isDark ? 'text-slate-400' : 'text-slate-600'
+          isDark ? 'text-slate-400' : 'text-brand-muted'
         }`}>
           Choose the payment method that is easiest for you.
         </p>
@@ -74,20 +74,20 @@ export default function CheckoutPaymentPage({
       {/* Stepper Progress Bar: 1 Customer Details -> 2 Payment -> 3 Review */}
       <div className="flex items-center gap-4 sm:gap-8 mb-12 overflow-x-auto pb-2">
         <div className="flex items-center gap-3 shrink-0">
-          <div className="w-7 h-7 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs font-bold">
+          <div className="w-7 h-7 rounded-full bg-brand-primary text-white flex items-center justify-center text-xs font-bold">
             1
           </div>
-          <span className={`text-xs font-semibold ${isDark ? 'text-white' : 'text-slate-900'}`}>
+          <span className={`text-xs font-semibold ${isDark ? 'text-white' : 'text-brand-ink'}`}>
             Customer Details
           </span>
-          <div className="w-12 sm:w-20 h-[2px] bg-blue-600 hidden sm:block"></div>
+          <div className="w-12 sm:w-20 h-[2px] bg-brand-primary hidden sm:block"></div>
         </div>
 
         <div className="flex items-center gap-3 shrink-0">
-          <div className="w-7 h-7 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs font-bold ring-4 ring-blue-500/20">
+          <div className="w-7 h-7 rounded-full bg-brand-primary text-white flex items-center justify-center text-xs font-bold ring-4 ring-brand-link/20">
             2
           </div>
-          <span className={`text-xs font-semibold ${isDark ? 'text-white' : 'text-slate-900'}`}>
+          <span className={`text-xs font-semibold ${isDark ? 'text-white' : 'text-brand-ink'}`}>
             Payment
           </span>
           <div className="w-12 sm:w-20 h-[1px] bg-slate-800 hidden sm:block"></div>
@@ -95,7 +95,7 @@ export default function CheckoutPaymentPage({
 
         <div className="flex items-center gap-3 shrink-0">
           <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold ${
-            isDark ? 'bg-slate-800 text-slate-400' : 'bg-slate-200 text-slate-600'
+            isDark ? 'bg-slate-800 text-slate-400' : 'bg-slate-200 text-brand-muted'
           }`}>
             3
           </div>
@@ -111,10 +111,10 @@ export default function CheckoutPaymentPage({
           <div className={`rounded-3xl p-7 sm:p-9 border transition-all ${
             isDark 
               ? 'bg-[#0a0f22]/90 border-slate-800/80 shadow-2xl' 
-              : 'bg-white border-slate-200 shadow-xl'
+              : 'bg-white border-brand-border shadow-xl'
           }`}>
             
-            <h3 className={`text-lg font-bold mb-6 ${isDark ? 'text-white' : 'text-slate-900'}`}>
+            <h3 className={`text-lg font-bold mb-6 ${isDark ? 'text-white' : 'text-brand-ink'}`}>
               How would you like to pay?
             </h3>
 
@@ -127,16 +127,16 @@ export default function CheckoutPaymentPage({
                 className={`p-5 rounded-2xl border transition-all cursor-pointer flex items-center gap-4 ${
                   selectedMethod === 'bank'
                     ? isDark 
-                      ? 'bg-blue-950/30 border-blue-500/80 ring-1 ring-blue-500/50' 
-                      : 'bg-blue-50/70 border-blue-500 ring-1 ring-blue-400'
+                      ? 'bg-blue-950/30 border-blue-500/80 ring-1 ring-brand-link/50'
+                      : 'bg-brand-soft/70 border-blue-500 ring-1 ring-blue-400'
                     : isDark
                       ? 'bg-[#11172e]/60 border-slate-800 hover:border-slate-700'
-                      : 'bg-slate-50 border-slate-200 hover:border-slate-300'
+                      : 'bg-brand-tint border-brand-border hover:border-slate-300'
                 }`}
               >
                 <div className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 ${
                   selectedMethod === 'bank' 
-                    ? 'border-blue-500 bg-blue-600' 
+                    ? 'border-blue-500 bg-brand-primary'
                     : 'border-slate-500 bg-transparent'
                 }`}>
                   {selectedMethod === 'bank' && (
@@ -149,7 +149,7 @@ export default function CheckoutPaymentPage({
                 </div>
 
                 <div className="flex-1">
-                  <h4 className={`text-sm font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                  <h4 className={`text-sm font-bold ${isDark ? 'text-white' : 'text-brand-ink'}`}>
                     Bank Transfer
                   </h4>
                   <p className="text-xs text-slate-400 mt-0.5">
@@ -164,16 +164,16 @@ export default function CheckoutPaymentPage({
                 className={`p-5 rounded-2xl border transition-all cursor-pointer flex items-center gap-4 ${
                   selectedMethod === 'card'
                     ? isDark 
-                      ? 'bg-blue-950/30 border-blue-500/80 ring-1 ring-blue-500/50' 
-                      : 'bg-blue-50/70 border-blue-500 ring-1 ring-blue-400'
+                      ? 'bg-blue-950/30 border-blue-500/80 ring-1 ring-brand-link/50'
+                      : 'bg-brand-soft/70 border-blue-500 ring-1 ring-blue-400'
                     : isDark
                       ? 'bg-[#11172e]/60 border-slate-800 hover:border-slate-700'
-                      : 'bg-slate-50 border-slate-200 hover:border-slate-300'
+                      : 'bg-brand-tint border-brand-border hover:border-slate-300'
                 }`}
               >
                 <div className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 ${
                   selectedMethod === 'card' 
-                    ? 'border-blue-500 bg-blue-600' 
+                    ? 'border-blue-500 bg-brand-primary'
                     : 'border-slate-500 bg-transparent'
                 }`}>
                   {selectedMethod === 'card' && (
@@ -186,7 +186,7 @@ export default function CheckoutPaymentPage({
                 </div>
 
                 <div className="flex-1">
-                  <h4 className={`text-sm font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                  <h4 className={`text-sm font-bold ${isDark ? 'text-white' : 'text-brand-ink'}`}>
                     Card Payment
                   </h4>
                   <p className="text-xs text-slate-400 mt-0.5">
@@ -201,16 +201,16 @@ export default function CheckoutPaymentPage({
                 className={`p-5 rounded-2xl border transition-all cursor-pointer flex items-center gap-4 ${
                   selectedMethod === 'local'
                     ? isDark 
-                      ? 'bg-blue-950/30 border-blue-500/80 ring-1 ring-blue-500/50' 
-                      : 'bg-blue-50/70 border-blue-500 ring-1 ring-blue-400'
+                      ? 'bg-blue-950/30 border-blue-500/80 ring-1 ring-brand-link/50'
+                      : 'bg-brand-soft/70 border-blue-500 ring-1 ring-blue-400'
                     : isDark
                       ? 'bg-[#11172e]/60 border-slate-800 hover:border-slate-700'
-                      : 'bg-slate-50 border-slate-200 hover:border-slate-300'
+                      : 'bg-brand-tint border-brand-border hover:border-slate-300'
                 }`}
               >
                 <div className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 ${
                   selectedMethod === 'local' 
-                    ? 'border-blue-500 bg-blue-600' 
+                    ? 'border-blue-500 bg-brand-primary'
                     : 'border-slate-500 bg-transparent'
                 }`}>
                   {selectedMethod === 'local' && (
@@ -223,7 +223,7 @@ export default function CheckoutPaymentPage({
                 </div>
 
                 <div className="flex-1">
-                  <h4 className={`text-sm font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                  <h4 className={`text-sm font-bold ${isDark ? 'text-white' : 'text-brand-ink'}`}>
                     Other Local Payment Methods
                   </h4>
                   <p className="text-xs text-slate-400 mt-0.5">
@@ -244,7 +244,7 @@ export default function CheckoutPaymentPage({
                     setAgreedToTerms(e.target.checked);
                     if (e.target.checked) setShowTermsError(false);
                   }}
-                  className="mt-1 w-4 h-4 rounded border-slate-700 text-blue-600 focus:ring-blue-500"
+                  className="mt-1 w-4 h-4 rounded border-slate-700 text-brand-link focus:ring-brand-link"
                 />
                 <span className={`text-xs ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>
                   I agree to the <span className="text-blue-400 underline hover:text-blue-300">Terms & Conditions</span> and confirm my order details.
@@ -266,7 +266,7 @@ export default function CheckoutPaymentPage({
                 className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
                   isDark
                     ? 'bg-[#11172e]/60 border-slate-800 text-slate-300 hover:text-white hover:border-slate-700'
-                    : 'bg-slate-100 border-slate-300 text-slate-700 hover:text-slate-900'
+                    : 'bg-slate-100 border-slate-300 text-slate-700 hover:text-brand-ink'
                 }`}
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
@@ -276,7 +276,7 @@ export default function CheckoutPaymentPage({
               <button
                 type="button"
                 onClick={handleOrderSubmit}
-                className="flex items-center gap-2 px-7 py-3 rounded-2xl font-semibold text-xs sm:text-sm text-white bg-blue-600 hover:bg-blue-500 cursor-pointer transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
+                className="flex items-center gap-2 px-7 py-3 rounded-2xl font-semibold text-xs sm:text-sm text-white bg-brand-primary hover:bg-brand-link cursor-pointer transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
               >
                 <ShieldCheck className="w-4 h-4" />
                 <span>Place Order</span>
@@ -291,9 +291,9 @@ export default function CheckoutPaymentPage({
           <div className={`rounded-3xl p-6 sm:p-7 border backdrop-blur-xl transition-all ${
             isDark 
               ? 'bg-[#0a0f22]/95 border-slate-800/80 shadow-2xl' 
-              : 'bg-white border-slate-200 shadow-xl'
+              : 'bg-white border-brand-border shadow-xl'
           }`}>
-            <h4 className={`text-base font-bold mb-5 ${isDark ? 'text-white' : 'text-slate-900'}`}>
+            <h4 className={`text-base font-bold mb-5 ${isDark ? 'text-white' : 'text-brand-ink'}`}>
               Order Summary
             </h4>
 
@@ -308,7 +308,7 @@ export default function CheckoutPaymentPage({
                 </svg>
               </div>
               <div>
-                <h5 className={`text-sm font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                <h5 className={`text-sm font-bold ${isDark ? 'text-white' : 'text-brand-ink'}`}>
                   {item.name}
                 </h5>
                 <span className="text-xs text-slate-400">
@@ -321,7 +321,7 @@ export default function CheckoutPaymentPage({
             <div className="space-y-3 text-xs mb-6">
               <div className="flex items-center justify-between text-slate-400">
                 <span>Subtotal</span>
-                <span className={`font-semibold ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                <span className={`font-semibold ${isDark ? 'text-white' : 'text-brand-ink'}`}>
                   {formatPrice(totalPrice)}
                 </span>
               </div>
@@ -333,7 +333,7 @@ export default function CheckoutPaymentPage({
 
               <div className="pt-3 border-t border-slate-800 flex items-center justify-between">
                 <span className="text-sm font-bold text-slate-400">Total</span>
-                <span className={`text-base font-black ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                <span className={`text-base font-black ${isDark ? 'text-white' : 'text-brand-ink'}`}>
                   {formatPrice(totalPrice)}
                 </span>
               </div>
@@ -343,7 +343,7 @@ export default function CheckoutPaymentPage({
             <div className="pt-4 border-t border-slate-800/80 flex items-center gap-2.5">
               <ShieldCheck className="w-4 h-4 text-cyan-400 shrink-0" />
               <div>
-                <span className={`text-xs font-bold block ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                <span className={`text-xs font-bold block ${isDark ? 'text-white' : 'text-brand-ink'}`}>
                   Safe and secure
                 </span>
                 <span className="text-[10px] text-slate-400">

@@ -102,7 +102,7 @@ export default function CustomizePage({
           {p.name}
         </button>
         <span>/</span>
-        <span className={isDark ? 'text-white font-medium' : 'text-slate-900 font-medium'}>
+        <span className={isDark ? 'text-white font-medium' : 'text-brand-ink font-medium'}>
           {lang === 'si' ? 'අභිරුචිකරණය' : lang === 'ta' ? 'தனிப்பயனாக்குக' : 'Customize'}
         </span>
       </nav>
@@ -115,12 +115,12 @@ export default function CustomizePage({
           {lang === 'si' ? 'ඔබගේ ව්‍යාපාරයට ගැළපෙන පරිදි සකසන්න' : lang === 'ta' ? 'உங்கள் வணிகத்திற்கு ஏற்ப அமைக்கவும்' : 'MAKE IT FIT YOUR BUSINESS'}
         </span>
         <h1 className={`text-2xl sm:text-3xl font-bold tracking-tight mb-3 ${
-          isDark ? 'text-white' : 'text-slate-900'
+          isDark ? 'text-white' : 'text-brand-ink'
         }`}>
           {lang === 'si' ? `${p.name} ඔබගේ අවශ්‍යතාවයට සකසන්න` : lang === 'ta' ? `உங்கள் ${p.name}-ஐ தனிப்பயனாக்குங்கள்` : `Customize Your ${p.name}`}
         </h1>
         <p className={`text-sm sm:text-base ${
-          isDark ? 'text-slate-400' : 'text-slate-600'
+          isDark ? 'text-slate-400' : 'text-brand-muted'
         }`}>
           {lang === 'si' 
             ? 'සරල ප්‍රශ්න කිහිපයකට පිළිතුරු දෙන්න. ඔබට පසුවද මේවා වෙනස් කළ හැක.' 
@@ -139,23 +139,23 @@ export default function CustomizePage({
             <div key={st.num} className="flex items-center gap-3 shrink-0">
               <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold transition-all ${
                 isDone 
-                  ? 'bg-blue-600 text-white' 
+                  ? 'bg-brand-primary text-white'
                   : isCurrent 
-                    ? 'bg-blue-600 text-white ring-4 ring-blue-500/20' 
-                    : isDark ? 'bg-slate-800 text-slate-400' : 'bg-slate-200 text-slate-600'
+                    ? 'bg-brand-primary text-white ring-4 ring-brand-link/20'
+                    : isDark ? 'bg-slate-800 text-slate-400' : 'bg-slate-200 text-brand-muted'
               }`}>
                 {isDone ? <Check className="w-3.5 h-3.5 stroke-[3]" /> : st.num}
               </div>
               <span className={`text-xs font-semibold ${
                 isCurrent 
-                  ? isDark ? 'text-white' : 'text-slate-900'
+                  ? isDark ? 'text-white' : 'text-brand-ink'
                   : 'text-slate-400'
               }`}>
                 {st.label}
               </span>
               {st.num < 4 && (
                 <div className={`w-10 sm:w-16 h-[1px] hidden sm:block ${
-                  isDone ? 'bg-blue-600' : isDark ? 'bg-slate-800' : 'bg-slate-300'
+                  isDone ? 'bg-brand-primary' : isDark ? 'bg-slate-800' : 'bg-slate-300'
                 }`}></div>
               )}
             </div>
@@ -171,18 +171,18 @@ export default function CustomizePage({
           <div className={`rounded-3xl p-7 sm:p-9 border transition-all ${
             isDark 
               ? 'bg-[#0b1022]/90 border-slate-800/80 shadow-2xl' 
-              : 'bg-white border-slate-200 shadow-xl'
+              : 'bg-white border-brand-border shadow-xl'
           }`}>
             
             {/* Step 1: Tell us about your business (Exact match to Image 4) */}
             {currentStep === 1 && (
               <div>
                 <div className="flex items-center gap-3 mb-8">
-                  <div className="w-7 h-7 rounded-lg bg-blue-600/20 border border-blue-500/40 text-blue-400 flex items-center justify-center text-xs font-bold">
+                  <div className="w-7 h-7 rounded-lg bg-brand-primary/20 border border-blue-500/40 text-blue-400 flex items-center justify-center text-xs font-bold">
                     1
                   </div>
                   <div>
-                    <h3 className={`text-lg font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                    <h3 className={`text-lg font-bold ${isDark ? 'text-white' : 'text-brand-ink'}`}>
                       {lang === 'si' ? 'ඔබගේ ව්‍යාපාරය පිළිබඳ අපට කියන්න' : lang === 'ta' ? 'உங்கள் வணிகத்தைப் பற்றி எங்களிடம் கூறுங்கள்' : 'Tell us about your business'}
                     </h3>
                     <p className="text-xs text-slate-400">
@@ -204,7 +204,7 @@ export default function CustomizePage({
                       className={`w-full px-4 py-3 rounded-xl text-sm focus:outline-none transition-colors ${
                         isDark 
                           ? 'bg-[#11172e] border border-slate-800 text-white placeholder-slate-500 focus:border-cyan-400' 
-                          : 'bg-slate-50 border border-slate-300 text-slate-900 placeholder-slate-400 focus:border-blue-500'
+                          : 'bg-brand-tint border border-slate-300 text-brand-ink placeholder-slate-400 focus:border-blue-500'
                       }`}
                     />
                   </div>
@@ -221,7 +221,7 @@ export default function CustomizePage({
                       className={`w-full px-4 py-3 rounded-xl text-sm focus:outline-none transition-colors ${
                         isDark 
                           ? 'bg-[#11172e] border border-slate-800 text-white placeholder-slate-500 focus:border-cyan-400' 
-                          : 'bg-slate-50 border border-slate-300 text-slate-900 placeholder-slate-400 focus:border-blue-500'
+                          : 'bg-brand-tint border border-slate-300 text-brand-ink placeholder-slate-400 focus:border-blue-500'
                       }`}
                     />
                   </div>
@@ -238,7 +238,7 @@ export default function CustomizePage({
                       className={`w-full px-4 py-3 rounded-xl text-sm focus:outline-none transition-colors ${
                         isDark 
                           ? 'bg-[#11172e] border border-slate-800 text-white placeholder-slate-500 focus:border-cyan-400' 
-                          : 'bg-slate-50 border border-slate-300 text-slate-900 placeholder-slate-400 focus:border-blue-500'
+                          : 'bg-brand-tint border border-slate-300 text-brand-ink placeholder-slate-400 focus:border-blue-500'
                       }`}
                     />
                   </div>
@@ -255,7 +255,7 @@ export default function CustomizePage({
                       className={`w-full px-4 py-3 rounded-xl text-sm focus:outline-none transition-colors ${
                         isDark 
                           ? 'bg-[#11172e] border border-slate-800 text-white placeholder-slate-500 focus:border-cyan-400' 
-                          : 'bg-slate-50 border border-slate-300 text-slate-900 placeholder-slate-400 focus:border-blue-500'
+                          : 'bg-brand-tint border border-slate-300 text-brand-ink placeholder-slate-400 focus:border-blue-500'
                       }`}
                     />
                   </div>
@@ -267,11 +267,11 @@ export default function CustomizePage({
             {currentStep === 2 && (
               <div>
                 <div className="flex items-center gap-3 mb-6">
-                  <div className="w-7 h-7 rounded-lg bg-blue-600/20 border border-blue-500/40 text-blue-400 flex items-center justify-center text-xs font-bold">
+                  <div className="w-7 h-7 rounded-lg bg-brand-primary/20 border border-blue-500/40 text-blue-400 flex items-center justify-center text-xs font-bold">
                     2
                   </div>
                   <div>
-                    <h3 className={`text-lg font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                    <h3 className={`text-lg font-bold ${isDark ? 'text-white' : 'text-brand-ink'}`}>
                       {lang === 'si' ? 'ඔබගේ මෘදුකාංගයට අවශ්‍ය මොඩියුල තෝරන්න' : lang === 'ta' ? 'உங்கள் தொகுப்பிற்கான தொகுதிகளைத் தேர்ந்தெடுக்கவும்' : 'Select Modules for Your Package'}
                     </h3>
                     <p className="text-xs text-slate-400">
@@ -290,17 +290,17 @@ export default function CustomizePage({
                         className={`p-3.5 rounded-2xl border cursor-pointer transition-all flex items-center justify-between ${
                           isSelected
                             ? isDark
-                              ? 'bg-blue-600/20 border-blue-500 text-white shadow-sm'
-                              : 'bg-blue-50 border-blue-600 text-slate-950 shadow-sm'
+                              ? 'bg-brand-primary/20 border-blue-500 text-white shadow-sm'
+                              : 'bg-brand-soft border-brand-link text-brand-ink shadow-sm'
                             : isDark
                               ? 'bg-[#11172e] border-slate-800 text-slate-400 hover:border-slate-700'
-                              : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-slate-300'
+                              : 'bg-brand-tint border-brand-border text-slate-700 hover:border-slate-300'
                         }`}
                       >
                         <span className={`text-xs ${isSelected ? 'font-bold' : 'font-medium'}`}>{feat}</span>
                         <div className={`w-5 h-5 rounded-md flex items-center justify-center transition-all ${
                           isSelected 
-                            ? 'bg-blue-600 text-white shadow-sm' 
+                            ? 'bg-brand-primary text-white shadow-sm'
                             : isDark ? 'border border-slate-600' : 'border border-slate-300 bg-white'
                         }`}>
                           {isSelected && <Check className="w-3.5 h-3.5 stroke-[3]" />}
@@ -316,11 +316,11 @@ export default function CustomizePage({
             {currentStep === 3 && (
               <div>
                 <div className="flex items-center gap-3 mb-6">
-                  <div className="w-7 h-7 rounded-lg bg-blue-600/20 border border-blue-500/40 text-blue-400 flex items-center justify-center text-xs font-bold">
+                  <div className="w-7 h-7 rounded-lg bg-brand-primary/20 border border-blue-500/40 text-blue-400 flex items-center justify-center text-xs font-bold">
                     3
                   </div>
                   <div>
-                    <h3 className={`text-lg font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                    <h3 className={`text-lg font-bold ${isDark ? 'text-white' : 'text-brand-ink'}`}>
                       {lang === 'si' ? 'විශේෂ ඉල්ලීම් සහ දෘඩාංග' : lang === 'ta' ? 'சிறப்பு கோரிக்கைகள் மற்றும் வன்பொருள்' : 'Special Requests & Hardware'}
                     </h3>
                     <p className="text-xs text-slate-400">
@@ -338,7 +338,7 @@ export default function CustomizePage({
                     className={`w-full p-4 rounded-xl text-sm focus:outline-none transition-colors ${
                       isDark 
                         ? 'bg-[#11172e] border border-slate-800 text-white placeholder-slate-500 focus:border-cyan-400' 
-                        : 'bg-slate-50 border border-slate-300 text-slate-900 placeholder-slate-400 focus:border-blue-500'
+                        : 'bg-brand-tint border border-slate-300 text-brand-ink placeholder-slate-400 focus:border-blue-500'
                     }`}
                   ></textarea>
                 </div>
@@ -349,11 +349,11 @@ export default function CustomizePage({
             {currentStep === 4 && (
               <div>
                 <div className="flex items-center gap-3 mb-6">
-                  <div className="w-7 h-7 rounded-lg bg-blue-600/20 border border-blue-500/40 text-blue-400 flex items-center justify-center text-xs font-bold">
+                  <div className="w-7 h-7 rounded-lg bg-brand-primary/20 border border-blue-500/40 text-blue-400 flex items-center justify-center text-xs font-bold">
                     4
                   </div>
                   <div>
-                    <h3 className={`text-lg font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                    <h3 className={`text-lg font-bold ${isDark ? 'text-white' : 'text-brand-ink'}`}>
                       {lang === 'si' ? 'තොරතුරු සමාලෝචනය කරන්න' : lang === 'ta' ? 'விவரக்குறிப்புகளை மதிப்பாய்வு செய்யவும்' : 'Review Customization Specs'}
                     </h3>
                     <p className="text-xs text-slate-400">
@@ -363,7 +363,7 @@ export default function CustomizePage({
                 </div>
 
                 <div className={`p-4 rounded-2xl border space-y-3 mb-8 text-xs ${
-                  isDark ? 'bg-[#11172e] border-slate-800 text-slate-300' : 'bg-slate-50 border-slate-200 text-slate-700'
+                  isDark ? 'bg-[#11172e] border-slate-800 text-slate-300' : 'bg-brand-tint border-brand-border text-slate-700'
                 }`}>
                   <div className="flex justify-between">
                     <span className="text-slate-400">{lang === 'si' ? 'ව්‍යාපාරය:' : lang === 'ta' ? 'வணிகம்:' : 'Business:'}</span>
@@ -387,13 +387,13 @@ export default function CustomizePage({
 
             {/* Bottom Actions: Next Step Button (Exact match to Image 4) */}
             <div className={`flex items-center justify-between pt-4 border-t ${
-              isDark ? 'border-slate-800/60' : 'border-slate-200'
+              isDark ? 'border-slate-800/60' : 'border-brand-border'
             }`}>
               {currentStep > 1 ? (
                 <button
                   onClick={() => setCurrentStep(currentStep - 1)}
                   className={`px-5 py-2.5 rounded-xl text-xs font-semibold cursor-pointer transition-colors ${
-                    isDark ? 'text-slate-400 hover:text-white' : 'text-slate-600 hover:text-slate-900'
+                    isDark ? 'text-slate-400 hover:text-white' : 'text-brand-muted hover:text-brand-ink'
                   }`}
                 >
                   {lang === 'si' ? 'ආපසු' : lang === 'ta' ? 'பின்னால்' : 'Back'}
@@ -402,7 +402,7 @@ export default function CustomizePage({
 
               <button
                 onClick={handleNextStep}
-                className="flex items-center gap-2 px-6 py-3.5 rounded-2xl font-semibold text-xs sm:text-sm text-white bg-blue-600 hover:bg-blue-500 cursor-pointer transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
+                className="flex items-center gap-2 px-6 py-3.5 rounded-2xl font-semibold text-xs sm:text-sm text-white bg-brand-primary hover:bg-brand-link cursor-pointer transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
               >
                 <span>
                   {currentStep === 4 
@@ -421,11 +421,11 @@ export default function CustomizePage({
           <div className={`rounded-3xl p-6 sm:p-7 border backdrop-blur-xl transition-all ${
             isDark 
               ? 'bg-[#0a0f22]/95 border-slate-800/80 shadow-2xl' 
-              : 'bg-white border-slate-200 shadow-xl'
+              : 'bg-white border-brand-border shadow-xl'
           }`}>
 
             {/* Title & Description */}
-            <h4 className={`text-base font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>
+            <h4 className={`text-base font-bold ${isDark ? 'text-white' : 'text-brand-ink'}`}>
               {p.name} Professional
             </h4>
             <p className="text-xs text-slate-400 mt-1 mb-6 leading-relaxed">
@@ -438,17 +438,17 @@ export default function CustomizePage({
 
             {/* Rows: Selected features & Estimated Total */}
             <div className={`space-y-3 pt-2 border-t mb-6 text-xs ${
-              isDark ? 'border-slate-800/80' : 'border-slate-200'
+              isDark ? 'border-slate-800/80' : 'border-brand-border'
             }`}>
               <div className="flex items-center justify-between text-slate-400">
                 <span>{lang === 'si' ? 'තෝරාගත් විශේෂාංග' : lang === 'ta' ? 'தேர்ந்தெடுக்கப்பட்ட அம்சங்கள்' : 'Selected features'}</span>
-                <span className={`font-semibold ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                <span className={`font-semibold ${isDark ? 'text-white' : 'text-brand-ink'}`}>
                   {formData.selectedFeatures.length} of 8
                 </span>
               </div>
               <div className="flex items-center justify-between text-slate-400">
                 <span>{lang === 'si' ? 'ඇස්තමේන්තුගත මුදල' : lang === 'ta' ? 'மதிப்பிடப்பட்ட மொத்தம்' : 'Estimated total'}</span>
-                <span className={`text-sm font-extrabold ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                <span className={`text-sm font-extrabold ${isDark ? 'text-white' : 'text-brand-ink'}`}>
                   LKR 120,000
                 </span>
               </div>
@@ -456,9 +456,9 @@ export default function CustomizePage({
 
             {/* Need Help Box & WhatsApp Button (Exact match to Image 4) */}
             <div className={`p-4 rounded-2xl border ${
-              isDark ? 'bg-[#11172e]/80 border-slate-800' : 'bg-slate-50 border-slate-200'
+              isDark ? 'bg-[#11172e]/80 border-slate-800' : 'bg-brand-tint border-brand-border'
             }`}>
-              <h5 className={`text-xs font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>
+              <h5 className={`text-xs font-bold ${isDark ? 'text-white' : 'text-brand-ink'}`}>
                 {lang === 'si' ? 'උදව් අවශ්‍යද?' : lang === 'ta' ? 'உதவி தேவையா?' : 'Need Help?'}
               </h5>
               <p className="text-[11px] text-slate-400 mt-1 mb-3">

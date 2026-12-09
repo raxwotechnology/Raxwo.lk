@@ -23,11 +23,11 @@ export default function CompareModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-md animate-fadeIn overflow-y-auto">
       <div className={`relative w-full max-w-5xl my-auto rounded-3xl shadow-2xl border p-6 sm:p-8 overflow-hidden transition-all ${
-        isDark ? 'bg-[#0a0e1a] border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'
+        isDark ? 'bg-[#0a0e1a] border-slate-800 text-white' : 'bg-white border-brand-border text-brand-ink'
       }`}>
 
         {/* Header */}
-        <div className={`flex items-center justify-between pb-6 border-b ${isDark ? 'border-slate-800/80' : 'border-slate-200'}`}>
+        <div className={`flex items-center justify-between pb-6 border-b ${isDark ? 'border-slate-800/80' : 'border-brand-border'}`}>
           <div>
             <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold mb-2 ${
               isDark
@@ -41,14 +41,14 @@ export default function CompareModal({
               <span className={isDark ? 'text-white' : 'text-[#130b2b]'}>Compare</span>{' '}
               <span className="text-[var(--brand-blue)]">ERP Solutions</span>
             </h2>
-            <p className={`text-sm mt-0.5 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+            <p className={`text-sm mt-0.5 ${isDark ? 'text-slate-400' : 'text-brand-muted'}`}>
               Comparing {products.length} of 3 systems side-by-side to match your exact business requirements.
             </p>
           </div>
           <button 
             onClick={onClose}
             className={`p-2 rounded-xl transition-colors ${
-              isDark ? 'hover:bg-slate-800 text-slate-400' : 'hover:bg-slate-100 text-slate-500'
+              isDark ? 'hover:bg-slate-800 text-slate-400' : 'hover:bg-slate-100 text-brand-muted'
             }`}
           >
             <X className="w-6 h-6" />
@@ -59,8 +59,8 @@ export default function CompareModal({
         <div className="mt-6 overflow-x-auto">
           <table className="w-full text-left border-collapse min-w-[650px]">
             <thead>
-              <tr className={`border-b ${isDark ? 'border-slate-800/80' : 'border-slate-200'}`}>
-                <th className={`py-4 px-4 w-1/4 text-xs font-semibold uppercase tracking-wider ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+              <tr className={`border-b ${isDark ? 'border-slate-800/80' : 'border-brand-border'}`}>
+                <th className={`py-4 px-4 w-1/4 text-xs font-semibold uppercase tracking-wider ${isDark ? 'text-slate-400' : 'text-brand-muted'}`}>
                   Feature / Specs
                 </th>
                 {products.map((p) => (
@@ -70,24 +70,24 @@ export default function CompareModal({
                         <span className={`text-xs font-semibold px-2 py-0.5 rounded-full border ${
                           isDark 
                             ? 'bg-blue-500/10 text-blue-400 border-blue-500/20' 
-                            : 'bg-blue-50 text-blue-700 border-blue-200'
+                            : 'bg-brand-soft text-brand-link border-brand-border'
                         }`}>
                           {p.category}
                         </span>
-                        <h3 className={`text-lg font-bold mt-1 ${isDark ? 'text-white' : 'text-slate-900'}`}>{p.name}</h3>
-                        <p className={`text-xs ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>{p.subtitle}</p>
+                        <h3 className={`text-lg font-bold mt-1 ${isDark ? 'text-white' : 'text-brand-ink'}`}>{p.name}</h3>
+                        <p className={`text-xs ${isDark ? 'text-slate-400' : 'text-brand-muted'}`}>{p.subtitle}</p>
                       </div>
                       <button
                         onClick={() => onRemoveProduct(p.id)}
                         title="Remove from comparison"
-                        className="text-slate-500 hover:text-red-400 p-1 cursor-pointer transition-colors"
+                        className="text-brand-muted hover:text-red-400 p-1 cursor-pointer transition-colors"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
                     </div>
                     <div className="mt-3">
-                      <span className="text-xl font-extrabold text-blue-500">{formatPrice(p)}</span>
-                      <span className={`text-[11px] block ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>One-time / Full Source</span>
+                      <span className="text-xl font-extrabold text-brand-link">{formatPrice(p)}</span>
+                      <span className={`text-[11px] block ${isDark ? 'text-slate-400' : 'text-brand-muted'}`}>One-time / Full Source</span>
                     </div>
                   </th>
                 ))}
@@ -97,13 +97,13 @@ export default function CompareModal({
               
               {/* Rating & Review */}
               <tr>
-                <td className={`py-3.5 px-4 font-medium ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>Rating & Reviews</td>
+                <td className={`py-3.5 px-4 font-medium ${isDark ? 'text-slate-400' : 'text-brand-muted'}`}>Rating & Reviews</td>
                 {products.map(p => (
                   <td key={p.id} className="py-3.5 px-4">
                     <div className="flex items-center gap-1.5 text-amber-500 font-semibold text-xs">
                       <Star className="w-3.5 h-3.5 fill-current" />
                       <span>{p.rating || 4.9}</span>
-                      <span className={`font-normal ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>({p.reviewsCount || 60}+ clients)</span>
+                      <span className={`font-normal ${isDark ? 'text-slate-400' : 'text-brand-muted'}`}>({p.reviewsCount || 60}+ clients)</span>
                     </div>
                   </td>
                 ))}
@@ -111,7 +111,7 @@ export default function CompareModal({
 
               {/* Tech Stack */}
               <tr>
-                <td className={`py-3.5 px-4 font-medium ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>Technology Stack</td>
+                <td className={`py-3.5 px-4 font-medium ${isDark ? 'text-slate-400' : 'text-brand-muted'}`}>Technology Stack</td>
                 {products.map(p => (
                   <td key={p.id} className="py-3.5 px-4">
                     <div className="flex flex-wrap gap-1">
@@ -119,7 +119,7 @@ export default function CompareModal({
                         <span key={tech} className={`px-2 py-0.5 text-[11px] font-medium rounded-md border ${
                           isDark 
                             ? 'bg-slate-800 text-slate-200 border-slate-700' 
-                            : 'bg-slate-100 text-slate-700 border-slate-200'
+                            : 'bg-slate-100 text-slate-700 border-brand-border'
                         }`}>
                           {tech}
                         </span>
@@ -131,7 +131,7 @@ export default function CompareModal({
 
               {/* Core Features */}
               <tr>
-                <td className={`py-3.5 px-4 font-medium align-top ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>Key Capabilities</td>
+                <td className={`py-3.5 px-4 font-medium align-top ${isDark ? 'text-slate-400' : 'text-brand-muted'}`}>Key Capabilities</td>
                 {products.map(p => (
                   <td key={p.id} className="py-3.5 px-4 align-top">
                     <ul className={`space-y-1.5 text-xs ${isDark ? 'text-slate-200' : 'text-slate-700'}`}>
@@ -148,7 +148,7 @@ export default function CompareModal({
 
               {/* Target Audience */}
               <tr>
-                <td className={`py-3.5 px-4 font-medium align-top ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>Target Business</td>
+                <td className={`py-3.5 px-4 font-medium align-top ${isDark ? 'text-slate-400' : 'text-brand-muted'}`}>Target Business</td>
                 {products.map(p => (
                   <td key={p.id} className="py-3.5 px-4 align-top">
                     <div className="flex flex-wrap gap-1">
@@ -168,7 +168,7 @@ export default function CompareModal({
 
               {/* Sri Lanka Compliance */}
               <tr>
-                <td className={`py-3.5 px-4 font-medium ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>Hardware & Compliance</td>
+                <td className={`py-3.5 px-4 font-medium ${isDark ? 'text-slate-400' : 'text-brand-muted'}`}>Hardware & Compliance</td>
                 {products.map(p => (
                   <td key={p.id} className="py-3.5 px-4">
                     <div className="space-y-1 text-xs">
@@ -176,7 +176,7 @@ export default function CompareModal({
                         <Check className="w-3.5 h-3.5" />
                         <span>ESC/POS & Cash Drawer</span>
                       </div>
-                      <div className="flex items-center gap-1.5 text-blue-500 font-medium">
+                      <div className="flex items-center gap-1.5 text-brand-link font-medium">
                         <Check className="w-3.5 h-3.5" />
                         <span>Sri Lanka VAT & RAMIS ready</span>
                       </div>
@@ -195,7 +195,7 @@ export default function CompareModal({
                         onClose();
                         if (onSelectProduct) onSelectProduct(p);
                       }}
-                      className="w-full py-2 px-3 rounded-xl font-semibold text-xs bg-blue-600 hover:bg-blue-500 text-white transition-all flex items-center justify-center gap-1 shadow-md shadow-blue-600/25 cursor-pointer"
+                      className="w-full py-2 px-3 rounded-xl font-semibold text-xs bg-brand-primary hover:bg-brand-link text-white transition-all flex items-center justify-center gap-1 shadow-md shadow-brand-primary/25 cursor-pointer"
                     >
                       <span>Select Solution</span>
                       <ArrowRight className="w-3.5 h-3.5" />

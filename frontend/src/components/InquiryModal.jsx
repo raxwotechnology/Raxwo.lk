@@ -162,7 +162,7 @@ export default function InquiryModal({
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full py-3.5 rounded-xl font-semibold text-sm text-white bg-blue-600 hover:bg-blue-500 transition-all flex items-center justify-center gap-2 hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50 mt-2 cursor-pointer"
+              className="w-full py-3.5 rounded-xl font-semibold text-sm text-white bg-brand-primary hover:bg-brand-link transition-all flex items-center justify-center gap-2 hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50 mt-2 cursor-pointer"
             >
               <Send className="w-4 h-4" />
               <span>{isSubmitting ? "Connecting..." : "Request Live Demo & Quotation"}</span>

@@ -341,7 +341,7 @@ export default function ProductDetailPage({
 
   return (
     <div className={`w-full pt-8 pb-32 px-4 sm:px-8 lg:px-16 xl:px-20 transition-colors duration-300 ${
-      isDark ? 'bg-[#070a16] text-white' : 'bg-[#f8fafc] text-slate-900'
+      isDark ? 'bg-[#070a16] text-white' : 'bg-[#f8fafc] text-brand-ink'
     }`}>
       
       {/* 1. Breadcrumb Navigation */}
@@ -349,7 +349,7 @@ export default function ProductDetailPage({
         <a
           href="/"
           onClick={(event) => { if (isPlainClick(event) && onBackToHome) { event.preventDefault(); onBackToHome(); } }}
-          className={`cursor-pointer transition-colors ${isDark ? 'hover:text-cyan-400' : 'hover:text-blue-600'}`}
+          className={`cursor-pointer transition-colors ${isDark ? 'hover:text-cyan-400' : 'hover:text-brand-link'}`}
         >
           {lang === 'si' ? 'මුල් පිටුව' : lang === 'ta' ? 'முகப்பு' : 'Home'}
         </a>
@@ -357,12 +357,12 @@ export default function ProductDetailPage({
         <a
           href="/software-products"
           onClick={(event) => { if (isPlainClick(event) && onBackToProducts) { event.preventDefault(); handleBack(); } }}
-          className={`cursor-pointer transition-colors ${isDark ? 'hover:text-cyan-400' : 'hover:text-blue-600'}`}
+          className={`cursor-pointer transition-colors ${isDark ? 'hover:text-cyan-400' : 'hover:text-brand-link'}`}
         >
           {lang === 'si' ? 'ERP පද්ධති' : lang === 'ta' ? 'ERP அமைப்புகள்' : 'ERP Solutions'}
         </a>
         <span>/</span>
-        <span className={isDark ? 'text-white font-medium' : 'text-slate-900 font-medium'}>
+        <span className={isDark ? 'text-white font-medium' : 'text-brand-ink font-medium'}>
           {p.name}
         </span>
       </nav>
@@ -371,7 +371,7 @@ export default function ProductDetailPage({
       <div className={`product-detail-hero max-w-7xl mx-auto rounded-3xl p-6 sm:p-10 border mb-20 transition-all ${
         isDark 
           ? 'bg-[#0a0f24]/95 border-slate-800 shadow-2xl' 
-          : 'bg-white border-slate-200/90 shadow-xl'
+          : 'bg-white border-brand-border/90 shadow-xl'
       }`}>
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           
@@ -379,12 +379,12 @@ export default function ProductDetailPage({
             {/* Category Badge & Tech Tag */}
             <div className="flex flex-wrap items-center gap-2.5 mb-4">
               <span className={`text-[11px] font-bold uppercase tracking-wider px-3.5 py-1 rounded-full shadow-sm ${
-                isDark ? 'bg-white text-slate-950' : 'bg-slate-900 text-white'
+                isDark ? 'bg-white text-brand-ink' : 'bg-slate-900 text-white'
               }`}>
                 {p.badge || p.category}
               </span>
               <span className={`text-[11px] font-semibold px-3 py-1 rounded-full border ${
-                isDark ? 'bg-slate-900 text-cyan-400 border-slate-700' : 'bg-blue-50 text-blue-700 border-blue-200'
+                isDark ? 'bg-slate-900 text-cyan-400 border-slate-700' : 'bg-brand-soft text-brand-link border-brand-border'
               }`}>
                 100% Full Source Code &amp; Lifetime License
               </span>
@@ -403,8 +403,8 @@ export default function ProductDetailPage({
             <div className="flex flex-wrap items-center gap-6 mt-6 text-xs sm:text-sm">
               <div className="flex items-center text-amber-400 gap-1 font-bold">
                 <Star className="w-4 h-4 fill-amber-400 text-amber-400" />
-                <span className={isDark ? 'text-white' : 'text-slate-900'}>{p.rating || 4.9}</span>
-                <span className={isDark ? 'text-slate-400' : 'text-slate-500'}>({p.reviewsCount || 84}+ verified deployments)</span>
+                <span className={isDark ? 'text-white' : 'text-brand-ink'}>{p.rating || 4.9}</span>
+                <span className={isDark ? 'text-slate-400' : 'text-brand-muted'}>({p.reviewsCount || 84}+ verified deployments)</span>
               </div>
               <div className={`flex items-center gap-1.5 font-semibold ${
                 isDark ? 'text-emerald-400' : 'text-emerald-600'
@@ -413,7 +413,7 @@ export default function ProductDetailPage({
                 <span>Zero Monthly Fees</span>
               </div>
               <div className={`flex items-center gap-1.5 font-semibold ${
-                isDark ? 'text-cyan-400' : 'text-blue-600'
+                isDark ? 'text-cyan-400' : 'text-brand-link'
               }`}>
                 <Check className="w-4 h-4" />
                 <span>Sri Lanka VAT &amp; SSCL Ready</span>
@@ -423,22 +423,22 @@ export default function ProductDetailPage({
 
           {/* Pricing & CTA Panel */}
           <div className={`p-6 sm:p-7 rounded-2xl border flex flex-col justify-between shrink-0 min-w-[280px] ${
-            isDark ? 'bg-[#0f1738]/80 border-blue-500/30' : 'bg-blue-50/60 border-blue-200'
+            isDark ? 'bg-[#0f1738]/80 border-blue-500/30' : 'bg-brand-soft/60 border-brand-border'
           }`}>
             <div>
               <span className={`text-[11px] font-bold uppercase tracking-wider block ${
-                isDark ? 'text-slate-400' : 'text-slate-600'
+                isDark ? 'text-slate-400' : 'text-brand-muted'
               }`}>
                 One-Time Perpetual Investment
               </span>
               <div className="flex items-baseline gap-2 mt-1">
                 <span className={`text-xl sm:text-2xl font-semibold tabular-nums ${
-                  isDark ? 'text-white' : 'text-slate-900'
+                  isDark ? 'text-white' : 'text-brand-ink'
                 }`}>
                   {formatPrice(p.priceLKR)}
                 </span>
               </div>
-              <span className={`text-xs block mt-1 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+              <span className={`text-xs block mt-1 ${isDark ? 'text-slate-400' : 'text-brand-muted'}`}>
                 Includes unminified React / Node code
               </span>
             </div>
@@ -446,7 +446,7 @@ export default function ProductDetailPage({
             <div className="space-y-2.5 mt-6">
               <button
                 onClick={() => onChoosePackage(p)}
-                className="w-full py-3.5 px-6 rounded-xl font-bold text-sm text-white bg-blue-600 hover:bg-blue-500 shadow-lg shadow-blue-600/30 transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2"
+                className="w-full py-3.5 px-6 rounded-xl font-bold text-sm text-white bg-brand-primary hover:bg-brand-link shadow-lg shadow-brand-primary/30 transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2"
               >
                 <span>Choose Package</span>
                 <ArrowRight className="w-4 h-4" />
@@ -484,7 +484,7 @@ export default function ProductDetailPage({
             </span>
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white leading-tight">
               Why Choose Raxwo’s
-              <span className="text-[#0094ff] block mt-1.5">
+              <span className="text-brand-accent block mt-1.5">
                 {p.name} {p.name?.toLowerCase().includes('erp') || p.name?.toLowerCase().includes('pos') ? '' : 'ERP'}?
               </span>
             </h2>
@@ -494,7 +494,7 @@ export default function ProductDetailPage({
           <div className="lg:col-span-7 space-y-4">
             {productAdvantages.map((adv, aIdx) => (
               <div key={aIdx} className="flex items-start gap-3.5">
-                <CheckCircle2 className="w-5 h-5 text-[#0094ff] shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-5 h-5 text-brand-accent shrink-0 mt-0.5" />
                 <span className="text-sm sm:text-base text-slate-200 font-medium leading-relaxed">
                   {adv}
                 </span>
@@ -508,17 +508,17 @@ export default function ProductDetailPage({
       {/* 3. Section Divider with Header */}
       <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-20">
         <span className={`text-[11px] font-bold tracking-[0.25em] uppercase mb-2 inline-block ${
-          isDark ? 'text-cyan-400' : 'text-blue-600'
+          isDark ? 'text-cyan-400' : 'text-brand-link'
         }`}>
           INTERACTIVE MODULE WALKTHROUGH
         </span>
         <h2 className={`text-2xl sm:text-3xl font-bold tracking-tight ${
-          isDark ? 'text-white' : 'text-slate-900'
+          isDark ? 'text-white' : 'text-brand-ink'
         }`}>
           Explore How {p.name} Powers Your Daily Operations
         </h2>
         <p className={`text-sm sm:text-base mt-3 max-w-xl mx-auto ${
-          isDark ? 'text-slate-300' : 'text-slate-600'
+          isDark ? 'text-slate-300' : 'text-brand-muted'
         }`}>
           {lang === 'si'
             ? 'පහත modules වල previews බලන්න PC, Tablet හෝ Mobile තෝරන්න.'
@@ -527,7 +527,7 @@ export default function ProductDetailPage({
         <div
           role="group"
           aria-label={lang === 'si' ? 'Preview එකේ device එක' : 'Module preview device'}
-          className={`mt-6 inline-flex max-w-full flex-wrap justify-center gap-1 rounded-xl border p-1 shadow-sm ${isDark ? 'border-slate-700 bg-slate-900' : 'border-slate-200 bg-white'}`}
+          className={`mt-6 inline-flex max-w-full flex-wrap justify-center gap-1 rounded-xl border p-1 shadow-sm ${isDark ? 'border-slate-700 bg-slate-900' : 'border-brand-border bg-white'}`}
         >
           {[
             { mode: 'pc', label: 'PC', Icon: Monitor },
@@ -539,9 +539,9 @@ export default function ProductDetailPage({
               type="button"
               aria-pressed={previewMode === mode}
               onClick={() => setPreviewMode(mode)}
-              className={`inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 sm:px-4 ${
+              className={`inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-link sm:px-4 ${
                 previewMode === mode
-                  ? 'bg-blue-600 text-white'
+                  ? 'bg-brand-primary text-white'
                   : isDark ? 'text-slate-300 hover:bg-slate-800' : 'text-slate-700 hover:bg-slate-100'
               }`}
             >
@@ -573,7 +573,7 @@ export default function ProductDetailPage({
               }`}>
                 {/* Module Pill Badge (Exact match to Picture 1 "Our Advantages" pill style) */}
                 <span className={`text-[11px] font-bold tracking-wider uppercase px-3.5 py-1 rounded-full mb-3.5 inline-flex items-center gap-2 shadow-sm ${
-                  isDark ? 'bg-white text-slate-950' : 'bg-slate-900 text-white'
+                  isDark ? 'bg-white text-brand-ink' : 'bg-slate-900 text-white'
                 }`}>
                   <span aria-hidden="true" className="text-sm leading-none">{mod.emoji}</span>
                   {mod.moduleNumber}
@@ -581,14 +581,14 @@ export default function ProductDetailPage({
 
                 {/* Main Module Title */}
                 <h3 className={`text-2xl sm:text-2xl lg:text-2xl font-semibold tracking-tight leading-[1.2] mb-4 ${
-                  isDark ? 'text-white' : 'text-slate-900'
+                  isDark ? 'text-white' : 'text-brand-ink'
                 }`}>
                   {mod.title}
                 </h3>
 
                 {/* Paragraph Description */}
                 {mod.description && <p className={`text-sm sm:text-base leading-relaxed mb-6 ${
-                  isDark ? 'text-slate-300' : 'text-slate-600'
+                  isDark ? 'text-slate-300' : 'text-brand-muted'
                 }`}>
                   {mod.description}
                 </p>}
@@ -597,12 +597,12 @@ export default function ProductDetailPage({
                 <div className="space-y-3.5 w-full">
                   {mod.bullets.map((b, bIdx) => (
                     <div key={bIdx} className="flex items-start gap-3">
-                      <CheckCircle2 className="w-5 h-5 text-[#0094ff] shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-5 h-5 text-brand-accent shrink-0 mt-0.5" />
                       <div className="text-xs sm:text-sm leading-relaxed">
-                        <strong className={`font-bold mr-1.5 ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                        <strong className={`font-bold mr-1.5 ${isDark ? 'text-white' : 'text-brand-ink'}`}>
                           {b.label}{b.text ? ':' : ''}
                         </strong>
-                        <span className={isDark ? 'text-slate-300' : 'text-slate-600'}>
+                        <span className={isDark ? 'text-slate-300' : 'text-brand-muted'}>
                           {b.text}
                         </span>
                       </div>
@@ -633,18 +633,18 @@ export default function ProductDetailPage({
       <div className={`max-w-5xl mx-auto mt-28 p-8 sm:p-12 rounded-3xl border text-center transition-all ${
         isDark 
           ? 'bg-gradient-to-b from-[#0c1228] to-[#070a16] border-slate-800 shadow-2xl' 
-          : 'bg-white border-slate-200 shadow-xl'
+          : 'bg-white border-brand-border shadow-xl'
       }`}>
-        <span className="text-xs font-bold uppercase tracking-widest text-[#0094ff] mb-2 inline-block">
+        <span className="text-xs font-bold uppercase tracking-widest text-brand-accent mb-2 inline-block">
           GET THIS PRODUCTION-READY SOLUTION
         </span>
         <h3 className={`text-2xl sm:text-2xl lg:text-3xl font-semibold tracking-tight mb-3 ${
-          isDark ? 'text-white' : 'text-slate-950'
+          isDark ? 'text-white' : 'text-brand-ink'
         }`}>
           Ready to Deploy {p.name} for Your Business?
         </h3>
         <p className={`text-sm sm:text-base max-w-xl mx-auto mb-8 ${
-          isDark ? 'text-slate-300' : 'text-slate-600'
+          isDark ? 'text-slate-300' : 'text-brand-muted'
         }`}>
           Pay once, own forever. Receive the full Git repository, deployment instructions, and 12-month Sri Lankan hardware warranty.
         </p>
@@ -652,7 +652,7 @@ export default function ProductDetailPage({
         <div className="flex flex-wrap items-center justify-center gap-4">
           <button
             onClick={() => onChoosePackage(p)}
-            className="px-8 py-4 rounded-2xl font-bold text-sm text-white bg-blue-600 hover:bg-blue-500 shadow-lg shadow-blue-600/30 transition-all hover:scale-105 active:scale-95 cursor-pointer flex items-center gap-2"
+            className="px-8 py-4 rounded-2xl font-bold text-sm text-white bg-brand-primary hover:bg-brand-link shadow-lg shadow-brand-primary/30 transition-all hover:scale-105 active:scale-95 cursor-pointer flex items-center gap-2"
           >
             <span>Choose Your Package</span>
             <ArrowRight className="w-4 h-4" />

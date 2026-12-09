@@ -73,7 +73,7 @@ export default function Navbar({
   });
 
   return (
-    <header className="site-header relative z-50 w-full border-b border-white/10 bg-[#19112f] px-5 sm:px-8 2xl:px-10">
+    <header className="site-header relative z-50 w-full border-b border-white/10 bg-[var(--brand-header)] px-5 sm:px-8 2xl:px-10">
       <nav aria-label="Main navigation" className="site-nav flex min-h-[74px] w-full flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3 xl:flex-nowrap">
         
         {/* Brand Logo */}
@@ -106,7 +106,7 @@ export default function Navbar({
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium cursor-pointer transition-colors ${
                 isDark 
                   ? 'text-slate-300 hover:text-white hover:bg-slate-800/60' 
-                  : 'text-white hover:text-white hover:bg-white/10 border border-slate-200'
+                  : 'text-white hover:text-white hover:bg-white/10 border border-brand-border'
               }`}
             >
               <Globe className={`w-3.5 h-3.5 ${isDark ? 'text-slate-400' : 'text-slate-200'}`} />
@@ -114,7 +114,7 @@ export default function Navbar({
             </button>
             {langDropdown && (
               <div className={`absolute right-0 mt-2 w-32 rounded-xl shadow-2xl py-1 z-50 ${
-                isDark ? 'bg-slate-900 border border-slate-700' : 'bg-white border border-slate-200'
+                isDark ? 'bg-slate-900 border border-slate-700' : 'bg-white border border-brand-border'
               }`}>
                 {languages.map(l => (
                   <button
@@ -126,7 +126,7 @@ export default function Navbar({
                     className={`w-full text-left px-3 py-1.5 text-sm transition-colors cursor-pointer ${
                       currentLang === l.code 
                         ? 'bg-indigo-600/20 text-cyan-500 font-semibold' 
-                        : isDark ? 'text-slate-300 hover:bg-slate-800' : 'text-slate-700 hover:bg-slate-50'
+                        : isDark ? 'text-slate-300 hover:bg-slate-800' : 'text-slate-700 hover:bg-brand-tint'
                     }`}
                   >
                     {l.label}
@@ -145,21 +145,21 @@ export default function Navbar({
                 className={`flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-semibold cursor-pointer border transition-all ${
                   isDark 
                     ? 'bg-slate-900 border-slate-700 text-white hover:border-blue-500' 
-                    : 'bg-white border-slate-200 text-slate-900 hover:border-blue-500'
+                    : 'bg-white border-brand-border text-brand-ink hover:border-blue-500'
                 }`}
               >
-                <div className="w-5 h-5 rounded-full bg-blue-600 text-[10px] font-bold text-white flex items-center justify-center">
+                <div className="w-5 h-5 rounded-full bg-brand-primary text-[10px] font-bold text-white flex items-center justify-center">
                   {currentUser.name ? currentUser.name.charAt(0).toUpperCase() : 'U'}
                 </div>
                 <span className="max-w-[90px] truncate">{currentUser.name}</span>
-                <span className="text-[9px] px-1.5 py-0.2 rounded font-bold uppercase bg-blue-600/20 text-blue-400">
+                <span className="text-[9px] px-1.5 py-0.2 rounded font-bold uppercase bg-brand-primary/20 text-blue-400">
                   {currentUser.role === 'super_admin' ? 'Super Admin' : currentUser.role === 'sales_admin' ? 'Sales' : 'Buyer'}
                 </span>
               </button>
 
               {userDropdown && (
                 <div className={`absolute right-0 mt-2 w-48 rounded-2xl shadow-2xl p-2 z-50 border ${
-                  isDark ? 'bg-slate-950 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'
+                  isDark ? 'bg-slate-950 border-slate-800 text-white' : 'bg-white border-brand-border text-brand-ink'
                 }`}>
                   <div className="px-3 py-2 border-b border-slate-800/60 mb-1">
                     <span className="text-sm font-bold block">{currentUser.name}</span>
@@ -172,7 +172,7 @@ export default function Navbar({
                         setUserDropdown(false);
                         if (onRouteChange) onRouteChange('admin');
                       }}
-                      className="w-full text-left px-3 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 hover:bg-blue-600/20 text-blue-300 transition-colors cursor-pointer"
+                      className="w-full text-left px-3 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 hover:bg-brand-link/20 text-blue-300 transition-colors cursor-pointer"
                     >
                       <ShieldCheck className="w-4 h-4 text-blue-400" />
                       <span>Admin Backoffice</span>

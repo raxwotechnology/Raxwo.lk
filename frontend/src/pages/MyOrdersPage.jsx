@@ -123,12 +123,12 @@ export default function MyOrdersPage({
           Raxwo Buyer License Portal
         </div>
         <h1 className={`text-2xl sm:text-3xl font-bold tracking-tight mb-2 ${
-          isDark ? 'text-white' : 'text-slate-900'
+          isDark ? 'text-white' : 'text-brand-ink'
         }`}>
           My Orders & Licenses
         </h1>
         <p className={`text-sm sm:text-base ${
-          isDark ? 'text-slate-400' : 'text-slate-600'
+          isDark ? 'text-slate-400' : 'text-brand-muted'
         }`}>
           Access your perpetual commercial licenses, tax invoices, and deployment source code.
         </p>
@@ -142,8 +142,8 @@ export default function MyOrdersPage({
             onClick={() => setActiveTab(tab)}
             className={`px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer transition-all ${
               activeTab === tab
-                ? 'bg-blue-600 text-white shadow-md shadow-blue-500/25'
-                : isDark ? 'bg-slate-900 text-slate-400 hover:text-white border border-slate-800' : 'bg-slate-100 text-slate-600'
+                ? 'bg-brand-primary text-white shadow-md shadow-blue-500/25'
+                : isDark ? 'bg-slate-900 text-slate-400 hover:text-white border border-slate-800' : 'bg-slate-100 text-brand-muted'
             }`}
           >
             {tab}
@@ -153,13 +153,13 @@ export default function MyOrdersPage({
 
       {/* Table */}
       <div className={`w-full rounded-3xl border overflow-hidden transition-all ${
-        isDark ? 'bg-[#0a0f22]/90 border-slate-800/80 shadow-2xl' : 'bg-white border-slate-200 shadow-xl'
+        isDark ? 'bg-[#0a0f22]/90 border-slate-800/80 shadow-2xl' : 'bg-white border-brand-border shadow-xl'
       }`}>
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs sm:text-sm">
             <thead>
               <tr className={`border-b text-[11px] font-bold uppercase tracking-wider ${
-                isDark ? 'border-slate-800/80 text-slate-400 bg-[#0d132b]/50' : 'border-slate-200 text-slate-500 bg-slate-50/70'
+                isDark ? 'border-slate-800/80 text-slate-400 bg-[#0d132b]/50' : 'border-brand-border text-brand-muted bg-brand-tint/70'
               }`}>
                 <th className="py-4 px-6">ORDER ID</th>
                 <th className="py-4 px-6">PRODUCT</th>
@@ -202,7 +202,7 @@ export default function MyOrdersPage({
                         {/* View Invoice */}
                         <button
                           onClick={() => onOpenInvoice && onOpenInvoice(order)}
-                          className="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 border border-blue-500/20 transition-all flex items-center gap-1 cursor-pointer"
+                          className="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-blue-500/10 text-blue-400 hover:bg-brand-link/20 border border-blue-500/20 transition-all flex items-center gap-1 cursor-pointer"
                         >
                           <FileText className="w-3.5 h-3.5" />
                           <span>Tax Invoice</span>
@@ -229,7 +229,7 @@ export default function MyOrdersPage({
       {selectedOrderModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fadeIn">
           <div className={`w-full max-w-lg rounded-3xl p-6 sm:p-8 border shadow-2xl relative ${
-            isDark ? 'bg-[#0b1026] border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'
+            isDark ? 'bg-[#0b1026] border-slate-800 text-white' : 'bg-white border-brand-border text-brand-ink'
           }`}>
             <button
               onClick={() => { setSelectedOrderModal(null); setSlipSuccess(''); }}
@@ -292,7 +292,7 @@ export default function MyOrdersPage({
                     <button
                       onClick={() => handleUploadSlip(selectedOrderModal.orderId || selectedOrderModal.id)}
                       disabled={slipUploading || !slipRefInput}
-                      className="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs cursor-pointer disabled:opacity-50"
+                      className="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-brand-ink font-bold text-xs cursor-pointer disabled:opacity-50"
                     >
                       {slipUploading ? 'Submitting...' : 'Submit Ref'}
                     </button>
@@ -308,7 +308,7 @@ export default function MyOrdersPage({
                 setSelectedOrderModal(null);
                 if (onOpenInvoice) onOpenInvoice(ord);
               }}
-              className="w-full py-2.5 rounded-xl font-bold text-xs bg-blue-600 hover:bg-blue-500 text-white transition-all shadow-lg shadow-blue-600/30 flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-2.5 rounded-xl font-bold text-xs bg-brand-primary hover:bg-brand-link text-white transition-all shadow-lg shadow-brand-primary/30 flex items-center justify-center gap-2 cursor-pointer"
             >
               <Printer className="w-4 h-4" />
               <span>View & Print Tax Invoice</span>

@@ -285,29 +285,29 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
   });
 
   return (
-    <div className={`min-h-screen py-10 px-4 sm:px-8 lg:px-14 ${isDark ? 'bg-[#070a13] text-white' : 'bg-slate-50 text-slate-900'}`}>
+    <div className={`min-h-screen py-10 px-4 sm:px-8 lg:px-14 ${isDark ? 'bg-[#070a13] text-white' : 'bg-brand-tint text-brand-ink'}`}>
       
       {/* Top Admin Header matching site-wide style */}
       <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-800">
         <div>
           {/* Solid Capsule Pill Badge */}
           <div className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase shadow-sm mb-3 ${
-            isDark ? 'bg-white text-slate-950' : 'bg-[#0a0f24] text-white'
+            isDark ? 'bg-white text-brand-ink' : 'bg-[#0a0f24] text-white'
           }`}>
-            <ShieldCheck className="w-3.5 h-3.5 text-[#0094ff]" />
+            <ShieldCheck className="w-3.5 h-3.5 text-brand-accent" />
             <span>Raxwo Enterprise Backoffice</span>
           </div>
 
           {/* Two-Tone Heading */}
           <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight">
-            <span className={isDark ? 'text-white' : 'text-slate-900'}>Admin &amp; Backoffice </span>
-            <span className="text-[#0094ff]">Portal</span>
+            <span className={isDark ? 'text-white' : 'text-brand-ink'}>Admin &amp; Backoffice </span>
+            <span className="text-brand-accent">Portal</span>
           </h1>
-          <p className={`text-xs sm:text-sm mt-1.5 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
-            Logged in as <span className="font-semibold text-[#0094ff]">{currentUser?.name || 'Administrator'}</span>{' '}
+          <p className={`text-xs sm:text-sm mt-1.5 ${isDark ? 'text-slate-400' : 'text-brand-muted'}`}>
+            Logged in as <span className="font-semibold text-brand-accent">{currentUser?.name || 'Administrator'}</span>{' '}
             <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ml-1 ${
               isSuperAdmin 
-                ? 'bg-[#0094ff]/10 text-[#0094ff] border border-[#0094ff]/20' 
+                ? 'bg-brand-link/10 text-brand-accent border border-[#0094ff]/20'
                 : 'bg-purple-500/10 text-purple-400 border border-purple-500/20'
             }`}>
               {isSuperAdmin ? 'Super Administrator' : 'Sales Admin'}
@@ -320,8 +320,8 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
             onClick={fetchAdminData}
             className={`p-2.5 rounded-xl border text-xs font-semibold cursor-pointer transition-all flex items-center gap-1.5 ${
               isDark 
-                ? 'border-slate-800 hover:border-[#0094ff]/40 hover:text-[#0094ff] text-slate-300' 
-                : 'border-slate-300 hover:border-[#0094ff] hover:text-[#0094ff] text-slate-700 bg-white'
+                ? 'border-slate-800 hover:border-[#0094ff]/40 hover:text-brand-accent text-slate-300'
+                : 'border-slate-300 hover:border-[#0094ff] hover:text-brand-accent text-slate-700 bg-white'
             }`}
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
@@ -364,10 +364,10 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
               onClick={() => setActiveTab(tab.id)}
               className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                 isActive 
-                  ? 'bg-[#0094ff] text-white shadow-lg shadow-[#0094ff]/25 font-bold' 
+                  ? 'bg-brand-link text-white shadow-lg shadow-[#0094ff]/25 font-bold'
                   : isDark 
                     ? 'bg-slate-900/60 text-slate-400 hover:text-white border border-slate-800' 
-                    : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200'
+                    : 'bg-white text-brand-muted hover:text-brand-ink border border-brand-border'
               }`}
             >
               <Icon className="w-4 h-4" />
@@ -390,18 +390,18 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight">
-                <span className={isDark ? 'text-white' : 'text-slate-900'}>Orders &amp; </span>
-                <span className="text-[#0094ff]">Payment Approvals</span>
+                <span className={isDark ? 'text-white' : 'text-brand-ink'}>Orders &amp; </span>
+                <span className="text-brand-accent">Payment Approvals</span>
               </h2>
-              <p className={`text-xs mt-1 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+              <p className={`text-xs mt-1 ${isDark ? 'text-slate-400' : 'text-brand-muted'}`}>
                 Verify client bank deposits, manage license deliveries, and activate ERP accounts.
               </p>
             </div>
           </div>
 
-          <div className={`overflow-x-auto rounded-2xl border ${isDark ? 'border-slate-800 bg-[#0c101d]' : 'border-slate-200 bg-white shadow-sm'}`}>
+          <div className={`overflow-x-auto rounded-2xl border ${isDark ? 'border-slate-800 bg-[#0c101d]' : 'border-brand-border bg-white shadow-sm'}`}>
             <table className="w-full text-left text-xs sm:text-sm">
-              <thead className={`border-b text-[11px] font-semibold uppercase ${isDark ? 'border-slate-800 bg-slate-900/80 text-slate-400' : 'border-slate-200 bg-slate-100 text-slate-600'}`}>
+              <thead className={`border-b text-[11px] font-semibold uppercase ${isDark ? 'border-slate-800 bg-slate-900/80 text-slate-400' : 'border-brand-border bg-slate-100 text-brand-muted'}`}>
                 <tr>
                   <th className="py-3 px-4">Order ID</th>
                   <th className="py-3 px-4">Customer</th>
@@ -415,21 +415,21 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
               <tbody className={`divide-y ${isDark ? 'divide-slate-800/60' : 'divide-slate-200'}`}>
                 {orders.length === 0 ? (
                   <tr>
-                    <td colSpan="7" className="py-10 text-center text-slate-500 text-xs">
+                    <td colSpan="7" className="py-10 text-center text-brand-muted text-xs">
                       No customer orders recorded yet.
                     </td>
                   </tr>
                 ) : (
                   orders.map(order => (
-                    <tr key={order.orderId} className={`transition-colors ${isDark ? 'hover:bg-slate-900/40' : 'hover:bg-slate-50'}`}>
-                      <td className="py-3.5 px-4 font-mono text-[11px] text-[#0094ff] font-bold">
+                    <tr key={order.orderId} className={`transition-colors ${isDark ? 'hover:bg-slate-900/40' : 'hover:bg-brand-tint'}`}>
+                      <td className="py-3.5 px-4 font-mono text-[11px] text-brand-accent font-bold">
                         {order.orderId}
                       </td>
                       <td className="py-3.5 px-4 font-semibold">
-                        <span className={isDark ? 'text-white' : 'text-slate-900'}>{order.customer?.name}</span>
+                        <span className={isDark ? 'text-white' : 'text-brand-ink'}>{order.customer?.name}</span>
                         <span className="block text-[11px] text-slate-400 font-normal">{order.customer?.phone}</span>
                       </td>
-                      <td className={`py-3.5 px-4 font-extrabold ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                      <td className={`py-3.5 px-4 font-extrabold ${isDark ? 'text-white' : 'text-brand-ink'}`}>
                         LKR {order.totalLKR?.toLocaleString()}
                       </td>
                       <td className="py-3.5 px-4 uppercase text-[11px] font-semibold text-slate-400">
@@ -474,13 +474,13 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
       {/* MODULE 2: QUOTATION BUILDER */}
       {activeTab === 'quotes' && (
         <div className="mt-8 max-w-3xl mx-auto space-y-6 animate-fadeIn">
-          <div className={`p-6 sm:p-8 rounded-3xl border ${isDark ? 'bg-[#0c101d] border-slate-800' : 'bg-white border-slate-200 shadow-sm'}`}>
+          <div className={`p-6 sm:p-8 rounded-3xl border ${isDark ? 'bg-[#0c101d] border-slate-800' : 'bg-white border-brand-border shadow-sm'}`}>
             <div className="mb-6">
               <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight">
-                <span className={isDark ? 'text-white' : 'text-slate-900'}>Commercial </span>
-                <span className="text-[#0094ff]">Quotation Builder</span>
+                <span className={isDark ? 'text-white' : 'text-brand-ink'}>Commercial </span>
+                <span className="text-brand-accent">Quotation Builder</span>
               </h2>
-              <p className={`text-xs mt-1 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+              <p className={`text-xs mt-1 ${isDark ? 'text-slate-400' : 'text-brand-muted'}`}>
                 Generate official enterprise quotations for qualified leads with customized package pricing.
               </p>
             </div>
@@ -495,7 +495,7 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
                     value={quoteForm.customerName}
                     onChange={e => setQuoteForm({ ...quoteForm, customerName: e.target.value })}
                     className={`w-full px-3.5 py-2.5 rounded-xl text-sm border focus:outline-none transition-all ${
-                      isDark ? 'bg-slate-900 border-slate-700 text-white focus:border-[#0094ff]' : 'bg-slate-50 border-slate-300 text-slate-900 focus:border-[#0094ff]'
+                      isDark ? 'bg-slate-900 border-slate-700 text-white focus:border-[#0094ff]' : 'bg-brand-tint border-slate-300 text-brand-ink focus:border-[#0094ff]'
                     }`}
                   />
                 </div>
@@ -507,7 +507,7 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
                     value={quoteForm.customerPhone}
                     onChange={e => setQuoteForm({ ...quoteForm, customerPhone: e.target.value })}
                     className={`w-full px-3.5 py-2.5 rounded-xl text-sm border focus:outline-none transition-all ${
-                      isDark ? 'bg-slate-900 border-slate-700 text-white focus:border-[#0094ff]' : 'bg-slate-50 border-slate-300 text-slate-900 focus:border-[#0094ff]'
+                      isDark ? 'bg-slate-900 border-slate-700 text-white focus:border-[#0094ff]' : 'bg-brand-tint border-slate-300 text-brand-ink focus:border-[#0094ff]'
                     }`}
                   />
                 </div>
@@ -521,7 +521,7 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
                   value={quoteForm.solutionName}
                   onChange={e => setQuoteForm({ ...quoteForm, solutionName: e.target.value })}
                   className={`w-full px-3.5 py-2.5 rounded-xl text-sm border focus:outline-none transition-all ${
-                    isDark ? 'bg-slate-900 border-slate-700 text-white focus:border-[#0094ff]' : 'bg-slate-50 border-slate-300 text-slate-900 focus:border-[#0094ff]'
+                    isDark ? 'bg-slate-900 border-slate-700 text-white focus:border-[#0094ff]' : 'bg-brand-tint border-slate-300 text-brand-ink focus:border-[#0094ff]'
                   }`}
                 />
               </div>
@@ -535,7 +535,7 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
                     value={quoteForm.priceLKR}
                     onChange={e => setQuoteForm({ ...quoteForm, priceLKR: Number(e.target.value) })}
                     className={`w-full px-3.5 py-2.5 rounded-xl text-sm border focus:outline-none transition-all ${
-                      isDark ? 'bg-slate-900 border-slate-700 text-white focus:border-[#0094ff]' : 'bg-slate-50 border-slate-300 text-slate-900 focus:border-[#0094ff]'
+                      isDark ? 'bg-slate-900 border-slate-700 text-white focus:border-[#0094ff]' : 'bg-brand-tint border-slate-300 text-brand-ink focus:border-[#0094ff]'
                     }`}
                   />
                 </div>
@@ -546,7 +546,7 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
                     value={quoteForm.discountLKR}
                     onChange={e => setQuoteForm({ ...quoteForm, discountLKR: Number(e.target.value) })}
                     className={`w-full px-3.5 py-2.5 rounded-xl text-sm border focus:outline-none transition-all ${
-                      isDark ? 'bg-slate-900 border-slate-700 text-white focus:border-[#0094ff]' : 'bg-slate-50 border-slate-300 text-slate-900 focus:border-[#0094ff]'
+                      isDark ? 'bg-slate-900 border-slate-700 text-white focus:border-[#0094ff]' : 'bg-brand-tint border-slate-300 text-brand-ink focus:border-[#0094ff]'
                     }`}
                   />
                 </div>
@@ -559,23 +559,23 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
                   value={quoteForm.notes}
                   onChange={e => setQuoteForm({ ...quoteForm, notes: e.target.value })}
                   className={`w-full px-3.5 py-2.5 rounded-xl text-sm border focus:outline-none transition-all ${
-                    isDark ? 'bg-slate-900 border-slate-700 text-white focus:border-[#0094ff]' : 'bg-slate-50 border-slate-300 text-slate-900 focus:border-[#0094ff]'
+                    isDark ? 'bg-slate-900 border-slate-700 text-white focus:border-[#0094ff]' : 'bg-brand-tint border-slate-300 text-brand-ink focus:border-[#0094ff]'
                   }`}
                 />
               </div>
 
               <div className={`p-4 rounded-2xl border flex items-center justify-between ${
-                isDark ? 'bg-slate-900/80 border-slate-800' : 'bg-slate-100 border-slate-200'
+                isDark ? 'bg-slate-900/80 border-slate-800' : 'bg-slate-100 border-brand-border'
               }`}>
-                <span className={`text-xs font-semibold ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>Net Quotation Total:</span>
-                <span className="text-xl font-black text-[#0094ff]">
+                <span className={`text-xs font-semibold ${isDark ? 'text-slate-400' : 'text-brand-muted'}`}>Net Quotation Total:</span>
+                <span className="text-xl font-black text-brand-accent">
                   LKR {Math.max(0, quoteForm.priceLKR - quoteForm.discountLKR).toLocaleString()}
                 </span>
               </div>
 
               <button
                 type="submit"
-                className="w-full py-3.5 rounded-xl font-bold text-sm bg-[#0094ff] hover:bg-[#0080dd] text-white transition-all shadow-lg shadow-[#0094ff]/25 cursor-pointer active:scale-[0.99]"
+                className="w-full py-3.5 rounded-xl font-bold text-sm bg-brand-link hover:bg-brand-primary text-white transition-all shadow-lg shadow-[#0094ff]/25 cursor-pointer active:scale-[0.99]"
               >
                 Generate Official Quotation
               </button>
@@ -585,10 +585,10 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
           {/* Generated Quote Display */}
           {generatedQuote && (
             <div className={`p-6 rounded-3xl border animate-fadeIn ${
-              isDark ? 'bg-[#0c101d] border-[#0094ff]/40 text-white' : 'bg-white border-[#0094ff]/40 text-slate-900 shadow-md'
+              isDark ? 'bg-[#0c101d] border-[#0094ff]/40 text-white' : 'bg-white border-[#0094ff]/40 text-brand-ink shadow-md'
             }`}>
               <div className="flex items-center justify-between pb-3 border-b border-slate-800">
-                <span className="text-xs font-bold text-[#0094ff]">
+                <span className="text-xs font-bold text-brand-accent">
                   FORMAL QUOTATION: {generatedQuote.quoteId}
                 </span>
                 <span className="text-xs text-emerald-400 font-semibold inline-flex items-center gap-1">
@@ -599,7 +599,7 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
               <div className={`mt-3 text-xs space-y-1.5 ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>
                 <p><strong>Customer:</strong> {generatedQuote.customerName} ({generatedQuote.customerPhone})</p>
                 <p><strong>Package:</strong> {generatedQuote.items[0]?.name} - LKR {generatedQuote.items[0]?.priceLKR.toLocaleString()}</p>
-                <p><strong>Net Total:</strong> <span className="font-extrabold text-[#0094ff]">LKR {generatedQuote.totalLKR.toLocaleString()}</span></p>
+                <p><strong>Net Total:</strong> <span className="font-extrabold text-brand-accent">LKR {generatedQuote.totalLKR.toLocaleString()}</span></p>
                 <p><strong>Terms:</strong> {generatedQuote.notes}</p>
               </div>
             </div>
@@ -613,10 +613,10 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight">
-                <span className={isDark ? 'text-white' : 'text-slate-900'}>CRM Leads &amp; </span>
-                <span className="text-[#0094ff]">Sales Pipeline</span>
+                <span className={isDark ? 'text-white' : 'text-brand-ink'}>CRM Leads &amp; </span>
+                <span className="text-brand-accent">Sales Pipeline</span>
               </h2>
-              <p className={`text-xs mt-1 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+              <p className={`text-xs mt-1 ${isDark ? 'text-slate-400' : 'text-brand-muted'}`}>
                 Track incoming inquiries, assign customer statuses, and generate instant custom quotations.
               </p>
             </div>
@@ -624,7 +624,7 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
 
           {/* Filters Bar */}
           <div className={`flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl border ${
-            isDark ? 'bg-slate-900/60 border-slate-800' : 'bg-white border-slate-200 shadow-sm'
+            isDark ? 'bg-slate-900/60 border-slate-800' : 'bg-white border-brand-border shadow-sm'
           }`}>
             <div className="flex items-center gap-2 flex-1 max-w-sm">
               <Search className="w-4 h-4 text-slate-400" />
@@ -633,7 +633,7 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
                 placeholder="Search leads by customer, phone, or ERP..."
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
-                className={`w-full bg-transparent text-xs sm:text-sm focus:outline-none ${isDark ? 'text-white placeholder-slate-500' : 'text-slate-900 placeholder-slate-400'}`}
+                className={`w-full bg-transparent text-xs sm:text-sm focus:outline-none ${isDark ? 'text-white placeholder-slate-500' : 'text-brand-ink placeholder-slate-400'}`}
               />
             </div>
 
@@ -658,9 +658,9 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
           </div>
 
           {/* Leads Table */}
-          <div className={`overflow-x-auto rounded-2xl border ${isDark ? 'border-slate-800 bg-[#0c101d]' : 'border-slate-200 bg-white shadow-sm'}`}>
+          <div className={`overflow-x-auto rounded-2xl border ${isDark ? 'border-slate-800 bg-[#0c101d]' : 'border-brand-border bg-white shadow-sm'}`}>
             <table className="w-full text-left text-xs sm:text-sm">
-              <thead className={`border-b text-[11px] font-semibold uppercase ${isDark ? 'border-slate-800 bg-slate-900/80 text-slate-400' : 'border-slate-200 bg-slate-100 text-slate-600'}`}>
+              <thead className={`border-b text-[11px] font-semibold uppercase ${isDark ? 'border-slate-800 bg-slate-900/80 text-slate-400' : 'border-brand-border bg-slate-100 text-brand-muted'}`}>
                 <tr>
                   <th className="py-3 px-4">Lead ID &amp; Date</th>
                   <th className="py-3 px-4">Customer</th>
@@ -673,29 +673,29 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
               <tbody className={`divide-y ${isDark ? 'divide-slate-800/60' : 'divide-slate-200'}`}>
                 {filteredInquiries.length === 0 ? (
                   <tr>
-                    <td colSpan="6" className="py-10 text-center text-slate-500 text-xs">
+                    <td colSpan="6" className="py-10 text-center text-brand-muted text-xs">
                       No customer leads match the current filters.
                     </td>
                   </tr>
                 ) : (
                   filteredInquiries.map(inq => (
-                    <tr key={inq.id || inq._id} className={`transition-colors ${isDark ? 'hover:bg-slate-900/40' : 'hover:bg-slate-50'}`}>
+                    <tr key={inq.id || inq._id} className={`transition-colors ${isDark ? 'hover:bg-slate-900/40' : 'hover:bg-brand-tint'}`}>
                       <td className="py-3.5 px-4 font-mono text-[11px] text-slate-400">
-                        <span className="text-[#0094ff] font-bold block">{inq.id}</span>
+                        <span className="text-brand-accent font-bold block">{inq.id}</span>
                         <span>{new Date(inq.submittedAt).toLocaleDateString()}</span>
                       </td>
                       <td className="py-3.5 px-4 font-semibold">
-                        <span className={isDark ? 'text-white' : 'text-slate-900'}>{inq.name}</span>
+                        <span className={isDark ? 'text-white' : 'text-brand-ink'}>{inq.name}</span>
                         <span className="block text-[11px] text-slate-400 font-normal">{inq.businessType}</span>
                       </td>
                       <td className="py-3.5 px-4 text-slate-300">
-                        <a href={`tel:${inq.phone}`} className="hover:text-[#0094ff] block font-medium">
+                        <a href={`tel:${inq.phone}`} className="hover:text-brand-accent block font-medium">
                           {inq.phone}
                         </a>
                         <span className="text-[11px] text-slate-400">{inq.email}</span>
                       </td>
                       <td className="py-3.5 px-4">
-                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#0094ff]/10 text-[#0094ff] border border-[#0094ff]/20">
+                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-brand-link/10 text-brand-accent border border-[#0094ff]/20">
                           {inq.preferredErp}
                         </span>
                       </td>
@@ -707,7 +707,7 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
                             inq.status === 'won' 
                               ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40' 
                               : inq.status === 'quoted'
-                                ? 'bg-[#0094ff]/20 text-[#0094ff] border-[#0094ff]/40'
+                                ? 'bg-brand-link/20 text-brand-accent border-[#0094ff]/40'
                                 : inq.status === 'demo_scheduled'
                                   ? 'bg-amber-500/20 text-amber-400 border-amber-500/40'
                                   : isDark ? 'bg-slate-800 text-slate-300 border-slate-700' : 'bg-slate-100 text-slate-800 border-slate-300'
@@ -736,7 +736,7 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
                             });
                             setActiveTab('quotes');
                           }}
-                          className="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0094ff]/10 text-[#0094ff] border border-[#0094ff]/30 hover:bg-[#0094ff] hover:text-white transition-all cursor-pointer"
+                          className="px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-link/10 text-brand-accent border border-[#0094ff]/30 hover:bg-brand-link hover:text-white transition-all cursor-pointer"
                         >
                           Quote
                         </button>
@@ -755,15 +755,15 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
         <div className="mt-8 space-y-6 animate-fadeIn">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#0094ff]/10 text-[#0094ff] border border-[#0094ff]/20 mb-2">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-brand-link/10 text-brand-accent border border-[#0094ff]/20 mb-2">
                 <DollarSign className="w-3.5 h-3.5" />
                 <span>Commercial Price Control</span>
               </div>
               <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight">
-                <span className={isDark ? 'text-white' : 'text-slate-900'}>Product </span>
-                <span className="text-[#0094ff]">Pricing Manager</span>
+                <span className={isDark ? 'text-white' : 'text-brand-ink'}>Product </span>
+                <span className="text-brand-accent">Pricing Manager</span>
               </h2>
-              <p className={`text-xs mt-1 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+              <p className={`text-xs mt-1 ${isDark ? 'text-slate-400' : 'text-brand-muted'}`}>
                 {isSuperAdmin 
                   ? 'Set and update commercial prices in LKR. Changes immediately update the live marketplace and customer checkout.' 
                   : 'View commercial pricing across all ERP solutions. Price modifications require Super Administrator credentials.'}
@@ -791,7 +791,7 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
               <div 
                 key={prod.id} 
                 className={`rounded-2xl border overflow-hidden transition-all duration-200 ${
-                  isDark ? 'bg-[#0c101d] border-slate-800 hover:border-slate-700' : 'bg-white border-slate-200 shadow-sm hover:shadow-md'
+                  isDark ? 'bg-[#0c101d] border-slate-800 hover:border-slate-700' : 'bg-white border-brand-border shadow-sm hover:shadow-md'
                 }`}
               >
                 {/* Image Banner */}
@@ -810,13 +810,13 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
                       setPhotoInput(prod.image || defaultProductImages[prod.id] || '');
                     }}
                     title="Change product photo"
-                    className="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-black/75 hover:bg-[#0094ff] text-white border border-white/20 transition-all flex items-center gap-1.5 backdrop-blur-md cursor-pointer shadow-md"
+                    className="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-black/75 hover:bg-brand-link text-white border border-white/20 transition-all flex items-center gap-1.5 backdrop-blur-md cursor-pointer shadow-md"
                   >
                     <ImageIcon className="w-3.5 h-3.5" />
                     <span>Change Photo</span>
                   </button>
 
-                  <span className="absolute top-3 right-3 text-[10px] font-bold uppercase px-3 py-1 rounded-full bg-[#0094ff] text-white shadow-sm">
+                  <span className="absolute top-3 right-3 text-[10px] font-bold uppercase px-3 py-1 rounded-full bg-brand-link text-white shadow-sm">
                     {prod.category}
                   </span>
                   <div className="absolute bottom-3 left-4 right-4">
@@ -828,10 +828,10 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
                 {/* Details & Actions */}
                 <div className="p-5 flex items-center justify-between gap-3">
                   <div>
-                    <span className={`text-[10px] uppercase font-bold tracking-wider block ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+                    <span className={`text-[10px] uppercase font-bold tracking-wider block ${isDark ? 'text-slate-400' : 'text-brand-muted'}`}>
                       Commercial Price (LKR)
                     </span>
-                    <span className="text-xl font-black text-[#0094ff] block mt-0.5">
+                    <span className="text-xl font-black text-brand-accent block mt-0.5">
                       LKR {Number(prod.priceLKR || 75000).toLocaleString()}
                     </span>
                   </div>
@@ -845,8 +845,8 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
                       title="Update product photo"
                       className={`p-2 rounded-xl text-xs font-bold border transition-all flex items-center gap-1 cursor-pointer ${
                         isDark 
-                          ? 'border-slate-700 bg-slate-900/80 text-slate-300 hover:border-[#0094ff] hover:text-[#0094ff]' 
-                          : 'border-slate-300 bg-slate-50 text-slate-700 hover:border-[#0094ff] hover:text-[#0094ff]'
+                          ? 'border-slate-700 bg-slate-900/80 text-slate-300 hover:border-[#0094ff] hover:text-brand-accent'
+                          : 'border-slate-300 bg-brand-tint text-slate-700 hover:border-[#0094ff] hover:text-brand-accent'
                       }`}
                     >
                       <ImageIcon className="w-4 h-4" />
@@ -858,7 +858,7 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
                           setEditingPriceProduct(prod);
                           setPriceInput(String(prod.priceLKR || 75000));
                         }}
-                        className="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#0094ff] hover:bg-[#0080dd] text-white shadow-md shadow-[#0094ff]/25 transition-all flex items-center gap-1.5 cursor-pointer active:scale-95"
+                        className="px-3.5 py-2 rounded-xl text-xs font-bold bg-brand-link hover:bg-brand-primary text-white shadow-md shadow-[#0094ff]/25 transition-all flex items-center gap-1.5 cursor-pointer active:scale-95"
                       >
                         <Edit3 className="w-3.5 h-3.5" />
                         <span>Change Price</span>
@@ -881,11 +881,11 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
       {editingPriceProduct && isSuperAdmin && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fadeIn">
           <div className={`w-full max-w-md p-6 sm:p-7 rounded-3xl border shadow-2xl ${
-            isDark ? 'bg-[#0c101d] border-slate-700 text-white' : 'bg-white border-slate-200 text-slate-900'
+            isDark ? 'bg-[#0c101d] border-slate-700 text-white' : 'bg-white border-brand-border text-brand-ink'
           }`}>
             <div className="flex items-center justify-between pb-3 border-b border-slate-800 mb-5">
               <div>
-                <span className="text-[11px] font-bold text-[#0094ff] uppercase tracking-wider block">Price Update</span>
+                <span className="text-[11px] font-bold text-brand-accent uppercase tracking-wider block">Price Update</span>
                 <h3 className="text-base sm:text-lg font-extrabold">{editingPriceProduct.name}</h3>
               </div>
               <button 
@@ -913,7 +913,7 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
                     className={`w-full pl-14 pr-4 py-3 rounded-xl text-base font-extrabold border focus:outline-none transition-all ${
                       isDark 
                         ? 'bg-slate-900 border-slate-700 text-white focus:border-[#0094ff] focus:ring-1 focus:ring-[#0094ff]' 
-                        : 'bg-slate-50 border-slate-300 text-slate-900 focus:border-[#0094ff] focus:ring-1 focus:ring-[#0094ff]'
+                        : 'bg-brand-tint border-slate-300 text-brand-ink focus:border-[#0094ff] focus:ring-1 focus:ring-[#0094ff]'
                     }`}
                   />
                 </div>
@@ -921,7 +921,7 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
 
               {/* Quick +/- adjustment buttons */}
               <div>
-                <span className={`block text-[11px] font-semibold mb-2 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+                <span className={`block text-[11px] font-semibold mb-2 ${isDark ? 'text-slate-400' : 'text-brand-muted'}`}>
                   Quick Adjustment:
                 </span>
                 <div className="flex flex-wrap gap-2">
@@ -945,9 +945,9 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
                 </div>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-[#0094ff]/10 border border-[#0094ff]/20 flex items-center justify-between text-xs">
+              <div className="p-3.5 rounded-xl bg-brand-link/10 border border-[#0094ff]/20 flex items-center justify-between text-xs">
                 <span className="text-slate-400">Effective New Price:</span>
-                <span className="text-base font-black text-[#0094ff]">
+                <span className="text-base font-black text-brand-accent">
                   LKR {Number(priceInput || 0).toLocaleString()}
                 </span>
               </div>
@@ -963,7 +963,7 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
                 <button
                   type="submit"
                   disabled={savingPrice}
-                  className="px-6 py-2.5 rounded-xl text-xs font-bold bg-[#0094ff] hover:bg-[#0080dd] text-white shadow-lg shadow-[#0094ff]/25 transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                  className="px-6 py-2.5 rounded-xl text-xs font-bold bg-brand-link hover:bg-brand-primary text-white shadow-lg shadow-[#0094ff]/25 transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                 >
                   {savingPrice ? (
                     <RefreshCw className="w-3.5 h-3.5 animate-spin" />
@@ -982,11 +982,11 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
       {editingPhotoProduct && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fadeIn">
           <div className={`w-full max-w-lg p-6 sm:p-7 rounded-3xl border shadow-2xl ${
-            isDark ? 'bg-[#0c101d] border-slate-700 text-white' : 'bg-white border-slate-200 text-slate-900'
+            isDark ? 'bg-[#0c101d] border-slate-700 text-white' : 'bg-white border-brand-border text-brand-ink'
           }`}>
             <div className="flex items-center justify-between pb-3 border-b border-slate-800 mb-5">
               <div className="flex items-center gap-2.5">
-                <div className="p-2 rounded-xl bg-[#0094ff] text-white shadow-md shadow-[#0094ff]/25">
+                <div className="p-2 rounded-xl bg-brand-link text-white shadow-md shadow-[#0094ff]/25">
                   <ImageIcon className="w-5 h-5" />
                 </div>
                 <div>
@@ -1020,8 +1020,8 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
                       }}
                     />
                   ) : (
-                    <div className="w-full h-full flex flex-col items-center justify-center text-slate-500 text-xs">
-                      <ImageIcon className="w-8 h-8 mb-1 text-slate-600" />
+                    <div className="w-full h-full flex flex-col items-center justify-center text-brand-muted text-xs">
+                      <ImageIcon className="w-8 h-8 mb-1 text-brand-muted" />
                       <span>Paste an image URL or choose preset below</span>
                     </div>
                   )}
@@ -1044,7 +1044,7 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
                   className={`w-full px-3.5 py-2.5 rounded-xl text-xs focus:outline-none transition-all ${
                     isDark 
                       ? 'bg-slate-900 border border-slate-700 text-white focus:border-[#0094ff]' 
-                      : 'bg-slate-50 border border-slate-300 text-slate-900 focus:border-[#0094ff]'
+                      : 'bg-brand-tint border border-slate-300 text-brand-ink focus:border-[#0094ff]'
                   }`}
                 />
               </div>
@@ -1062,10 +1062,10 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
                       onClick={() => setPhotoInput(preset.url)}
                       className={`px-2.5 py-1.5 rounded-lg text-[11px] font-medium text-left truncate transition-colors cursor-pointer border ${
                         photoInput === preset.url
-                          ? 'bg-[#0094ff] text-white border-[#0094ff] font-bold'
+                          ? 'bg-brand-link text-white border-[#0094ff] font-bold'
                           : isDark
                             ? 'bg-slate-900/90 text-slate-300 border-slate-800 hover:bg-slate-800'
-                            : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200'
+                            : 'bg-slate-100 text-slate-700 border-brand-border hover:bg-slate-200'
                       }`}
                     >
                       {preset.label}
@@ -1085,7 +1085,7 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
                 <button
                   type="submit"
                   disabled={savingPhoto}
-                  className="px-5 py-2.5 rounded-xl text-xs font-bold bg-[#0094ff] hover:bg-[#0080dd] text-white shadow-md shadow-[#0094ff]/25 transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                  className="px-5 py-2.5 rounded-xl text-xs font-bold bg-brand-link hover:bg-brand-primary text-white shadow-md shadow-[#0094ff]/25 transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                 >
                   {savingPhoto ? (
                     <RefreshCw className="w-3.5 h-3.5 animate-spin" />

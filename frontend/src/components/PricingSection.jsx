@@ -65,7 +65,7 @@ export default function PricingSection({ currency = 'LKR', currencyRates, onOpen
 
   return (
     <section id="pricing" className={`relative w-full py-20 px-6 sm:px-10 lg:px-16 xl:px-20 border-t ${
-      isDark ? 'border-slate-800/60' : 'border-slate-200'
+      isDark ? 'border-slate-800/60' : 'border-brand-border'
     }`}>
       
       {/* Background glow */}
@@ -80,12 +80,12 @@ export default function PricingSection({ currency = 'LKR', currencyRates, onOpen
           ZERO MONTHLY SUBSCRIPTION FEES
         </span>
         <h2 className={`text-3xl sm:text-4xl font-extrabold tracking-tight ${
-          isDark ? 'text-white' : 'text-slate-900'
+          isDark ? 'text-white' : 'text-brand-ink'
         }`}>
           Simple, Transparent One-Time Investment
         </h2>
         <p className={`text-sm sm:text-base mt-3 ${
-          isDark ? 'text-slate-400' : 'text-slate-600'
+          isDark ? 'text-slate-400' : 'text-brand-muted'
         }`}>
           Pay once, own forever. No surprise monthly bills, user seat taxes, or hidden renewal fees.
         </p>
@@ -100,11 +100,11 @@ export default function PricingSection({ currency = 'LKR', currencyRates, onOpen
                 ? 'bg-gradient-to-b from-[#111838] to-[#0c1024] text-white border-2 border-indigo-500 shadow-[0_0_35px_rgba(99,102,241,0.25)] scale-[1.02] lg:-translate-y-2'
                 : isDark 
                   ? 'bg-[#0b1022]/80 border border-slate-800 hover:border-slate-700' 
-                  : 'bg-white border border-slate-200 shadow-xl hover:border-slate-300'
+                  : 'bg-white border border-brand-border shadow-xl hover:border-slate-300'
             }`}
           >
             {plan.popular && (
-              <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-blue-600 text-white text-[11px] font-bold uppercase tracking-wider px-4 py-1 rounded-full shadow-md flex items-center gap-1.5">
+              <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-brand-primary text-white text-[11px] font-bold uppercase tracking-wider px-4 py-1 rounded-full shadow-md flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>{plan.badge}</span>
               </div>
@@ -113,20 +113,20 @@ export default function PricingSection({ currency = 'LKR', currencyRates, onOpen
             <div>
               <div className="flex items-center justify-between mb-2">
                 <h3 className={`text-xl font-bold ${
-                  plan.popular ? 'text-white' : isDark ? 'text-white' : 'text-slate-900'
+                  plan.popular ? 'text-white' : isDark ? 'text-white' : 'text-brand-ink'
                 }`}>
                   {plan.name}
                 </h3>
                 {!plan.popular && (
                   <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border ${
-                    isDark ? 'text-slate-400 bg-slate-900 border-slate-800' : 'text-slate-600 bg-slate-100 border-slate-200'
+                    isDark ? 'text-slate-400 bg-slate-900 border-slate-800' : 'text-brand-muted bg-slate-100 border-brand-border'
                   }`}>
                     {plan.badge}
                   </span>
                 )}
               </div>
               <p className={`text-xs mb-6 min-h-[32px] ${
-                plan.popular ? 'text-slate-300' : isDark ? 'text-slate-400' : 'text-slate-500'
+                plan.popular ? 'text-slate-300' : isDark ? 'text-slate-400' : 'text-brand-muted'
               }`}>
                 {plan.tagline}
               </p>
@@ -136,12 +136,12 @@ export default function PricingSection({ currency = 'LKR', currencyRates, onOpen
                 plan.popular ? 'border-slate-800/80' : isDark ? 'border-slate-800/80' : 'border-slate-100'
               }`}>
                 <span className={`text-3xl sm:text-4xl font-extrabold ${
-                  plan.popular ? 'text-white' : isDark ? 'text-white' : 'text-slate-900'
+                  plan.popular ? 'text-white' : isDark ? 'text-white' : 'text-brand-ink'
                 }`}>
                   {formatPrice(plan.priceLKR)}
                 </span>
                 <span className={`text-xs block mt-1 font-medium ${
-                  plan.popular ? 'text-slate-400' : isDark ? 'text-slate-400' : 'text-slate-500'
+                  plan.popular ? 'text-slate-400' : isDark ? 'text-slate-400' : 'text-brand-muted'
                 }`}>
                   One-time fee • Lifetime ownership
                 </span>
@@ -154,7 +154,7 @@ export default function PricingSection({ currency = 'LKR', currencyRates, onOpen
                     plan.popular ? 'text-slate-200' : isDark ? 'text-slate-300' : 'text-slate-700'
                   }`}>
                     <Check className={`w-4 h-4 shrink-0 mt-0.5 ${
-                      plan.popular ? 'text-cyan-400' : isDark ? 'text-slate-400' : 'text-blue-600'
+                      plan.popular ? 'text-cyan-400' : isDark ? 'text-slate-400' : 'text-brand-link'
                     }`} />
                     <span>{feat}</span>
                   </div>
@@ -166,7 +166,7 @@ export default function PricingSection({ currency = 'LKR', currencyRates, onOpen
               onClick={() => onOpenInquiry({ name: plan.name, price: plan.priceLKR })}
               className={`w-full py-3.5 rounded-2xl font-semibold text-sm transition-all duration-200 ${
                 plan.popular
-                  ? 'bg-blue-600 hover:bg-blue-500 text-white shadow-md hover:scale-[1.02] cursor-pointer'
+                  ? 'bg-brand-primary hover:bg-brand-link text-white shadow-md hover:scale-[1.02] cursor-pointer'
                   : isDark 
                     ? 'bg-slate-800 hover:bg-slate-700 text-white border border-slate-700/60 cursor-pointer' 
                     : 'bg-slate-900 hover:bg-slate-800 text-white shadow-md cursor-pointer'

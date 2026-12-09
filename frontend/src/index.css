@@ -2,11 +2,28 @@
 
 @theme inline {
   --font-sans: var(--site-font);
+  --color-brand-ink: var(--brand-panel);
+  --color-brand-primary: var(--brand-purple);
+  --color-brand-link: var(--brand-link);
+  --color-brand-accent: var(--brand-blue);
+  --color-brand-muted: var(--text-muted);
+  --color-brand-tint: var(--brand-tint);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-border: var(--brand-border);
 }
 
 :root {
   color-scheme: light;
   --site-font: Poppins, 'Noto Sans Sinhala', system-ui, sans-serif;
+  --site-heading-size: clamp(1.84rem, 2.5vw, 2rem);
+  --site-hero-size: clamp(28px, 3.3vw, 46px);
+  --site-hero-copy-size: clamp(14px, 1.4vw, 17px);
+  --site-copy-size: 14px;
+  --site-label-size: 12px;
+  --site-card-heading-size: 18px;
+  --site-corner: 10px;
+  --brand-hero-blue: #1eb4e8;
+  --brand-header: #19112f;
 }
 
 @font-face {
@@ -103,6 +120,8 @@
   --brand-panel: #1b1435;
   --brand-blue: #38b6ff;
   --brand-tint: #f5f5ff;
+  --brand-soft: #edf7ff;
+  --brand-border: #deddee;
   --brand-link: #006da8;
   --bg-page: var(--brand-tint);
   --text-main: var(--brand-panel);
@@ -187,7 +206,7 @@ html.light .hero-glow-cyan {
 }
 
 .home-copy {
-  font-size: 14px;
+  font-size: var(--site-copy-size);
   font-weight: 500;
   line-height: 1.8;
 }
@@ -245,7 +264,7 @@ html.light .hero-glow-cyan {
 
 /* Homepage sections */
 .reference-hero {
-  --hero-blue: #1eb4e8;
+  --hero-blue: var(--brand-hero-blue);
   display: grid;
   align-items: center;
   min-height: 550px;
@@ -287,7 +306,7 @@ html.light .hero-glow-cyan {
 }
 
 .reference-hero .hero-title {
-  font-size: clamp(28px, 3.3vw, 46px);
+  font-size: var(--site-hero-size);
   font-weight: 800;
   line-height: 1.04;
   letter-spacing: -0.025em;
@@ -297,7 +316,7 @@ html.light .hero-glow-cyan {
   max-width: 560px;
   margin-block: 24px 34px;
   color: #ffffffb8;
-  font-size: clamp(14px, 1.4vw, 17px);
+  font-size: var(--site-hero-copy-size);
   line-height: 1.5;
 }
 
@@ -352,22 +371,24 @@ html.light .hero-glow-cyan {
 .reference-tint { background: var(--section-tint); }
 .reference-accent { color: var(--brand-blue); }
 
-.reference-title {
-  font-size: 32px;
+.reference-title,
+.site-main :where(h1) {
+  font-size: var(--site-heading-size);
   font-weight: 700;
   line-height: 1.3;
 }
 
+.site-main :where(h1 + p, input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"]), select, textarea) {
+  font-size: var(--site-copy-size);
+}
+
+.site-main :where(h1 + p) {
+  font-weight: 500;
+  line-height: 1.8;
+}
+
 .reference-title .reference-accent:not(.inline) {
   display: block;
-}
-
-@media (max-width: 1024px) {
-  .reference-title { font-size: 35.1px; }
-}
-
-@media (max-width: 880px) {
-  .reference-title { font-size: 29.47px; }
 }
 
 .reference-container {
@@ -420,10 +441,10 @@ video.reference-media {
   padding: 5px 10px;
   margin-bottom: 12px;
   border: 1px solid var(--brand-purple);
-  border-radius: 10px;
+  border-radius: var(--site-corner);
   background: var(--brand-purple);
   color: white;
-  font-size: 12px;
+  font-size: var(--site-label-size);
   font-weight: 600;
   line-height: 1.8;
 }
@@ -441,7 +462,7 @@ video.reference-media {
   align-items: center;
   margin-top: 22px;
   padding: 10px 22px;
-  border-radius: 10px;
+  border-radius: var(--site-corner);
   background: var(--brand-purple);
   color: white;
   font-size: 15px;
@@ -453,7 +474,7 @@ video.reference-media {
 
 .reference-button:hover,
 .reference-button:focus-visible {
-  background: var(--brand-blue);
+  background: var(--brand-link);
   color: white;
 }
 
@@ -474,7 +495,7 @@ video.reference-media {
   line-height: 1.6;
 }
 
-.reference-process h3 { font-size: 18px; }
+.reference-process h3 { font-size: var(--site-card-heading-size); }
 
 @media (min-width: 2400px) {
   .reference-testimonial h3 { font-size: 18px; }

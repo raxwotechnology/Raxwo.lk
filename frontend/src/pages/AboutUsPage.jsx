@@ -178,7 +178,7 @@ function LegacyAboutUsPage({
 
   return (
     <div className={`about-legacy-page w-full pt-4 sm:pt-6 pb-28 transition-colors overflow-hidden ${
-      isDark ? 'text-white bg-[#080b18]' : 'text-slate-900 bg-slate-50/70'
+      isDark ? 'text-white bg-[#080b18]' : 'text-brand-ink bg-brand-tint/70'
     }`}>
       <section className="about-hero page-hero-dark" aria-labelledby="about-page-title">
         <div className="about-container about-hero-inner">
@@ -208,7 +208,7 @@ function LegacyAboutUsPage({
           </div>
 
           {/* Clean Main Title — Balanced, Refined Size */}
-          <h1 className={`mb-3.5 ${isDark ? 'type-dark-hero-title text-white' : 'type-light-heading text-slate-950'}`}>
+          <h1 className={`mb-3.5 ${isDark ? 'type-dark-hero-title text-white' : 'type-light-heading text-brand-ink'}`}>
             {isSi ? 'ඔබගේ ව්‍යාපාරයට සරල හා විශ්වාසනීය' : isTa ? 'உங்கள் வணிகத்திற்கான எளிய & நம்பகமான' : 'Simple, Reliable Software That You'}{' '}
             <span className={isDark ? 'type-dark-hero-accent' : 'type-light-accent'}>
               {isSi ? 'එක්වරක් පමණක් ගෙවන මෘදුකාංග' : isTa ? 'நிரந்தர மென்பொருள் தீர்வுகள்' : 'Truly Own Forever'}
@@ -227,19 +227,19 @@ function LegacyAboutUsPage({
           {/* 3 Quick Simple Value Badges */}
           <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 mt-5 text-xs font-bold">
             <div className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border ${
-              isDark ? 'bg-slate-900/80 border-slate-800 text-slate-200' : 'bg-white border-slate-200 text-slate-800 shadow-sm'
+              isDark ? 'bg-slate-900/80 border-slate-800 text-slate-200' : 'bg-white border-brand-border text-slate-800 shadow-sm'
             }`}>
               <Check className="w-3.5 h-3.5 text-emerald-500 font-bold" />
               <span>{isSi ? 'මාසික ගාස්තු නෑ (One-Time Purchase)' : isTa ? 'மாதாந்திர கட்டணம் இல்லை' : 'Pay Once, Keep Forever'}</span>
             </div>
             <div className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border ${
-              isDark ? 'bg-slate-900/80 border-slate-800 text-slate-200' : 'bg-white border-slate-200 text-slate-800 shadow-sm'
+              isDark ? 'bg-slate-900/80 border-slate-800 text-slate-200' : 'bg-white border-brand-border text-slate-800 shadow-sm'
             }`}>
-              <Check className="w-3.5 h-3.5 text-[#0094ff] font-bold" />
+              <Check className="w-3.5 h-3.5 text-brand-accent font-bold" />
               <span>{isSi ? 'ඉන්ටනෙට් නැතත් බිල්පත් මුද්‍රණය' : isTa ? '100% ஆஃப்லைனில் இயங்கும்' : 'Works 100% Offline'}</span>
             </div>
             <div className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border ${
-              isDark ? 'bg-slate-900/80 border-slate-800 text-slate-200' : 'bg-white border-slate-200 text-slate-800 shadow-sm'
+              isDark ? 'bg-slate-900/80 border-slate-800 text-slate-200' : 'bg-white border-brand-border text-slate-800 shadow-sm'
             }`}>
               <Check className="w-3.5 h-3.5 text-purple-500 font-bold" />
               <span>{isSi ? 'විනාඩි 15න් හුරු විය හැකි සරල ක්‍රමය' : isTa ? '15 நிமிட விரைவு பயிற்சி' : '15-Minute Staff Training'}</span>
@@ -257,7 +257,7 @@ function LegacyAboutUsPage({
             
             {/* Card 1: Our Friendly Development Team */}
             <div className={`rounded-2xl border overflow-hidden transition-all duration-300 group shadow-md hover:shadow-xl ${
-              isDark ? 'bg-[#0a0f24] border-slate-800' : 'bg-white border-slate-200'
+              isDark ? 'bg-[#0a0f24] border-slate-800' : 'bg-white border-brand-border'
             }`}>
               <div className="relative w-full h-44 sm:h-48 overflow-hidden bg-slate-900">
                 <img 
@@ -282,7 +282,7 @@ function LegacyAboutUsPage({
 
             {/* Card 2: Hardware & POS Testing Bench */}
             <div className={`rounded-2xl border overflow-hidden transition-all duration-300 group shadow-md hover:shadow-xl ${
-              isDark ? 'bg-[#0a0f24] border-slate-800' : 'bg-white border-slate-200'
+              isDark ? 'bg-[#0a0f24] border-slate-800' : 'bg-white border-brand-border'
             }`}>
               <div className="relative w-full h-44 sm:h-48 overflow-hidden bg-slate-900">
                 <img 
@@ -307,7 +307,7 @@ function LegacyAboutUsPage({
 
             {/* Card 3: Real Stores & Happy Cashiers */}
             <div className={`rounded-2xl border overflow-hidden transition-all duration-300 group shadow-md hover:shadow-xl ${
-              isDark ? 'bg-[#0a0f24] border-slate-800' : 'bg-white border-slate-200'
+              isDark ? 'bg-[#0a0f24] border-slate-800' : 'bg-white border-brand-border'
             }`}>
               <div className="relative w-full h-44 sm:h-48 overflow-hidden bg-slate-900">
                 <img 
@@ -337,18 +337,18 @@ function LegacyAboutUsPage({
 
       {/* 2. STATS STRIP (Clear, Inspiring Numbers) */}
       <section className={`w-full py-10 px-4 sm:px-8 lg:px-12 xl:px-16 border-y mb-16 reveal-on-scroll ${
-        isDark ? 'border-slate-800/80 bg-[#060916]' : 'border-slate-200 bg-white'
+        isDark ? 'border-slate-800/80 bg-[#060916]' : 'border-brand-border bg-white'
       }`}>
         <div className="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
           {stats.map((s, idx) => (
             <div key={idx} className="flex flex-col">
-              <span className="text-3xl sm:text-4xl font-black text-[#0094ff] tracking-tight">
+              <span className="text-3xl sm:text-4xl font-black text-brand-accent tracking-tight">
                 {s.value}
               </span>
-              <span className={`text-sm sm:text-base font-bold mt-1 ${isDark ? 'text-white' : 'text-slate-950'}`}>
+              <span className={`text-sm sm:text-base font-bold mt-1 ${isDark ? 'text-white' : 'text-brand-ink'}`}>
                 {s.label}
               </span>
-              <span className={`text-xs mt-0.5 leading-snug ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+              <span className={`text-xs mt-0.5 leading-snug ${isDark ? 'text-slate-400' : 'text-brand-muted'}`}>
                 {s.desc}
               </span>
             </div>
@@ -361,13 +361,13 @@ function LegacyAboutUsPage({
         <div className="max-w-5xl mx-auto">
           
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#0094ff] block mb-1">
+            <span className="text-[11px] font-extrabold uppercase tracking-widest text-brand-accent block mb-1">
               {isSi ? 'අපගේ විශේෂත්වය' : isTa ? 'எங்கள் சிறப்பு' : 'WHY BUSINESSES CHOOSE US'}
             </span>
-            <h2 className={`text-2xl sm:text-2xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-slate-950'}`}>
+            <h2 className={`text-2xl sm:text-2xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-brand-ink'}`}>
               {isSi ? <>Raxwo අනෙක් මෘදුකාංග වලින් <span>වෙනස් වන්නේ ඇයි?</span></> : isTa ? 'வணிகங்கள் Raxwo-வை விரும்புவதற்கான 4 காரணங்கள்' : 'Four Reasons Businesses Love Raxwo'}
             </h2>
-            <p className={`text-xs sm:text-sm mt-2 ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
+            <p className={`text-xs sm:text-sm mt-2 ${isDark ? 'text-slate-300' : 'text-brand-muted'}`}>
               {isSi 
                 ? 'ව්‍යාපාරිකයන්ට කරදරයක් නැතිව, පහසුවෙන් භාවිත කළ හැකි සරල මෘදුකාංග නිර්මාණය කිරීම අපගේ ප්‍රතිපත්තියයි.'
                 : isTa
@@ -385,12 +385,12 @@ function LegacyAboutUsPage({
                   className={`p-6 sm:p-7 rounded-3xl border transition-all duration-300 flex flex-col justify-between ${
                     isDark 
                       ? 'bg-[#0a0f24] border-slate-800 hover:border-slate-700 shadow-lg' 
-                      : 'bg-white border-slate-200 hover:border-blue-300 shadow-md'
+                      : 'bg-white border-brand-border hover:border-blue-300 shadow-md'
                   }`}
                 >
                   <div>
                     <div className="flex items-center justify-between mb-4">
-                      <div className="w-11 h-11 rounded-2xl bg-[#0094ff]/15 border border-[#0094ff]/30 text-[#0094ff] flex items-center justify-center">
+                      <div className="w-11 h-11 rounded-2xl bg-brand-link/15 border border-[#0094ff]/30 text-brand-accent flex items-center justify-center">
                         <Icon className="w-5 h-5" />
                       </div>
                       <span className={`text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full ${
@@ -400,11 +400,11 @@ function LegacyAboutUsPage({
                       </span>
                     </div>
 
-                    <h3 className={`text-base sm:text-lg font-semibold mb-2 ${isDark ? 'text-white' : 'text-slate-950'}`}>
+                    <h3 className={`text-base sm:text-lg font-semibold mb-2 ${isDark ? 'text-white' : 'text-brand-ink'}`}>
                       {feat.title}
                     </h3>
 
-                    <p className={`text-xs sm:text-sm leading-relaxed ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
+                    <p className={`text-xs sm:text-sm leading-relaxed ${isDark ? 'text-slate-300' : 'text-brand-muted'}`}>
                       {feat.desc}
                     </p>
                   </div>
@@ -418,7 +418,7 @@ function LegacyAboutUsPage({
 
       {/* 4. HOW IT WORKS IN 4 EASY STEPS */}
       <section className={`w-full py-16 px-4 sm:px-8 lg:px-12 xl:px-16 border-y mb-20 reveal-on-scroll ${
-        isDark ? 'border-slate-800/80 bg-[#060916]' : 'border-slate-200 bg-white'
+        isDark ? 'border-slate-800/80 bg-[#060916]' : 'border-brand-border bg-white'
       }`}>
         <div className="max-w-5xl mx-auto">
           
@@ -426,10 +426,10 @@ function LegacyAboutUsPage({
             <span className="text-[11px] font-extrabold uppercase tracking-widest text-emerald-500 block mb-1">
               {isSi ? 'සරල පියවර 4ක්' : isTa ? '4 எளிய படிகள்' : 'HOW IT WORKS'}
             </span>
-            <h2 className={`text-2xl sm:text-2xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-slate-950'}`}>
+            <h2 className={`text-2xl sm:text-2xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-brand-ink'}`}>
               {isSi ? <>ඔබගේ වෙළඳසැලට පද්ධතිය සකසා දෙන <span>සරල ක්‍රමය</span></> : isTa ? 'உங்கள் கடைக்கு அமைப்பை அமைக்கும் 4 எளிய வழிகள்' : 'How We Set Up Your Store in 4 Simple Steps'}
             </h2>
-            <p className={`text-xs sm:text-sm mt-2 ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
+            <p className={`text-xs sm:text-sm mt-2 ${isDark ? 'text-slate-300' : 'text-brand-muted'}`}>
               {isSi 
                 ? 'පද්ධතිය තෝරාගත් මොහොතේ සිට බිල්පත් ගැසීම ආරම්භ කරන තුරු සියලු දේ අප විසින්ම සකස් කර දෙනු ලැබේ.'
                 : isTa
@@ -443,17 +443,17 @@ function LegacyAboutUsPage({
               <div
                 key={idx}
                 className={`p-6 rounded-2xl border transition-all flex flex-col justify-between ${
-                  isDark ? 'bg-[#0a0f24] border-slate-800' : 'bg-slate-50 border-slate-200 shadow-sm'
+                  isDark ? 'bg-[#0a0f24] border-slate-800' : 'bg-brand-tint border-brand-border shadow-sm'
                 }`}
               >
                 <div>
-                  <div className="w-10 h-10 rounded-xl bg-blue-600 text-white font-black text-sm flex items-center justify-center mb-4 shadow-md shadow-blue-600/30">
+                  <div className="w-10 h-10 rounded-xl bg-brand-primary text-white font-black text-sm flex items-center justify-center mb-4 shadow-md shadow-brand-primary/30">
                     {st.num}
                   </div>
-                  <h3 className={`text-sm sm:text-base font-bold mb-1.5 ${isDark ? 'text-white' : 'text-slate-950'}`}>
+                  <h3 className={`text-sm sm:text-base font-bold mb-1.5 ${isDark ? 'text-white' : 'text-brand-ink'}`}>
                     {st.title}
                   </h3>
-                  <p className={`text-xs leading-relaxed ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
+                  <p className={`text-xs leading-relaxed ${isDark ? 'text-slate-300' : 'text-brand-muted'}`}>
                     {st.desc}
                   </p>
                 </div>
@@ -473,10 +473,10 @@ function LegacyAboutUsPage({
             <span className="text-[11px] font-extrabold uppercase tracking-widest text-indigo-500 block mb-1">
               {isSi ? 'අපගේ කණ්ඩායම' : isTa ? 'எங்கள் குழு' : 'MEET THE TEAM'}
             </span>
-            <h2 className={`text-2xl sm:text-2xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-slate-950'}`}>
+            <h2 className={`text-2xl sm:text-2xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-brand-ink'}`}>
               {isSi ? <>ඔබට සහාය දෙන <span>Raxwo ඉංජිනේරුවන්</span></> : isTa ? 'Raxwo-வை இயக்கும் எங்கள் பொறியாளர்கள்' : 'The People Powering Raxwo'}
             </h2>
-            <p className={`text-xs sm:text-sm mt-2 ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
+            <p className={`text-xs sm:text-sm mt-2 ${isDark ? 'text-slate-300' : 'text-brand-muted'}`}>
               {isSi 
                 ? 'ඔබගේ ව්‍යාපාරික පද්ධති සුරක්ෂිතව සහ වේගවත්ව පවත්වාගෙන යාමට නිරන්තරයෙන් කැපවන අපේම ඉංජිනේරුවන්.'
                 : isTa
@@ -492,7 +492,7 @@ function LegacyAboutUsPage({
                 className={`rounded-2xl border overflow-hidden flex flex-col justify-between transition-all group ${
                   isDark 
                     ? 'bg-[#0a0f24] border-slate-800 hover:border-slate-700 shadow-md' 
-                    : 'bg-white border-slate-200 hover:border-blue-300 shadow-sm'
+                    : 'bg-white border-brand-border hover:border-blue-300 shadow-sm'
                 }`}
               >
                 {/* Compact, clean photo (h-40) */}
@@ -508,13 +508,13 @@ function LegacyAboutUsPage({
                 {/* Details */}
                 <div className="p-4 flex-1 flex flex-col justify-between">
                   <div>
-                    <h3 className={`text-sm font-bold ${isDark ? 'text-white' : 'text-slate-950'}`}>
+                    <h3 className={`text-sm font-bold ${isDark ? 'text-white' : 'text-brand-ink'}`}>
                       {member.name}
                     </h3>
-                    <p className="text-xs font-semibold text-blue-500 mt-0.5 mb-1.5">
+                    <p className="text-xs font-semibold text-brand-link mt-0.5 mb-1.5">
                       {member.role}
                     </p>
-                    <p className={`text-[11px] leading-snug ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
+                    <p className={`text-[11px] leading-snug ${isDark ? 'text-slate-300' : 'text-brand-muted'}`}>
                       {member.focus}
                     </p>
                   </div>
@@ -534,7 +534,7 @@ function LegacyAboutUsPage({
             <span className="text-[11px] font-extrabold uppercase tracking-widest text-cyan-500 block mb-1">
               {isSi ? 'නිතර අසන ප්‍රශ්න' : isTa ? 'பொதுவான கேள்விகள்' : 'COMMON QUESTIONS'}
             </span>
-            <h2 className={`text-2xl font-bold ${isDark ? 'text-white' : 'text-slate-950'}`}>
+            <h2 className={`text-2xl font-bold ${isDark ? 'text-white' : 'text-brand-ink'}`}>
               {isSi ? <>ඔබට දැනගැනීමට අවශ්‍ය <span>ප්‍රධාන කරුණු</span></> : isTa ? 'வணிக உரிமையாளர்கள் அடிக்கடி கேட்கும் கேள்விகள்' : 'Questions Business Owners Often Ask Us'}
             </h2>
           </div>
@@ -581,16 +581,16 @@ function LegacyAboutUsPage({
               <div 
                 key={idx}
                 className={`p-5 rounded-2xl border ${
-                  isDark ? 'bg-[#0a0f24] border-slate-800' : 'bg-white border-slate-200 shadow-sm'
+                  isDark ? 'bg-[#0a0f24] border-slate-800' : 'bg-white border-brand-border shadow-sm'
                 }`}
               >
                 <div className="flex items-start gap-3">
-                  <HelpCircle className="w-4 h-4 text-blue-500 shrink-0 mt-0.5" />
+                  <HelpCircle className="w-4 h-4 text-brand-link shrink-0 mt-0.5" />
                   <div>
-                    <h3 className={`font-bold text-sm mb-1 ${isDark ? 'text-white' : 'text-slate-950'}`}>
+                    <h3 className={`font-bold text-sm mb-1 ${isDark ? 'text-white' : 'text-brand-ink'}`}>
                       {faq.q}
                     </h3>
-                    <p className={`leading-relaxed ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
+                    <p className={`leading-relaxed ${isDark ? 'text-slate-300' : 'text-brand-muted'}`}>
                       {faq.a}
                     </p>
                   </div>
@@ -607,23 +607,23 @@ function LegacyAboutUsPage({
         <div className={`p-8 sm:p-12 rounded-3xl border text-center max-w-4xl mx-auto relative overflow-hidden transition-colors ${
           isDark 
             ? 'bg-[#0a0f24] border-slate-800 text-white' 
-            : 'bg-white border-slate-200 text-slate-900'
+            : 'bg-white border-brand-border text-brand-ink'
         }`}>
           <div className="relative z-10 max-w-xl mx-auto">
             <span className={`text-[11px] font-extrabold tracking-widest uppercase px-3 py-1 rounded-full border inline-block mb-3 ${
               isDark 
                 ? 'bg-blue-500/20 text-cyan-300 border-blue-400/30' 
-                : 'bg-blue-50 text-blue-600 border-blue-200'
+                : 'bg-brand-soft text-brand-link border-brand-border'
             }`}>
               {isSi ? 'සජීවීව දැකබලා ගන්න' : isTa ? 'நேரடியாகப் பாருங்கள்' : 'SEE IT IN ACTION'}
             </span>
             <h2 className={`text-2xl sm:text-2xl font-bold tracking-tight mb-3 ${
-              isDark ? 'text-white' : 'text-slate-950'
+              isDark ? 'text-white' : 'text-brand-ink'
             }`}>
               {isSi ? <>පද්ධතිය ක්‍රියාත්මක වන අයුරු <span>සජීවීව බලමුද?</span></> : isTa ? 'இது எவ்வளவு எளிமையானது என்பதைப் பார்க்க வேண்டுமா?' : 'Want to See How Simple It Really Is?'}
             </h2>
             <p className={`text-xs sm:text-sm mb-6 leading-relaxed ${
-              isDark ? 'text-slate-300' : 'text-slate-600'
+              isDark ? 'text-slate-300' : 'text-brand-muted'
             }`}>
               {isSi 
                 ? 'විනාඩි 5ක සජීවී වීඩියෝවක් WhatsApp හරහා ලබාගැනීමට හෝ ගම්පහ කාර්යාලයට පැමිණ අත්හදාබැලීමට අදම අප හා සම්බන්ධ වන්න.'
@@ -636,7 +636,7 @@ function LegacyAboutUsPage({
               <button
                 type="button"
                 onClick={onExploreProducts}
-                className="px-6 py-3 rounded-xl font-bold text-xs text-white bg-blue-600 hover:bg-blue-500 shadow-sm transition-all cursor-pointer hover:scale-105"
+                className="px-6 py-3 rounded-xl font-bold text-xs text-white bg-brand-primary hover:bg-brand-link shadow-sm transition-all cursor-pointer hover:scale-105"
               >
                 {isSi ? 'මෘදුකාංග 14 බලන්න' : isTa ? 'தயாரிப்புகளை ஆராய்க' : 'Explore Ready ERPs'}
               </button>
@@ -657,7 +657,7 @@ function LegacyAboutUsPage({
                 className={`px-6 py-3 rounded-xl font-bold text-xs transition-all cursor-pointer border ${
                   isDark
                     ? 'text-slate-200 hover:text-white bg-slate-800/80 hover:bg-slate-700 border-slate-700'
-                    : 'text-slate-800 hover:text-slate-950 bg-slate-100 hover:bg-slate-200 border-slate-300'
+                    : 'text-slate-800 hover:text-brand-ink bg-slate-100 hover:bg-slate-200 border-slate-300'
                 }`}
               >
                 {isSi ? 'සම්බන්ධ වන්න' : isTa ? 'தொடர்பு கொள்ள' : 'Contact Us'}

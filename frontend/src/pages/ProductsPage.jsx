@@ -112,7 +112,7 @@ export default function ProductsPage({
       </section>
 
     <div className={`software-products-catalog w-full pt-10 pb-32 px-6 sm:px-10 lg:px-16 xl:px-20 relative transition-colors duration-300 ${
-      isDark ? 'text-white' : 'text-slate-900'
+      isDark ? 'text-white' : 'text-brand-ink'
     }`}>
       
       {/* Search and filters remain in the light catalog section. */}
@@ -121,7 +121,7 @@ export default function ProductsPage({
         {/* Search Bar */}
         <div className="relative max-w-xl mx-auto mt-8">
           <Search className={`absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 ${
-            isDark ? 'text-slate-400' : 'text-slate-500'
+            isDark ? 'text-slate-400' : 'text-brand-muted'
           }`} />
           <input
             type="text"
@@ -131,7 +131,7 @@ export default function ProductsPage({
             className={`w-full pl-11 pr-28 py-3.5 rounded-2xl text-sm focus:outline-none transition-all ${
               isDark 
                 ? 'bg-[#0e1428] border border-slate-700/80 text-white placeholder-slate-400 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-500/20 shadow-inner' 
-                : 'bg-white border border-slate-300 text-slate-900 placeholder-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 shadow-sm'
+                : 'bg-white border border-slate-300 text-brand-ink placeholder-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-brand-link/10 shadow-sm'
             }`}
           />
           {searchQuery && (
@@ -145,7 +145,7 @@ export default function ProductsPage({
             </button>
           )}
           <span className={`absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold px-2.5 py-1 rounded-xl ${
-            isDark ? 'bg-slate-800 text-cyan-300 border border-slate-700' : 'bg-blue-50 text-blue-700 border border-blue-100'
+            isDark ? 'bg-slate-800 text-cyan-300 border border-slate-700' : 'bg-brand-soft text-brand-link border border-blue-100'
           }`}>
             {filteredProducts.length} {lang === 'si' ? 'ප්‍රතිඵල' : lang === 'ta' ? 'முடிவுகள்' : 'results'}
           </span>
@@ -162,10 +162,10 @@ export default function ProductsPage({
                 onClick={() => setActiveCategory(cat)}
                 className={`px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer transition-all duration-200 ${
                   activeCategory === cat
-                    ? 'bg-blue-600 text-white shadow-md shadow-blue-500/25 border border-blue-600 scale-[1.02]'
+                    ? 'bg-brand-primary text-white shadow-md shadow-blue-500/25 border border-brand-link scale-[1.02]'
                     : isDark 
                       ? 'bg-[#11172e] text-slate-300 hover:text-white hover:bg-slate-800 border border-slate-700/80' 
-                      : 'bg-white text-slate-600 hover:text-slate-900 hover:bg-slate-50 border border-slate-200 shadow-sm'
+                      : 'bg-white text-brand-muted hover:text-brand-ink hover:bg-brand-tint border border-brand-border shadow-sm'
                 }`}
               >
                 {categoryLabels[cat] || cat}
@@ -180,19 +180,19 @@ export default function ProductsPage({
             <div className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border text-xs font-semibold transition-all ${
               isDark
                 ? 'bg-slate-900/90 border-slate-700 text-slate-200'
-                : 'bg-white border-slate-200 text-slate-700 shadow-sm hover:border-slate-300'
+                : 'bg-white border-brand-border text-slate-700 shadow-sm hover:border-slate-300'
             }`}>
-              <Code2 className={`w-3.5 h-3.5 ${isDark ? 'text-cyan-400' : 'text-blue-600'}`} />
-              <span className={isDark ? 'text-slate-400' : 'text-slate-500'}>Tech:</span>
+              <Code2 className={`w-3.5 h-3.5 ${isDark ? 'text-cyan-400' : 'text-brand-link'}`} />
+              <span className={isDark ? 'text-slate-400' : 'text-brand-muted'}>Tech:</span>
               <select
                 value={activeTech}
                 onChange={e => setActiveTech(e.target.value)}
                 className={`bg-transparent focus:outline-none cursor-pointer font-bold ${
-                  isDark ? 'text-white' : 'text-slate-900'
+                  isDark ? 'text-white' : 'text-brand-ink'
                 }`}
               >
                 {techStacks.map(t => (
-                  <option key={t} value={t} className={isDark ? 'bg-slate-900 text-white' : 'bg-white text-slate-900'}>{t}</option>
+                  <option key={t} value={t} className={isDark ? 'bg-slate-900 text-white' : 'bg-white text-brand-ink'}>{t}</option>
                 ))}
               </select>
             </div>
@@ -201,19 +201,19 @@ export default function ProductsPage({
             <div className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border text-xs font-semibold transition-all ${
               isDark
                 ? 'bg-slate-900/90 border-slate-700 text-slate-200'
-                : 'bg-white border-slate-200 text-slate-700 shadow-sm hover:border-slate-300'
+                : 'bg-white border-brand-border text-slate-700 shadow-sm hover:border-slate-300'
             }`}>
-              <Filter className={`w-3.5 h-3.5 ${isDark ? 'text-cyan-400' : 'text-blue-600'}`} />
-              <span className={isDark ? 'text-slate-400' : 'text-slate-500'}>Price:</span>
+              <Filter className={`w-3.5 h-3.5 ${isDark ? 'text-cyan-400' : 'text-brand-link'}`} />
+              <span className={isDark ? 'text-slate-400' : 'text-brand-muted'}>Price:</span>
               <select
                 value={activePriceTier}
                 onChange={e => setActivePriceTier(e.target.value)}
                 className={`bg-transparent focus:outline-none cursor-pointer font-bold ${
-                  isDark ? 'text-white' : 'text-slate-900'
+                  isDark ? 'text-white' : 'text-brand-ink'
                 }`}
               >
                 {priceTiers.map(pt => (
-                  <option key={pt.value} value={pt.value} className={isDark ? 'bg-slate-900 text-white' : 'bg-white text-slate-900'}>{pt.label}</option>
+                  <option key={pt.value} value={pt.value} className={isDark ? 'bg-slate-900 text-white' : 'bg-white text-brand-ink'}>{pt.label}</option>
                 ))}
               </select>
             </div>
@@ -229,7 +229,7 @@ export default function ProductsPage({
                 className={`px-3 py-2 rounded-xl border text-xs font-semibold cursor-pointer transition-all ${
                   isDark 
                     ? 'text-cyan-300 border-cyan-500/40 hover:bg-cyan-950/40 bg-slate-900' 
-                    : 'text-blue-600 bg-blue-50 border-blue-200 hover:bg-blue-100'
+                    : 'text-brand-link bg-brand-soft border-brand-border hover:bg-blue-100'
                 }`}
               >
                 Reset filters

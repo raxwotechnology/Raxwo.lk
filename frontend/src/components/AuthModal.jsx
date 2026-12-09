@@ -238,7 +238,7 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, theme = 'da
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fadeIn">
       {/* Main Card Container (Matches Reference Photos) */}
-      <div className="relative w-full max-w-[460px] bg-white rounded-[28px] sm:rounded-[32px] p-6 sm:p-8 shadow-2xl text-slate-900 border border-slate-100">
+      <div className="relative w-full max-w-[460px] bg-white rounded-[28px] sm:rounded-[32px] p-6 sm:p-8 shadow-2xl text-brand-ink border border-slate-100">
         
         {/* Close Button */}
         <button 
@@ -256,8 +256,8 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, theme = 'da
             onClick={() => { setMode('login'); setError(''); setSuccess(''); }}
             className={`flex-1 py-2.5 sm:py-3 rounded-xl text-center font-bold text-sm sm:text-base transition-all cursor-pointer ${
               mode === 'login'
-                ? 'bg-white border-2 border-[#0062ff] text-slate-900 shadow-sm'
-                : 'text-slate-500 hover:text-slate-800'
+                ? 'bg-white border-2 border-[#0062ff] text-brand-ink shadow-sm'
+                : 'text-brand-muted hover:text-slate-800'
             }`}
           >
             Sign In
@@ -267,8 +267,8 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, theme = 'da
             onClick={() => { setMode('register'); setError(''); setSuccess(''); }}
             className={`flex-1 py-2.5 sm:py-3 rounded-xl text-center font-bold text-sm sm:text-base transition-all cursor-pointer ${
               mode === 'register'
-                ? 'bg-white border-2 border-[#0062ff] text-slate-900 shadow-sm'
-                : 'text-slate-500 hover:text-slate-800'
+                ? 'bg-white border-2 border-[#0062ff] text-brand-ink shadow-sm'
+                : 'text-brand-muted hover:text-slate-800'
             }`}
           >
             Sign Up
@@ -280,7 +280,7 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, theme = 'da
           <h2 className="text-2xl sm:text-[28px] font-extrabold text-[#0a0827] tracking-tight">
             {mode === 'login' ? 'Welcome back' : 'Create Account'}
           </h2>
-          <p className="text-sm font-medium text-slate-500 mt-1">
+          <p className="text-sm font-medium text-brand-muted mt-1">
             {mode === 'login' ? 'Sign in to your portal' : 'Register as a client to get started'}
           </p>
         </div>
@@ -309,7 +309,7 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, theme = 'da
               <label className="block text-xs sm:text-sm font-bold text-[#1e293b] mb-1.5">
                 Full Name
               </label>
-              <div className="relative flex items-center bg-white border border-slate-200 rounded-xl px-3.5 py-3">
+              <div className="relative flex items-center bg-white border border-brand-border rounded-xl px-3.5 py-3">
                 <User className="w-5 h-5 text-slate-400 shrink-0 mr-3" />
                 <input
                   type="text"
@@ -318,7 +318,7 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, theme = 'da
                   placeholder="Your full name"
                   value={formData.name}
                   onChange={handleChange}
-                  className="w-full bg-transparent text-slate-900 placeholder-slate-400 font-medium text-sm sm:text-base focus:outline-none"
+                  className="w-full bg-transparent text-brand-ink placeholder-slate-400 font-medium text-sm sm:text-base focus:outline-none"
                 />
               </div>
             </div>
@@ -338,7 +338,7 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, theme = 'da
                 placeholder="you@example.com"
                 value={formData.email}
                 onChange={handleChange}
-                className="w-full bg-transparent text-slate-900 placeholder-slate-400 font-medium text-sm sm:text-base focus:outline-none"
+                className="w-full bg-transparent text-brand-ink placeholder-slate-400 font-medium text-sm sm:text-base focus:outline-none"
               />
             </div>
           </div>
@@ -357,12 +357,12 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, theme = 'da
                 placeholder="••••••••"
                 value={formData.password}
                 onChange={handleChange}
-                className="w-full bg-transparent text-slate-900 placeholder-slate-400 font-medium text-sm sm:text-base focus:outline-none"
+                className="w-full bg-transparent text-brand-ink placeholder-slate-400 font-medium text-sm sm:text-base focus:outline-none"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="text-slate-400 hover:text-slate-600 shrink-0 ml-2 cursor-pointer"
+                className="text-slate-400 hover:text-brand-muted shrink-0 ml-2 cursor-pointer"
               >
                 {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
               </button>
@@ -375,7 +375,7 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, theme = 'da
               <button
                 type="button"
                 onClick={() => setError('Password reset instructions will be sent to your email.')}
-                className="text-xs sm:text-sm text-slate-500 hover:text-slate-700 font-medium cursor-pointer"
+                className="text-xs sm:text-sm text-brand-muted hover:text-slate-700 font-medium cursor-pointer"
               >
                 Forgot password?
               </button>
@@ -388,14 +388,14 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, theme = 'da
               <label className="block text-xs sm:text-sm font-bold text-[#1e293b] mb-1.5">
                 Referral Code <span className="text-slate-400 font-normal">(optional)</span>
               </label>
-              <div className="relative flex items-center bg-white border border-slate-200 rounded-xl px-3.5 py-3">
+              <div className="relative flex items-center bg-white border border-brand-border rounded-xl px-3.5 py-3">
                 <input
                   type="text"
                   name="referralCode"
                   placeholder="Enter referral code"
                   value={formData.referralCode}
                   onChange={handleChange}
-                  className="w-full bg-transparent text-slate-900 placeholder-slate-400 font-medium text-sm sm:text-base focus:outline-none"
+                  className="w-full bg-transparent text-brand-ink placeholder-slate-400 font-medium text-sm sm:text-base focus:outline-none"
                 />
               </div>
             </div>
@@ -429,7 +429,7 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, theme = 'da
                   setFormData(prev => ({ ...prev, email: 'admin@raxwo.lk', password: 'Admin@12345' }));
                   setError('');
                 }}
-                className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-blue-50 text-[#0094ff] hover:bg-blue-100 border border-blue-200 transition-colors cursor-pointer"
+                className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-brand-soft text-brand-accent hover:bg-blue-100 border border-brand-border transition-colors cursor-pointer"
               >
                 Super Admin (admin@raxwo.lk)
               </button>
@@ -448,14 +448,14 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, theme = 'da
         )}
 
         {/* Bottom Switch Link */}
-        <div className="mt-6 text-center text-xs sm:text-sm text-slate-500">
+        <div className="mt-6 text-center text-xs sm:text-sm text-brand-muted">
           {mode === 'login' ? (
             <span>
               Don't have an account?{' '}
               <button
                 type="button"
                 onClick={() => { setMode('register'); setError(''); setSuccess(''); }}
-                className="text-[#0094ff] hover:underline font-semibold cursor-pointer"
+                className="text-brand-accent hover:underline font-semibold cursor-pointer"
               >
                 Sign up
               </button>
@@ -466,7 +466,7 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, theme = 'da
               <button
                 type="button"
                 onClick={() => { setMode('login'); setError(''); setSuccess(''); }}
-                className="text-[#0094ff] hover:underline font-semibold cursor-pointer"
+                className="text-brand-accent hover:underline font-semibold cursor-pointer"
               >
                 Sign in
               </button>

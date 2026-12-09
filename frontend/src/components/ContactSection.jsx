@@ -12,11 +12,11 @@ export default function ContactSection({
 }) {
   const isDark = theme === 'dark';
   const translate = (en, si, ta) => lang === 'si' ? si : lang === 'ta' ? ta : en;
-  const surface = isDark ? 'bg-[var(--brand-panel)] border-slate-700' : 'bg-white border-slate-200';
-  const muted = isDark ? 'text-slate-300' : 'text-slate-600';
-  const field = `mt-1.5 w-full rounded-xl border px-4 py-2.5 text-sm font-medium normal-case tracking-normal focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+  const surface = isDark ? 'bg-[var(--brand-panel)] border-slate-700' : 'bg-white border-brand-border';
+  const muted = isDark ? 'text-slate-300' : 'text-brand-muted';
+  const field = `mt-1.5 w-full rounded-xl border px-4 py-2.5 text-sm font-medium normal-case tracking-normal focus:outline-none focus:ring-2 focus:ring-brand-link ${
     isDark ? 'border-slate-600 bg-[var(--brand-purple)] text-white placeholder:text-slate-400'
-      : 'border-slate-200 bg-slate-50 text-slate-900 placeholder:text-slate-400'
+      : 'border-brand-border bg-brand-tint text-brand-ink placeholder:text-slate-400'
   }`;
 
   const handleSubmit = (event) => {
@@ -28,7 +28,7 @@ export default function ContactSection({
 
   return (
     <section id="contact" className={`px-5 py-12 sm:px-10 lg:px-12 ${
-      isDark ? 'bg-[var(--brand-purple)] text-slate-100' : 'bg-[#f5f7f9] text-slate-900'
+      isDark ? 'bg-[var(--brand-purple)] text-slate-100' : 'bg-[#f5f7f9] text-brand-ink'
     }`}>
       <div className="mx-auto grid max-w-[1320px] items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.1fr)] lg:gap-10">
         <div>
@@ -42,11 +42,11 @@ export default function ContactSection({
           <div className="space-y-5">
             {contacts.map(({ icon: Icon, label, value, href }) => (
               <div key={value} className={`flex items-center gap-4 rounded-2xl border p-4 shadow-sm ${surface}`}>
-                <span className={`grid size-11 shrink-0 place-items-center rounded-xl ${isDark ? 'bg-blue-500/15 text-blue-300' : 'bg-blue-50 text-blue-600'}`}>
+                <span className={`grid size-11 shrink-0 place-items-center rounded-xl ${isDark ? 'bg-blue-500/15 text-blue-300' : 'bg-brand-soft text-brand-link'}`}>
                   <Icon size={20} aria-hidden="true" />
                 </span>
                 <div className="min-w-0">
-                  <p className={`text-xs font-medium tracking-wide uppercase ${isDark ? 'text-slate-300' : 'text-slate-500'}`}>{translate(...label)}</p>
+                  <p className={`text-xs font-medium tracking-wide uppercase ${isDark ? 'text-slate-300' : 'text-brand-muted'}`}>{translate(...label)}</p>
                   {href ? <a href={href} className="break-words text-sm font-semibold hover:underline">{value}</a>
                     : <p className="text-sm font-semibold">{value}</p>}
                 </div>
@@ -126,7 +126,7 @@ export default function ContactSection({
                 {translate('Project Requirements / Message', 'ව්‍යාපෘති අවශ්‍යතා / පණිවිඩය', 'திட்டத் தேவைகள் / செய்தி')} *
                 <textarea className={field} name="requirements" rows={4} placeholder={translate('Tell us about your project requirements, goals, or timeline…', 'ඔබගේ ව්‍යාපෘති අවශ්‍යතා, ඉලක්ක හෝ කාලසීමාව ගැන අපට කියන්න…', 'உங்கள் திட்டத் தேவைகள், இலக்குகள் அல்லது காலக்கெடுவைப் பற்றிச் சொல்லுங்கள்…')} required />
               </label>
-              <button type="submit" disabled={isSubmitting} className="mt-1 flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3 font-bold text-white shadow-lg hover:bg-blue-700 disabled:opacity-60 sm:col-span-2">
+              <button type="submit" disabled={isSubmitting} className="mt-1 flex w-full items-center justify-center gap-2 rounded-xl bg-brand-primary px-4 py-3 font-bold text-white shadow-lg hover:bg-brand-primary disabled:opacity-60 sm:col-span-2">
                 {isSubmitting ? translate('Sending…', 'යවමින්…', 'அனுப்புகிறது…') : translate('Send Message', 'Message එක යවන්න', 'செய்தி அனுப்பவும்')}
                 <Send size={17} aria-hidden="true" />
               </button>

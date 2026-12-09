@@ -32,7 +32,7 @@ export default function OrderSuccessPage({
       
       {/* Success Icon & Glow */}
       <div className="relative mb-6">
-        <div className="w-20 h-20 rounded-full bg-emerald-400 text-slate-950 flex items-center justify-center font-bold shadow-[0_0_40px_rgba(52,211,153,0.5)]">
+        <div className="w-20 h-20 rounded-full bg-emerald-400 text-brand-ink flex items-center justify-center font-bold shadow-[0_0_40px_rgba(52,211,153,0.5)]">
           <Check className="w-10 h-10 stroke-[3]" />
         </div>
       </div>
@@ -44,12 +44,12 @@ export default function OrderSuccessPage({
 
       {/* Heading & Subtitle */}
       <h1 className={`text-3xl sm:text-4xl font-bold tracking-tight mb-3 text-center ${
-        isDark ? 'text-white' : 'text-slate-900'
+        isDark ? 'text-white' : 'text-brand-ink'
       }`}>
         Thank You!
       </h1>
       <p className={`text-sm sm:text-base text-center max-w-xl mb-12 ${
-        isDark ? 'text-slate-400' : 'text-slate-600'
+        isDark ? 'text-slate-400' : 'text-brand-muted'
       }`}>
         Your order has been submitted successfully. We have sent a confirmation to your email.
       </p>
@@ -58,7 +58,7 @@ export default function OrderSuccessPage({
       <div className={`w-full max-w-3xl rounded-3xl p-7 sm:p-9 border mb-8 transition-all ${
         isDark 
           ? 'bg-[#0a0f22]/90 border-slate-800/80 shadow-2xl' 
-          : 'bg-white border-slate-200 shadow-xl'
+          : 'bg-white border-brand-border shadow-xl'
       }`}>
         
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-7 gap-x-8 pb-7 border-b border-slate-800/70">
@@ -68,7 +68,7 @@ export default function OrderSuccessPage({
             <span className="text-[11px] font-medium text-slate-400 block mb-1">
               Order ID
             </span>
-            <span className={`text-sm sm:text-base font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>
+            <span className={`text-sm sm:text-base font-bold ${isDark ? 'text-white' : 'text-brand-ink'}`}>
               {orderId}
             </span>
           </div>
@@ -78,7 +78,7 @@ export default function OrderSuccessPage({
             <span className="text-[11px] font-medium text-slate-400 block mb-1">
               Product
             </span>
-            <span className={`text-sm sm:text-base font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>
+            <span className={`text-sm sm:text-base font-bold ${isDark ? 'text-white' : 'text-brand-ink'}`}>
               {product}
             </span>
           </div>
@@ -88,7 +88,7 @@ export default function OrderSuccessPage({
             <span className="text-[11px] font-medium text-slate-400 block mb-1">
               Package
             </span>
-            <span className={`text-sm sm:text-base font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>
+            <span className={`text-sm sm:text-base font-bold ${isDark ? 'text-white' : 'text-brand-ink'}`}>
               {packageType}
             </span>
           </div>
@@ -98,7 +98,7 @@ export default function OrderSuccessPage({
             <span className="text-[11px] font-medium text-slate-400 block mb-1">
               Total
             </span>
-            <span className={`text-sm sm:text-base font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>
+            <span className={`text-sm sm:text-base font-bold ${isDark ? 'text-white' : 'text-brand-ink'}`}>
               {formatPrice(totalAmount)}
             </span>
           </div>
@@ -108,7 +108,7 @@ export default function OrderSuccessPage({
             <span className="text-[11px] font-medium text-slate-400 block mb-1">
               Order Date
             </span>
-            <span className={`text-sm sm:text-base font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>
+            <span className={`text-sm sm:text-base font-bold ${isDark ? 'text-white' : 'text-brand-ink'}`}>
               {orderDate}
             </span>
           </div>
@@ -118,7 +118,7 @@ export default function OrderSuccessPage({
             <span className="text-[11px] font-medium text-slate-400 block mb-1">
               Payment Method
             </span>
-            <span className={`text-sm sm:text-base font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>
+            <span className={`text-sm sm:text-base font-bold ${isDark ? 'text-white' : 'text-brand-ink'}`}>
               {paymentMethod}
             </span>
           </div>
@@ -142,7 +142,7 @@ export default function OrderSuccessPage({
         <button
           type="button"
           onClick={onViewMyOrders}
-          className="flex items-center gap-2 px-7 py-3 rounded-2xl font-semibold text-xs sm:text-sm text-white bg-blue-600 hover:bg-blue-500 cursor-pointer transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
+          className="flex items-center gap-2 px-7 py-3 rounded-2xl font-semibold text-xs sm:text-sm text-white bg-brand-primary hover:bg-brand-link cursor-pointer transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
         >
           <Package className="w-4 h-4" />
           <span>View My Orders</span>
@@ -157,7 +157,7 @@ export default function OrderSuccessPage({
           className={`flex items-center gap-2 px-6 py-3 rounded-2xl font-semibold text-xs sm:text-sm border transition-colors cursor-pointer ${
             isDark
               ? 'bg-[#11172e]/80 border-slate-800 text-slate-200 hover:text-white hover:border-slate-700'
-              : 'bg-slate-100 border-slate-300 text-slate-800 hover:text-slate-950'
+              : 'bg-slate-100 border-slate-300 text-slate-800 hover:text-brand-ink'
           }`}
         >
           <MessageCircle className="w-4 h-4" />
@@ -169,11 +169,11 @@ export default function OrderSuccessPage({
       <div className={`w-full max-w-2xl rounded-2xl p-4 sm:p-5 border flex items-start gap-3.5 ${
         isDark 
           ? 'bg-[#0d132b]/80 border-cyan-500/20 text-slate-300' 
-          : 'bg-blue-50/60 border-blue-200 text-slate-700'
+          : 'bg-brand-soft/60 border-brand-border text-slate-700'
       }`}>
         <Mail className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
         <div>
-          <h4 className={`text-xs sm:text-sm font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>
+          <h4 className={`text-xs sm:text-sm font-bold ${isDark ? 'text-white' : 'text-brand-ink'}`}>
             What happens next?
           </h4>
           <p className="text-xs text-slate-400 mt-0.5">

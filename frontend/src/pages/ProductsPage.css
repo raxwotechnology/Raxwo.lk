@@ -17,21 +17,21 @@
   margin: 0;
   color: #fff;
   font-family: var(--site-font);
-  font-size: clamp(28px, 3.3vw, 46px);
+  font-size: var(--site-hero-size);
   font-weight: 800;
   line-height: 1.04;
   letter-spacing: -0.025em;
 }
 
 .software-products-hero h1 span { color: #fff; }
-.software-products-hero h1 .page-hero-accent { color: #1eb4e8; }
+.software-products-hero h1 .page-hero-accent { color: var(--brand-hero-blue); }
 
 .software-products-hero p {
   max-width: 700px;
   margin: 16px auto 0;
   color: #ffffffb8;
   font-family: var(--site-font);
-  font-size: clamp(14px, 1.4vw, 17px);
+  font-size: var(--site-hero-copy-size);
   font-weight: 400;
   line-height: 1.5;
 }

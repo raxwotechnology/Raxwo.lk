@@ -174,7 +174,7 @@ export default function OrderCheckoutPage({
 
                 {/* Item Header row */}
                 <div className={`flex flex-col md:flex-row md:items-start justify-between gap-4 pb-6 border-b ${
-                  isDark ? 'border-slate-800' : 'border-slate-200'
+                  isDark ? 'border-slate-800' : 'border-brand-border'
                 }`}>
                   <div className="flex items-start gap-4">
                     {/* Product Visual Avatar / Icon */}
@@ -217,11 +217,11 @@ export default function OrderCheckoutPage({
 
                   {/* Quantity Stepper */}
                   <div className="flex items-center gap-3">
-                    <span className={`text-xs font-semibold ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+                    <span className={`text-xs font-semibold ${isDark ? 'text-slate-400' : 'text-brand-muted'}`}>
                       {lang === 'si' ? 'ප්‍රමාණය' : lang === 'ta' ? 'அளவு' : 'Quantity'}
                     </span>
                     <div className={`flex items-center rounded-xl border p-1 ${
-                      isDark ? 'bg-slate-900 border-slate-800' : 'bg-slate-100 border-slate-200'
+                      isDark ? 'bg-slate-900 border-slate-800' : 'bg-slate-100 border-brand-border'
                     }`}>
                       <button
                         onClick={() => setQuantity(Math.max(1, quantity - 1))}
@@ -230,7 +230,7 @@ export default function OrderCheckoutPage({
                       >
                         <Minus className="w-3.5 h-3.5" />
                       </button>
-                      <span className={`w-8 text-center text-xs font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                      <span className={`w-8 text-center text-xs font-bold ${isDark ? 'text-white' : 'text-brand-ink'}`}>
                         {quantity}
                       </span>
                       <button
@@ -274,28 +274,28 @@ export default function OrderCheckoutPage({
               <div className={`${orderPanel} p-5 sm:p-7`}>
 
                 <h2 className="text-lg font-bold tracking-tight mb-6">
-                  <span className={isDark ? 'text-white' : 'text-slate-900'}>Order </span>
+                  <span className={isDark ? 'text-white' : 'text-brand-ink'}>Order </span>
                   <span className="reference-accent">Summary</span>
                 </h2>
 
                 {/* Rows */}
                 <div className="space-y-4 text-xs">
                   <div className="flex items-center justify-between">
-                    <span className={isDark ? 'text-slate-400' : 'text-slate-500'}>Subtotal</span>
-                    <span className={`font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                    <span className={isDark ? 'text-slate-400' : 'text-brand-muted'}>Subtotal</span>
+                    <span className={`font-bold ${isDark ? 'text-white' : 'text-brand-ink'}`}>
                       {formatPrice(totalPrice)}
                     </span>
                   </div>
 
                   <div className="flex items-center justify-between">
-                    <span className={isDark ? 'text-slate-400' : 'text-slate-500'}>Customization</span>
+                    <span className={isDark ? 'text-slate-400' : 'text-brand-muted'}>Customization</span>
                     <span className="font-semibold text-[var(--brand-link)]">
                       Included
                     </span>
                   </div>
 
                   <div className={`pt-4 border-t flex items-center justify-between ${
-                    isDark ? 'border-slate-800' : 'border-slate-200'
+                    isDark ? 'border-slate-800' : 'border-brand-border'
                   }`}>
                     <span className={`text-sm font-bold ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>Total</span>
                     <span className="text-lg font-bold text-[var(--brand-link)] sm:text-xl">
@@ -304,9 +304,9 @@ export default function OrderCheckoutPage({
                   </div>
 
                   <div className="flex items-center justify-between pt-1">
-                    <span className={isDark ? 'text-slate-400' : 'text-slate-500'}>Currency</span>
+                    <span className={isDark ? 'text-slate-400' : 'text-brand-muted'}>Currency</span>
                     <span className={`text-xs font-bold px-2.5 py-1 rounded-lg border ${
-                      isDark ? 'bg-slate-900 text-slate-300 border-slate-800' : 'bg-slate-100 text-slate-700 border-slate-200'
+                      isDark ? 'bg-slate-900 text-slate-300 border-slate-800' : 'bg-slate-100 text-slate-700 border-brand-border'
                     }`}>
                       LKR (Rs)
                     </span>
@@ -337,7 +337,7 @@ export default function OrderCheckoutPage({
 
                 {/* Bottom Security Banner */}
                 <div className={`mt-8 pt-5 border-t flex items-center gap-3 ${
-                  isDark ? 'border-slate-800' : 'border-slate-200'
+                  isDark ? 'border-slate-800' : 'border-brand-border'
                 }`}>
                   <ShieldCheck className="h-5 w-5 shrink-0 text-[var(--brand-link)]" />
                   <div className="text-left">
@@ -362,7 +362,7 @@ export default function OrderCheckoutPage({
       {isCheckoutModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fadeIn">
           <div className={`relative w-full max-w-md rounded-3xl border p-6 sm:p-7 text-left shadow-2xl ${
-            isDark ? 'bg-[#0c101d] border-slate-700 text-white' : 'bg-white border-slate-200 text-slate-900'
+            isDark ? 'bg-[#0c101d] border-slate-700 text-white' : 'bg-white border-brand-border text-brand-ink'
           }`}>
             <button
               onClick={() => setIsCheckoutModalOpen(false)}
@@ -374,7 +374,7 @@ export default function OrderCheckoutPage({
             {checkoutSuccess ? (
               <div className="py-6 text-center flex flex-col items-center gap-3">
                 <CheckCircle2 className="w-14 h-14 text-emerald-400 animate-bounce" />
-                <h3 className={`text-xl font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                <h3 className={`text-xl font-bold ${isDark ? 'text-white' : 'text-brand-ink'}`}>
                   Order Confirmed!
                 </h3>
                 <p className="text-xs text-slate-300 max-w-sm">
@@ -385,7 +385,7 @@ export default function OrderCheckoutPage({
                     setIsCheckoutModalOpen(false);
                     onBackToHome();
                   }}
-                  className="mt-4 px-6 py-2.5 rounded-full bg-[#0094ff] hover:bg-[#0080dd] text-white text-xs font-bold shadow-md cursor-pointer"
+                  className="mt-4 px-6 py-2.5 rounded-full bg-brand-link hover:bg-brand-primary text-white text-xs font-bold shadow-md cursor-pointer"
                 >
                   Return to Home
                 </button>
@@ -393,7 +393,7 @@ export default function OrderCheckoutPage({
             ) : (
               <form onSubmit={handleCheckoutSubmit} className="space-y-4">
                 <div>
-                  <h3 className={`text-lg font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                  <h3 className={`text-lg font-bold ${isDark ? 'text-white' : 'text-brand-ink'}`}>
                     Complete Checkout
                   </h3>
                   <p className="text-xs text-slate-400">
@@ -409,7 +409,7 @@ export default function OrderCheckoutPage({
                     value={checkoutData.name}
                     onChange={(e) => setCheckoutData({ ...checkoutData, name: e.target.value })}
                     className={`w-full px-3.5 py-2.5 rounded-xl text-xs border focus:outline-none focus:border-[#0094ff] ${
-                      isDark ? 'bg-slate-900 border-slate-700 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'
+                      isDark ? 'bg-slate-900 border-slate-700 text-white' : 'bg-brand-tint border-slate-300 text-brand-ink'
                     }`}
                   />
                 </div>
@@ -422,7 +422,7 @@ export default function OrderCheckoutPage({
                     value={checkoutData.phone}
                     onChange={(e) => setCheckoutData({ ...checkoutData, phone: e.target.value })}
                     className={`w-full px-3.5 py-2.5 rounded-xl text-xs border focus:outline-none focus:border-[#0094ff] ${
-                      isDark ? 'bg-slate-900 border-slate-700 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'
+                      isDark ? 'bg-slate-900 border-slate-700 text-white' : 'bg-brand-tint border-slate-300 text-brand-ink'
                     }`}
                   />
                 </div>
@@ -433,7 +433,7 @@ export default function OrderCheckoutPage({
                     value={checkoutData.paymentMethod}
                     onChange={(e) => setCheckoutData({ ...checkoutData, paymentMethod: e.target.value })}
                     className={`w-full px-3.5 py-2.5 rounded-xl text-xs border focus:outline-none focus:border-[#0094ff] ${
-                      isDark ? 'bg-slate-900 border-slate-700 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'
+                      isDark ? 'bg-slate-900 border-slate-700 text-white' : 'bg-brand-tint border-slate-300 text-brand-ink'
                     }`}
                   >
                     <option value="Bank Transfer">Commercial Bank / HNB Bank Transfer</option>
@@ -444,7 +444,7 @@ export default function OrderCheckoutPage({
 
                 <button
                   type="submit"
-                  className="w-full py-3.5 rounded-xl font-bold text-xs text-white bg-[#0094ff] hover:bg-[#0080dd] shadow-lg shadow-[#0094ff]/25 cursor-pointer mt-2"
+                  className="w-full py-3.5 rounded-xl font-bold text-xs text-white bg-brand-link hover:bg-brand-primary shadow-lg shadow-[#0094ff]/25 cursor-pointer mt-2"
                 >
                   Confirm Order &amp; Receive Source Code
                 </button>

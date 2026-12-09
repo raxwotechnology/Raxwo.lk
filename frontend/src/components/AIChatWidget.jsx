@@ -199,16 +199,16 @@ export default function AIChatWidget({ isAdmin, isDark }) {
 
   const bg = isDark
     ? 'bg-slate-900 border-slate-700 text-white'
-    : 'bg-white border-slate-200 text-slate-900';
+    : 'bg-white border-brand-border text-brand-ink';
 
   const msgBg = {
     bot: isDark ? 'bg-slate-800 text-slate-100' : 'bg-slate-100 text-slate-800',
-    user: 'bg-[#0094ff] text-white',
+    user: 'bg-brand-link text-white',
   };
 
   const inputBg = isDark
     ? 'bg-slate-800 border-slate-600 text-white placeholder-slate-400 focus:border-[#0094ff]'
-    : 'bg-slate-50 border-slate-300 text-slate-900 placeholder-slate-400 focus:border-[#0094ff]';
+    : 'bg-brand-tint border-slate-300 text-brand-ink placeholder-slate-400 focus:border-[#0094ff]';
 
   return (
     <>
@@ -219,7 +219,7 @@ export default function AIChatWidget({ isAdmin, isDark }) {
           style={{ height: '520px', maxHeight: 'calc(100vh - 160px)' }}
         >
           {/* Header */}
-          <div className="bg-[#0094ff] px-4 py-3 flex items-center gap-3 shrink-0">
+          <div className="bg-brand-link px-4 py-3 flex items-center gap-3 shrink-0">
             <div className="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center">
               <Bot className="w-5 h-5 text-white" />
             </div>
@@ -246,7 +246,7 @@ export default function AIChatWidget({ isAdmin, isDark }) {
                 className={`flex gap-2 ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
               >
                 {msg.role === 'bot' && (
-                  <div className="w-7 h-7 rounded-full bg-[#0094ff] flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-7 h-7 rounded-full bg-brand-link flex items-center justify-center shrink-0 mt-0.5">
                     <Bot className="w-4 h-4 text-white" />
                   </div>
                 )}
@@ -254,7 +254,7 @@ export default function AIChatWidget({ isAdmin, isDark }) {
                   className={`max-w-[75%] rounded-2xl px-3 py-2 text-xs leading-relaxed ${msgBg[msg.role]} ${msg.role === 'user' ? 'rounded-br-sm' : 'rounded-bl-sm'}`}
                 >
                   <div className="whitespace-pre-wrap">{renderText(msg.text)}</div>
-                  <p className={`text-[10px] mt-1 ${msg.role === 'user' ? 'text-blue-100 text-right' : isDark ? 'text-slate-500' : 'text-slate-400'}`}>
+                  <p className={`text-[10px] mt-1 ${msg.role === 'user' ? 'text-blue-100 text-right' : isDark ? 'text-brand-muted' : 'text-slate-400'}`}>
                     {msg.time}
                   </p>
                 </div>
@@ -268,7 +268,7 @@ export default function AIChatWidget({ isAdmin, isDark }) {
 
             {typing && (
               <div className="flex gap-2 justify-start">
-                <div className="w-7 h-7 rounded-full bg-[#0094ff] flex items-center justify-center shrink-0">
+                <div className="w-7 h-7 rounded-full bg-brand-link flex items-center justify-center shrink-0">
                   <Bot className="w-4 h-4 text-white" />
                 </div>
                 <div className={`rounded-2xl rounded-bl-sm px-4 py-3 ${msgBg.bot}`}>
@@ -292,8 +292,8 @@ export default function AIChatWidget({ isAdmin, isDark }) {
                   onClick={() => sendMessage(q)}
                   className={`text-[10px] whitespace-nowrap px-2.5 py-1 rounded-full border cursor-pointer transition-colors shrink-0 ${
                     isDark
-                      ? 'border-slate-600 text-slate-300 hover:border-[#0094ff] hover:text-[#0094ff]'
-                      : 'border-slate-300 text-slate-600 hover:border-[#0094ff] hover:text-[#0094ff]'
+                      ? 'border-slate-600 text-slate-300 hover:border-[#0094ff] hover:text-brand-accent'
+                      : 'border-slate-300 text-brand-muted hover:border-[#0094ff] hover:text-brand-accent'
                   }`}
                 >
                   {q}
@@ -316,7 +316,7 @@ export default function AIChatWidget({ isAdmin, isDark }) {
             <button
               onClick={() => sendMessage()}
               disabled={!input.trim() || typing}
-              className="w-9 h-9 rounded-xl bg-[#0094ff] text-white flex items-center justify-center cursor-pointer hover:bg-blue-600 disabled:opacity-40 disabled:cursor-not-allowed transition-colors shrink-0"
+              className="w-9 h-9 rounded-xl bg-brand-link text-white flex items-center justify-center cursor-pointer hover:bg-brand-link disabled:opacity-40 disabled:cursor-not-allowed transition-colors shrink-0"
             >
               <Send className="w-4 h-4" />
             </button>
@@ -327,7 +327,7 @@ export default function AIChatWidget({ isAdmin, isDark }) {
       {/* Floating Button */}
       <button
         onClick={() => setOpen(o => !o)}
-        className="fixed bottom-22 right-6 z-50 w-13 h-13 rounded-full bg-[#0094ff] text-white shadow-2xl flex items-center justify-center cursor-pointer hover:bg-blue-600 transition-all hover:scale-110 active:scale-95"
+        className="fixed bottom-22 right-6 z-50 w-13 h-13 rounded-full bg-brand-link text-white shadow-2xl flex items-center justify-center cursor-pointer hover:bg-brand-link transition-all hover:scale-110 active:scale-95"
         style={{ width: '52px', height: '52px' }}
         aria-label="Open AI Chat"
       >

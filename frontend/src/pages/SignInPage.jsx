@@ -236,7 +236,7 @@ export default function SignInPage({
 
   return (
     <div className={`w-full min-h-[90vh] py-8 sm:py-12 px-4 sm:px-6 flex flex-col justify-center items-center transition-colors ${
-      isDark ? 'text-white' : 'text-slate-900'
+      isDark ? 'text-white' : 'text-brand-ink'
     }`}>
       
       {/* Top Bar: Back to Home Button */}
@@ -247,7 +247,7 @@ export default function SignInPage({
             className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer border ${
               isDark 
                 ? 'bg-slate-900/80 border-slate-800 text-slate-300 hover:text-white hover:bg-slate-800' 
-                : 'bg-white border-slate-200 text-slate-700 hover:text-slate-900 hover:bg-slate-50 shadow-sm'
+                : 'bg-white border-brand-border text-slate-700 hover:text-brand-ink hover:bg-brand-tint shadow-sm'
             }`}
           >
             <ArrowLeft className="w-4 h-4" />
@@ -257,7 +257,7 @@ export default function SignInPage({
       )}
 
       {/* Main Card Container (Matches Reference Photos) */}
-      <div className="w-full max-w-[460px] bg-white rounded-[28px] sm:rounded-[32px] p-6 sm:p-8 shadow-2xl text-slate-900 border border-slate-100">
+      <div className="w-full max-w-[460px] bg-white rounded-[28px] sm:rounded-[32px] p-6 sm:p-8 shadow-2xl text-brand-ink border border-slate-100">
         
         {/* Top Tab Switcher */}
         <div className="bg-[#f0f4f9] p-1.5 rounded-2xl flex items-center mb-6">
@@ -266,8 +266,8 @@ export default function SignInPage({
             onClick={() => { setMode('login'); setError(''); setSuccess(''); }}
             className={`flex-1 py-2.5 sm:py-3 rounded-xl text-center font-bold text-sm sm:text-base transition-all cursor-pointer ${
               mode === 'login'
-                ? 'bg-white text-slate-900 shadow-sm'
-                : 'text-slate-500 hover:text-slate-800'
+                ? 'bg-white text-brand-ink shadow-sm'
+                : 'text-brand-muted hover:text-slate-800'
             }`}
           >
             {lang === 'si' ? 'ඇතුල් වන්න' : lang === 'ta' ? 'உள்நுழைக' : 'Sign In'}
@@ -277,8 +277,8 @@ export default function SignInPage({
             onClick={() => { setMode('register'); setError(''); setSuccess(''); }}
             className={`flex-1 py-2.5 sm:py-3 rounded-xl text-center font-bold text-sm sm:text-base transition-all cursor-pointer ${
               mode === 'register'
-                ? 'bg-white text-slate-900 shadow-sm'
-                : 'text-slate-500 hover:text-slate-800'
+                ? 'bg-white text-brand-ink shadow-sm'
+                : 'text-brand-muted hover:text-slate-800'
             }`}
           >
             {lang === 'si' ? 'ලියාපදිංචි වන්න' : lang === 'ta' ? 'பதிவு செய்க' : 'Sign Up'}
@@ -292,7 +292,7 @@ export default function SignInPage({
               ? (lang === 'si' ? 'නැවත සාදරයෙන් පිළිගනිමු' : lang === 'ta' ? 'மீண்டும் வருக' : 'Welcome back') 
               : (lang === 'si' ? 'ගිණුමක් සාදන්න' : lang === 'ta' ? 'கணக்கை உருவாக்கவும்' : 'Create Account')}
           </h2>
-          <p className="text-sm font-medium text-slate-500 mt-1">
+          <p className="text-sm font-medium text-brand-muted mt-1">
             {mode === 'login' 
               ? (lang === 'si' ? 'ඔබගේ පද්ධතියට ඇතුල් වන්න' : lang === 'ta' ? 'உங்கள் போர்ட்டலில் உள்நுழையவும்' : 'Sign in to your portal') 
               : (lang === 'si' ? 'සේවාදායකයෙකු ලෙස ලියාපදිංචි වන්න' : lang === 'ta' ? 'தொடங்குவதற்கு பதிவு செய்யவும்' : 'Register as a client to get started')}
@@ -323,7 +323,7 @@ export default function SignInPage({
               <label className="block text-xs sm:text-sm font-bold text-[#1e293b] mb-1.5">
                 {lang === 'si' ? 'සම්පූර්ණ නම' : lang === 'ta' ? 'முழுப் பெயர்' : 'Full Name'}
               </label>
-              <div className="relative flex items-center bg-white border border-slate-200 rounded-xl px-3.5 py-3">
+              <div className="relative flex items-center bg-white border border-brand-border rounded-xl px-3.5 py-3">
                 <User className="w-5 h-5 text-slate-400 shrink-0 mr-3" />
                 <input
                   type="text"
@@ -332,7 +332,7 @@ export default function SignInPage({
                   placeholder={lang === 'si' ? 'ඔබගේ සම්පූර්ණ නම' : lang === 'ta' ? 'உங்கள் முழுப் பெயர்' : 'Your full name'}
                   value={formData.name}
                   onChange={handleChange}
-                  className="w-full bg-transparent text-slate-900 placeholder-slate-400 font-medium text-sm sm:text-base focus:outline-none"
+                  className="w-full bg-transparent text-brand-ink placeholder-slate-400 font-medium text-sm sm:text-base focus:outline-none"
                 />
               </div>
             </div>
@@ -353,7 +353,7 @@ export default function SignInPage({
                 placeholder="you@example.com"
                 value={formData.email}
                 onChange={handleChange}
-                className="w-full bg-transparent text-slate-900 placeholder-slate-400 font-medium text-sm sm:text-base focus:outline-none"
+                className="w-full bg-transparent text-brand-ink placeholder-slate-400 font-medium text-sm sm:text-base focus:outline-none"
               />
             </div>
           </div>
@@ -373,12 +373,12 @@ export default function SignInPage({
                 placeholder="••••••••"
                 value={formData.password}
                 onChange={handleChange}
-                className="w-full bg-transparent text-slate-900 placeholder-slate-400 font-medium text-sm sm:text-base focus:outline-none"
+                className="w-full bg-transparent text-brand-ink placeholder-slate-400 font-medium text-sm sm:text-base focus:outline-none"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="text-slate-400 hover:text-slate-600 shrink-0 ml-2 cursor-pointer"
+                className="text-slate-400 hover:text-brand-muted shrink-0 ml-2 cursor-pointer"
               >
                 {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
               </button>
@@ -391,7 +391,7 @@ export default function SignInPage({
               <button
                 type="button"
                 onClick={() => setError(lang === 'si' ? 'මුරපදය නැවත සැකසීමේ උපදෙස් ඔබගේ ඊමේල් ලිපිනයට එවනු ලැබේ.' : lang === 'ta' ? 'கடவுச்சொல் மீட்டமைப்பு வழிமுறைகள் உங்கள் மின்னஞ்சலுக்கு அனுப்பப்படும்.' : 'Password reset instructions will be sent to your email.')}
-                className="text-xs sm:text-sm text-slate-500 hover:text-slate-700 font-medium cursor-pointer"
+                className="text-xs sm:text-sm text-brand-muted hover:text-slate-700 font-medium cursor-pointer"
               >
                 {lang === 'si' ? 'මුරපදය අමතකද?' : lang === 'ta' ? 'கடவுச்சொல் மறந்துவிட்டதா?' : 'Forgot password?'}
               </button>
@@ -404,14 +404,14 @@ export default function SignInPage({
               <label className="block text-xs sm:text-sm font-bold text-[#1e293b] mb-1.5">
                 {lang === 'si' ? 'යොමු කේතය (Referral Code)' : lang === 'ta' ? 'பரிந்துரை குறியீடு' : 'Referral Code'} <span className="text-slate-400 font-normal">({lang === 'si' ? 'විකල්ප' : lang === 'ta' ? 'விருப்பத்தேர்வு' : 'optional'})</span>
               </label>
-              <div className="relative flex items-center bg-white border border-slate-200 rounded-xl px-3.5 py-3">
+              <div className="relative flex items-center bg-white border border-brand-border rounded-xl px-3.5 py-3">
                 <input
                   type="text"
                   name="referralCode"
                   placeholder={lang === 'si' ? 'යොමු කේතය ඇතුළත් කරන්න' : lang === 'ta' ? 'பரிந்துரை குறியீட்டை உள்ளிடவும்' : 'Enter referral code'}
                   value={formData.referralCode}
                   onChange={handleChange}
-                  className="w-full bg-transparent text-slate-900 placeholder-slate-400 font-medium text-sm sm:text-base focus:outline-none"
+                  className="w-full bg-transparent text-brand-ink placeholder-slate-400 font-medium text-sm sm:text-base focus:outline-none"
                 />
               </div>
             </div>
@@ -449,7 +449,7 @@ export default function SignInPage({
                   setFormData(prev => ({ ...prev, email: 'admin@raxwo.lk', password: 'Admin@12345' }));
                   setError('');
                 }}
-                className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-blue-50 text-[#0094ff] hover:bg-blue-100 border border-blue-200 transition-colors cursor-pointer"
+                className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-brand-soft text-brand-accent hover:bg-blue-100 border border-brand-border transition-colors cursor-pointer"
               >
                 Super Admin (admin@raxwo.lk)
               </button>
@@ -468,14 +468,14 @@ export default function SignInPage({
         )}
 
         {/* Bottom Switch Link */}
-        <div className="mt-6 text-center text-xs sm:text-sm text-slate-500">
+        <div className="mt-6 text-center text-xs sm:text-sm text-brand-muted">
           {mode === 'login' ? (
             <span>
               {lang === 'si' ? 'ගිණුමක් නැද්ද? ' : lang === 'ta' ? 'கணக்கு இல்லையா? ' : "Don't have an account? "}
               <button
                 type="button"
                 onClick={() => { setMode('register'); setError(''); setSuccess(''); }}
-                className="text-[#0094ff] hover:underline font-semibold cursor-pointer"
+                className="text-brand-accent hover:underline font-semibold cursor-pointer"
               >
                 {lang === 'si' ? 'ලියාපදිංචි වන්න' : lang === 'ta' ? 'பதிவு செய்க' : 'Sign up'}
               </button>
@@ -486,7 +486,7 @@ export default function SignInPage({
               <button
                 type="button"
                 onClick={() => { setMode('login'); setError(''); setSuccess(''); }}
-                className="text-[#0094ff] hover:underline font-semibold cursor-pointer"
+                className="text-brand-accent hover:underline font-semibold cursor-pointer"
               >
                 {lang === 'si' ? 'ඇතුල් වන්න' : lang === 'ta' ? 'உள்நுழைக' : 'Sign in'}
               </button>

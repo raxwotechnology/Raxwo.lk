@@ -543,27 +543,7 @@ export default function App() {
   const isDark = theme === 'dark';
 
   return (
-    <div 
-      className={`min-h-screen font-sans selection:bg-cyan-500 selection:text-black overflow-x-hidden transition-colors duration-300 ${
-        isDark ? 'bg-[#070913] text-slate-100' : 'bg-slate-50 text-slate-900'
-      }`}
-    >
-      
-      {/* Background Cybernetic Grid & Glow Overlay */}
-      <div className="fixed inset-0 pointer-events-none z-0">
-        <div 
-          className="absolute inset-0"
-          style={{
-            backgroundImage: isDark
-              ? 'radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px), radial-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px)'
-              : 'radial-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px)',
-            backgroundSize: '36px 36px',
-            backgroundPosition: '0 0, 18px 18px'
-          }}
-        />
-
-      </div>
-
+    <div className="min-h-screen overflow-x-hidden bg-[var(--bg-page)] font-sans text-[var(--text-main)] selection:bg-brand-accent selection:text-brand-ink">
       <div className="relative z-10 flex flex-col min-h-screen">
         
         {/* Responsive Navbar */}
@@ -582,7 +562,7 @@ export default function App() {
         />
 
         {/* Dynamic Route Content */}
-        <main className="flex-1 w-full">
+        <main className={`flex-1 w-full ${currentRoute === 'home' ? '' : 'site-main'}`}>
           
           {/* 1. HOME ROUTE */}
           {currentRoute === 'home' && (
@@ -657,6 +637,8 @@ export default function App() {
                 product={selectedProduct}
                 onSelectProduct={setSelectedProduct}
                 onSelectPlan={handleSelectPricingPlan}
+                onContactSales={() => handleRouteChange('contact')}
+                currencyRates={currencyRates}
                 theme={theme}
                 lang={lang}
               />

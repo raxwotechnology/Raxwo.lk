@@ -58,7 +58,7 @@ export default function ServicesPage({ route, lang, onNavigate }) {
               route={card.route}
               onNavigate={onNavigate}
               aria-current={card.route === route ? 'page' : undefined}
-              className={`flex min-w-0 flex-col items-center justify-between gap-3 px-3 py-4 text-center text-xs font-semibold text-[#1b1435] transition-colors hover:bg-sky-50 focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sky-700 sm:gap-4 sm:px-5 sm:py-6 sm:text-sm ${card.route === route ? 'bg-sky-100' : 'bg-slate-50'}`}
+              className={`flex min-w-0 flex-col items-center justify-between gap-3 px-3 py-4 text-center text-xs font-semibold text-brand-ink transition-colors hover:bg-brand-soft focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-primary sm:gap-4 sm:px-5 sm:py-6 sm:text-sm ${card.route === route ? 'bg-brand-soft' : 'bg-brand-tint'}`}
             >
               <span className="flex h-22 w-full max-w-44 items-center justify-center sm:h-32 lg:h-36">
                 {card.route === 'services' ? (
@@ -74,7 +74,7 @@ export default function ServicesPage({ route, lang, onNavigate }) {
               </span>
               <span className="flex items-center justify-center gap-1.5">
                 {card.route === 'services' ? copy(card.label, 'සියලු Services') : card.label}
-                <ArrowRight aria-hidden="true" className="hidden h-3.5 w-3.5 shrink-0 text-sky-700 sm:block" />
+                <ArrowRight aria-hidden="true" className="hidden h-3.5 w-3.5 shrink-0 text-brand-accent sm:block" />
               </span>
             </ServiceLink>
           ))}
@@ -83,8 +83,8 @@ export default function ServicesPage({ route, lang, onNavigate }) {
 
       <section className={`service-hero mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16 ${service ? 'grid items-center gap-8 md:grid-cols-2 lg:gap-14' : 'text-center'}`}>
         <div>
-          <p className="mb-3 text-sm font-semibold text-sky-700">{service ? service.label : copy(title, 'සියලු Services')}</p>
-          <h1 className="page-hero-title">{heading[0]} <span className="text-sky-700">{heading[1]}</span></h1>
+          <p className="reference-accent mb-3 text-sm font-semibold">{service ? service.label : copy(title, 'සියලු Services')}</p>
+          <h1 className="page-hero-title">{heading[0]} <span className="reference-accent">{heading[1]}</span></h1>
           <p className="page-hero-copy mx-auto mt-4 max-w-2xl">{description}</p>
           <ServiceLink route="contact" onNavigate={onNavigate} className="reference-button mt-6 gap-2">
             {copy('Talk to our team', 'අපේ Team එකට කතා කරන්න')}
@@ -96,7 +96,7 @@ export default function ServicesPage({ route, lang, onNavigate }) {
         )}
       </section>
 
-      <section className="bg-slate-50 px-5 py-11 sm:px-8 sm:py-14" aria-labelledby="service-offerings">
+      <section className="bg-brand-tint px-5 py-11 sm:px-8 sm:py-14" aria-labelledby="service-offerings">
         <div className="mx-auto max-w-7xl">
           <h2 id="service-offerings" className="type-light-heading mb-6">
             {service ? copy('What we offer', 'අපි ලබාදෙන Services') : copy('Explore our services', 'අපේ Services බලන්න')}
@@ -104,10 +104,10 @@ export default function ServicesPage({ route, lang, onNavigate }) {
           {service ? (
             <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {service.offerings.map(([name, text, textSi]) => (
-                <li key={name} className="flex items-start gap-3 rounded-xl border border-slate-200 bg-white p-5">
-                  <CheckCircle2 aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-sky-700" />
+                <li key={name} className="flex items-start gap-3 rounded-xl border border-brand-border bg-white p-5">
+                  <CheckCircle2 aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-brand-accent" />
                   <div>
-                    <h3 className="font-semibold text-[#1b1435]">{name}</h3>
+                    <h3 className="font-semibold text-brand-ink">{name}</h3>
                     <p className="type-light-copy mt-2">{copy(text, textSi)}</p>
                   </div>
                 </li>
@@ -116,13 +116,13 @@ export default function ServicesPage({ route, lang, onNavigate }) {
           ) : (
             <div className="grid gap-4 md:grid-cols-3">
               {servicePages.map((page) => (
-                <article key={page.route} className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+                <article key={page.route} className="overflow-hidden rounded-xl border border-brand-border bg-white">
                   <img src={page.image} alt="" loading="lazy" className="aspect-video w-full object-cover" />
                   <div className="p-5">
-                    <h3 className="font-semibold text-[#1b1435]">{page.label}</h3>
+                    <h3 className="font-semibold text-brand-ink">{page.label}</h3>
                     <p className="type-light-copy mt-2">{copy(page.description, page.descriptionSi)}</p>
-                    <ServiceLink route={page.route} onNavigate={onNavigate} className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-sky-800 hover:underline">
-                      {copy('Explore', 'බලන්න')} {page.label} <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+                    <ServiceLink route={page.route} onNavigate={onNavigate} className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-brand-ink hover:underline">
+                      {copy('Explore', 'බලන්න')} {page.label} <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 text-brand-accent" />
                     </ServiceLink>
                   </div>
                 </article>

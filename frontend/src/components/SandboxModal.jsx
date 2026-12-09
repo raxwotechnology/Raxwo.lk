@@ -137,12 +137,12 @@ export default function SandboxModal({ isOpen, onClose, initialProduct, theme = 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/85 backdrop-blur-md animate-fadeIn overflow-y-auto">
       <div className={`relative w-full max-w-5xl my-auto rounded-3xl shadow-2xl border p-5 sm:p-8 overflow-hidden transition-all ${
-        isDark ? 'bg-[#090d19] border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'
+        isDark ? 'bg-[#090d19] border-slate-800 text-white' : 'bg-white border-brand-border text-brand-ink'
       }`}>
 
         {/* Top Bar with US2.2 Reset Button */}
         <div className={`flex flex-wrap items-center justify-between gap-4 pb-5 border-b ${
-          isDark ? 'border-slate-800' : 'border-slate-200'
+          isDark ? 'border-slate-800' : 'border-brand-border'
         }`}>
           <div>
             <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold mb-1.5 border ${
@@ -177,7 +177,7 @@ export default function SandboxModal({ isOpen, onClose, initialProduct, theme = 
             <button 
               onClick={onClose}
               className={`p-2 rounded-xl transition-colors ${
-                isDark ? 'hover:bg-slate-800 text-slate-400 hover:text-white' : 'hover:bg-slate-100 text-slate-500 hover:text-slate-800'
+                isDark ? 'hover:bg-slate-800 text-slate-400 hover:text-white' : 'hover:bg-slate-100 text-brand-muted hover:text-slate-800'
               }`}
             >
               <X className="w-5 h-5" />
@@ -188,7 +188,7 @@ export default function SandboxModal({ isOpen, onClose, initialProduct, theme = 
         {/* Environment Switcher Tabs */}
         <div className="flex flex-wrap gap-2 mt-4">
           <span className={`text-xs font-semibold self-center mr-1 ${
-            isDark ? 'text-slate-400' : 'text-slate-600'
+            isDark ? 'text-slate-400' : 'text-brand-muted'
           }`}>Switch System:</span>
           {Object.keys(demoSystems).map(key => {
             const sys = demoSystems[key];
@@ -200,10 +200,10 @@ export default function SandboxModal({ isOpen, onClose, initialProduct, theme = 
                 onClick={() => handleSwitchSystem(key)}
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                   isActive 
-                    ? 'bg-blue-600 text-white shadow-md shadow-blue-500/25' 
+                    ? 'bg-brand-primary text-white shadow-md shadow-blue-500/25'
                     : isDark 
                       ? 'bg-slate-900 text-slate-400 hover:text-white border border-slate-800' 
-                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200 hover:text-slate-900 border border-slate-200'
+                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200 hover:text-brand-ink border border-brand-border'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />
@@ -230,16 +230,16 @@ export default function SandboxModal({ isOpen, onClose, initialProduct, theme = 
           
           {/* Left Column: Live POS Catalog & Stock (7 cols) */}
           <div className="lg:col-span-7 space-y-4">
-            <div className={`p-4 rounded-2xl border ${isDark ? 'bg-[#0f1424]/80 border-slate-800/80' : 'bg-slate-50 border-slate-200'}`}>
+            <div className={`p-4 rounded-2xl border ${isDark ? 'bg-[#0f1424]/80 border-slate-800/80' : 'bg-brand-tint border-brand-border'}`}>
               <div className="flex items-center justify-between mb-3">
                 <span className={`text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 ${
                   isDark ? 'text-slate-400' : 'text-slate-700'
                 }`}>
-                  <Package className="w-3.5 h-3.5 text-blue-500" />
+                  <Package className="w-3.5 h-3.5 text-brand-link" />
                   Live Counter Catalog (Click to Add to Bill)
                 </span>
                 <span className={`text-[11px] font-medium ${
-                  isDark ? 'text-slate-400' : 'text-slate-500'
+                  isDark ? 'text-slate-400' : 'text-brand-muted'
                 }`}>Real-Time Inventory</span>
               </div>
 
@@ -253,27 +253,27 @@ export default function SandboxModal({ isOpen, onClose, initialProduct, theme = 
                       item.stock === 0
                         ? isDark 
                           ? 'opacity-40 border-slate-800 bg-slate-900/30 cursor-not-allowed' 
-                          : 'opacity-50 border-slate-200 bg-slate-100 cursor-not-allowed'
+                          : 'opacity-50 border-brand-border bg-slate-100 cursor-not-allowed'
                         : isDark 
                           ? 'bg-slate-900/60 border-slate-800 hover:border-blue-500/50 hover:bg-slate-900' 
-                          : 'bg-white border-slate-200 hover:border-blue-500 hover:shadow-sm'
+                          : 'bg-white border-brand-border hover:border-blue-500 hover:shadow-sm'
                     }`}
                   >
                     <div>
                       <span className={`text-[10px] uppercase font-semibold block mb-0.5 ${
-                        isDark ? 'text-blue-400' : 'text-blue-600'
+                        isDark ? 'text-blue-400' : 'text-brand-link'
                       }`}>
                         {item.category}
                       </span>
                       <h4 className={`text-xs font-bold line-clamp-1 ${
-                        isDark ? 'text-white' : 'text-slate-900'
+                        isDark ? 'text-white' : 'text-brand-ink'
                       }`}>{item.name}</h4>
                     </div>
                     <div className={`flex items-center justify-between mt-2 pt-2 border-t ${
                       isDark ? 'border-slate-800/60' : 'border-slate-100'
                     }`}>
                       <span className={`text-xs font-extrabold ${
-                        isDark ? 'text-cyan-400' : 'text-blue-600'
+                        isDark ? 'text-cyan-400' : 'text-brand-link'
                       }`}>
                         LKR {item.price.toLocaleString()}
                       </span>
@@ -299,22 +299,22 @@ export default function SandboxModal({ isOpen, onClose, initialProduct, theme = 
             </div>
 
             {/* Recent Transaction Log */}
-            <div className={`p-4 rounded-2xl border ${isDark ? 'bg-[#0f1424]/80 border-slate-800/80' : 'bg-slate-50 border-slate-200'}`}>
+            <div className={`p-4 rounded-2xl border ${isDark ? 'bg-[#0f1424]/80 border-slate-800/80' : 'bg-brand-tint border-brand-border'}`}>
               <span className={`text-xs font-bold uppercase tracking-wider block mb-2.5 ${isDark ? 'text-slate-400' : 'text-slate-700'}`}>
                 Audit Trail & Shift Register
               </span>
               <div className="space-y-1.5 max-h-36 overflow-y-auto pr-1">
                 {salesLog.map(tx => (
                   <div key={tx.id} className={`flex items-center justify-between text-xs py-2 px-2.5 rounded-lg border ${
-                    isDark ? 'bg-slate-900/50 border-slate-800/50' : 'bg-white border-slate-200 shadow-sm'
+                    isDark ? 'bg-slate-900/50 border-slate-800/50' : 'bg-white border-brand-border shadow-sm'
                   }`}>
                     <div className="flex items-center gap-2">
-                      <span className={`font-mono font-bold ${isDark ? 'text-blue-400' : 'text-blue-600'}`}>{tx.id}</span>
-                      <span className={isDark ? 'text-slate-400' : 'text-slate-500'}>{tx.time}</span>
-                      <span className={isDark ? 'text-slate-400' : 'text-slate-500'}>({tx.itemsCount} items)</span>
+                      <span className={`font-mono font-bold ${isDark ? 'text-blue-400' : 'text-brand-link'}`}>{tx.id}</span>
+                      <span className={isDark ? 'text-slate-400' : 'text-brand-muted'}>{tx.time}</span>
+                      <span className={isDark ? 'text-slate-400' : 'text-brand-muted'}>({tx.itemsCount} items)</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className={`font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>LKR {tx.total.toLocaleString()}</span>
+                      <span className={`font-bold ${isDark ? 'text-white' : 'text-brand-ink'}`}>LKR {tx.total.toLocaleString()}</span>
                       <span className={`text-[10px] font-semibold px-2 py-0.5 rounded border ${
                         isDark 
                           ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' 
@@ -330,13 +330,13 @@ export default function SandboxModal({ isOpen, onClose, initialProduct, theme = 
           {/* Right Column: POS Terminal & Current Bill (5 cols) */}
           <div className="lg:col-span-5">
             <div className={`p-4 rounded-2xl border flex flex-col h-full justify-between ${
-              isDark ? 'bg-[#0f1424]/90 border-slate-800' : 'bg-slate-50 border-slate-200'
+              isDark ? 'bg-[#0f1424]/90 border-slate-800' : 'bg-brand-tint border-brand-border'
             }`}>
               
               <div>
-                <div className={`flex items-center justify-between pb-3 border-b ${isDark ? 'border-slate-800' : 'border-slate-200'}`}>
+                <div className={`flex items-center justify-between pb-3 border-b ${isDark ? 'border-slate-800' : 'border-brand-border'}`}>
                   <div className={`flex items-center gap-2 text-xs font-bold uppercase tracking-wider ${isDark ? 'text-slate-300' : 'text-slate-800'}`}>
-                    <ShoppingCart className="w-4 h-4 text-blue-500" />
+                    <ShoppingCart className="w-4 h-4 text-brand-link" />
                     <span>Current Sale Bill #0042</span>
                   </div>
                   {cart.length > 0 && (
@@ -353,7 +353,7 @@ export default function SandboxModal({ isOpen, onClose, initialProduct, theme = 
                 <div className="mt-3 space-y-2 min-h-40 max-h-56 overflow-y-auto pr-1">
                   {cart.length === 0 ? (
                     <div className={`h-40 flex flex-col items-center justify-center text-xs text-center px-4 ${
-                      isDark ? 'text-slate-500' : 'text-slate-400'
+                      isDark ? 'text-brand-muted' : 'text-slate-400'
                     }`}>
                       <ShoppingCart className="w-8 h-8 mb-2 opacity-40" />
                       <span>Select products from the catalog on the left to add to bill</span>
@@ -361,22 +361,22 @@ export default function SandboxModal({ isOpen, onClose, initialProduct, theme = 
                   ) : (
                     cart.map(c => (
                       <div key={c.id} className={`flex items-center justify-between text-xs p-2 rounded-lg border ${
-                        isDark ? 'bg-slate-900/60 border-slate-800' : 'bg-white border-slate-200 shadow-sm'
+                        isDark ? 'bg-slate-900/60 border-slate-800' : 'bg-white border-brand-border shadow-sm'
                       }`}>
                         <div className="flex-1 pr-2">
-                          <h5 className={`font-bold line-clamp-1 ${isDark ? 'text-white' : 'text-slate-900'}`}>{c.name}</h5>
-                          <span className={`text-[11px] ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+                          <h5 className={`font-bold line-clamp-1 ${isDark ? 'text-white' : 'text-brand-ink'}`}>{c.name}</h5>
+                          <span className={`text-[11px] ${isDark ? 'text-slate-400' : 'text-brand-muted'}`}>
                             {c.qty} × LKR {c.price.toLocaleString()}
                           </span>
                         </div>
                         <div className="flex items-center gap-2">
-                          <span className={`font-bold ${isDark ? 'text-blue-400' : 'text-blue-600'}`}>
+                          <span className={`font-bold ${isDark ? 'text-blue-400' : 'text-brand-link'}`}>
                             LKR {(c.qty * c.price).toLocaleString()}
                           </span>
                           <button
                             onClick={() => removeFromCart(c.id)}
                             className={`p-1 cursor-pointer transition-colors ${
-                              isDark ? 'text-slate-500 hover:text-red-400' : 'text-slate-400 hover:text-red-600'
+                              isDark ? 'text-brand-muted hover:text-red-400' : 'text-slate-400 hover:text-red-600'
                             }`}
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -389,20 +389,20 @@ export default function SandboxModal({ isOpen, onClose, initialProduct, theme = 
               </div>
 
               {/* Bill Totals & Print button */}
-              <div className={`pt-4 border-t mt-4 space-y-2 ${isDark ? 'border-slate-800' : 'border-slate-200'}`}>
-                <div className={`flex items-center justify-between text-xs ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+              <div className={`pt-4 border-t mt-4 space-y-2 ${isDark ? 'border-slate-800' : 'border-brand-border'}`}>
+                <div className={`flex items-center justify-between text-xs ${isDark ? 'text-slate-400' : 'text-brand-muted'}`}>
                   <span>Subtotal:</span>
                   <span className={`font-medium ${isDark ? 'text-slate-300' : 'text-slate-800'}`}>LKR {cartTotal.toLocaleString()}</span>
                 </div>
-                <div className={`flex items-center justify-between text-xs ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                <div className={`flex items-center justify-between text-xs ${isDark ? 'text-slate-400' : 'text-brand-muted'}`}>
                   <span>RAMIS VAT Exemption (0%):</span>
                   <span className={`font-medium ${isDark ? 'text-slate-300' : 'text-slate-800'}`}>LKR 0</span>
                 </div>
                 <div className={`flex items-center justify-between text-base font-extrabold pt-2 border-t ${
-                  isDark ? 'text-white border-slate-800/60' : 'text-slate-900 border-slate-200'
+                  isDark ? 'text-white border-slate-800/60' : 'text-brand-ink border-brand-border'
                 }`}>
                   <span>Bill Total:</span>
-                  <span className={isDark ? 'text-blue-400' : 'text-blue-600'}>LKR {cartTotal.toLocaleString()}</span>
+                  <span className={isDark ? 'text-blue-400' : 'text-brand-link'}>LKR {cartTotal.toLocaleString()}</span>
                 </div>
 
                 <button
@@ -412,9 +412,9 @@ export default function SandboxModal({ isOpen, onClose, initialProduct, theme = 
                   className={`w-full mt-3 py-2.5 px-4 rounded-xl font-bold text-xs transition-all flex items-center justify-center gap-2 ${
                     cart.length === 0
                       ? isDark 
-                        ? 'bg-slate-800 text-slate-500 cursor-not-allowed border border-slate-700/50' 
-                        : 'bg-slate-200 text-slate-400 cursor-not-allowed border border-slate-200'
-                      : 'bg-blue-600 hover:bg-blue-500 text-white cursor-pointer shadow-md shadow-blue-600/25 active:scale-[0.99]'
+                        ? 'bg-slate-800 text-brand-muted cursor-not-allowed border border-slate-700/50'
+                        : 'bg-slate-200 text-slate-400 cursor-not-allowed border border-brand-border'
+                      : 'bg-brand-primary hover:bg-brand-link text-white cursor-pointer shadow-md shadow-brand-primary/25 active:scale-[0.99]'
                   }`}
                 >
                   <Printer className="w-4 h-4" />

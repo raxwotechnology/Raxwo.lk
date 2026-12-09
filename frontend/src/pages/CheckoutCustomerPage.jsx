@@ -51,7 +51,7 @@ export default function CheckoutCustomerPage({
           Your Order
         </button>
         <span>/</span>
-        <span className={isDark ? 'text-white font-medium' : 'text-slate-900 font-medium'}>
+        <span className={isDark ? 'text-white font-medium' : 'text-brand-ink font-medium'}>
           Checkout
         </span>
       </nav>
@@ -59,12 +59,12 @@ export default function CheckoutCustomerPage({
       {/* Heading section */}
       <div className="max-w-4xl mb-10 text-left">
         <h1 className={`text-2xl sm:text-3xl font-bold tracking-tight mb-2 ${
-          isDark ? 'text-white' : 'text-slate-900'
+          isDark ? 'text-white' : 'text-brand-ink'
         }`}>
           Customer Details
         </h1>
         <p className={`text-sm sm:text-base ${
-          isDark ? 'text-slate-400' : 'text-slate-600'
+          isDark ? 'text-slate-400' : 'text-brand-muted'
         }`}>
           Tell us where to send your order updates.
         </p>
@@ -73,10 +73,10 @@ export default function CheckoutCustomerPage({
       {/* Stepper Progress Bar: 1 Customer Details -> 2 Payment -> 3 Review */}
       <div className="flex items-center gap-4 sm:gap-8 mb-12 overflow-x-auto pb-2">
         <div className="flex items-center gap-3 shrink-0">
-          <div className="w-7 h-7 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs font-bold ring-4 ring-blue-500/20">
+          <div className="w-7 h-7 rounded-full bg-brand-primary text-white flex items-center justify-center text-xs font-bold ring-4 ring-brand-link/20">
             1
           </div>
-          <span className={`text-xs font-semibold ${isDark ? 'text-white' : 'text-slate-900'}`}>
+          <span className={`text-xs font-semibold ${isDark ? 'text-white' : 'text-brand-ink'}`}>
             Customer Details
           </span>
           <div className="w-12 sm:w-20 h-[1px] bg-slate-800 hidden sm:block"></div>
@@ -84,7 +84,7 @@ export default function CheckoutCustomerPage({
 
         <div className="flex items-center gap-3 shrink-0">
           <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold ${
-            isDark ? 'bg-slate-800 text-slate-400' : 'bg-slate-200 text-slate-600'
+            isDark ? 'bg-slate-800 text-slate-400' : 'bg-slate-200 text-brand-muted'
           }`}>
             2
           </div>
@@ -94,7 +94,7 @@ export default function CheckoutCustomerPage({
 
         <div className="flex items-center gap-3 shrink-0">
           <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold ${
-            isDark ? 'bg-slate-800 text-slate-400' : 'bg-slate-200 text-slate-600'
+            isDark ? 'bg-slate-800 text-slate-400' : 'bg-slate-200 text-brand-muted'
           }`}>
             3
           </div>
@@ -110,16 +110,16 @@ export default function CheckoutCustomerPage({
           <div className={`rounded-3xl p-7 sm:p-9 border transition-all ${
             isDark 
               ? 'bg-[#0a0f22]/90 border-slate-800/80 shadow-2xl' 
-              : 'bg-white border-slate-200 shadow-xl'
+              : 'bg-white border-brand-border shadow-xl'
           }`}>
             
             {/* Header with Step 1 Badge */}
             <div className="flex items-center gap-3 mb-8">
-              <div className="w-7 h-7 rounded-lg bg-blue-600/20 border border-blue-500/40 text-blue-400 flex items-center justify-center text-xs font-bold">
+              <div className="w-7 h-7 rounded-lg bg-brand-primary/20 border border-blue-500/40 text-blue-400 flex items-center justify-center text-xs font-bold">
                 1
               </div>
               <div>
-                <h3 className={`text-lg font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                <h3 className={`text-lg font-bold ${isDark ? 'text-white' : 'text-brand-ink'}`}>
                   Your contact information
                 </h3>
                 <p className="text-xs text-slate-400">
@@ -143,7 +143,7 @@ export default function CheckoutCustomerPage({
                     className={`w-full px-4 py-3 rounded-xl text-sm focus:outline-none transition-colors ${
                       isDark 
                         ? 'bg-[#11172e] border border-slate-800 text-white placeholder-slate-500 focus:border-cyan-400' 
-                        : 'bg-slate-50 border border-slate-300 text-slate-900 placeholder-slate-400 focus:border-blue-500'
+                        : 'bg-brand-tint border border-slate-300 text-brand-ink placeholder-slate-400 focus:border-blue-500'
                     }`}
                   />
                 </div>
@@ -161,7 +161,7 @@ export default function CheckoutCustomerPage({
                     className={`w-full px-4 py-3 rounded-xl text-sm focus:outline-none transition-colors ${
                       isDark 
                         ? 'bg-[#11172e] border border-slate-800 text-white placeholder-slate-500 focus:border-cyan-400' 
-                        : 'bg-slate-50 border border-slate-300 text-slate-900 placeholder-slate-400 focus:border-blue-500'
+                        : 'bg-brand-tint border border-slate-300 text-brand-ink placeholder-slate-400 focus:border-blue-500'
                     }`}
                   />
                 </div>
@@ -181,7 +181,7 @@ export default function CheckoutCustomerPage({
                     className={`w-full px-4 py-3 rounded-xl text-sm focus:outline-none transition-colors ${
                       isDark 
                         ? 'bg-[#11172e] border border-slate-800 text-white placeholder-slate-500 focus:border-cyan-400' 
-                        : 'bg-slate-50 border border-slate-300 text-slate-900 placeholder-slate-400 focus:border-blue-500'
+                        : 'bg-brand-tint border border-slate-300 text-brand-ink placeholder-slate-400 focus:border-blue-500'
                     }`}
                   />
                 </div>
@@ -199,7 +199,7 @@ export default function CheckoutCustomerPage({
                     className={`w-full px-4 py-3 rounded-xl text-sm focus:outline-none transition-colors ${
                       isDark 
                         ? 'bg-[#11172e] border border-slate-800 text-white placeholder-slate-500 focus:border-cyan-400' 
-                        : 'bg-slate-50 border border-slate-300 text-slate-900 placeholder-slate-400 focus:border-blue-500'
+                        : 'bg-brand-tint border border-slate-300 text-brand-ink placeholder-slate-400 focus:border-blue-500'
                     }`}
                   />
                 </div>
@@ -218,7 +218,7 @@ export default function CheckoutCustomerPage({
                     className={`w-full px-4 py-3 rounded-xl text-sm focus:outline-none transition-colors ${
                       isDark 
                         ? 'bg-[#11172e] border border-slate-800 text-white placeholder-slate-500 focus:border-cyan-400' 
-                        : 'bg-slate-50 border border-slate-300 text-slate-900 placeholder-slate-400 focus:border-blue-500'
+                        : 'bg-brand-tint border border-slate-300 text-brand-ink placeholder-slate-400 focus:border-blue-500'
                     }`}
                   />
                 </div>
@@ -234,7 +234,7 @@ export default function CheckoutCustomerPage({
                     className={`w-full px-4 py-3 rounded-xl text-sm focus:outline-none transition-colors ${
                       isDark 
                         ? 'bg-[#11172e] border border-slate-800 text-white placeholder-slate-500 focus:border-cyan-400' 
-                        : 'bg-slate-50 border border-slate-300 text-slate-900 placeholder-slate-400 focus:border-blue-500'
+                        : 'bg-brand-tint border border-slate-300 text-brand-ink placeholder-slate-400 focus:border-blue-500'
                     }`}
                   />
                 </div>
@@ -252,7 +252,7 @@ export default function CheckoutCustomerPage({
                   className={`w-full px-4 py-3 rounded-xl text-sm focus:outline-none transition-colors ${
                     isDark 
                       ? 'bg-[#11172e] border border-slate-800 text-white placeholder-slate-500 focus:border-cyan-400' 
-                      : 'bg-slate-50 border border-slate-300 text-slate-900 placeholder-slate-400 focus:border-blue-500'
+                      : 'bg-brand-tint border border-slate-300 text-brand-ink placeholder-slate-400 focus:border-blue-500'
                   }`}
                 ></textarea>
               </div>
@@ -270,7 +270,7 @@ export default function CheckoutCustomerPage({
 
                 <button
                   type="submit"
-                  className="flex items-center gap-2 px-6 py-3.5 rounded-2xl font-semibold text-xs sm:text-sm text-white bg-blue-600 hover:bg-blue-500 cursor-pointer transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
+                  className="flex items-center gap-2 px-6 py-3.5 rounded-2xl font-semibold text-xs sm:text-sm text-white bg-brand-primary hover:bg-brand-link cursor-pointer transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
                 >
                   <span>Continue to Payment</span>
                   <ArrowRight className="w-4 h-4" />
@@ -286,9 +286,9 @@ export default function CheckoutCustomerPage({
           <div className={`rounded-3xl p-6 sm:p-7 border backdrop-blur-xl transition-all ${
             isDark 
               ? 'bg-[#0a0f22]/95 border-slate-800/80 shadow-2xl' 
-              : 'bg-white border-slate-200 shadow-xl'
+              : 'bg-white border-brand-border shadow-xl'
           }`}>
-            <h4 className={`text-base font-bold mb-5 ${isDark ? 'text-white' : 'text-slate-900'}`}>
+            <h4 className={`text-base font-bold mb-5 ${isDark ? 'text-white' : 'text-brand-ink'}`}>
               Order Summary
             </h4>
 
@@ -303,7 +303,7 @@ export default function CheckoutCustomerPage({
                 </svg>
               </div>
               <div>
-                <h5 className={`text-sm font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                <h5 className={`text-sm font-bold ${isDark ? 'text-white' : 'text-brand-ink'}`}>
                   {item.name}
                 </h5>
                 <span className="text-xs text-slate-400">
@@ -316,7 +316,7 @@ export default function CheckoutCustomerPage({
             <div className="space-y-3 text-xs mb-6">
               <div className="flex items-center justify-between text-slate-400">
                 <span>Subtotal</span>
-                <span className={`font-semibold ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                <span className={`font-semibold ${isDark ? 'text-white' : 'text-brand-ink'}`}>
                   {formatPrice(totalPrice)}
                 </span>
               </div>
@@ -328,7 +328,7 @@ export default function CheckoutCustomerPage({
 
               <div className="pt-3 border-t border-slate-800 flex items-center justify-between">
                 <span className="text-sm font-bold text-slate-400">Total</span>
-                <span className={`text-base font-black ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                <span className={`text-base font-black ${isDark ? 'text-white' : 'text-brand-ink'}`}>
                   {formatPrice(totalPrice)}
                 </span>
               </div>
@@ -338,7 +338,7 @@ export default function CheckoutCustomerPage({
             <div className="pt-4 border-t border-slate-800/80 flex items-center gap-2.5">
               <ShieldCheck className="w-4 h-4 text-cyan-400 shrink-0" />
               <div>
-                <span className={`text-xs font-bold block ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                <span className={`text-xs font-bold block ${isDark ? 'text-white' : 'text-brand-ink'}`}>
                   Safe and secure
                 </span>
                 <span className="text-[10px] text-slate-400">

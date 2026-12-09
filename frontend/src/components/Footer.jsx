@@ -79,7 +79,7 @@ export default function Footer({ theme = 'dark', onRouteChange, lang = 'en' }) {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Facebook"
-                className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[var(--brand-blue)] hover:bg-[#0080e0] flex items-center justify-center text-white transition-transform hover:scale-110 shadow-md shadow-blue-500/20"
+                className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[var(--brand-blue)] hover:bg-brand-link flex items-center justify-center text-white transition-transform hover:scale-110 shadow-md shadow-blue-500/20"
               >
                 <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
                   <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
@@ -92,7 +92,7 @@ export default function Footer({ theme = 'dark', onRouteChange, lang = 'en' }) {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Instagram"
-                className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[var(--brand-blue)] hover:bg-[#0080e0] flex items-center justify-center text-white transition-transform hover:scale-110 shadow-md shadow-blue-500/20"
+                className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[var(--brand-blue)] hover:bg-brand-link flex items-center justify-center text-white transition-transform hover:scale-110 shadow-md shadow-blue-500/20"
               >
                 <svg className="w-3.5 h-3.5 fill-none stroke-current stroke-2" viewBox="0 0 24 24">
                   <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
@@ -107,7 +107,7 @@ export default function Footer({ theme = 'dark', onRouteChange, lang = 'en' }) {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="YouTube"
-                className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[var(--brand-blue)] hover:bg-[#0080e0] flex items-center justify-center text-white transition-transform hover:scale-110 shadow-md shadow-blue-500/20"
+                className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[var(--brand-blue)] hover:bg-brand-link flex items-center justify-center text-white transition-transform hover:scale-110 shadow-md shadow-blue-500/20"
               >
                 <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
                   <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
@@ -120,7 +120,7 @@ export default function Footer({ theme = 'dark', onRouteChange, lang = 'en' }) {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="LinkedIn"
-                className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[var(--brand-blue)] hover:bg-[#0080e0] flex items-center justify-center text-white transition-transform hover:scale-110 shadow-md shadow-blue-500/20"
+                className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[var(--brand-blue)] hover:bg-brand-link flex items-center justify-center text-white transition-transform hover:scale-110 shadow-md shadow-blue-500/20"
               >
                 <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
                   <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.761 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
@@ -133,7 +133,7 @@ export default function Footer({ theme = 'dark', onRouteChange, lang = 'en' }) {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="TikTok"
-                className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[var(--brand-blue)] hover:bg-[#0080e0] flex items-center justify-center text-white transition-transform hover:scale-110 shadow-md shadow-blue-500/20"
+                className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[var(--brand-blue)] hover:bg-brand-link flex items-center justify-center text-white transition-transform hover:scale-110 shadow-md shadow-blue-500/20"
               >
                 <svg className="w-3 h-3 fill-current" viewBox="0 0 24 24">
                   <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.29 0 .58.04.86.11V9.4a6.33 6.33 0 0 0-.86-.06A6.34 6.34 0 0 0 3 15.68a6.34 6.34 0 0 0 10.82 4.48 6.3 6.3 0 0 0 1.86-4.49v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-.86-.1z"/>
@@ -316,7 +316,7 @@ export default function Footer({ theme = 'dark', onRouteChange, lang = 'en' }) {
             >
               {lang === 'si' ? t('privacyPolicy') : 'Privacy Policy'}
             </a>
-            <span className="text-slate-600 font-normal">|</span>
+            <span className="text-brand-muted font-normal">|</span>
             <a href={routePath('about')}
               onClick={(event) => handleNav(event, 'about')}
               className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-white font-bold"

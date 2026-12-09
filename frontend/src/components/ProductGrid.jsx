@@ -44,7 +44,7 @@ export default function ProductGrid({
               className={`${reveal ? 'reveal-on-scroll ' : ''}min-w-0 rounded-3xl flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 border relative group overflow-hidden ${
                 isDark
                   ? 'bg-[#0d1228]/90 border-slate-800 hover:border-blue-500/60 shadow-xl shadow-black/40 hover:shadow-cyan-500/10'
-                  : 'bg-white border-slate-200 shadow-md hover:shadow-2xl hover:border-blue-300'
+                  : 'bg-white border-brand-border shadow-md hover:shadow-2xl hover:border-blue-300'
               }`}
             >
               <div>
@@ -85,7 +85,7 @@ export default function ProductGrid({
                     </button>
 
                     {/* Category Pill */}
-                    <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1.5 rounded-lg bg-blue-600/90 text-white border border-blue-400/40 backdrop-blur-md shadow-sm">
+                    <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1.5 rounded-lg bg-brand-primary/90 text-white border border-blue-400/40 backdrop-blur-md shadow-sm">
                       {product.badge || product.category}
                     </span>
                   </div>
@@ -105,7 +105,7 @@ export default function ProductGrid({
                 <div className={compact ? 'p-4' : 'p-6 pt-5'}>
                   {/* Tagline / Description */}
                   <p className={`text-xs sm:text-sm leading-relaxed ${
-                    isDark ? 'text-slate-300' : 'text-slate-600'
+                    isDark ? 'text-slate-300' : 'text-brand-muted'
                   }`}>
                     {product.tagline}
                   </p>
@@ -118,7 +118,7 @@ export default function ProductGrid({
                           isDark ? 'text-slate-200' : 'text-slate-700'
                         }`}>
                           <Check className={`w-3.5 h-3.5 shrink-0 mt-0.5 ${
-                            isDark ? 'text-cyan-400 font-bold' : 'text-blue-600 font-bold'
+                            isDark ? 'text-cyan-400 font-bold' : 'text-brand-link font-bold'
                           }`} />
                           <span>{feat}</span>
                         </div>
@@ -133,7 +133,7 @@ export default function ProductGrid({
                         <span key={t} className={`text-[10px] font-medium px-2.5 py-0.5 rounded-md border ${
                           isDark
                             ? 'bg-slate-800 text-slate-300 border-slate-700'
-                            : 'bg-slate-100 text-slate-700 border-slate-200'
+                            : 'bg-slate-100 text-slate-700 border-brand-border'
                         }`}>
                           {t}
                         </span>
@@ -146,16 +146,16 @@ export default function ProductGrid({
 
               {/* 3. Bottom Row: Price & Action Buttons */}
               <div className={`${compact ? 'px-4 py-3' : 'px-6 pb-6 pt-4'} border-t flex flex-wrap items-center justify-between gap-3 xl:flex-nowrap ${
-                isDark ? 'border-slate-800/80 bg-slate-900/30' : 'border-slate-100 bg-slate-50/50'
+                isDark ? 'border-slate-800/80 bg-slate-900/30' : 'border-slate-100 bg-brand-tint/50'
               }`}>
                 <div className="shrink-0">
                   <span className={`text-[10px] uppercase font-bold tracking-wider block ${
-                    isDark ? 'text-slate-400' : 'text-slate-500'
+                    isDark ? 'text-slate-400' : 'text-brand-muted'
                   }`}>
                     Full Source Code
                   </span>
                   <span className={`text-base font-semibold tabular-nums ${
-                    isDark ? 'text-white' : 'text-slate-900'
+                    isDark ? 'text-white' : 'text-brand-ink'
                   }`}>
                     {formatPrice(product.priceLKR)}
                   </span>
@@ -178,7 +178,7 @@ export default function ProductGrid({
                   {/* View Details Button */}
                   <button
                     onClick={() => onSelectProduct(product)}
-                    className="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap flex items-center gap-1.5 cursor-pointer transition-all bg-blue-600 hover:bg-blue-500 text-white shadow-md shadow-blue-500/25 hover:shadow-lg hover:scale-[1.02]"
+                    className="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap flex items-center gap-1.5 cursor-pointer transition-all bg-brand-primary hover:bg-brand-link text-white shadow-md shadow-blue-500/25 hover:shadow-lg hover:scale-[1.02]"
                   >
                     <span>{t('viewDetails')}</span>
                     <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
@@ -196,21 +196,21 @@ export default function ProductGrid({
         <div className={`fixed bottom-6 left-1/2 -translate-x-1/2 z-40 w-11/12 max-w-2xl p-3 sm:p-4 rounded-2xl backdrop-blur-xl border shadow-2xl flex items-center justify-between gap-3 animate-fadeIn ${
           isDark
             ? 'bg-[#090d19]/95 border-cyan-500/40 shadow-cyan-500/20 text-white'
-            : 'bg-white/95 border-slate-200/90 shadow-slate-900/15 text-slate-900'
+            : 'bg-white/95 border-brand-border/90 shadow-slate-900/15 text-brand-ink'
         }`}>
           <div className="flex items-center gap-3">
             <div className="flex -space-x-2">
               {compareList.map(p => (
-                <div key={p.id} className="w-8 h-8 rounded-full bg-blue-600 border-2 border-white flex items-center justify-center text-xs font-bold text-white shadow-sm">
+                <div key={p.id} className="w-8 h-8 rounded-full bg-brand-primary border-2 border-white flex items-center justify-center text-xs font-bold text-white shadow-sm">
                   {p.name.substring(0, 1)}
                 </div>
               ))}
             </div>
             <div>
-              <span className={`text-xs font-bold block ${isDark ? 'text-white' : 'text-slate-900'}`}>
+              <span className={`text-xs font-bold block ${isDark ? 'text-white' : 'text-brand-ink'}`}>
                 {compareList.length} of 3 ERP systems selected
               </span>
-              <span className={`text-[11px] ${isDark ? 'text-slate-300' : 'text-slate-500'}`}>
+              <span className={`text-[11px] ${isDark ? 'text-slate-300' : 'text-brand-muted'}`}>
                 {compareList.map(p => p.name).join(', ')}
               </span>
             </div>
@@ -220,14 +220,14 @@ export default function ProductGrid({
             <button
               onClick={() => setCompareList([])}
               className={`text-xs font-semibold p-1.5 cursor-pointer ${
-                isDark ? 'text-slate-400 hover:text-white' : 'text-slate-500 hover:text-slate-900'
+                isDark ? 'text-slate-400 hover:text-white' : 'text-brand-muted hover:text-brand-ink'
               }`}
             >
               Clear
             </button>
             <button
               onClick={() => onOpenCompare && onOpenCompare(compareList)}
-              className="px-4 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-500/25 flex items-center gap-1.5 cursor-pointer"
+              className="px-4 py-2 rounded-xl text-xs font-bold bg-brand-primary hover:bg-brand-primary text-white shadow-md shadow-blue-500/25 flex items-center gap-1.5 cursor-pointer"
             >
               <Layers className="w-3.5 h-3.5" />
               <span>Compare Matrix</span>
