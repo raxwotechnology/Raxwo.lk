@@ -11,10 +11,11 @@ const clientLogos = [
   { name: 'Client 06' },
 ];
 
-export default function ClientLogos() {
+export default function ClientLogos({ lang = 'en' }) {
   return (
     <section className="client-logos" aria-labelledby="client-logos-title">
       <div className="client-logos-intro">
+        <span className="reference-label">{lang === 'si' ? 'විශ්වාසය දිනාගත්' : 'Trusted By'}</span>
         <h2 id="client-logos-title">Our <span>Clients</span></h2>
         <span className="client-logos-underline" aria-hidden="true" />
         <p>Trusted by businesses growing with Raxwo.</p>

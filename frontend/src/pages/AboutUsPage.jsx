@@ -180,6 +180,16 @@ function LegacyAboutUsPage({
     <div className={`about-legacy-page w-full pt-4 sm:pt-6 pb-28 transition-colors overflow-hidden ${
       isDark ? 'text-white bg-[#080b18]' : 'text-slate-900 bg-slate-50/70'
     }`}>
+      <section className="about-hero page-hero-dark" aria-labelledby="about-page-title">
+        <div className="about-container about-hero-inner">
+          <h1 id="about-page-title" className="type-dark-hero-title">අපි <span className="type-dark-hero-accent">කවුද?</span></h1>
+          <nav className="about-breadcrumb" aria-label="පිටු මඟ">
+            <a href="/"><Globe2 aria-hidden="true" />මුල් පිටුව</a>
+            <span aria-hidden="true" className="about-breadcrumb-divider">|</span>
+            <span aria-current="page">අපි කවුද?</span>
+          </nav>
+        </div>
+      </section>
       
       {/* 1. TOP HERO SECTION */}
       <section className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 mb-12 sm:mb-16 reveal-on-scroll">
@@ -355,7 +365,7 @@ function LegacyAboutUsPage({
               {isSi ? 'අපගේ විශේෂත්වය' : isTa ? 'எங்கள் சிறப்பு' : 'WHY BUSINESSES CHOOSE US'}
             </span>
             <h2 className={`text-2xl sm:text-2xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-slate-950'}`}>
-              {isSi ? 'Raxwo අනෙක් මෘදුකාංග වලින් වෙනස් වන්නේ ඇයි?' : isTa ? 'வணிகங்கள் Raxwo-வை விரும்புவதற்கான 4 காரணங்கள்' : 'Four Reasons Businesses Love Raxwo'}
+              {isSi ? <>Raxwo අනෙක් මෘදුකාංග වලින් <span>වෙනස් වන්නේ ඇයි?</span></> : isTa ? 'வணிகங்கள் Raxwo-வை விரும்புவதற்கான 4 காரணங்கள்' : 'Four Reasons Businesses Love Raxwo'}
             </h2>
             <p className={`text-xs sm:text-sm mt-2 ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
               {isSi 
@@ -417,7 +427,7 @@ function LegacyAboutUsPage({
               {isSi ? 'සරල පියවර 4ක්' : isTa ? '4 எளிய படிகள்' : 'HOW IT WORKS'}
             </span>
             <h2 className={`text-2xl sm:text-2xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-slate-950'}`}>
-              {isSi ? 'ඔබගේ වෙළඳසැලට පද්ධතිය සකසා දෙන සරල ක්‍රමය' : isTa ? 'உங்கள் கடைக்கு அமைப்பை அமைக்கும் 4 எளிய வழிகள்' : 'How We Set Up Your Store in 4 Simple Steps'}
+              {isSi ? <>ඔබගේ වෙළඳසැලට පද්ධතිය සකසා දෙන <span>සරල ක්‍රමය</span></> : isTa ? 'உங்கள் கடைக்கு அமைப்பை அமைக்கும் 4 எளிய வழிகள்' : 'How We Set Up Your Store in 4 Simple Steps'}
             </h2>
             <p className={`text-xs sm:text-sm mt-2 ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
               {isSi 
@@ -455,7 +465,7 @@ function LegacyAboutUsPage({
       </section>
 
       {/* 5. MEET OUR FRIENDLY LEADERSHIP TEAM (Compact & Clean) */}
-      <OurProducts />
+      <OurProducts lang={lang} />
       <section className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 mb-20">
         <div className="max-w-5xl mx-auto">
           
@@ -464,7 +474,7 @@ function LegacyAboutUsPage({
               {isSi ? 'අපගේ කණ්ඩායම' : isTa ? 'எங்கள் குழு' : 'MEET THE TEAM'}
             </span>
             <h2 className={`text-2xl sm:text-2xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-slate-950'}`}>
-              {isSi ? 'ඔබට සහාය දෙන Raxwo ඉංජිනේරුවන්' : isTa ? 'Raxwo-வை இயக்கும் எங்கள் பொறியாளர்கள்' : 'The People Powering Raxwo'}
+              {isSi ? <>ඔබට සහාය දෙන <span>Raxwo ඉංජිනේරුවන්</span></> : isTa ? 'Raxwo-வை இயக்கும் எங்கள் பொறியாளர்கள்' : 'The People Powering Raxwo'}
             </h2>
             <p className={`text-xs sm:text-sm mt-2 ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
               {isSi 
@@ -525,7 +535,7 @@ function LegacyAboutUsPage({
               {isSi ? 'නිතර අසන ප්‍රශ්න' : isTa ? 'பொதுவான கேள்விகள்' : 'COMMON QUESTIONS'}
             </span>
             <h2 className={`text-2xl font-bold ${isDark ? 'text-white' : 'text-slate-950'}`}>
-              {isSi ? 'ඔබට දැනගැනීමට අවශ්‍ය ප්‍රධාන කරුණු' : isTa ? 'வணிக உரிமையாளர்கள் அடிக்கடி கேட்கும் கேள்விகள்' : 'Questions Business Owners Often Ask Us'}
+              {isSi ? <>ඔබට දැනගැනීමට අවශ්‍ය <span>ප්‍රධාන කරුණු</span></> : isTa ? 'வணிக உரிமையாளர்கள் அடிக்கடி கேட்கும் கேள்விகள்' : 'Questions Business Owners Often Ask Us'}
             </h2>
           </div>
 
@@ -610,7 +620,7 @@ function LegacyAboutUsPage({
             <h2 className={`text-2xl sm:text-2xl font-bold tracking-tight mb-3 ${
               isDark ? 'text-white' : 'text-slate-950'
             }`}>
-              {isSi ? 'පද්ධතිය ක්‍රියාත්මක වන අයුරු සජීවීව බලමුද?' : isTa ? 'இது எவ்வளவு எளிமையானது என்பதைப் பார்க்க வேண்டுமா?' : 'Want to See How Simple It Really Is?'}
+              {isSi ? <>පද්ධතිය ක්‍රියාත්මක වන අයුරු <span>සජීවීව බලමුද?</span></> : isTa ? 'இது எவ்வளவு எளிமையானது என்பதைப் பார்க்க வேண்டுமா?' : 'Want to See How Simple It Really Is?'}
             </h2>
             <p className={`text-xs sm:text-sm mb-6 leading-relaxed ${
               isDark ? 'text-slate-300' : 'text-slate-600'
@@ -679,16 +689,33 @@ const aboutMilestones = [
   { year: '2026', title: 'Raxwo Portal Launch', description: 'Launched our proprietary HRM platform to streamline internal operations.' },
 ];
 
-function ReferenceAboutUsPage({ onContactClick }) {
+function ReferenceAboutUsPage({ onContactClick, lang = 'en' }) {
+  const isSi = lang === 'si';
+  const values = isSi ? [
+    { ...aboutValues[0], title: 'නවෝත්පාදනය පළමුව', description: 'සංකීර්ණ ගැටලු විසඳීමට නව තාක්ෂණයන් සහ නිර්මාණාත්මක ප්‍රවේශයන් භාවිත කරමු.' },
+    { ...aboutValues[1], title: 'පාරිභෝගික මූලිකත්වය', description: 'අපගේ සෑම තීරණයකම පාරිභෝගික සාර්ථකත්වය සහ තෘප්තිය මූලික කර ගනිමු.' },
+    { ...aboutValues[2], title: 'ගුණාත්මකභාවය සහ විශ්වාසය', description: 'වසර ගණනාවක් විශ්වාසයෙන් භාවිත කළ හැකි ශක්තිමත්, පරීක්ෂිත හා ආරක්ෂිත විසඳුම් ලබා දෙමු.' },
+    { ...aboutValues[3], title: 'සහයෝගී ආත්මය', description: 'දක්ෂ පුද්ගලයන් විවෘතව එකට වැඩ කරන විට හොඳම ප්‍රතිඵල ලැබෙන බව අපි විශ්වාස කරමු.' },
+    { ...aboutValues[4], title: 'ප්‍රතිඵල කේන්ද්‍රිත', description: 'අපගේ වැඩ ඔබේ ව්‍යාපාරයට ගෙනෙන සැබෑ බලපෑමෙන් සාර්ථකත්වය මනිමු.' },
+    { ...aboutValues[5], title: 'ගෝලීය දැක්ම', description: 'ශ්‍රී ලාංකීය මූලයන් සහ ගෝලීය ප්‍රමිතීන් සමඟ රටවල් 15කට වැඩි ගණනක පාරිභෝගිකයන්ට සේවය කරමු.' },
+  ] : aboutValues;
+  const milestones = isSi ? [
+    { year: '2020', title: 'ගම්පහේ ආරම්භය', description: 'ශ්‍රී ලංකාවට ලෝක මට්ටමේ මෘදුකාංග සංවර්ධනය ගෙන ඒමේ දැක්මකින් Raxwo ආරම්භ විය.' },
+    { year: '2021', title: 'පළමු පාරිභෝගිකයන් 10', description: 'ඊ-වාණිජ්‍යය, සෞඛ්‍ය හා මූල්‍ය ක්ෂේත්‍රවල සාර්ථක ව්‍යාපෘති 10ක් සම්පූර්ණ කළෙමු.' },
+    { year: '2022', title: 'කණ්ඩායම 20ක්', description: 'ඉංජිනේරුවන් සහ නිර්මාණකරුවන් 20 දක්වා පුළුල් කර ගම්පහේ පළමු කාර්යාලය විවෘත කළෙමු.' },
+    { year: '2023', title: 'ISO සහතිකය සහ ව්‍යාපෘති 50+', description: 'ISO 9001 සහතිකය ලබාගෙන සම්පූර්ණ කළ ව්‍යාපෘති 50 සීමාව ඉක්මවා ගියෙමු.' },
+    { year: '2024', title: 'ජාත්‍යන්තර ව්‍යාප්තිය', description: 'UAE, UK සහ Australia හි පාරිභෝගිකයන්ට සේවය කරමින් කණ්ඩායම වෘත්තීයවේදීන් 35කට වැඩි විය.' },
+    { year: '2026', title: 'Raxwo Portal දියත් කිරීම', description: 'අභ්‍යන්තර මෙහෙයුම් කාර්යක්ෂම කිරීමට අපගේ HRM වේදිකාව දියත් කළෙමු.' },
+  ] : aboutMilestones;
   return (
     <div className="about-page">
       <section className="about-hero page-hero-dark" aria-labelledby="about-page-title">
         <div className="about-container about-hero-inner">
-          <h1 id="about-page-title" className="type-dark-hero-title">Who We Are</h1>
+          <h1 id="about-page-title" className="type-dark-hero-title">{isSi ? 'අපි' : 'Who We'} <span className="type-dark-hero-accent">{isSi ? 'කවුද?' : 'Are'}</span></h1>
           <nav className="about-breadcrumb" aria-label="Breadcrumb">
-            <a href="/"><Globe2 aria-hidden="true" />Home</a>
+            <a href="/"><Globe2 aria-hidden="true" />{isSi ? 'මුල් පිටුව' : 'Home'}</a>
             <span aria-hidden="true" className="about-breadcrumb-divider">|</span>
-            <span aria-current="page"><Users aria-hidden="true" />Who We Are</span>
+            <span aria-current="page"><Users aria-hidden="true" />{isSi ? 'අපි කවුද?' : 'Who We Are'}</span>
           </nav>
         </div>
       </section>
@@ -697,13 +724,11 @@ function ReferenceAboutUsPage({ onContactClick }) {
         <div className="about-container about-intro-grid">
           <img className="about-intro-image" src="/homepage/team-background.jpg" alt="Team members collaborating around a table with laptops" />
           <div className="about-intro-copy">
-            <span className="about-badge">Our Company</span>
-            <h2 id="about-company-title">About Raxwo Pvt Ltd</h2>
-            <h3 className="reference-accent">Your Trusted Software Development &amp; Digital Solutions Partner</h3>
-            <p>
-              At <strong>Raxwo Pvt Ltd</strong>, we are a forward-thinking <strong>software development company based in Sri Lanka</strong>, delivering <strong>custom software, product development, web design,</strong> and <strong>digital marketing solutions</strong> for businesses worldwide. Our mission is simple — to transform business challenges into scalable, digital-first solutions that generate real results.
-            </p>
-            <button className="about-primary-button" type="button" onClick={onContactClick}>Start Your Project <ArrowRight aria-hidden="true" /></button>
+            <span className="about-badge">{isSi ? 'අපගේ සමාගම' : 'Our Company'}</span>
+            <h2 id="about-company-title">{isSi ? 'Raxwo Pvt Ltd ගැන' : 'About Raxwo Pvt Ltd'}</h2>
+            <h3 className="reference-accent">{isSi ? 'ඔබේ විශ්වාසදායක මෘදුකාංග සංවර්ධන සහ ඩිජිටල් විසඳුම් හවුල්කරු' : 'Your Trusted Software Development & Digital Solutions Partner'}</h3>
+            <p>{isSi ? <> <strong>Raxwo Pvt Ltd</strong> යනු ශ්‍රී ලංකාවේ පිහිටි නවීන <strong>මෘදුකාංග සංවර්ධන සමාගමකි</strong>. ලොව පුරා ව්‍යාපාර සඳහා <strong>අභිරුචි මෘදුකාංග, නිෂ්පාදන සංවර්ධනය, වෙබ් නිර්මාණ</strong> සහ <strong>ඩිජිටල් අලෙවිකරණ විසඳුම්</strong> සපයමින්, ව්‍යාපාරික අභියෝග සැබෑ ප්‍රතිඵල ලබා දෙන පුළුල් කළ හැකි ඩිජිටල් විසඳුම් බවට පරිවර්තනය කිරීම අපගේ මෙහෙවරයි.</> : <>At <strong>Raxwo Pvt Ltd</strong>, we are a forward-thinking <strong>software development company based in Sri Lanka</strong>, delivering <strong>custom software, product development, web design,</strong> and <strong>digital marketing solutions</strong> for businesses worldwide. Our mission is simple — to transform business challenges into scalable, digital-first solutions that generate real results.</>}</p>
+            <button className="about-primary-button" type="button" onClick={onContactClick}>{isSi ? 'ඔබගේ ව්‍යාපෘතිය අරඹන්න' : 'Start Your Project'} <ArrowRight aria-hidden="true" /></button>
           </div>
         </div>
       </section>
@@ -711,12 +736,12 @@ function ReferenceAboutUsPage({ onContactClick }) {
       <section className="about-values" aria-labelledby="about-values-title">
         <div className="about-container">
           <div className="about-section-heading">
-            <span className="about-badge">Our Values</span>
-            <h2 id="about-values-title">What <span>Drives Us</span></h2>
-            <p>Six core values that guide every decision, every line of code, and every client interaction.</p>
+            <span className="about-badge">{isSi ? 'අපගේ වටිනාකම්' : 'Our Values'}</span>
+            <h2 id="about-values-title">{isSi ? 'අපව මෙහෙයවන' : 'What'} <span>{isSi ? 'දේ' : 'Drives Us'}</span></h2>
+            <p>{isSi ? 'සෑම තීරණයක්, සෑම කේත පේළියක් සහ සෑම පාරිභෝගික සම්බන්ධතාවක්ම මෙහෙයවන මූලික වටිනාකම් හයයි.' : 'Six core values that guide every decision, every line of code, and every client interaction.'}</p>
           </div>
           <div className="about-values-grid">
-            {aboutValues.map(({ icon: Icon, tone, title, description }) => (
+            {values.map(({ icon: Icon, tone, title, description }) => (
               <article className="about-card about-value-card" key={title}>
                 <span className={`about-value-icon about-value-icon-${tone}`}><Icon aria-hidden="true" /></span>
                 <h3>{title}</h3>
@@ -730,11 +755,11 @@ function ReferenceAboutUsPage({ onContactClick }) {
       <section className="about-journey" aria-labelledby="about-journey-title">
         <div className="about-container">
           <div className="about-section-heading">
-            <span className="about-badge">Our Journey</span>
-            <h2 id="about-journey-title">Milestones &amp; <span>Growth</span></h2>
+            <span className="about-badge">{isSi ? 'අපගේ ගමන' : 'Our Journey'}</span>
+            <h2 id="about-journey-title">{isSi ? 'සන්ධිස්ථාන සහ' : 'Milestones &'} <span>{isSi ? 'වර්ධනය' : 'Growth'}</span></h2>
           </div>
           <ol className="about-timeline">
-            {aboutMilestones.map(({ year, title, description }) => (
+            {milestones.map(({ year, title, description }) => (
               <li className="about-timeline-item" key={year}>
                 <span className="about-timeline-year">{year}</span>
                 <article className="about-card about-timeline-card">
@@ -750,75 +775,75 @@ function ReferenceAboutUsPage({ onContactClick }) {
       <section className="about-purpose" aria-labelledby="about-purpose-title">
         <div className="about-container">
           <div className="about-purpose-heading">
-            <span className="about-badge">Our Purpose</span>
-            <h2 id="about-purpose-title">Software Company in Sri Lanka &amp;{' '}<span>Gampaha | Raxwo</span></h2>
-            <p>Raxwo is a software company in Sri Lanka providing custom software, ERP, POS, web development, digital marketing and business solutions for growing companies.</p>
+            <span className="about-badge">{isSi ? 'අපගේ අරමුණ' : 'Our Purpose'}</span>
+            <h2 id="about-purpose-title">{isSi ? 'ශ්‍රී ලංකාවේ මෘදුකාංග සමාගම සහ' : 'Software Company in Sri Lanka &'}{' '}<span>{isSi ? 'ගම්පහ | Raxwo' : 'Gampaha | Raxwo'}</span></h2>
+            <p>{isSi ? 'Raxwo යනු වර්ධනය වන සමාගම් සඳහා අභිරුචි මෘදුකාංග, ERP, POS, වෙබ් සංවර්ධන, ඩිජිටල් අලෙවිකරණ සහ ව්‍යාපාරික විසඳුම් සපයන ශ්‍රී ලංකාවේ මෘදුකාංග සමාගමකි.' : 'Raxwo is a software company in Sri Lanka providing custom software, ERP, POS, web development, digital marketing and business solutions for growing companies.'}</p>
           </div>
           <div className="about-purpose-cards">
             <article className="about-purpose-card">
               <span className="about-purpose-icon about-purpose-icon-vision"><Globe2 aria-hidden="true" /></span>
-              <h3>Strategic Vision</h3>
-              <p>To become a globally trusted software solutions provider known for innovation, reliability, and impact-driven technology.</p>
+              <h3>{isSi ? 'උපායමාර්ගික දැක්ම' : 'Strategic Vision'}</h3>
+              <p>{isSi ? 'නවෝත්පාදනය, විශ්වාසනීයත්වය සහ බලපෑම්කාරී තාක්ෂණය සඳහා ප්‍රසිද්ධ ගෝලීය විශ්වාසදායක මෘදුකාංග විසඳුම් සපයන්නෙකු වීම.' : 'To become a globally trusted software solutions provider known for innovation, reliability, and impact-driven technology.'}</p>
             </article>
             <article className="about-purpose-card">
               <span className="about-purpose-icon about-purpose-icon-mission"><Target aria-hidden="true" /></span>
-              <h3>Core Mission</h3>
-              <p>Empowering global businesses with innovative software and smart digital marketing.</p>
+              <h3>{isSi ? 'මූලික මෙහෙවර' : 'Core Mission'}</h3>
+              <p>{isSi ? 'නවෝත්පාදන මෘදුකාංග සහ බුද්ධිමත් ඩිජිටල් අලෙවිකරණයෙන් ගෝලීය ව්‍යාපාර සවිබල ගැන්වීම.' : 'Empowering global businesses with innovative software and smart digital marketing.'}</p>
             </article>
             <article className="about-purpose-card">
               <span className="about-purpose-icon about-purpose-icon-commitment"><ShieldCheck aria-hidden="true" /></span>
-              <h3>Our Commitment</h3>
-              <p>To deliver scalable, future-ready digital solutions that solve real business problems and accelerate global growth.</p>
+              <h3>{isSi ? 'අපගේ කැපවීම' : 'Our Commitment'}</h3>
+              <p>{isSi ? 'සැබෑ ව්‍යාපාරික ගැටලු විසඳන සහ ගෝලීය වර්ධනය වේගවත් කරන පුළුල් කළ හැකි, අනාගතයට සූදානම් ඩිජිටල් විසඳුම් ලබා දීම.' : 'To deliver scalable, future-ready digital solutions that solve real business problems and accelerate global growth.'}</p>
             </article>
           </div>
         </div>
       </section>
 
-      <OurProducts className="about-our-products" />
+      <OurProducts className="about-our-products" lang={lang} />
       <section className="about-leaders" aria-labelledby="about-leaders-title">
         <div className="about-container">
           <div className="about-leaders-layout">
             <div className="about-leaders-intro">
-              <span className="about-badge">Leadership Team</span>
+              <span className="about-badge">{isSi ? 'නායකත්ව කණ්ඩායම' : 'Leadership Team'}</span>
               <h2 id="about-leaders-title">
-                <span>Who We Are</span>
-                <strong>Meet the<br />Raxwo Team</strong>
+                <span>{isSi ? 'අපි කවුද?' : 'Who We Are'}</span>
+                <strong>{isSi ? <>Raxwo<br />කණ්ඩායම හමුවන්න</> : <>Meet the<br />Raxwo Team</>}</strong>
               </h2>
-              <p>At Raxwo Pvt Ltd, we believe that great software starts with a great team. Our success is powered by a diverse group of skilled professionals.</p>
+              <p>{isSi ? 'Raxwo Pvt Ltd හි විශිෂ්ට මෘදුකාංගයක් ආරම්භ වන්නේ විශිෂ්ට කණ්ඩායමකින් බව අපි විශ්වාස කරමු. අපගේ සාර්ථකත්වය දක්ෂ වෘත්තීයවේදීන්ගේ විවිධ කණ්ඩායමක බලයෙන් ගොඩනැගේ.' : 'At Raxwo Pvt Ltd, we believe that great software starts with a great team. Our success is powered by a diverse group of skilled professionals.'}</p>
             </div>
 
             <article className="about-card about-leader-card">
               <div className="about-leader-photo" role="img" aria-label="Leader image placeholder" />
-              <p className="about-leader-summary">Leading Raxwo Pvt Ltd toward global growth with innovative software and business solutions</p>
+              <p className="about-leader-summary">{isSi ? 'නවෝත්පාදන මෘදුකාංග සහ ව්‍යාපාරික විසඳුම් සමඟ Raxwo Pvt Ltd ගෝලීය වර්ධනය කරා මෙහෙයවයි.' : 'Leading Raxwo Pvt Ltd toward global growth with innovative software and business solutions'}</p>
               <h3>Rashin Sheheran</h3>
-              <p className="about-leader-role">Founder &amp; CEO</p>
+              <p className="about-leader-role">{isSi ? 'නිර්මාතෘ සහ ප්‍රධාන විධායක නිලධාරී' : 'Founder & CEO'}</p>
             </article>
 
             <article className="about-card about-leader-card">
               <div className="about-leader-photo" role="img" aria-label="Leader image placeholder" />
-              <p className="about-leader-summary">Expert in leading software development teams, ensuring high-quality and timely delivery of digital solutions.</p>
+              <p className="about-leader-summary">{isSi ? 'මෘදුකාංග සංවර්ධන කණ්ඩායම් මෙහෙයවීමේ විශේෂඥයෙකු ලෙස උසස් තත්ත්වයේ ඩිජිටල් විසඳුම් නියමිත වේලාවට ලබා දීම සහතික කරයි.' : 'Expert in leading software development teams, ensuring high-quality and timely delivery of digital solutions.'}</p>
               <h3>K R D Fernando</h3>
-              <p className="about-leader-role">Project Manager</p>
+              <p className="about-leader-role">{isSi ? 'ව්‍යාපෘති කළමනාකරු' : 'Project Manager'}</p>
             </article>
 
             <article className="about-card about-leader-card">
               <div className="about-leader-photo" role="img" aria-label="Leader image placeholder" />
-              <p className="about-leader-summary">Handles corporate compliance, ensuring Raxwo operates as a fully registered software company in Sri Lanka.</p>
+              <p className="about-leader-summary">{isSi ? 'සමාගම් අනුකූලතාව කළමනාකරණය කරමින් Raxwo ශ්‍රී ලංකාවේ පූර්ණ ලියාපදිංචි මෘදුකාංග සමාගමක් ලෙස ක්‍රියාත්මක වන බව සහතික කරයි.' : 'Handles corporate compliance, ensuring Raxwo operates as a fully registered software company in Sri Lanka.'}</p>
               <h3>SimpleBook (Pvt) Ltd</h3>
-              <p className="about-leader-role">Company Secretary</p>
+              <p className="about-leader-role">{isSi ? 'සමාගම් ලේකම්' : 'Company Secretary'}</p>
             </article>
           </div>
         </div>
       </section>
 
-      <ClientLogos />
+      <ClientLogos lang={lang} />
       <section className="about-cta" aria-labelledby="about-cta-title">
         <div className="about-container about-cta-inner">
-          <h2 id="about-cta-title">Ready to <span>Work With Us?</span></h2>
-          <p>Whether you need a new system built from scratch or want to modernize your existing platform, let's talk.</p>
+          <h2 id="about-cta-title">{isSi ? 'අප සමඟ වැඩ කිරීමට' : 'Ready to'} <span>{isSi ? 'සූදානම්ද?' : 'Work With Us?'}</span></h2>
+          <p>{isSi ? 'ඔබට මුල සිට නව පද්ධතියක් අවශ්‍ය වුවත්, පවතින වේදිකාව නවීකරණය කිරීමට අවශ්‍ය වුවත්, අපි කතා කරමු.' : "Whether you need a new system built from scratch or want to modernize your existing platform, let's talk."}</p>
           <div className="about-cta-actions">
-            <button className="about-cta-primary" type="button" onClick={onContactClick}>Start a Project <ArrowRight aria-hidden="true" /></button>
-            <button className="about-cta-secondary" type="button" disabled title="Careers page is not available">Join Our Team</button>
+            <button className="about-cta-primary" type="button" onClick={onContactClick}>{isSi ? 'ව්‍යාපෘතියක් අරඹන්න' : 'Start a Project'} <ArrowRight aria-hidden="true" /></button>
+            <button className="about-cta-secondary" type="button" disabled title={isSi ? 'වෘත්තීය පිටුව තවමත් ලබා ගත නොහැක' : 'Careers page is not available'}>{isSi ? 'අපගේ කණ්ඩායමට එක්වන්න' : 'Join Our Team'}</button>
           </div>
         </div>
       </section>
@@ -827,7 +852,5 @@ function ReferenceAboutUsPage({ onContactClick }) {
 }
 
 export default function AboutUsPage(props) {
-  return props.lang === 'si' || props.lang === 'ta'
-    ? <LegacyAboutUsPage {...props} />
-    : <ReferenceAboutUsPage onContactClick={props.onContactClick} />;
+  return <ReferenceAboutUsPage {...props} />;
 }

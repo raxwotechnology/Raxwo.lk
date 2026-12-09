@@ -37,6 +37,7 @@ import { isServiceRoute, navigate, redirectLegacyHash, routeFromPath } from './r
 
 import { CheckCircle2, X } from 'lucide-react';
 import AIChatWidget from './components/AIChatWidget';
+import './Sinhala.css';
 
 export default function App() {
   const theme = 'light';
@@ -587,7 +588,7 @@ export default function App() {
           {currentRoute === 'home' && (
             <>
               <Hero lang={lang} onQuote={() => setIsInquiryModalOpen(true)} />
-              <OurProducts />
+              <OurProducts lang={lang} />
               <HomeSections
                 catalog={products}
                 onProduct={handleSelectProduct}
@@ -627,7 +628,7 @@ export default function App() {
                 theme={theme}
                 lang={lang}
               />
-              <OurProducts />
+              <OurProducts lang={lang} />
               <WhyChooseRaxwo onContactClick={() => handleRouteChange('contact')} />
             </div>
           )}
@@ -659,7 +660,7 @@ export default function App() {
                 theme={theme}
                 lang={lang}
               />
-              <OurProducts />
+              <OurProducts lang={lang} />
             </>
           )}
 
@@ -774,7 +775,7 @@ export default function App() {
 
           {currentRoute === 'careers' && <CareersPage />}
 
-          {currentRoute === 'portfolio' && <PortfolioPage onContact={() => handleRouteChange('contact')} />}
+          {currentRoute === 'portfolio' && <PortfolioPage onContact={() => handleRouteChange('contact')} lang={lang} />}
 
           {/* 14. CONTACT US */}
           {currentRoute === 'contact' && (

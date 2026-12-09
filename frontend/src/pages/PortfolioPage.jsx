@@ -3,6 +3,7 @@ import { ArrowDown, ArrowLeft, ArrowRight, ExternalLink, Globe2, Layers3, MapPin
 import CaseStudyModal from '../components/CaseStudyModal';
 import ClientAvatar from '../components/ClientAvatar';
 import { getPortfolioProjects, getPortfolioTestimonials, portfolioCategories, portfolioStats } from '../data/portfolio';
+import { localizePortfolioProject, portfolioText } from '../i18n/portfolio';
 import './PortfolioPage.css';
 import './PortfolioHero.css';
 
@@ -10,51 +11,55 @@ const defaultProjects = getPortfolioProjects();
 const statIcons = [Layers3, Users, Globe2, ShieldCheck];
 const validWebsite = (url) => { try { return ['http:', 'https:'].includes(new URL(url).protocol); } catch { return false; } };
 
-function CompanyMark({ company }) {
+function CompanyMark({ company, lang }) {
   const [failed, setFailed] = useState(false);
   const initials = company.name.replace(/^Demo\s+/i, '').split(' ').slice(0, 2).map((word) => word[0]).join('').toUpperCase();
-  if (company.logo && !failed) return <img className="portfolio-company-logo" src={company.logo} alt={`${company.name} logo`} loading="lazy" onError={() => setFailed(true)} />;
+  if (company.logo && !failed) return <img className="portfolio-company-logo" src={company.logo} alt={`${company.name} ${lang === 'si' ? 'ලාංඡනය' : 'logo'}`} loading="lazy" onError={() => setFailed(true)} />;
   return <span className="portfolio-company-logo portfolio-company-initial" aria-hidden="true">{initials}</span>;
 }
 
-function ProjectCard({ project, onView }) {
+function ProjectCard({ project, onView, lang }) {
+  const t = (text) => portfolioText(lang, text);
   const category = portfolioCategories.find((item) => item.id === project.categoryId);
   return <article className="portfolio-card">
     <div className="portfolio-card-media">
       <img src={project.coverImage} alt={project.coverImageAlt} loading="lazy" />
-      <span className="portfolio-category-badge">{category?.name}</span>
+      <span className="portfolio-category-badge">{t(category?.name)}</span>
       <div className="portfolio-image-title"><h3>{project.title}</h3><p>{project.subtitle}</p></div>
     </div>
     <div className="portfolio-card-inner">
-      <div className="portfolio-company"><CompanyMark company={project.company} /><div><strong>{project.company.name}</strong><span><MapPin size={14} />{project.company.location}</span></div></div>
+      <div className="portfolio-company"><CompanyMark company={project.company} lang={lang} /><div><strong>{project.company.name}</strong><span><MapPin size={14} />{project.company.location}</span></div></div>
       <div className="portfolio-tags">{project.features.map((feature) => <span key={feature}>{feature}</span>)}</div>
-      {project.testimonial && <div className="portfolio-card-review"><Quote size={20} className="portfolio-quote" /><p>“{project.testimonial.quote}”</p><div className="portfolio-review-person"><ClientAvatar src={project.testimonial.avatar} name={project.testimonial.clientName} /><div><strong>{project.testimonial.clientName}</strong><small>{project.testimonial.designation}</small></div><span className="portfolio-stars" aria-label={`${project.testimonial.rating || 5} out of 5 stars`}>{'★'.repeat(project.testimonial.rating || 5)}</span></div></div>}
-      <div className="portfolio-card-actions"><button onClick={() => onView(project)}>View Case Study <ArrowRight size={16} /></button>{validWebsite(project.websiteUrl) && <a href={project.websiteUrl} target="_blank" rel="noopener noreferrer">Visit Website <ExternalLink size={16} /></a>}</div>
+      {project.testimonial && <div className="portfolio-card-review"><Quote size={20} className="portfolio-quote" /><p>“{project.testimonial.quote}”</p><div className="portfolio-review-person"><ClientAvatar src={project.testimonial.avatar} name={project.testimonial.clientName} /><div><strong>{project.testimonial.clientName}</strong><small>{project.testimonial.designation}</small></div><span className="portfolio-stars" aria-label={lang === 'si' ? `තරු ${project.testimonial.rating || 5}න් 5ක්` : `${project.testimonial.rating || 5} out of 5 stars`}>{'★'.repeat(project.testimonial.rating || 5)}</span></div></div>}
+      <div className="portfolio-card-actions"><button onClick={() => onView(project.id)}>{t('View Case Study')} <ArrowRight size={16} /></button>{validWebsite(project.websiteUrl) && <a href={project.websiteUrl} target="_blank" rel="noopener noreferrer">{t('Visit Website')} <ExternalLink size={16} /></a>}</div>
     </div>
   </article>;
 }
 
-export default function PortfolioPage({ onContact, projects = defaultProjects }) {
+export default function PortfolioPage({ onContact, projects = defaultProjects, lang = 'en' }) {
+  const t = (text) => portfolioText(lang, text);
   const [categoryId, setCategoryId] = useState('all');
-  const [selectedProject, setSelectedProject] = useState(null);
-  const closeCaseStudy = useCallback(() => setSelectedProject(null), []);
+  const [selectedProjectId, setSelectedProjectId] = useState(null);
+  const closeCaseStudy = useCallback(() => setSelectedProjectId(null), []);
   const [feedbackIndex, setFeedbackIndex] = useState(0);
-  const testimonials = getPortfolioTestimonials(projects);
-  const filtered = categoryId === 'all' ? projects : projects.filter((project) => project.categoryId === categoryId);
+  const localizedProjects = projects.map((project) => localizePortfolioProject(project, lang));
+  const selectedProject = localizedProjects.find((project) => project.id === selectedProjectId) || null;
+  const testimonials = getPortfolioTestimonials(localizedProjects);
+  const filtered = categoryId === 'all' ? localizedProjects : localizedProjects.filter((project) => project.categoryId === categoryId);
   const activeFeedback = testimonials.length ? testimonials[feedbackIndex % testimonials.length] : null;
   const moveFeedback = (step) => setFeedbackIndex((index) => (index + step + testimonials.length) % testimonials.length);
   const scrollToWork = () => document.getElementById('featured-projects')?.scrollIntoView({ behavior: 'smooth' });
 
   return <div className="portfolio-page">
-    <section className="portfolio-hero"><div className="portfolio-container portfolio-hero-grid"><div className="portfolio-hero-copy"><span className="portfolio-eyebrow-pill">● &nbsp; Our Portfolio · Digital Solutions for Growing Businesses</span><h1>Digital Solutions <span>Built for Growth</span></h1><p>We design and build practical ERP, POS, and business systems that make everyday work clearer and more efficient.</p><p>Explore selected projects across retail, distribution, and service businesses.</p><div className="portfolio-hero-actions"><button className="portfolio-button portfolio-button-primary" onClick={scrollToWork}>View Our Work <ArrowDown size={17} /></button><button className="portfolio-button portfolio-button-hero-outline" onClick={onContact}>Start a Project</button></div></div><div className="portfolio-hero-art"><img src="/portfolio/hero-showcase.png" alt="Raxwo digital solutions shown on laptop and mobile devices" fetchPriority="high" /></div></div></section>
+    <section className="portfolio-hero"><div className="portfolio-container portfolio-hero-grid"><div className="portfolio-hero-copy"><span className="portfolio-eyebrow-pill">● &nbsp; {t('Our Portfolio · Digital Solutions for Growing Businesses')}</span><h1>{t('Digital Solutions')} <span>{t('Built for Growth')}</span></h1><p>{t('We design and build practical ERP, POS, and business systems that make everyday work clearer and more efficient.')}</p><p>{t('Explore selected projects across retail, distribution, and service businesses.')}</p><div className="portfolio-hero-actions"><button className="portfolio-button portfolio-button-primary" onClick={scrollToWork}>{t('View Our Work')} <ArrowDown size={17} /></button><button className="portfolio-button portfolio-button-hero-outline" onClick={onContact}>{t('Start a Project')}</button></div></div><div className="portfolio-hero-art"><img src="/portfolio/hero-showcase.png" alt={lang === 'si' ? 'ලැප්ටොප් සහ ජංගම උපාංගවල Raxwo ඩිජිටල් විසඳුම්' : 'Raxwo digital solutions shown on laptop and mobile devices'} fetchPriority="high" /></div></div></section>
 
-    <div className="portfolio-container"><section className="portfolio-stats" aria-label="Portfolio statistics">{portfolioStats.map((stat, index) => { const Icon = statIcons[index]; return <div key={stat.label}><span className="portfolio-stat-icon"><Icon size={28} /></span><div><strong>{stat.value}</strong><span>{stat.label}</span></div></div>; })}</section></div>
+    <div className="portfolio-container"><section className="portfolio-stats" aria-label={t('Portfolio statistics')}>{portfolioStats.map((stat, index) => { const Icon = statIcons[index]; return <div key={stat.label}><span className="portfolio-stat-icon"><Icon size={28} /></span><div><strong>{stat.value}</strong><span>{t(stat.label)}</span></div></div>; })}</section></div>
 
-    <section className="portfolio-container portfolio-work" id="featured-projects"><div className="portfolio-section-heading"><span>OUR PORTFOLIO</span><h2>Featured <em>Projects</em></h2><p>Explore selected solutions built around real business workflows.</p><small>Project details and feedback are shown as demonstration content.</small></div><div className="portfolio-filters" role="group" aria-label="Project categories">{portfolioCategories.map((category) => <button key={category.id} className={categoryId === category.id ? 'active' : ''} aria-pressed={categoryId === category.id} onClick={() => setCategoryId(category.id)}>{category.name}</button>)}</div>{filtered.length ? <div className="portfolio-grid">{filtered.map((project) => <ProjectCard key={project.id} project={project} onView={setSelectedProject} />)}</div> : <div className="portfolio-empty"><Layers3 size={32} /><h3>No projects in this category yet</h3><p>Projects added later will appear here automatically.</p></div>}</section>
+    <section className="portfolio-container portfolio-work" id="featured-projects"><div className="portfolio-section-heading"><span>{t('OUR PORTFOLIO')}</span><h2>{t('Featured')} <em>{t('Projects')}</em></h2><p>{t('Explore selected solutions built around real business workflows.')}</p><small>{t('Project details and feedback are shown as demonstration content.')}</small></div><div className="portfolio-filters" role="group" aria-label={t('Project categories')}>{portfolioCategories.map((category) => <button key={category.id} className={categoryId === category.id ? 'active' : ''} aria-pressed={categoryId === category.id} onClick={() => setCategoryId(category.id)}>{t(category.name)}</button>)}</div>{filtered.length ? <div className="portfolio-grid">{filtered.map((project) => <ProjectCard key={project.id} project={project} onView={setSelectedProjectId} lang={lang} />)}</div> : <div className="portfolio-empty"><Layers3 size={32} /><h3>{t('No projects in this category yet')}</h3><p>{t('Projects added later will appear here automatically.')}</p></div>}</section>
 
-    {activeFeedback && <section className="portfolio-container portfolio-feedback"><div className="portfolio-feedback-heading"><span>CLIENT FEEDBACK</span><h2>What Our <em>Clients Say</em></h2><p>Feedback from the demonstration projects.</p></div><div className="portfolio-feedback-card"><Quote size={30} className="portfolio-quote" /><blockquote>“{activeFeedback.quote}”</blockquote><div className="portfolio-feedback-person"><ClientAvatar src={activeFeedback.avatar} name={activeFeedback.clientName} /><div><strong>{activeFeedback.clientName}</strong><small>{activeFeedback.designation} · {activeFeedback.projectTitle}</small></div><span className="portfolio-stars" aria-label={`${activeFeedback.rating || 5} out of 5 stars`}>{'★'.repeat(activeFeedback.rating || 5)}</span></div></div><div className="portfolio-feedback-controls"><button onClick={() => moveFeedback(-1)} aria-label="Previous testimonial"><ArrowLeft size={18} /></button><div className="portfolio-dots">{testimonials.map((feedback, index) => <button key={`${feedback.projectTitle}-${index}`} className={index === feedbackIndex ? 'active' : ''} aria-label={`Show testimonial ${index + 1}`} aria-current={index === feedbackIndex ? 'true' : undefined} onClick={() => setFeedbackIndex(index)} />)}</div><button onClick={() => moveFeedback(1)} aria-label="Next testimonial"><ArrowRight size={18} /></button></div></section>}
+    {activeFeedback && <section className="portfolio-container portfolio-feedback"><div className="portfolio-feedback-heading"><span>{t('CLIENT FEEDBACK')}</span><h2>{t('What Our')} <em>{t('Clients Say')}</em></h2><p>{t('Feedback from the demonstration projects.')}</p></div><div className="portfolio-feedback-card"><Quote size={30} className="portfolio-quote" /><blockquote>“{activeFeedback.quote}”</blockquote><div className="portfolio-feedback-person"><ClientAvatar src={activeFeedback.avatar} name={activeFeedback.clientName} /><div><strong>{activeFeedback.clientName}</strong><small>{activeFeedback.designation} · {activeFeedback.projectTitle}</small></div><span className="portfolio-stars" aria-label={lang === 'si' ? `තරු ${activeFeedback.rating || 5}න් 5ක්` : `${activeFeedback.rating || 5} out of 5 stars`}>{'★'.repeat(activeFeedback.rating || 5)}</span></div></div><div className="portfolio-feedback-controls"><button onClick={() => moveFeedback(-1)} aria-label={t('Previous testimonial')}><ArrowLeft size={18} /></button><div className="portfolio-dots">{testimonials.map((feedback, index) => <button key={`${feedback.projectTitle}-${index}`} className={index === feedbackIndex ? 'active' : ''} aria-label={lang === 'si' ? `අදහස ${index + 1} පෙන්වන්න` : `Show testimonial ${index + 1}`} aria-current={index === feedbackIndex ? 'true' : undefined} onClick={() => setFeedbackIndex(index)} />)}</div><button onClick={() => moveFeedback(1)} aria-label={t('Next testimonial')}><ArrowRight size={18} /></button></div></section>}
 
-    <section className="portfolio-container portfolio-cta"><div><h2>Start Your <span>Next Project</span></h2><p>Let's build a digital solution that creates real results for your business.</p></div><div><button className="portfolio-button portfolio-button-white" onClick={onContact}>Get a Free Quote <ArrowRight size={17} /></button><button className="portfolio-button portfolio-button-hero-outline" onClick={onContact}>Contact Us</button></div></section>
-    <CaseStudyModal key={selectedProject?.id || 'closed'} project={selectedProject} onClose={closeCaseStudy} onContact={onContact} />
+    <section className="portfolio-container portfolio-cta"><div><h2>{t('Start Your')} <span>{t('Next Project')}</span></h2><p>{t("Let's build a digital solution that creates real results for your business.")}</p></div><div><button className="portfolio-button portfolio-button-white" onClick={onContact}>{t('Get a Free Quote')} <ArrowRight size={17} /></button><button className="portfolio-button portfolio-button-hero-outline" onClick={onContact}>{t('Contact Us')}</button></div></section>
+    <CaseStudyModal key={selectedProject?.id || 'closed'} project={selectedProject} onClose={closeCaseStudy} onContact={onContact} lang={lang} />
   </div>;
 }

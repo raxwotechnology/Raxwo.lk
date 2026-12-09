@@ -31,7 +31,7 @@ export default function Navbar({
     { label: t('services'), Icon: Layers, route: 'services' },
     { label: t('products'), Icon: Package, route: 'products' },
     { label: t('pricing'), Icon: Tag, route: 'pricing' },
-    { label: t('careers'), Icon: Briefcase, href: careersPortalUrl },
+    { label: t('careers'), Icon: Briefcase, route: 'careers', href: careersPortalUrl },
     { label: t('portfolio'), Icon: FolderOpen, route: 'portfolio' },
     { label: t('ourTeam'), Icon: Users, route: 'our-team', href: 'https://manage.raxwo.net/team' },
     { label: t('about'), Icon: Info, route: 'about' },
@@ -53,15 +53,16 @@ export default function Navbar({
 
   const navigationTabs = navLinks.map((link) => {
     const { Icon } = link;
-    const active = (currentRoute === link.route && !link.href) ||
-      (link.route === 'services' && isServiceRoute(currentRoute));
+    const active = (currentRoute === link.route && (!link.href || currentLang === 'si')) ||
+      (link.route === 'services' && isServiceRoute(currentRoute)) ||
+      (currentLang === 'si' && link.route === 'products' && currentRoute === 'product-detail');
     return (
       <a
         key={link.href || link.route}
         href={link.href || routePath(link.route)}
         onClick={link.href ? undefined : (event) => handleLinkClick(event, link)}
-        aria-current={currentRoute === link.route && !link.href ? 'page' : undefined}
-        className={`flex min-w-0 items-center gap-2 rounded-xl px-2.5 py-2.5 text-[13px] sm:text-sm leading-snug font-semibold transition-colors hover:bg-white/15 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white focus-visible:ring-2 focus-visible:ring-[#0094ff] ${
+        aria-current={(currentLang === 'si' && active) || (currentRoute === link.route && !link.href) ? 'page' : undefined}
+        className={`site-nav-tab ${active ? 'site-nav-active' : ''} flex min-w-0 items-center gap-2 rounded-xl px-2.5 py-2.5 text-[13px] sm:text-sm leading-snug font-semibold transition-colors hover:bg-white/15 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white focus-visible:ring-2 focus-visible:ring-[#0094ff] ${
           active ? 'bg-white/15 text-white' : 'text-white/80'
         }`}
       >
@@ -72,8 +73,8 @@ export default function Navbar({
   });
 
   return (
-    <header className="relative z-50 w-full border-b border-white/10 bg-[#19112f] px-5 sm:px-8 2xl:px-10">
-      <nav aria-label="Main navigation" className="flex min-h-[74px] w-full flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3 xl:flex-nowrap">
+    <header className="site-header relative z-50 w-full border-b border-white/10 bg-[#19112f] px-5 sm:px-8 2xl:px-10">
+      <nav aria-label="Main navigation" className="site-nav flex min-h-[74px] w-full flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3 xl:flex-nowrap">
         
         {/* Brand Logo */}
         <a
@@ -88,12 +89,12 @@ export default function Navbar({
           />
         </a>
 
-        <div className="order-last flex w-full min-w-0 flex-wrap items-center justify-center gap-1 border-t border-white/10 pt-2 xl:order-none xl:w-auto xl:flex-1 xl:border-0 xl:pt-0">
+        <div className="site-nav-links order-last flex w-full min-w-0 flex-wrap items-center justify-center gap-1 border-t border-white/10 pt-2 xl:order-none xl:w-auto xl:flex-1 xl:border-0 xl:pt-0">
           {navigationTabs}
         </div>
 
         {/* Right CTA Actions */}
-        <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
+        <div className="site-nav-actions ml-auto flex flex-wrap items-center justify-end gap-2">
           
           {/* Language Selector */}
           <div className="relative">

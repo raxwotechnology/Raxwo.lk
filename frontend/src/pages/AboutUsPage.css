@@ -21,6 +21,8 @@
 }
 
 .about-legacy-page h2 span { color: var(--brand-blue); }
+html:lang(si) .about-legacy-page { padding-top: 0; }
+html:lang(si) .about-legacy-page > section:first-child h1 { color: #fff; }
 .about-legacy-page h2 + p { font-size: 14px; font-weight: 500; line-height: 1.8; }
 
 @media (max-width: 1024px) {
@@ -35,6 +37,7 @@
 .about-hero { min-height: 270px; display: grid; place-items: center; text-align: center; }
 .about-hero-inner { padding-block: 64px; }
 .about-hero h1 { font-family: var(--site-font); font-size: clamp(28px, 3.3vw, 46px); font-weight: 800; line-height: 1.04; letter-spacing: -.025em; }
+.about-hero h1 .type-dark-hero-accent { color: var(--brand-blue); }
 .about-breadcrumb { display: flex; align-items: center; justify-content: center; gap: 9px; margin-top: 12px; font-size: 13px; font-weight: 500; }
 .about-breadcrumb a, .about-breadcrumb span[aria-current] { display: inline-flex; align-items: center; gap: 4px; color: #f4f2fb; text-decoration: none; }
 .about-breadcrumb svg { width: 14px; height: 14px; color: #25b6f7; stroke-width: 2; }

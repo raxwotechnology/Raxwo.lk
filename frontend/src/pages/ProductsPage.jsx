@@ -102,7 +102,7 @@ export default function ProductsPage({
         <div className="software-products-hero-inner">
           <h1 id="software-products-hero-title">
             {lang === 'si'
-              ? 'අපගේ සූදානම් කළ ERP පද්ධති'
+              ? <>අපගේ සූදානම් කළ <span className="page-hero-accent">ERP පද්ධති</span></>
               : lang === 'ta'
                 ? 'எங்கள் ஆயத்த ERP அமைப்புகள்'
                 : <>Our Ready-Made <span className="page-hero-accent">ERP Systems</span></>}
