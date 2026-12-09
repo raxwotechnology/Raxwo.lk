@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { 
   ArrowRight, 
   Check, 
-  Trash2, 
   Edit3, 
   ShieldCheck, 
   Plus, 
@@ -12,6 +11,8 @@ import {
   Package,
   X
 } from 'lucide-react';
+
+const orderPanel = 'rounded-[10px] border border-[var(--section-border)] bg-[var(--section-surface)] shadow-[0_6px_26px_#1b143512]';
 
 export default function OrderCheckoutPage({ 
   cartItem, 
@@ -114,263 +115,248 @@ export default function OrderCheckoutPage({
   };
 
   return (
-    <div className={`w-full pt-6 pb-24 px-6 sm:px-10 lg:px-16 xl:px-20 ${isDark ? 'text-white' : 'text-slate-900'}`}>
+    <div className="reference-section reference-tint w-full px-5 pt-7 pb-20 text-[var(--text-main)] sm:px-8">
+      <div className="reference-container">
       
-      {/* Breadcrumb Navigation */}
-      <nav className="flex items-center gap-2 text-xs text-slate-400 mb-6">
-        <button 
-          onClick={onBackToHome}
-          className="hover:text-[#0094ff] cursor-pointer transition-colors"
-        >
-          {lang === 'si' ? 'මුල් පිටුව' : lang === 'ta' ? 'முகப்பு' : 'Home'}
-        </button>
-        <span>/</span>
-        <span className={isDark ? 'text-white font-medium' : 'text-slate-900 font-medium'}>
-          {lang === 'si' ? 'ඔබගේ ඇණවුම' : lang === 'ta' ? 'உங்கள் ஆர்டர்' : 'Your Order'}
-        </span>
-      </nav>
-
-      {/* Heading section with Pill Badge and Two-Tone Heading */}
-      <div className="max-w-4xl mb-10 text-left">
-        {/* Solid Capsule Pill Badge */}
-        <div className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase shadow-sm mb-3 ${
-          isDark ? 'bg-white text-slate-950' : 'bg-[#0a0f24] text-white'
-        }`}>
-          <ShoppingBag className="w-3.5 h-3.5 text-[#0094ff]" />
-          <span>{lang === 'si' ? 'ඇණවුම් විස්තරය' : lang === 'ta' ? 'ஆர்டர் மேலோட்டம்' : 'Order Overview'}</span>
-        </div>
-
-        {/* Two-Tone Heading */}
-        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight mb-2">
-          <span className={isDark ? 'text-white' : 'text-slate-900'}>
-            {lang === 'si' ? 'ඔබගේ ' : lang === 'ta' ? 'உங்கள் ' : 'Your '}
-          </span>
-          <span className="text-[#0094ff]">
-            {lang === 'si' ? 'ඇණවුම' : lang === 'ta' ? 'ஆர்டர்' : 'Order'}
-          </span>
-        </h1>
-        <p className={`text-sm sm:text-base ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
-          {lang === 'si' ? 'ගෙවීම් කිරීමට පෙර ඔබගේ තේරීම් පරීක්ෂා කරන්න.' : lang === 'ta' ? 'செக்அவுட் செய்வதற்கு முன் உங்கள் தேர்வுகளை மதிப்பாய்வு செய்யவும்.' : 'Review your choices before checkout.'}
-        </p>
-      </div>
-
-      {isRemoved ? (
-        <div className={`p-12 rounded-3xl border text-center max-w-xl mx-auto ${
-          isDark ? 'bg-[#0c101d] border-slate-800' : 'bg-white border-slate-200 shadow-sm'
-        }`}>
-          <ShoppingBag className="w-12 h-12 text-slate-400 mx-auto mb-4" />
-          <h3 className={`text-lg font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>
-            {lang === 'si' ? 'ඔබගේ කරත්තය හිස්ව ඇත' : lang === 'ta' ? 'உங்கள் கூடை காலியாக உள்ளது' : 'Your cart is empty'}
-          </h3>
-          <p className="text-xs text-slate-400 mt-1 mb-6">
-            {lang === 'si' ? 'ඔබ ඇණවුම් ලැයිස්තුවෙන් භාණ්ඩය ඉවත් කර ඇත.' : lang === 'ta' ? 'நீங்கள் ஆர்டர் பட்டியலில் இருந்து தொகுப்பை நீக்கிவிட்டீர்கள்.' : 'You have removed your package from the order list.'}
-          </p>
+        {/* Breadcrumb Navigation */}
+        <nav className="flex items-center gap-2 text-xs text-[var(--section-copy)] mb-6">
           <button
-            onClick={onBackToProducts}
-            className="px-6 py-3 rounded-xl bg-[#0094ff] hover:bg-[#0080dd] text-white font-bold text-xs cursor-pointer shadow-lg shadow-[#0094ff]/25 transition-all"
+            onClick={onBackToHome}
+            className="hover:text-[var(--brand-link)] cursor-pointer transition-colors"
           >
-            {lang === 'si' ? 'නිෂ්පාදන බලන්න' : lang === 'ta' ? 'தயாரிப்புகளை ஆராய்க' : 'Explore Products'}
+            {lang === 'si' ? 'මුල් පිටුව' : lang === 'ta' ? 'முகப்பு' : 'Home'}
           </button>
-        </div>
-      ) : (
-        /* Main 2-Column Grid: Left Item Card + Right Order Summary */
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          
-          {/* Left Column: Order Item Card */}
-          <div className="lg:col-span-8 w-full">
-            <div className={`rounded-3xl p-6 sm:p-8 border transition-all ${
-              isDark 
-                ? 'bg-[#0c101d] border-slate-800 shadow-xl' 
-                : 'bg-white border-slate-200 shadow-sm'
-            }`}>
-              
-              {/* Item Header row */}
-              <div className={`flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-6 border-b ${
-                isDark ? 'border-slate-800' : 'border-slate-200'
-              }`}>
-                <div className="flex items-start gap-4">
-                  {/* Product Visual Avatar / Icon */}
-                  {item.image ? (
-                    <img 
-                      src={item.image} 
-                      alt={item.name} 
-                      className="w-14 h-14 rounded-2xl object-cover border border-slate-800 shrink-0 shadow-md" 
-                    />
-                  ) : (
-                    <div className="w-14 h-14 rounded-2xl bg-[#0094ff]/10 border border-[#0094ff]/30 flex items-center justify-center p-3 shrink-0 shadow-md">
-                      <Package className="w-7 h-7 text-[#0094ff]" />
-                    </div>
-                  )}
+          <span>/</span>
+          <span className="font-medium text-[var(--text-main)]">
+            {lang === 'si' ? 'ඔබගේ ඇණවුම' : lang === 'ta' ? 'உங்கள் ஆர்டர்' : 'Your Order'}
+          </span>
+        </nav>
 
-                  <div>
-                    <h3 className={`text-lg sm:text-xl font-semibold ${isDark ? 'text-white' : 'text-slate-900'}`}>
-                      {item.name}
-                    </h3>
-                    <span className="text-xs text-slate-400 block mt-0.5 font-medium">
-                      {item.subtitle || 'Professional Package'}
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 text-xs text-[#0094ff] font-semibold mt-2 bg-[#0094ff]/10 px-2.5 py-0.5 rounded-full border border-[#0094ff]/20">
-                      <Check className="w-3.5 h-3.5" />
-                      <span>{lang === 'si' ? 'ඔබගේ ව්‍යාපාරයට ගැළපෙන පරිදි සකසා ඇත' : lang === 'ta' ? 'உங்கள் வணிகத்திற்கு ஏற்றவாறு தனிப்பயனாக்கப்பட்டது' : 'Customized for your business'}</span>
-                    </span>
-                  </div>
-                </div>
-
-                {/* Price Display */}
-                <div className="text-left sm:text-right">
-                  <span className="text-xl sm:text-2xl font-black text-[#0094ff]">
-                    {formatPrice(unitPrice)}
-                  </span>
-                </div>
-              </div>
-
-              {/* Bottom Row: Quantity Stepper, Edit Customization, Remove */}
-              <div className="pt-6 flex flex-wrap items-center justify-between gap-4">
-                
-                {/* Quantity Stepper */}
-                <div className="flex items-center gap-3">
-                  <span className={`text-xs font-semibold ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
-                    {lang === 'si' ? 'ප්‍රමාණය' : lang === 'ta' ? 'அளவு' : 'Quantity'}
-                  </span>
-                  <div className={`flex items-center rounded-xl border p-1 ${
-                    isDark ? 'bg-slate-900 border-slate-800' : 'bg-slate-100 border-slate-200'
-                  }`}>
-                    <button
-                      onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                      className="w-7 h-7 flex items-center justify-center text-slate-400 hover:text-[#0094ff] cursor-pointer rounded-lg transition-colors"
-                      title="Decrease quantity"
-                    >
-                      <Minus className="w-3.5 h-3.5" />
-                    </button>
-                    <span className={`w-8 text-center text-xs font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>
-                      {quantity}
-                    </span>
-                    <button
-                      onClick={() => setQuantity(quantity + 1)}
-                      className="w-7 h-7 flex items-center justify-center text-slate-400 hover:text-[#0094ff] cursor-pointer rounded-lg transition-colors"
-                      title="Increase quantity"
-                    >
-                      <Plus className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                </div>
-
-                {/* Edit & Remove Buttons */}
-                <div className="flex items-center gap-3">
-                  <button
-                    type="button"
-                    onClick={handleEdit}
-                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold cursor-pointer border transition-all bg-[#0094ff]/10 text-[#0094ff] border-[#0094ff]/30 hover:bg-[#0094ff] hover:text-white shadow-sm active:scale-95"
-                  >
-                    <Edit3 className="w-3.5 h-3.5" />
-                    <span>{lang === 'si' ? 'වෙනස්කම් සකසන්න' : lang === 'ta' ? 'தனிப்பயனாக்கத்தைத் திருத்து' : 'Edit Customization'}</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setIsRemoved(true)}
-                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-rose-400 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 cursor-pointer transition-all active:scale-95"
-                  >
-                    <X className="w-3.5 h-3.5" />
-                    <span>{lang === 'si' ? 'ඉවත් කරන්න' : lang === 'ta' ? 'நீக்கு' : 'Remove'}</span>
-                  </button>
-                </div>
-
-              </div>
-
-            </div>
+        <div className="mb-9 max-w-4xl">
+          <div className="reference-label inline-flex! items-center gap-2">
+            <ShoppingBag aria-hidden="true" className="h-3.5 w-3.5 text-[var(--brand-blue)]" />
+            <span>{lang === 'si' ? 'ඇණවුම් විස්තරය' : lang === 'ta' ? 'ஆர்டர் மேலோட்டம்' : 'Order Overview'}</span>
           </div>
+          <h1 className="reference-title">
+            {lang === 'si' ? 'ඔබගේ ' : lang === 'ta' ? 'உங்கள் ' : 'Your '}
+            <span className="reference-accent inline">
+              {lang === 'si' ? 'ඇණවුම' : lang === 'ta' ? 'ஆர்டர்' : 'Order'}
+            </span>
+          </h1>
+          <p className="home-copy mt-3">
+            {lang === 'si' ? 'ගෙවීම් කිරීමට පෙර ඔබගේ තේරීම් පරීක්ෂා කරන්න.' : lang === 'ta' ? 'செக்அவுட் செய்வதற்கு முன் உங்கள் தேர்வுகளை மதிப்பாய்வு செய்யவும்.' : 'Review your choices before checkout.'}
+          </p>
+        </div>
 
-          {/* Right Column: Order Summary Card */}
-          <div className="lg:col-span-4 w-full">
-            <div className={`rounded-3xl p-6 sm:p-7 border transition-all ${
-              isDark 
-                ? 'bg-[#0c101d] border-slate-800 shadow-xl' 
-                : 'bg-white border-slate-200 shadow-sm'
-            }`}>
-              
-              <h2 className="text-lg font-bold tracking-tight mb-6">
-                <span className={isDark ? 'text-white' : 'text-slate-900'}>Order </span>
-                <span className="text-[#0094ff]">Summary</span>
-              </h2>
+        {isRemoved ? (
+          <div className={`${orderPanel} mx-auto max-w-xl p-8 text-center sm:p-12`}>
+            <ShoppingBag className="mx-auto mb-4 h-12 w-12 text-[var(--brand-link)]" />
+            <h3 className="text-lg font-bold">
+              {lang === 'si' ? 'ඔබගේ කරත්තය හිස්ව ඇත' : lang === 'ta' ? 'உங்கள் கூடை காலியாக உள்ளது' : 'Your cart is empty'}
+            </h3>
+            <p className="home-copy mt-2 text-sm">
+              {lang === 'si' ? 'ඔබ ඇණවුම් ලැයිස්තුවෙන් භාණ්ඩය ඉවත් කර ඇත.' : lang === 'ta' ? 'நீங்கள் ஆர்டர் பட்டியலில் இருந்து தொகுப்பை நீக்கிவிட்டீர்கள்.' : 'You have removed your package from the order list.'}
+            </p>
+            <button
+              onClick={onBackToProducts}
+              className="reference-button"
+            >
+              {lang === 'si' ? 'නිෂ්පාදන බලන්න' : lang === 'ta' ? 'தயாரிப்புகளை ஆராய்க' : 'Explore Products'}
+            </button>
+          </div>
+        ) : (
+          /* Main 2-Column Grid: Left Item Card + Right Order Summary */
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-              {/* Rows */}
-              <div className="space-y-4 text-xs">
-                <div className="flex items-center justify-between">
-                  <span className={isDark ? 'text-slate-400' : 'text-slate-500'}>Subtotal</span>
-                  <span className={`font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>
-                    {formatPrice(totalPrice)}
-                  </span>
-                </div>
+            {/* Left Column: Order Item Card */}
+            <div className="lg:col-span-8 w-full min-w-0">
+              <div className={`${orderPanel} p-5 sm:p-7`}>
 
-                <div className="flex items-center justify-between">
-                  <span className={isDark ? 'text-slate-400' : 'text-slate-500'}>Customization</span>
-                  <span className="text-[#0094ff] font-bold">
-                    Included
-                  </span>
-                </div>
-
-                <div className={`pt-4 border-t flex items-center justify-between ${
+                {/* Item Header row */}
+                <div className={`flex flex-col md:flex-row md:items-start justify-between gap-4 pb-6 border-b ${
                   isDark ? 'border-slate-800' : 'border-slate-200'
                 }`}>
-                  <span className={`text-sm font-bold ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>Total</span>
-                  <span className="text-xl font-black text-[#0094ff]">
-                    {formatPrice(totalPrice)}
-                  </span>
+                  <div className="flex items-start gap-4">
+                    {/* Product Visual Avatar / Icon */}
+                    {item.image ? (
+                      <img
+                        src={item.image}
+                        alt={item.name}
+                        className="h-12 w-12 shrink-0 rounded-[10px] object-cover sm:h-14 sm:w-14"
+                      />
+                    ) : (
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[10px] bg-[var(--brand-blue)]/15 sm:h-14 sm:w-14">
+                        <Package className="h-6 w-6 text-[var(--brand-link)]" />
+                      </div>
+                    )}
+
+                    <div>
+                      <h3 className="text-lg font-bold">
+                        {item.name}
+                      </h3>
+                      <span className="home-copy mt-0.5 block text-xs font-medium">
+                        {item.subtitle || 'Professional Package'}
+                      </span>
+                      <span className="mt-2 inline-flex items-center gap-1.5 rounded-md bg-[var(--brand-blue)]/15 px-2.5 py-1 text-xs font-semibold text-[var(--brand-link)]">
+                        <Check className="w-3.5 h-3.5" />
+                        <span>{lang === 'si' ? 'ඔබගේ ව්‍යාපාරයට ගැළපෙන පරිදි සකසා ඇත' : lang === 'ta' ? 'உங்கள் வணிகத்திற்கு ஏற்றவாறு தனிப்பயனாக்கப்பட்டது' : 'Customized for your business'}</span>
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Price Display */}
+                  <div className="text-left md:shrink-0 md:text-right">
+                    <span className="text-lg font-bold text-[var(--brand-link)] sm:text-xl">
+                      {formatPrice(unitPrice)}
+                    </span>
+                  </div>
                 </div>
 
-                <div className="flex items-center justify-between pt-1">
-                  <span className={isDark ? 'text-slate-400' : 'text-slate-500'}>Currency</span>
-                  <span className={`text-xs font-bold px-2.5 py-1 rounded-lg border ${
-                    isDark ? 'bg-slate-900 text-slate-300 border-slate-800' : 'bg-slate-100 text-slate-700 border-slate-200'
-                  }`}>
-                    LKR (Rs)
-                  </span>
+                {/* Bottom Row: Quantity Stepper, Edit Customization, Remove */}
+                <div className="pt-6 flex flex-wrap items-center justify-between gap-4">
+
+                  {/* Quantity Stepper */}
+                  <div className="flex items-center gap-3">
+                    <span className={`text-xs font-semibold ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+                      {lang === 'si' ? 'ප්‍රමාණය' : lang === 'ta' ? 'அளவு' : 'Quantity'}
+                    </span>
+                    <div className={`flex items-center rounded-xl border p-1 ${
+                      isDark ? 'bg-slate-900 border-slate-800' : 'bg-slate-100 border-slate-200'
+                    }`}>
+                      <button
+                        onClick={() => setQuantity(Math.max(1, quantity - 1))}
+                        className="w-7 h-7 flex items-center justify-center text-[var(--section-copy)] hover:text-[var(--brand-link)] cursor-pointer rounded-lg transition-colors"
+                        title="Decrease quantity"
+                      >
+                        <Minus className="w-3.5 h-3.5" />
+                      </button>
+                      <span className={`w-8 text-center text-xs font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                        {quantity}
+                      </span>
+                      <button
+                        onClick={() => setQuantity(quantity + 1)}
+                        className="w-7 h-7 flex items-center justify-center text-[var(--section-copy)] hover:text-[var(--brand-link)] cursor-pointer rounded-lg transition-colors"
+                        title="Increase quantity"
+                      >
+                        <Plus className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Edit & Remove Buttons */}
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={handleEdit}
+                      className="flex cursor-pointer items-center gap-1.5 rounded-[10px] border border-[var(--brand-blue)]/40 bg-[var(--brand-blue)]/10 px-3 py-2 text-xs font-semibold text-[var(--brand-link)] transition-colors hover:bg-[var(--brand-blue)]/20"
+                    >
+                      <Edit3 className="w-3.5 h-3.5" />
+                      <span>{lang === 'si' ? 'වෙනස්කම් සකසන්න' : lang === 'ta' ? 'தனிப்பயனாக்கத்தைத் திருத்து' : 'Edit Customization'}</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setIsRemoved(true)}
+                      className="flex items-center gap-1.5 px-4 py-2 rounded-[10px] text-xs font-semibold text-rose-700 dark:text-rose-300 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 cursor-pointer transition-all active:scale-95"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                      <span>{lang === 'si' ? 'ඉවත් කරන්න' : lang === 'ta' ? 'நீக்கு' : 'Remove'}</span>
+                    </button>
+                  </div>
+
                 </div>
+
               </div>
-
-              {/* Proceed to Checkout Button */}
-              <div className="mt-8 space-y-3">
-                <button
-                  type="button"
-                  onClick={handleProceed}
-                  className="w-full py-4 rounded-2xl font-bold text-sm text-white bg-[#0094ff] hover:bg-[#0080dd] shadow-lg shadow-[#0094ff]/25 cursor-pointer transition-all duration-200 hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-2"
-                >
-                  <span>Proceed to Checkout</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={onBackToProducts}
-                  className={`w-full text-center text-xs py-1 transition-colors cursor-pointer ${
-                    isDark ? 'text-slate-400 hover:text-[#0094ff]' : 'text-slate-500 hover:text-[#0094ff]'
-                  }`}
-                >
-                  Continue Shopping
-                </button>
-              </div>
-
-              {/* Bottom Security Banner */}
-              <div className={`mt-8 pt-5 border-t flex items-center gap-3 ${
-                isDark ? 'border-slate-800' : 'border-slate-200'
-              }`}>
-                <ShieldCheck className="w-5 h-5 text-[#0094ff] shrink-0" />
-                <div className="text-left">
-                  <h3 className={`text-xs font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>
-                    Safe and secure
-                  </h3>
-                  <p className="text-[11px] text-slate-400">
-                    Your information is protected.
-                  </p>
-                </div>
-              </div>
-
             </div>
-          </div>
 
-        </div>
-      )}
+            {/* Right Column: Order Summary Card */}
+            <div className="lg:col-span-4 w-full min-w-0">
+              <div className={`${orderPanel} p-5 sm:p-7`}>
+
+                <h2 className="text-lg font-bold tracking-tight mb-6">
+                  <span className={isDark ? 'text-white' : 'text-slate-900'}>Order </span>
+                  <span className="reference-accent">Summary</span>
+                </h2>
+
+                {/* Rows */}
+                <div className="space-y-4 text-xs">
+                  <div className="flex items-center justify-between">
+                    <span className={isDark ? 'text-slate-400' : 'text-slate-500'}>Subtotal</span>
+                    <span className={`font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                      {formatPrice(totalPrice)}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center justify-between">
+                    <span className={isDark ? 'text-slate-400' : 'text-slate-500'}>Customization</span>
+                    <span className="font-semibold text-[var(--brand-link)]">
+                      Included
+                    </span>
+                  </div>
+
+                  <div className={`pt-4 border-t flex items-center justify-between ${
+                    isDark ? 'border-slate-800' : 'border-slate-200'
+                  }`}>
+                    <span className={`text-sm font-bold ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>Total</span>
+                    <span className="text-lg font-bold text-[var(--brand-link)] sm:text-xl">
+                      {formatPrice(totalPrice)}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center justify-between pt-1">
+                    <span className={isDark ? 'text-slate-400' : 'text-slate-500'}>Currency</span>
+                    <span className={`text-xs font-bold px-2.5 py-1 rounded-lg border ${
+                      isDark ? 'bg-slate-900 text-slate-300 border-slate-800' : 'bg-slate-100 text-slate-700 border-slate-200'
+                    }`}>
+                      LKR (Rs)
+                    </span>
+                  </div>
+                </div>
+
+                {/* Proceed to Checkout Button */}
+                <div className="mt-8 space-y-3">
+                  <button
+                    type="button"
+                    onClick={handleProceed}
+                    className="reference-button mt-0! w-full justify-center gap-2"
+                  >
+                    <span>Proceed to Checkout</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={onBackToProducts}
+                    className={`w-full text-center text-xs py-1 transition-colors cursor-pointer ${
+                      isDark ? 'text-slate-400 hover:text-[var(--brand-link)]' : 'text-[var(--section-copy)] hover:text-[var(--brand-link)]'
+                    }`}
+                  >
+                    Continue Shopping
+                  </button>
+                </div>
+
+                {/* Bottom Security Banner */}
+                <div className={`mt-8 pt-5 border-t flex items-center gap-3 ${
+                  isDark ? 'border-slate-800' : 'border-slate-200'
+                }`}>
+                  <ShieldCheck className="h-5 w-5 shrink-0 text-[var(--brand-link)]" />
+                  <div className="text-left">
+                    <p className="text-xs font-bold text-[var(--text-main)]">
+                      Safe and secure
+                    </p>
+                    <p className="home-copy text-[11px]">
+                      Your information is protected.
+                    </p>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+        )}
+
+      </div>
 
       {/* Interactive Checkout Modal (Fallback) */}
       {isCheckoutModalOpen && (
