@@ -1,10 +1,11 @@
 import React from 'react';
-import { CheckCircle, Mail, MapPin, Phone, Send } from 'lucide-react';
+import { CheckCircle, Globe2, Mail, MapPin, Phone, Send } from 'lucide-react';
 
 const contacts = [
   { icon: MapPin, label: ['Company', 'සමාගම', 'நிறுவனம்'], value: 'Raxwo Pvt Ltd' },
   { icon: Phone, label: ['Phone', 'දුරකථනය', 'தொலைபேசி'], value: '0743573333', href: 'tel:+94743573333' },
   { icon: Mail, label: ['Email', 'විද්‍යුත් තැපෑල', 'மின்னஞ்சல்'], value: 'contact@raxwo.net', href: 'mailto:contact@raxwo.net' },
+  { icon: Globe2, label: ['Website', 'වෙබ් අඩවිය', 'Website'], value: 'raxwo.net', href: 'https://raxwo.net', target: '_blank', rel: 'noopener noreferrer' },
 ];
 
 export default function ContactSection({
@@ -40,14 +41,14 @@ export default function ContactSection({
             {translate('Fill out the form and our team will respond within one business day.', 'Form එක පුරවන්න. අපේ Team එක වැඩ කරන දිනයක් ඇතුළත පිළිතුරු දෙනවා.', 'படிவத்தை நிரப்புங்கள். எங்கள் குழு ஒரு வேலை நாளுக்குள் பதிலளிக்கும்.')}
           </p>
           <div className="space-y-5">
-            {contacts.map(({ icon: Icon, label, value, href }) => (
+            {contacts.map(({ icon: Icon, label, value, href, target, rel }) => (
               <div key={value} className={`flex items-center gap-4 rounded-2xl border p-4 shadow-sm ${surface}`}>
                 <span className={`grid size-11 shrink-0 place-items-center rounded-xl ${isDark ? 'bg-blue-500/15 text-blue-300' : 'bg-brand-soft text-brand-link'}`}>
                   <Icon size={20} aria-hidden="true" />
                 </span>
                 <div className="min-w-0">
                   <p className={`text-xs font-medium tracking-wide uppercase ${isDark ? 'text-slate-300' : 'text-brand-muted'}`}>{translate(...label)}</p>
-                  {href ? <a href={href} className="break-words text-sm font-semibold hover:underline">{value}</a>
+                  {href ? <a href={href} target={target} rel={rel} className="break-words text-sm font-semibold hover:underline">{value}</a>
                     : <p className="text-sm font-semibold">{value}</p>}
                 </div>
               </div>
