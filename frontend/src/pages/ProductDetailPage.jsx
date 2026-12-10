@@ -5,6 +5,7 @@ import { isPlainClick } from '../routes';
 import { ArrowRight, Check, CheckCircle2, Monitor, PackageCheck, Smartphone, Star, Tablet, Wrench } from 'lucide-react';
 import './PageHero.css';
 import '../HeroTypography.css';
+import '../components/OurProducts.css';
 import HeroBadge from '../components/HeroBadge';
 
 export default function ProductDetailPage({ 
@@ -504,20 +505,13 @@ export default function ProductDetailPage({
       </div>
 
       {/* 3. Section Divider with Header */}
-      <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-20">
-        <span className={`text-[11px] font-bold tracking-[0.25em] uppercase mb-2 inline-block ${
-          isDark ? 'text-cyan-400' : 'text-brand-link'
-        }`}>
-          INTERACTIVE MODULE WALKTHROUGH
-        </span>
-        <h2 className={`text-2xl sm:text-3xl font-bold tracking-tight ${
-          isDark ? 'text-white' : 'text-brand-ink'
-        }`}>
-          Explore How {p.name} Powers Your Daily Operations
+      <div className="our-products-intro text-[#14243c] max-w-3xl mx-auto mb-16 sm:mb-20">
+        <span className="reference-label">Interactive Module Walkthrough</span>
+        <h2>
+          Explore How {p.name} Powers <span>Your Daily Operations</span>
         </h2>
-        <p className={`text-sm sm:text-base mt-3 max-w-xl mx-auto ${
-          isDark ? 'text-slate-300' : 'text-brand-muted'
-        }`}>
+        <span className="our-products-underline" aria-hidden="true" />
+        <p className="max-w-xl mx-auto">
           {lang === 'si'
             ? 'පහත modules වල previews බලන්න PC, Tablet හෝ Mobile තෝරන්න.'
             : 'Choose PC, Tablet, or Mobile to see a different layout for each module preview.'}
@@ -539,7 +533,7 @@ export default function ProductDetailPage({
               onClick={() => setPreviewMode(mode)}
               className={`inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-link sm:px-4 ${
                 previewMode === mode
-                  ? 'bg-brand-primary text-white'
+                  ? 'bg-brand-accent text-brand-ink'
                   : isDark ? 'text-slate-300 hover:bg-slate-800' : 'text-slate-700 hover:bg-slate-100'
               }`}
             >
@@ -633,19 +627,16 @@ export default function ProductDetailPage({
           ? 'bg-gradient-to-b from-[#0c1228] to-[#070a16] border-slate-800 shadow-2xl' 
           : 'bg-white border-brand-border shadow-xl'
       }`}>
-        <span className="text-xs font-bold uppercase tracking-widest text-brand-accent mb-2 inline-block">
-          GET THIS PRODUCTION-READY SOLUTION
-        </span>
-        <h3 className={`text-2xl sm:text-2xl lg:text-3xl font-semibold tracking-tight mb-3 ${
-          isDark ? 'text-white' : 'text-brand-ink'
-        }`}>
-          Ready to Deploy {p.name} for Your Business?
-        </h3>
-        <p className={`text-sm sm:text-base max-w-xl mx-auto mb-8 ${
-          isDark ? 'text-slate-300' : 'text-brand-muted'
-        }`}>
-          Pay once, own forever. Receive the full Git repository, deployment instructions, and 12-month Sri Lankan hardware warranty.
-        </p>
+        <div className="our-products-intro text-[#14243c] mb-8">
+          <span className="reference-label">Get This Production-Ready Solution</span>
+          <h2>
+            Ready to Deploy {p.name} <span>for Your Business?</span>
+          </h2>
+          <span className="our-products-underline" aria-hidden="true" />
+          <p className="max-w-xl mx-auto">
+            Pay once, own forever. Receive the full Git repository, deployment instructions, and 12-month Sri Lankan hardware warranty.
+          </p>
+        </div>
 
         <div className="flex flex-wrap items-center justify-center gap-4">
           <button

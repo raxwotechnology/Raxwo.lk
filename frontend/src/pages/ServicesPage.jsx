@@ -100,9 +100,16 @@ export default function ServicesPage({ route, lang, onNavigate }) {
 
       <section className="bg-brand-tint px-5 py-11 sm:px-8 sm:py-14" aria-labelledby="service-offerings">
         <div className="mx-auto max-w-7xl">
-          <h2 id="service-offerings" className="type-light-heading mb-6">
-            {service ? copy('What we offer', 'අපි ලබාදෙන Services') : copy('Explore our services', 'අපේ Services බලන්න')}
-          </h2>
+          {service ? (
+            <h2 id="service-offerings" className="type-light-heading mb-6">{copy('What we offer', 'අපි ලබාදෙන Services')}</h2>
+          ) : (
+            <div className="our-products-intro text-[#14243c]">
+              <span className="reference-label">{copy('Our Expertise', 'අපගේ විශේෂඥතාව')}</span>
+              <h2 id="service-offerings">{isSinhala ? 'අපගේ' : 'Explore Our'} <span>{isSinhala ? 'සේවා' : 'Services'}</span></h2>
+              <span className="our-products-underline" aria-hidden="true" />
+              <p>{copy('Discover tailored technology and digital solutions designed to help your business grow.', 'ඔබේ ව්‍යාපාරය වර්ධනය කිරීමට සැලසුම් කළ තාක්ෂණික සහ ඩිජිටල් විසඳුම් සොයාගන්න.')}</p>
+            </div>
+          )}
           {service ? (
             <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {service.offerings.map(([name, text, textSi]) => (

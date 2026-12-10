@@ -616,7 +616,7 @@ export default function App() {
                 lang={lang}
               />
               <OurProducts lang={lang} />
-              <WhyChooseRaxwo onContactClick={() => handleRouteChange('contact')} />
+              <WhyChooseRaxwo lang={lang} onContactClick={() => handleRouteChange('contact')} />
             </div>
           )}
 

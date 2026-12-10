@@ -1,8 +1,9 @@
 import React from 'react';
-import { ArrowRight, ChevronDown, Headphones, MessagesSquare, Puzzle, Rocket } from 'lucide-react';
+import { ArrowRight, Headphones, MessagesSquare, Puzzle, Rocket } from 'lucide-react';
 import { isPlainClick, routePath } from '../routes';
 import whyChooseIllustration from '../assets/why-choose-raxwo-team.png';
 import './WhyChooseRaxwo.css';
+import './OurProducts.css';
 
 const steps = [
   {
@@ -31,7 +32,8 @@ const steps = [
   },
 ];
 
-export default function WhyChooseRaxwo({ onContactClick }) {
+export default function WhyChooseRaxwo({ onContactClick, lang = 'en' }) {
+  const copy = (en, si) => lang === 'si' ? si : en;
   const handleContact = (event) => {
     if (!isPlainClick(event) || !onContactClick) return;
     event.preventDefault();
@@ -42,14 +44,14 @@ export default function WhyChooseRaxwo({ onContactClick }) {
     <section className="why-choose" aria-labelledby="why-choose-title">
       <div className="why-choose-container">
         <div className="why-choose-intro">
-          <div className="why-choose-copy">
-            <span className="why-choose-badge">THE RAXWO APPROACH</span>
+          <div className="why-choose-copy our-products-intro">
+            <span className="reference-label">{copy('The Raxwo Approach', 'Raxwo ක්‍රමවේදය')}</span>
             <h2 id="why-choose-title">
-              <span>Why Choose</span>
-              {' '}
-              <strong>Raxwo?</strong>
+              {copy('Why Choose', 'ඇයි තෝරාගන්නේ')}{' '}
+              <span>{copy('Raxwo?', 'Raxwo?')}</span>
             </h2>
-            <p>A clear path from your business needs to a working solution.</p>
+            <span className="our-products-underline" aria-hidden="true" />
+            <p>{copy('A clear path from your business needs to a working solution.', 'ඔබේ ව්‍යාපාරික අවශ්‍යතාවල සිට ක්‍රියාත්මක විසඳුමක් දක්වා පැහැදිලි මාර්ගයක්.')}</p>
           </div>
           <img
             className="why-choose-illustration"
@@ -61,27 +63,26 @@ export default function WhyChooseRaxwo({ onContactClick }) {
         </div>
 
         <div className="why-choose-steps" aria-label="The Raxwo approach">
-          {steps.map(({ number, title, description, icon: Icon }, index) => (
+          {steps.map(({ number, title, description, icon: Icon }) => (
             <article className="why-choose-step" key={number}>
               <div className="why-choose-marker" aria-hidden="true">{number}</div>
-              <details className="why-choose-card" open={index === 0}>
-                <summary className="why-choose-question">
+              <div className="why-choose-card">
+                <div className="why-choose-question">
                   <Icon className="why-choose-icon" size={38} strokeWidth={1.8} aria-hidden="true" />
                   <span className="why-choose-question-title">{title}</span>
-                  <ChevronDown className="why-choose-toggle" size={20} aria-hidden="true" />
-                </summary>
+                </div>
                 <p>{description}</p>
-              </details>
+              </div>
             </article>
           ))}
         </div>
 
         <a
-          className="why-choose-cta"
+          className="reference-button why-choose-cta"
           href={routePath('contact')}
           onClick={handleContact}
         >
-          Let’s Discuss Your Project
+          {copy('Let’s Discuss Your Project', 'ඔබගේ ව්‍යාපෘතිය ගැන සාකච්ඡා කරමු')}
           <ArrowRight size={20} aria-hidden="true" />
         </a>
       </div>

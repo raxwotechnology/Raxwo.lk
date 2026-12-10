@@ -732,7 +732,7 @@ function ReferenceAboutUsPage({ onContactClick, lang = 'en' }) {
             <h2 id="about-company-title">{isSi ? 'Raxwo Pvt Ltd ගැන' : 'About Raxwo Pvt Ltd'}</h2>
             <h3 className="reference-accent">{isSi ? 'ඔබේ විශ්වාසදායක මෘදුකාංග සංවර්ධන සහ ඩිජිටල් විසඳුම් හවුල්කරු' : 'Your Trusted Software Development & Digital Solutions Partner'}</h3>
             <p>{isSi ? <> <strong>Raxwo Pvt Ltd</strong> යනු ශ්‍රී ලංකාවේ පිහිටි නවීන <strong>මෘදුකාංග සංවර්ධන සමාගමකි</strong>. ලොව පුරා ව්‍යාපාර සඳහා <strong>අභිරුචි මෘදුකාංග, නිෂ්පාදන සංවර්ධනය, වෙබ් නිර්මාණ</strong> සහ <strong>ඩිජිටල් අලෙවිකරණ විසඳුම්</strong> සපයමින්, ව්‍යාපාරික අභියෝග සැබෑ ප්‍රතිඵල ලබා දෙන පුළුල් කළ හැකි ඩිජිටල් විසඳුම් බවට පරිවර්තනය කිරීම අපගේ මෙහෙවරයි.</> : <>At <strong>Raxwo Pvt Ltd</strong>, we are a forward-thinking <strong>software development company based in Sri Lanka</strong>, delivering <strong>custom software, product development, web design,</strong> and <strong>digital marketing solutions</strong> for businesses worldwide. Our mission is simple — to transform business challenges into scalable, digital-first solutions that generate real results.</>}</p>
-            <button className="about-primary-button" type="button" onClick={onContactClick}>{isSi ? 'ඔබගේ ව්‍යාපෘතිය අරඹන්න' : 'Start Your Project'} <ArrowRight aria-hidden="true" /></button>
+            <button className="about-primary-button reference-button" type="button" onClick={onContactClick}>{isSi ? 'ඔබගේ ව්‍යාපෘතිය අරඹන්න' : 'Start Your Project'} <ArrowRight aria-hidden="true" /></button>
           </div>
         </div>
       </section>

@@ -20,6 +20,20 @@
 
 .why-choose-copy { max-width: 640px; }
 
+.why-choose-copy.our-products-intro {
+  padding-inline: 0;
+  text-align: left;
+}
+
+.why-choose-copy.our-products-intro h2 span {
+  display: inline;
+}
+
+.why-choose-copy.our-products-intro .our-products-underline {
+  margin-right: 0;
+  margin-left: 0;
+}
+
 .why-choose-badge {
   display: inline-block;
   padding: 7px 15px;
@@ -104,8 +118,11 @@
 
 .why-choose-card {
   width: 100%;
+  height: 100%;
   min-height: 0;
   margin-top: 20px;
+  display: flex;
+  flex-direction: column;
   border: 1px solid #ded8f3;
   border-radius: 16px;
   background: #fff;
@@ -119,11 +136,10 @@
   gap: 14px;
   min-height: 108px;
   padding: 22px 20px;
-  cursor: pointer;
+  cursor: default;
   list-style: none;
 }
 
-.why-choose-question::-webkit-details-marker { display: none; }
 .why-choose-question:focus-visible { outline: 3px solid #26b6f7; outline-offset: -3px; }
 .why-choose-icon { flex: none; color: #0c1a57; }
 .why-choose-step:nth-child(1) .why-choose-icon,
@@ -139,10 +155,6 @@
   line-height: 1.25;
 }
 
-.why-choose-toggle { flex: none; color: #536075; transition: transform .2s ease, color .2s ease; }
-.why-choose-card[open] .why-choose-question-title { color: #0094ff; }
-.why-choose-card[open] .why-choose-toggle { color: #0094ff; transform: rotate(180deg); }
-
 .why-choose-card p {
   margin: 0;
   padding: 0 20px 24px 72px;
@@ -152,24 +164,9 @@
 }
 
 .why-choose-cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   gap: 12px;
   margin: 64px auto 0;
-  padding: 15px 34px;
-  border-radius: 14px;
-  background: var(--brand-blue, #38b6ff);
-  color: #0c0227;
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 1.2;
-  text-decoration: none;
-  transition: filter 180ms ease, transform 180ms ease;
 }
-
-.why-choose-cta:hover { filter: brightness(1.06); transform: translateY(-1px); }
-.why-choose-cta:focus-visible { outline: 3px solid #0c294c; outline-offset: 4px; }
 
 @media (max-width: 980px) {
   .why-choose-intro { grid-template-columns: minmax(0, 1fr) minmax(260px, 340px); gap: 36px; }

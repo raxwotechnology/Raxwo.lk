@@ -70,9 +70,9 @@ html:lang(si) .about-legacy-page > section:first-child h1 { color: #fff; }
 .about-intro h3 { margin-top: 0; }
 .about-intro p { margin-top: 14px; max-width: 565px; }
 .about-intro strong { font-weight: 700; }
-.about-primary-button { display: inline-flex; align-items: center; gap: 7px; margin-top: 27px; padding: 10px 15px; border: 0; border-radius: 7px; background: #000; color: white; font-size: 12px !important; font-weight: 600 !important; cursor: pointer; }
+.about-primary-button { display: inline-flex; align-items: center; gap: 7px; margin-top: 27px; padding: 10px 15px; border: 0; border-radius: var(--site-corner); background: var(--brand-purple); color: white; font-size: 12px !important; font-weight: 600 !important; cursor: pointer; transition: background-color 200ms ease, color 200ms ease; }
 .about-primary-button svg, .about-cta-primary svg { width: 14px; height: 14px; }
-.about-primary-button:hover { background: #1a1a1a; }
+.about-primary-button:hover { background: var(--brand-link); color: white; }
 
 /* Keep the carousel compact only where it follows the About page purpose cards. */
 .about-page .about-purpose { padding-bottom: 52px; }
