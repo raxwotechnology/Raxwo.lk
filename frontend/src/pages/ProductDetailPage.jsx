@@ -7,6 +7,7 @@ import './PageHero.css';
 import '../HeroTypography.css';
 import '../components/OurProducts.css';
 import HeroBadge from '../components/HeroBadge';
+import './ProductDetailPage.css';
 
 export default function ProductDetailPage({ 
   product, 
@@ -371,20 +372,14 @@ export default function ProductDetailPage({
       </nav>
 
       {/* 2. Top Product Header Showcase Card */}
-      <div className={`product-detail-hero max-w-7xl mx-auto rounded-3xl p-6 sm:p-10 border mb-20 transition-all ${
-        isDark 
-          ? 'bg-[#0a0f24]/95 border-slate-800 shadow-2xl' 
-          : 'bg-white border-brand-border/90 shadow-xl'
-      }`}>
+      <div className="product-detail-hero product-overview-card max-w-7xl mx-auto rounded-3xl p-6 sm:p-10 border mb-20 transition-all">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           
-          <div className={`max-w-3xl ${isDark ? 'page-hero-dark' : 'hero-typography-light'}`}>
+          <div className="product-overview-copy max-w-3xl hero-typography-light">
             {/* Category Badge & Tech Tag */}
-            <div className="flex flex-wrap items-center gap-2.5 mb-4">
+            <div className="product-overview-badges flex flex-wrap items-center gap-2.5 mb-4">
               <HeroBadge icon={PackageCheck}>{lang === 'si' ? 'ව්‍යාපාරික මෘදුකාංග විසඳුම' : lang === 'ta' ? 'வணிக மென்பொருள் தீர்வு' : (p.badge || p.category)}</HeroBadge>
-              <span className={`text-[11px] font-semibold px-3 py-1 rounded-full border ${
-                isDark ? 'bg-slate-900 text-cyan-400 border-slate-700' : 'bg-brand-soft text-brand-link border-brand-border'
-              }`}>
+              <span className="product-license-badge text-[11px] font-semibold">
                 100% Full Source Code &amp; Lifetime License
               </span>
             </div>
@@ -399,21 +394,17 @@ export default function ProductDetailPage({
             </p>
 
             {/* Star Rating & Highlights */}
-            <div className="flex flex-wrap items-center gap-6 mt-6 text-xs sm:text-sm">
+            <div className="product-overview-highlights flex flex-wrap items-center gap-6 mt-6 text-xs sm:text-sm">
               <div className="flex items-center text-amber-400 gap-1 font-bold">
                 <Star className="w-4 h-4 fill-amber-400 text-amber-400" />
-                <span className={isDark ? 'text-white' : 'text-brand-ink'}>{p.rating || 4.9}</span>
-                <span className={isDark ? 'text-slate-400' : 'text-brand-muted'}>({p.reviewsCount || 84}+ verified deployments)</span>
+                <span className="text-brand-ink">{p.rating || 4.9}</span>
+                <span className="text-brand-muted">({p.reviewsCount || 84}+ verified deployments)</span>
               </div>
-              <div className={`flex items-center gap-1.5 font-semibold ${
-                isDark ? 'text-emerald-400' : 'text-emerald-600'
-              }`}>
+              <div className="flex items-center gap-1.5 font-semibold text-emerald-600">
                 <Check className="w-4 h-4" />
                 <span>Zero Monthly Fees</span>
               </div>
-              <div className={`flex items-center gap-1.5 font-semibold ${
-                isDark ? 'text-cyan-400' : 'text-brand-link'
-              }`}>
+              <div className="flex items-center gap-1.5 font-semibold text-brand-link">
                 <Check className="w-4 h-4" />
                 <span>Sri Lanka VAT &amp; SSCL Ready</span>
               </div>
@@ -421,23 +412,17 @@ export default function ProductDetailPage({
           </div>
 
           {/* Pricing & CTA Panel */}
-          <div className={`p-6 sm:p-7 rounded-2xl border flex flex-col justify-between shrink-0 min-w-[280px] ${
-            isDark ? 'bg-[#0f1738]/80 border-blue-500/30' : 'bg-brand-soft/60 border-brand-border'
-          }`}>
+          <div className="product-overview-pricing p-6 sm:p-7 rounded-2xl border flex flex-col justify-between shrink-0 min-w-[280px]">
             <div>
-              <span className={`text-[11px] font-bold uppercase tracking-wider block ${
-                isDark ? 'text-slate-400' : 'text-brand-muted'
-              }`}>
+              <span className="product-overview-investment text-[11px] font-bold uppercase tracking-wider block">
                 One-Time Perpetual Investment
               </span>
               <div className="flex items-baseline gap-2 mt-1">
-                <span className={`text-xl sm:text-2xl font-semibold tabular-nums ${
-                  isDark ? 'text-white' : 'text-brand-ink'
-                }`}>
+                <span className="text-xl sm:text-2xl font-semibold tabular-nums text-brand-ink">
                   {formatPrice(p.priceLKR)}
                 </span>
               </div>
-              <span className={`text-xs block mt-1 ${isDark ? 'text-slate-400' : 'text-brand-muted'}`}>
+              <span className="text-xs block mt-1 text-brand-muted">
                 Includes unminified React / Node code
               </span>
             </div>
@@ -453,13 +438,9 @@ export default function ProductDetailPage({
 
               <button
                 onClick={() => onRequestCustomize(p)}
-                className={`w-full py-3 px-5 rounded-xl font-semibold text-xs transition-colors flex items-center justify-center gap-2 cursor-pointer border ${
-                  isDark 
-                    ? 'bg-slate-900/90 text-slate-200 border-slate-700 hover:bg-slate-800' 
-                    : 'bg-white text-slate-800 border-slate-300 hover:bg-slate-100 shadow-sm'
-                }`}
+                className="w-full py-3 px-5 rounded-xl font-semibold text-xs transition-colors flex items-center justify-center gap-2 cursor-pointer border bg-white text-brand-ink border-brand-link hover:bg-brand-soft"
               >
-                <Wrench className="w-3.5 h-3.5 text-slate-400" />
+                <Wrench className="w-3.5 h-3.5 text-brand-link" />
                 <span>Request Customization</span>
               </button>
             </div>
@@ -627,13 +608,13 @@ export default function ProductDetailPage({
           ? 'bg-gradient-to-b from-[#0c1228] to-[#070a16] border-slate-800 shadow-2xl' 
           : 'bg-white border-brand-border shadow-xl'
       }`}>
-        <div className="our-products-intro text-[#14243c] mb-8">
+        <div className="product-overview-cta our-products-intro text-[#14243c] mb-8">
           <span className="reference-label">Get This Production-Ready Solution</span>
           <h2>
             Ready to Deploy {p.name} <span>for Your Business?</span>
           </h2>
           <span className="our-products-underline" aria-hidden="true" />
-          <p className="max-w-xl mx-auto">
+          <p className="product-overview-cta-copy max-w-xl mx-auto">
             Pay once, own forever. Receive the full Git repository, deployment instructions, and 12-month Sri Lankan hardware warranty.
           </p>
         </div>
