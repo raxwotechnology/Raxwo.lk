@@ -760,9 +760,9 @@ export default function App() {
             />
           )}
 
-          {currentRoute === 'our-team' && <OurTeamPage />}
+          {currentRoute === 'our-team' && <OurTeamPage lang={lang} />}
 
-          {currentRoute === 'careers' && <CareersPage />}
+          {currentRoute === 'careers' && <CareersPage lang={lang} />}
 
           {currentRoute === 'portfolio' && <PortfolioPage onContact={() => handleRouteChange('contact')} lang={lang} />}
 

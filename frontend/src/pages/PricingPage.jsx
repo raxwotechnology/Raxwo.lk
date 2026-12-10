@@ -3,6 +3,8 @@ import { Check, Minus, Sparkles } from 'lucide-react';
 import { isPlainClick, routePath } from '../routes';
 import './PageHero.css';
 import './ProductsPage.css';
+import '../HeroTypography.css';
+import HeroBadge from '../components/HeroBadge';
 
 const fallbackUsdRate = 0.0033;
 
@@ -135,14 +137,15 @@ export default function PricingPage({
     <>
       <section className="software-products-hero page-hero-dark" aria-labelledby="pricing-hero-title">
         <div className="software-products-hero-inner">
-          <h1 id="pricing-hero-title">
+          <HeroBadge icon={Sparkles}>{translate('Pricing Plans', 'මිල සැලසුම්', 'விலைத் திட்டங்கள்')}</HeroBadge>
+          <h1 id="pricing-hero-title" className="hero-typography-title">
           {lang === 'si'
             ? <>සරල Pricing සහ <span className="page-hero-accent">පැහැදිලි මිල ගණන්</span></>
             : lang === 'ta'
               ? 'எளிய மற்றும் வெளிப்படையான விலை'
               : <> <span>Simple &amp;</span>{' '}<span className="page-hero-accent">Transparent Pricing</span></>}
           </h1>
-          <p>
+          <p className="hero-typography-copy">
           {lang === 'si' 
             ? 'එක් වරක් ගෙවන්න. Full Source Code එකේ 100% අයිතිය ඔබටයි. මාසික ගාස්තු නැහැ.'
             : lang === 'ta' 

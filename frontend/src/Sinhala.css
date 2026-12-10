@@ -41,12 +41,8 @@ html:lang(si) .site-nav-active::after {
 
 /* The Sinhala glyphs have a taller visual body than the Latin hero font. */
 html:lang(si) .reference-hero .hero-title,
-html:lang(si) .software-products-hero h1,
 html:lang(si) .about-legacy-page > section:first-child h1,
-html:lang(si) .about-hero h1,
-html:lang(si) .portfolio-hero h1,
-html:lang(si) .contact-hero h1,
-html:lang(si) .page-hero-dark h1.page-hero-banner-title {
+html:lang(si) .about-legacy-page .about-hero h1 {
   font-size: clamp(27px, 2.65vw, 38px);
   font-weight: 700;
   line-height: 1.35;
@@ -54,10 +50,7 @@ html:lang(si) .page-hero-dark h1.page-hero-banner-title {
 }
 
 html:lang(si) .reference-hero .hero-title,
-html:lang(si) .software-products-hero h1,
-html:lang(si) .portfolio-hero h1,
-html:lang(si) .contact-hero h1,
-html:lang(si) .page-hero-dark h1.page-hero-banner-title {
+html:lang(si) .about-legacy-page .about-hero h1 {
   color: #fff;
 }
 
@@ -78,23 +71,9 @@ html:lang(si) .about-legacy-page.text-white > section:first-child h1 {
   color: #fff;
 }
 
-html:lang(si) .product-detail-hero h1.page-hero-title {
-  font-size: clamp(26px, 2.4vw, 31px);
-  font-weight: 700;
-  line-height: 1.4;
-  letter-spacing: normal;
-}
-
 html:lang(si) .product-detail-hero .page-hero-copy {
   font-size: 14px;
   line-height: 1.8;
-}
-
-html:lang(si) .service-hero h1 {
-  font-size: clamp(26px, 2.4vw, 31px);
-  font-weight: 700;
-  line-height: 1.4;
-  letter-spacing: normal;
 }
 
 html:lang(si) .reference-hero .hero-title > span,
@@ -124,17 +103,9 @@ html:lang(si) .service-hero .page-hero-copy {
 
 @media (max-width: 640px) {
   html:lang(si) .reference-hero .hero-title,
-  html:lang(si) .software-products-hero h1,
   html:lang(si) .about-legacy-page > section:first-child h1,
-  html:lang(si) .about-hero h1,
-  html:lang(si) .portfolio-hero h1,
-  html:lang(si) .contact-hero h1,
-  html:lang(si) .page-hero-dark h1.page-hero-banner-title {
+  html:lang(si) .about-legacy-page .about-hero h1 {
     font-size: 28px;
     line-height: 1.4;
-  }
-
-  html:lang(si) .service-hero h1 {
-    font-size: 26px;
   }
 }

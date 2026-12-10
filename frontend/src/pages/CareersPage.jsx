@@ -1,13 +1,17 @@
 import React from 'react';
 import { ArrowRight, BriefcaseBusiness } from 'lucide-react';
 import './PageHero.css';
+import '../HeroTypography.css';
+import HeroBadge from '../components/HeroBadge';
 
-export default function CareersPage() {
+export default function CareersPage({ lang = 'en' }) {
+  const isSi = lang === 'si';
   return (
     <div className="bg-white text-brand-ink font-sans">
       <section className="page-hero-dark bg-[var(--brand-purple)] px-6 py-16 text-white sm:px-10 lg:px-16">
         <div className="mx-auto max-w-7xl">
-          <h1 className="page-hero-title page-hero-banner-title">Careers</h1>
+          <HeroBadge icon={BriefcaseBusiness}>{isSi ? 'වෘත්තීය අවස්ථා' : 'Career Opportunities'}</HeroBadge>
+          <h1 className="page-hero-title page-hero-banner-title hero-typography-title">Careers</h1>
           <nav aria-label="Breadcrumb" className="mt-5 flex items-center gap-2 text-sm text-white/80">
             <a href="/" className="hover:text-[var(--brand-blue)]">Home</a><span aria-hidden="true">/</span><span aria-current="page">Careers</span>
           </nav>

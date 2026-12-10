@@ -6,7 +6,7 @@
 .portfolio-card-media>img[src*="phone-plaza-shop-sample"]{transform:scale(1.34);transform-origin:center top}
 .portfolio-company strong{font-size:13px}.portfolio-company span:not(.portfolio-company-logo){font-size:12px}.portfolio-tags span{font-size:11px}.portfolio-card-review p{font-size:13px}.portfolio-card-actions button,.portfolio-card-actions a{font-size:12px}.portfolio-review-person strong{font-size:12px}.portfolio-review-person small{font-size:11px}
 
-.portfolio-hero h1 span{background:linear-gradient(100deg,#21d5ef,#168df6);background-clip:text;-webkit-text-fill-color:transparent}
+.portfolio-hero h1 span{color:#20b2f5;background:none;-webkit-text-fill-color:currentColor}
 .portfolio-feedback-heading h2 em{display:block}
 .portfolio-review-person .portfolio-stars,.portfolio-feedback-person .portfolio-stars{font-size:16px;letter-spacing:1.5px}
 .portfolio-company-initial{font-size:15px;letter-spacing:-.04em}

@@ -25,6 +25,8 @@ import OurProducts from '../components/OurProducts';
 import ClientLogos from '../components/ClientLogos';
 import './PageHero.css';
 import './ContactUsPage.css';
+import '../HeroTypography.css';
+import HeroBadge from '../components/HeroBadge';
 
 export default function ContactUsPage({
   theme = 'dark',
@@ -152,20 +154,16 @@ export default function ContactUsPage({
       <section className="contact-hero page-hero-dark w-full px-4 sm:px-8 lg:px-16 xl:px-20 mb-16 sm:mb-20">
         <div className={`contact-hero-inner max-w-4xl mx-auto text-center ${isDark ? 'page-hero-dark' : ''}`}>
           
-          <span className={`contact-hero-badge inline-block px-4 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase mb-5 shadow-sm ${
-            isDark ? 'bg-white text-brand-ink' : 'bg-[#0a0f24] text-white'
-          }`}>
-            {lang === 'si' ? 'සම්බන්ධ වන්න' : lang === 'ta' ? 'எங்களைத் தொடர்பு கொள்ள' : 'Get In Touch'}
-          </span>
+          <HeroBadge icon={Phone}>{lang === 'si' ? 'සම්බන්ධ වන්න' : lang === 'ta' ? 'எங்களைத் தொடர்பு கொள்ள' : 'Get in Touch'}</HeroBadge>
 
-          <h1 className="contact-hero-title page-hero-title mb-4">
+          <h1 className="contact-hero-title page-hero-title hero-typography-title mb-4">
             {lang === 'si' ? 'ඔබගේ ව්‍යාපාරික අවශ්‍යතා සාකච්ඡා කරන්න' : lang === 'ta' ? 'உங்கள் வணிகத் தேவைகளைப் பற்றி விவாதிக்கவும்' : 'Discuss Your Business Requirements'}
-            <span className="contact-hero-accent page-hero-accent block mt-1.5">
+            <span className="contact-hero-accent page-hero-accent hero-typography-accent block mt-1.5">
               {lang === 'si' ? 'Raxwo ඉංජිනේරුවන් සමඟ' : lang === 'ta' ? 'Raxwo பொறியாளர்களுடன்' : 'with Raxwo Engineers'}
             </span>
           </h1>
 
-          <p className="contact-hero-copy page-hero-copy max-w-2xl mx-auto">
+          <p className="contact-hero-copy page-hero-copy hero-typography-copy max-w-2xl mx-auto">
             {lang === 'si' 
               ? 'ඔබගේ ව්‍යාපෘතිය, ව්‍යාපාරික අවශ්‍යතා, ඉලක්ක සහ අභියෝග අපට කියන්න. අපගේ කණ්ඩායම ඔබගේ අවශ්‍යතා හඳුනාගෙන ඔබගේ ව්‍යාපාරයට වඩාත් සුදුසු තාක්ෂණය සහ ඩිජිටල් විසඳුම නිර්දේශ කරනු ඇත.'
               : lang === 'ta'

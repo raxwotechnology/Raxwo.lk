@@ -1,6 +1,8 @@
 import React from 'react';
 import './AboutUsPage.css';
 import './PageHero.css';
+import '../HeroTypography.css';
+import HeroBadge from '../components/HeroBadge';
 import OurProducts from '../components/OurProducts';
 import ClientLogos from '../components/ClientLogos';
 import { 
@@ -691,6 +693,7 @@ const aboutMilestones = [
 
 function ReferenceAboutUsPage({ onContactClick, lang = 'en' }) {
   const isSi = lang === 'si';
+  const isTa = lang === 'ta';
   const values = isSi ? [
     { ...aboutValues[0], title: 'නවෝත්පාදනය පළමුව', description: 'සංකීර්ණ ගැටලු විසඳීමට නව තාක්ෂණයන් සහ නිර්මාණාත්මක ප්‍රවේශයන් භාවිත කරමු.' },
     { ...aboutValues[1], title: 'පාරිභෝගික මූලිකත්වය', description: 'අපගේ සෑම තීරණයකම පාරිභෝගික සාර්ථකත්වය සහ තෘප්තිය මූලික කර ගනිමු.' },
@@ -711,7 +714,8 @@ function ReferenceAboutUsPage({ onContactClick, lang = 'en' }) {
     <div className="about-page">
       <section className="about-hero page-hero-dark" aria-labelledby="about-page-title">
         <div className="about-container about-hero-inner">
-          <h1 id="about-page-title" className="type-dark-hero-title">{isSi ? 'අපි' : 'Who We'} <span className="type-dark-hero-accent">{isSi ? 'කවුද?' : 'Are'}</span></h1>
+          <HeroBadge>{isSi ? 'අපගේ සමාගම' : isTa ? 'எங்கள் நிறுவனம்' : 'About Our Company'}</HeroBadge>
+          <h1 id="about-page-title" className="type-dark-hero-title hero-typography-title">{isSi ? 'අපි' : 'Who We'} <span className="type-dark-hero-accent hero-typography-accent">{isSi ? 'කවුද?' : 'Are'}</span></h1>
           <nav className="about-breadcrumb" aria-label="Breadcrumb">
             <a href="/"><Globe2 aria-hidden="true" />{isSi ? 'මුල් පිටුව' : 'Home'}</a>
             <span aria-hidden="true" className="about-breadcrumb-divider">|</span>

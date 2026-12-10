@@ -1,9 +1,11 @@
 import { useEffect } from 'react';
-import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, BriefcaseBusiness, CheckCircle2 } from 'lucide-react';
 import devices from '../assets/hero-pos-devices.png';
 import { servicePages } from '../data/servicePages';
 import { isPlainClick, routePath } from '../routes';
 import './PageHero.css';
+import '../HeroTypography.css';
+import HeroBadge from '../components/HeroBadge';
 
 const serviceCards = [{ route: 'services', label: 'All Services', image: devices }, ...servicePages];
 
@@ -44,6 +46,7 @@ export default function ServicesPage({ route, lang, onNavigate }) {
       'Explore custom software development, creative design and digital marketing. Choose a service to see what we can build for your business.',
       'Custom Software Development, Creative Design සහ Digital Marketing සේවා බලන්න. ඔබේ ව්‍යාපාරයට ගැළපෙන සේවාව තෝරන්න.',
     );
+  const serviceBadge = isSinhala ? (service ? 'අපගේ සේවාව' : 'අපගේ සේවා') : (service?.label ?? 'Our Services');
 
   return (
     <div className="bg-white">
@@ -83,9 +86,9 @@ export default function ServicesPage({ route, lang, onNavigate }) {
 
       <section className={`service-hero mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16 ${service ? 'grid items-center gap-8 md:grid-cols-2 lg:gap-14' : 'text-center'}`}>
         <div>
-          <p className="reference-accent mb-3 text-sm font-semibold">{service ? service.label : copy(title, 'සියලු Services')}</p>
-          <h1 className="page-hero-title">{heading[0]} <span className="reference-accent">{heading[1]}</span></h1>
-          <p className="page-hero-copy mx-auto mt-4 max-w-2xl">{description}</p>
+          <HeroBadge icon={BriefcaseBusiness}>{serviceBadge}</HeroBadge>
+          <h1 className="page-hero-title hero-typography-title">{heading[0]} <span className="reference-accent hero-typography-accent">{heading[1]}</span></h1>
+          <p className="page-hero-copy hero-typography-copy mx-auto mt-4 max-w-2xl">{description}</p>
           <ServiceLink route="contact" onNavigate={onNavigate} className="reference-button mt-6 gap-2">
             {copy('Talk to our team', 'අපේ Team එකට කතා කරන්න')}
             <ArrowRight aria-hidden="true" className="h-4 w-4" />

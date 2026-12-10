@@ -2,8 +2,10 @@ import React, { useState } from 'react';
 import ProductModulePreview from '../components/ProductModulePreview';
 import { expandProductWalkthrough } from '../data/productWalkthrough';
 import { isPlainClick } from '../routes';
-import { ArrowRight, Check, CheckCircle2, Monitor, Smartphone, Star, Tablet, Wrench } from 'lucide-react';
+import { ArrowRight, Check, CheckCircle2, Monitor, PackageCheck, Smartphone, Star, Tablet, Wrench } from 'lucide-react';
 import './PageHero.css';
+import '../HeroTypography.css';
+import HeroBadge from '../components/HeroBadge';
 
 export default function ProductDetailPage({ 
   product, 
@@ -375,14 +377,10 @@ export default function ProductDetailPage({
       }`}>
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           
-          <div className={`max-w-3xl ${isDark ? 'page-hero-dark' : ''}`}>
+          <div className={`max-w-3xl ${isDark ? 'page-hero-dark' : 'hero-typography-light'}`}>
             {/* Category Badge & Tech Tag */}
             <div className="flex flex-wrap items-center gap-2.5 mb-4">
-              <span className={`text-[11px] font-bold uppercase tracking-wider px-3.5 py-1 rounded-full shadow-sm ${
-                isDark ? 'bg-white text-brand-ink' : 'bg-slate-900 text-white'
-              }`}>
-                {p.badge || p.category}
-              </span>
+              <HeroBadge icon={PackageCheck}>{lang === 'si' ? 'ව්‍යාපාරික මෘදුකාංග විසඳුම' : lang === 'ta' ? 'வணிக மென்பொருள் தீர்வு' : (p.badge || p.category)}</HeroBadge>
               <span className={`text-[11px] font-semibold px-3 py-1 rounded-full border ${
                 isDark ? 'bg-slate-900 text-cyan-400 border-slate-700' : 'bg-brand-soft text-brand-link border-brand-border'
               }`}>
@@ -391,11 +389,11 @@ export default function ProductDetailPage({
             </div>
 
             {/* Title & Tagline */}
-            <h1 className="page-hero-title">
-              {p.name} <span className="page-hero-accent">{p.subtitle ? `– ${p.subtitle}` : ''}</span>
+            <h1 className="page-hero-title hero-typography-title">
+              {p.name} <span className="page-hero-accent hero-typography-accent">{p.subtitle ? `– ${p.subtitle}` : ''}</span>
             </h1>
 
-            <p className="page-hero-copy mt-3">
+            <p className="page-hero-copy hero-typography-copy mt-3">
               {p.fullDescription || p.tagline}
             </p>
 

@@ -3,6 +3,8 @@ import { Search, X, Filter, Code2 } from 'lucide-react';
 import ProductGrid from '../components/ProductGrid';
 import './PageHero.css';
 import './ProductsPage.css';
+import '../HeroTypography.css';
+import HeroBadge from '../components/HeroBadge';
 
 export default function ProductsPage({ 
   products = [], 
@@ -100,14 +102,15 @@ export default function ProductsPage({
     <>
       <section className="software-products-hero page-hero-dark" aria-labelledby="software-products-hero-title">
         <div className="software-products-hero-inner">
-          <h1 id="software-products-hero-title">
+          <HeroBadge icon={Code2}>{lang === 'si' ? 'ව්‍යාපාරික මෘදුකාංග විසඳුම්' : lang === 'ta' ? 'நிறுவன மென்பொருள் தீர்வுகள்' : 'Enterprise Software Solutions'}</HeroBadge>
+          <h1 id="software-products-hero-title" className="hero-typography-title">
             {lang === 'si'
               ? <>අපගේ සූදානම් කළ <span className="page-hero-accent">ERP පද්ධති</span></>
               : lang === 'ta'
                 ? 'எங்கள் ஆயத்த ERP அமைப்புகள்'
                 : <>Our Ready-Made <span className="page-hero-accent">ERP Systems</span></>}
           </h1>
-          <p>{lang === 'si' ? 'ඔබේ ව්‍යාපාරයට ERP Solutions, 100% Source Code අයිතිය සහ මාසික Subscription ගාස්තු නැතිව.' : lang === 'ta' ? '100% முழு மூலக் குறியீடு உரிமை மற்றும் மாதாந்திர கட்டணங்கள் இல்லாத முழுமையான வணிக தீர்வுகள்.' : 'Complete business management solutions with 100% full source code ownership & zero subscription fees.'}</p>
+          <p className="hero-typography-copy">{lang === 'si' ? 'ඔබේ ව්‍යාපාරයට ERP Solutions, 100% Source Code අයිතිය සහ මාසික Subscription ගාස්තු නැතිව.' : lang === 'ta' ? '100% முழு மூலக் குறியீடு உரிமை மற்றும் மாதாந்திர கட்டணங்கள் இல்லாத முழுமையான வணிக தீர்வுகள்.' : 'Complete business management solutions with 100% full source code ownership & zero subscription fees.'}</p>
         </div>
       </section>
 
