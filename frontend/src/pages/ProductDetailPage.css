@@ -47,17 +47,17 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  min-height: 42px;
+  min-height: 0;
   margin-bottom: 0;
-  padding: 8px 14px;
-  border: 1px solid #c5e8fb;
+  padding: 7px 14px;
+  border: 1px solid rgba(32, 178, 245, 0.22);
   border-radius: 9999px;
-  background: #e4f5ff;
+  background: rgba(32, 178, 245, 0.1);
   color: var(--brand-link);
   font-family: var(--site-font);
   font-size: 11.5px;
   font-weight: 700;
-  line-height: 1.35;
+  line-height: 18.975px;
 }
 
 .product-overview-badges .hero-typography-badge svg {
@@ -89,6 +89,39 @@
   .product-overview-copy {
     border-right: 1px solid #b9d9ec;
     padding-right: clamp(2rem, 4vw, 4.5rem);
+  }
+}
+
+@media (min-width: 1200px) {
+  .product-overview-badges {
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+
+  .product-overview-badges > * {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .product-overview-highlights {
+    flex-wrap: nowrap;
+    gap: 14px;
+  }
+
+  .product-overview-highlights > div {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .product-overview-highlights > div + div {
+    padding-left: 14px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  .product-overview-highlights > div + div {
+    border-left: 0;
+    padding-left: 0;
   }
 }
 
