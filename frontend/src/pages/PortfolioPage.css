@@ -96,3 +96,15 @@
   .case-gallery-preview{height:190px}.case-testimonial{grid-template-columns:1fr}
   .case-bottom{grid-template-columns:1fr}.case-impact{flex-wrap:wrap}.case-actions{flex-wrap:wrap}
 }
+
+.portfolio-stats strong .portfolio-stat-plus {
+  display: inline;
+  color: #DC2626;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.portfolio-demo-note {
+  display: block;
+  margin-top: 6px;
+}

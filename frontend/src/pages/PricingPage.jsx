@@ -4,6 +4,7 @@ import { isPlainClick, routePath } from '../routes';
 import './PageHero.css';
 import './ProductsPage.css';
 import '../HeroTypography.css';
+import '../components/OurProducts.css';
 import HeroBadge from '../components/HeroBadge';
 
 const fallbackUsdRate = 0.0033;
@@ -378,7 +379,22 @@ export default function PricingPage({
       </div>
 
       <section id="compare-plans" aria-labelledby="compare-plans-title" className="mx-auto mt-16 max-w-6xl scroll-mt-6">
-        <h2 id="compare-plans-title" tabIndex={-1} className="mb-6 text-center text-2xl font-bold sm:text-3xl">{compareTitle}</h2>
+        <div className="our-products-intro text-[#14243c] mb-6">
+          <span className="reference-label">{translate('Plan Comparison', 'සැලසුම් සංසන්දනය', 'திட்ட ஒப்பீடு')}</span>
+          <h2 id="compare-plans-title" tabIndex={-1}>
+            {lang === 'si'
+              ? <>සැලසුම් <span>සසඳන්න</span></>
+              : lang === 'ta'
+                ? <>திட்டங்களை <span>ஒப்பிடுக</span></>
+                : <>Compare <span>Plans</span></>}
+          </h2>
+          <span className="our-products-underline" aria-hidden="true" />
+          <p>{translate(
+            'Compare features and find the right plan for your business.',
+            'විශේෂාංග සසඳා ඔබේ ව්‍යාපාරයට ගැළපෙන සැලසුම සොයාගන්න.',
+            'அம்சங்களை ஒப்பிட்டு உங்கள் வணிகத்திற்கான சரியான திட்டத்தைத் தேர்ந்தெடுக்கவும்.',
+          )}</p>
+        </div>
         {hasPriceFilter && (
           <p className="mb-3 text-sm text-[var(--text-muted)]">
             {translate('The comparison includes all four plans, regardless of the price filters.', 'මිල පෙරහන් තිබුණත් Plans හතරම මෙහි සසඳන්න පුළුවන්.', 'விலை வடிகட்டிகள் இருந்தாலும் நான்கு திட்டங்களும் ஒப்பிடப்படும்.')}
