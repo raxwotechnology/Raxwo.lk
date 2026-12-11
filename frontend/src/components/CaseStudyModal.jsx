@@ -38,6 +38,7 @@ export default function CaseStudyModal({ project, onClose, onContact, lang = 'en
 
   if (!project || !study) return null;
   const selected = gallery[galleryIndex];
+  const detailsUrl = project.detailsUrl ?? project.websiteUrl;
   const changeImage = (step) => setGalleryIndex((index) => (index + step + gallery.length) % gallery.length);
 
   return createPortal(
@@ -52,7 +53,19 @@ export default function CaseStudyModal({ project, onClose, onContact, lang = 'en
         </header>
         <div className="case-content">
           <div className="case-two-columns">
-            <section className="case-panel"><h3><span className="case-heading-icon"><Layers3 size={19} /></span>{t('Project Overview')}</h3><p>{study.overview}</p></section>
+            <section className="case-panel">
+              <h3><span className="case-heading-icon"><Layers3 size={19} /></span>{t('Project Overview')}</h3>
+              <p>{study.overview}</p>
+              {validWebsite(detailsUrl) && (
+                <p className="case-details">
+                  <strong>{t('More Details')}</strong>
+                  <a href={detailsUrl} target="_blank" rel="noopener noreferrer">
+                    {detailsUrl.replace(/^https?:\/\//i, '').replace(/\/$/, '')}
+                    <ExternalLink size={14} aria-hidden="true" />
+                  </a>
+                </p>
+              )}
+            </section>
             <section className="case-panel case-result"><h3><span className="case-heading-icon"><Target size={19} /></span>{t('The Result')}</h3><p>{study.result}</p><div className="case-growth-bars" aria-hidden="true"><i /><i /><i /><i /><TrendingUp size={55} /></div></section>
           </div>
           <div className="case-three-columns">
@@ -65,7 +78,7 @@ export default function CaseStudyModal({ project, onClose, onContact, lang = 'en
             <section><h3><span className="case-heading-icon"><Star size={19} /></span>{t('Key Features')}</h3><ul className="case-checks case-feature-list">{study.keyFeatures.map((item) => <li key={item}><span className="case-filled-check"><Check size={12} strokeWidth={3} /></span>{item}</li>)}</ul></section>
           </div>
           {project.testimonial && <section className="case-testimonial"><div className="case-testimonial-title"><small>{t('CLIENT FEEDBACK')}</small><h3>{t('What the')} <span>{t('Client Says')}</span></h3></div><blockquote><Quote size={22} />{project.testimonial.quote}</blockquote><div className="case-testimonial-person"><ClientAvatar src={project.testimonial.avatar} name={project.testimonial.clientName} /><div><strong>{project.testimonial.clientName}</strong><small>{project.testimonial.designation}</small><span className="portfolio-stars" aria-label={lang === 'si' ? `තරු ${project.testimonial.rating || 5}න් 5ක්` : `${project.testimonial.rating || 5} out of 5 stars`}>{'★'.repeat(project.testimonial.rating || 5)}</span></div></div></section>}
-          <div className="case-bottom"><div className="case-impact-intro"><span className="case-heading-icon"><BarChart3 size={19} /></span><div><h3>{t('Project Impact')}</h3><p>{t('Illustrative project indicators')}</p></div></div><div className="case-impact">{study.impact.map((metric) => <div key={metric.label}><strong>{metric.value}</strong><span>{metric.label}</span></div>)}</div><div className="case-actions">{validWebsite(project.websiteUrl) && <a href={project.websiteUrl} target="_blank" rel="noopener noreferrer" className="portfolio-button portfolio-button-primary">{t('Visit Website')} <ExternalLink size={16} /></a>}<button onClick={() => { onClose(); onContact(); }} className="portfolio-button portfolio-button-outline">{t('Get a Similar Solution')} <ArrowRight size={16} /></button></div></div>
+          <div className="case-bottom"><div className="case-impact-intro"><span className="case-heading-icon"><BarChart3 size={19} /></span><div><h3>{t('Project Impact')}</h3><p>{t('Illustrative project indicators')}</p></div></div><div className="case-impact">{study.impact.map((metric) => <div key={metric.label}><strong>{metric.value}</strong><span>{metric.label}</span></div>)}</div><div className="case-actions"><button onClick={() => { onClose(); onContact(); }} className="portfolio-button portfolio-button-outline">{t('Get a Similar Solution')} <ArrowRight size={16} /></button></div></div>
         </div>
       </section>
     </div>,

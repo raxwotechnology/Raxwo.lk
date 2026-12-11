@@ -68,7 +68,8 @@ let storeData = {
   users: [...DEFAULT_USERS],
   orders: [...DEFAULT_ORDERS],
   inquiries: [...DEFAULT_INQUIRIES],
-  productOverrides: {}
+  productOverrides: {},
+  portfolioLinks: {}
 };
 
 // Load existing data from disk if available
@@ -82,6 +83,7 @@ function loadStore() {
         storeData.orders = Array.isArray(parsed.orders) ? parsed.orders : [...DEFAULT_ORDERS];
         storeData.inquiries = Array.isArray(parsed.inquiries) ? parsed.inquiries : [...DEFAULT_INQUIRIES];
         storeData.productOverrides = (parsed.productOverrides && typeof parsed.productOverrides === 'object') ? parsed.productOverrides : {};
+        storeData.portfolioLinks = parsed.portfolioLinks ?? {};
       }
     } else {
       saveStore();
@@ -92,14 +94,16 @@ function loadStore() {
   }
 }
 
-// Persist data to disk safely
+function writeStore(data) {
+  fs.mkdirSync(path.dirname(STORE_PATH), { recursive: true });
+  const pendingPath = `${STORE_PATH}.${process.pid}.tmp`;
+  fs.writeFileSync(pendingPath, JSON.stringify(data, null, 2), 'utf8');
+  fs.renameSync(pendingPath, STORE_PATH);
+}
+
 function saveStore() {
   try {
-    const dir = path.dirname(STORE_PATH);
-    if (!fs.existsSync(dir)) {
-      fs.mkdirSync(dir, { recursive: true });
-    }
-    fs.writeFileSync(STORE_PATH, JSON.stringify(storeData, null, 2), 'utf8');
+    writeStore(storeData);
   } catch (err) {
     console.error('[Store] Error saving store to disk:', err.message);
   }
@@ -158,6 +162,14 @@ module.exports = {
   },
   getProductOverrides() {
     return storeData.productOverrides || {};
+  },
+  getPortfolioLinks() {
+    return storeData.portfolioLinks;
+  },
+  updatePortfolioLink(projectId, url) {
+    const portfolioLinks = { ...storeData.portfolioLinks, [projectId]: url };
+    writeStore({ ...storeData, portfolioLinks });
+    storeData.portfolioLinks = portfolioLinks;
   },
   updateProductOverride(productId, updates) {
     if (!storeData.productOverrides) storeData.productOverrides = {};

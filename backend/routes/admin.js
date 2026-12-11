@@ -6,7 +6,7 @@ const Inquiry = require('../models/Inquiry');
 const Order = require('../models/Order');
 const User = require('../models/User');
 const { verifyToken, requireRole } = require('../middleware/auth');
-const { inMemoryOrders, inMemoryInquiries, saveStore } = require('../store');
+const { inMemoryOrders, inMemoryInquiries, saveStore, updatePortfolioLink } = require('../store');
 
 function isDBConnected() {
   return mongoose.connection && mongoose.connection.readyState === 1;
@@ -15,6 +15,33 @@ function isDBConnected() {
 // All admin routes require authentication and either 'super_admin' or 'sales_admin' role
 router.use(verifyToken);
 router.use(requireRole(['super_admin', 'sales_admin']));
+
+router.put('/portfolio-links/:projectId', (req, res, next) => {
+  const { projectId } = req.params;
+  const value = req.body?.url;
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(projectId) || projectId.length > 100 ||
+      typeof value !== 'string' || value.length > 2048) {
+    return res.status(400).json({ success: false, message: 'Invalid project or link.' });
+  }
+
+  let url = value.trim();
+  if (url) {
+    try {
+      const parsed = new URL(url);
+      if (!['http:', 'https:'].includes(parsed.protocol) || parsed.username || parsed.password) throw new Error();
+      url = parsed.href;
+    } catch {
+      return res.status(400).json({ success: false, message: 'Enter a full link beginning with https:// or http://.' });
+    }
+  }
+
+  try {
+    updatePortfolioLink(projectId, url);
+    res.json({ success: true, data: { url } });
+  } catch (err) {
+    next(err);
+  }
+});
 
 // 1. Platform Analytics
 router.get('/analytics', async (req, res) => {

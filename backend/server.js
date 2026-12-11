@@ -16,7 +16,7 @@ const { router: authRouter, provisionAdmin } = require('./routes/auth');
 const adminRouter = require('./routes/admin');
 const ordersRouter = require('./routes/orders');
 const { verifyToken, requireRole, optionalAuth } = require('./middleware/auth');
-const { inMemoryInquiries, addInquiry, getProductOverrides, updateProductOverride } = require('./store');
+const { inMemoryInquiries, addInquiry, getProductOverrides, updateProductOverride, getPortfolioLinks } = require('./store');
 
 const app = express();
 const PORT = process.env.PORT || 5050;
@@ -33,6 +33,10 @@ app.use(express.json());
 app.use('/api/auth', authRouter);
 app.use('/api/admin', adminRouter);
 app.use('/api/orders', ordersRouter);
+
+app.get('/api/portfolio-links', (req, res) => {
+  res.set('Cache-Control', 'no-store').json({ success: true, data: getPortfolioLinks() });
+});
 
 // In-memory / mock database store
 let liveStats = {

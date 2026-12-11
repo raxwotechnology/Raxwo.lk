@@ -3,16 +3,16 @@ import {
   Users, DollarSign, ShoppingCart, ShieldCheck, 
   Search, Filter, CheckCircle2, FileText,
   ArrowUpRight, LogOut, RefreshCw,
-  Package, Edit3, X, Lock, Check, Image as ImageIcon
+  Package, Edit3, X, Lock, Check, Image as ImageIcon, Link2
 } from 'lucide-react';
+import AdminPortfolioLinks from './AdminPortfolioLinks';
 import { curatedPresets, defaultProductImages } from '../data/productImages';
 
 export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogout }) {
   const isDark = theme === 'dark';
   const isSuperAdmin = currentUser && currentUser.role === 'super_admin';
 
-  // Only display the 4 requested modules
-  const [activeTab, setActiveTab] = useState('orders'); // 'orders' | 'quotes' | 'crm' | 'pricing'
+  const [activeTab, setActiveTab] = useState('orders');
   const [inquiries, setInquiries] = useState([]);
   const [orders, setOrders] = useState([]);
   const [adminProducts, setAdminProducts] = useState([]);
@@ -350,13 +350,13 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
         </div>
       )}
 
-      {/* Admin Navigation Tabs — Exactly 4 Requested Modules */}
       <div role="group" aria-label="Admin sections" className="mt-6 flex flex-wrap gap-2 border-b border-brand-border pb-3">
         {[
           { id: 'orders', label: 'Orders & Payments', icon: ShoppingCart, badge: orders.length },
           { id: 'quotes', label: 'Quotation Builder', icon: FileText },
           { id: 'crm', label: 'CRM Leads & Pipeline', icon: Users, badge: inquiries.length },
-          { id: 'pricing', label: 'Product Pricing', icon: DollarSign, badge: adminProducts.length }
+          { id: 'pricing', label: 'Product Pricing', icon: DollarSign, badge: adminProducts.length },
+          { id: 'portfolio', label: 'Portfolio Links', icon: Link2 }
         ].map(tab => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;
@@ -387,6 +387,8 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
           );
         })}
       </div>
+
+      {activeTab === 'portfolio' && <AdminPortfolioLinks getAuthHeaders={getAuthHeaders} />}
 
       {/* MODULE 1: ORDERS & PAYMENTS */}
       {activeTab === 'orders' && (
