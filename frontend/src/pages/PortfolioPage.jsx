@@ -23,6 +23,7 @@ function CompanyMark({ company, lang }) {
 function ProjectCard({ project, onView, lang }) {
   const t = (text) => portfolioText(lang, text);
   const category = portfolioCategories.find((item) => item.id === project.categoryId);
+  const websiteUrl = validWebsite(project.websiteUrl) ? project.websiteUrl : null;
   return <article className="portfolio-card">
     <div className="portfolio-card-media">
       <img src={project.coverImage} alt={project.coverImageAlt} loading="lazy" />
@@ -33,7 +34,14 @@ function ProjectCard({ project, onView, lang }) {
       <div className="portfolio-company"><CompanyMark company={project.company} lang={lang} /><div><strong>{project.company.name}</strong><span><MapPin size={14} />{project.company.location}</span></div></div>
       <div className="portfolio-tags">{project.features.map((feature) => <span key={feature}>{feature}</span>)}</div>
       {project.testimonial && <div className="portfolio-card-review"><Quote size={20} className="portfolio-quote" /><p>“{project.testimonial.quote}”</p><div className="portfolio-review-person"><ClientAvatar src={project.testimonial.avatar} name={project.testimonial.clientName} /><div><strong>{project.testimonial.clientName}</strong><small>{project.testimonial.designation}</small></div><span className="portfolio-stars" aria-label={lang === 'si' ? `තරු ${project.testimonial.rating || 5}න් 5ක්` : `${project.testimonial.rating || 5} out of 5 stars`}>{'★'.repeat(project.testimonial.rating || 5)}</span></div></div>}
-      <div className="portfolio-card-actions"><button onClick={() => onView(project.id)}>{t('View Case Study')} <ArrowRight size={16} /></button>{validWebsite(project.websiteUrl) && <a href={project.websiteUrl} target="_blank" rel="noopener noreferrer">{t('Visit Website')} <ExternalLink size={16} /></a>}</div>
+      <div className="portfolio-card-actions">
+        <button type="button" onClick={() => onView(project.id)}>{t('View Case Study')} <ArrowRight size={16} /></button>
+        {websiteUrl ? (
+          <a className="portfolio-website-button" href={websiteUrl} target="_blank" rel="noopener noreferrer"><Globe2 size={14} aria-hidden="true" />{t('View Website')}<ExternalLink size={14} aria-hidden="true" /></a>
+        ) : (
+          <button className="portfolio-website-button" type="button" aria-disabled="true"><Globe2 size={14} aria-hidden="true" />{t('View Website')}<ExternalLink size={14} aria-hidden="true" /></button>
+        )}
+      </div>
     </div>
   </article>;
 }

@@ -1,4 +1,4 @@
-/** @typedef {{id:string,slug:string,title:string,subtitle:string,categoryId:string,description:string,coverImage:string,coverImageAlt:string,company:{name:string,logo?:string,location:string},features:string[],testimonial?:{quote:string,clientName:string,designation:string,avatar?:string,rating?:number},websiteUrl?:string,detailsUrl?:string,caseStudy:{overview:string,result:string,requirements:string[],solution:string,services:string[],gallery:{src:string,alt:string}[],keyFeatures:string[],impact:{value:string,label:string}[]},isPublished:boolean,sortOrder:number}} PortfolioProject */
+/** @typedef {{id:string,slug:string,title:string,subtitle:string,categoryId:string,description:string,coverImage:string,coverImageAlt:string,company:{name:string,logo?:string,location:string},features:string[],testimonial?:{quote:string,clientName:string,designation:string,avatar?:string,rating?:number},websiteUrl?:string|null,detailsUrl?:string,caseStudy:{overview:string,result:string,requirements:string[],solution:string,services:string[],gallery:{src:string,alt:string}[],keyFeatures:string[],impact:{value:string,label:string}[]},isPublished:boolean,sortOrder:number}} PortfolioProject */
 
 export const portfolioCategories = [
   { id: 'all', name: 'All', slug: 'all', displayOrder: 0 },
@@ -21,6 +21,7 @@ export const portfolioStats = [
 const sampleProjects = [
   {
     id: 'mobixa-phone-plaza', slug: 'mobixa-phone-plaza', title: 'Mobixa', subtitle: 'Mobile Shop ERP', categoryId: 'mobile-shop',
+    websiteUrl: null,
     detailsUrl: 'https://raxwo.net/',
     description: 'A connected sales, stock, and reporting workflow for a mobile retail shop.',
     coverImage: '/portfolio/phone-plaza-shop-sample.png', coverImageAlt: 'Sample view of the Phone Plaza mobile shop',
@@ -40,6 +41,7 @@ const sampleProjects = [
   },
   {
     id: 'invora-hardware', slug: 'invora-hardware', title: 'Invora', subtitle: 'Hardware & Distribution ERP', categoryId: 'hardware',
+    websiteUrl: null,
     detailsUrl: 'https://raxwo.net/',
     description: 'A sample business system for purchasing, warehouse stock, and distribution orders.',
     coverImage: '/portfolio/demo-hardware-store.png', coverImageAlt: 'Illustrative hardware and distribution shop interior',
@@ -59,6 +61,7 @@ const sampleProjects = [
   },
   {
     id: 'shoppos-retail', slug: 'shoppos-retail', title: 'ShopPOS', subtitle: 'Retail & Grocery POS', categoryId: 'retail',
+    websiteUrl: null,
     detailsUrl: 'https://raxwo.net/',
     description: 'A sample point of sale solution for fast checkout and clear store reporting.',
     coverImage: '/homepage/retail-pos.jpg', coverImageAlt: 'Sample retail point of sale setup',

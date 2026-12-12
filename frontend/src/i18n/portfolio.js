@@ -21,7 +21,7 @@ const si = {
   'Start Your': 'ඔබගේ ඊළඟ', 'Next Project': 'ව්‍යාපෘතිය අරඹන්න',
   "Let's build a digital solution that creates real results for your business.": 'ඔබගේ ව්‍යාපාරයට සැබෑ ප්‍රතිඵල ගෙන දෙන ඩිජිටල් විසඳුමක් එක්ව නිර්මාණය කරමු.',
   'Get a Free Quote': 'නොමිලේ මිල ගණන් ලබාගන්න', 'Contact Us': 'අප අමතන්න',
-  'View Case Study': 'ව්‍යාපෘති විස්තර බලන්න', 'Visit Website': 'වෙබ් අඩවියට යන්න', 'More Details': 'වැඩි විස්තර',
+  'View Case Study': 'ව්‍යාපෘති විස්තර බලන්න', 'View Website': 'වෙබ් අඩවිය බලන්න', 'Visit Website': 'වෙබ් අඩවියට යන්න', 'More Details': 'වැඩි විස්තර',
   'Project Overview': 'ව්‍යාපෘති සාරාංශය', 'The Result': 'ප්‍රතිඵලය',
   'Client Requirements': 'පාරිභෝගික අවශ්‍යතා', 'Our Solution': 'අපගේ විසඳුම',
   'Services Provided': 'සැපයූ සේවා', 'Project gallery': 'ව්‍යාපෘති රූප පෙළ',
