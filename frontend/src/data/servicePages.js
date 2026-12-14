@@ -7,6 +7,9 @@ export const servicePages = [
     description: 'Build a website, online store or business system around the way your team works. We develop web and mobile apps, configure ERP and POS systems, and connect them to the tools you already use.',
     descriptionSi: 'ඔබේ කණ්ඩායමේ වැඩ කරන ක්‍රමයට ගැළපෙන Website, Online Store හෝ Business System එකක් හදමු. Web සහ Mobile Apps, ERP සහ POS පද්ධති ඔබ දැනට භාවිත කරන Tools සමඟ සම්බන්ධ කරන්නත් පුළුවන්.',
     image: '/homepage/development.jpg',
+    offerIntro: 'Explore software and web solutions designed around your business needs.',
+    offerIntroSi: 'ඔබේ ව්‍යාපාරික අවශ්‍යතාවලට ගැළපෙන මෘදුකාංග සහ වෙබ් විසඳුම් සොයා බලන්න.',
+    offerImages: ['business-websites.webp', 'ecommerce-stores.webp', 'portfolio-websites.webp', 'corporate-websites.webp', 'custom-erp-systems.webp', 'pos-systems.webp'],
     offerings: [
       ['Business websites', 'A professional site that explains your services and gives customers a clear way to reach you.', 'ඔබේ සේවා හඳුන්වා දී පාරිභෝගිකයන්ට පහසුවෙන් සම්බන්ධ වෙන්න පුළුවන් Website එකක්.'],
       ['E-commerce stores', 'A browsable product catalog with checkout, payment integration and order management.', 'Product Catalog, Checkout, Payments සහ Order Management සහිත Online Store එකක්.'],
@@ -24,6 +27,9 @@ export const servicePages = [
     description: 'Give customers a consistent experience from their first look at your brand to the moment they use your website or app. We design identities, interfaces and visual content around your audience.',
     descriptionSi: 'Brand එක මුලින්ම දකින තැන ඉඳලා Website හෝ App එක භාවිත කරන තැන දක්වා එකම පෙනුමක් ලබා දෙමු. ඔබේ පාරිභෝගිකයන්ට ගැළපෙන Brand Identity, Interfaces සහ Visual Content අපි නිර්මාණය කරනවා.',
     image: '/homepage/design.jpg',
+    offerIntro: 'Discover creative solutions that help your brand communicate with clarity and consistency.',
+    offerIntroSi: 'ඔබේ සන්නාමයට පැහැදිලිව සහ එකම රටාවකින් අදහස් ප්‍රකාශ කිරීමට උපකාර වන නිර්මාණාත්මක විසඳුම් සොයා බලන්න.',
+    offerImages: ['brand-identity.webp', 'web-app-design.webp', 'graphic-design-digital-media.webp', 'motion-graphics-animation.webp'],
     offerings: [
       ['Brand identity', 'Define your logo, color palette, typography and brand guidelines so your business looks consistent across channels.', 'Logo, Colours, Typography සහ Brand Guidelines හරහා හැම Channel එකකම එකම පෙනුමක් තබාගන්න.'],
       ['Web & app design', 'Plan navigation, design responsive screens and test interactive prototypes before development.', 'Navigation සැලසුම් කර Responsive Screens සහ Interactive Prototypes Development එකට කලින් පරීක්ෂා කරන්න.'],
@@ -39,6 +45,9 @@ export const servicePages = [
     description: 'Help customers find your business and give them a reason to act. We plan campaigns, create content and track the results so you can see what brings enquiries or sales.',
     descriptionSi: 'පාරිභෝගිකයන්ට ඔබේ ව්‍යාපාරය හොයාගන්න පහසු කරමු. Campaigns සහ Content සැලසුම් කර Enquiries හෝ Sales ගෙන එන වැඩ මොනවාද කියලා Reports හරහා පෙන්වන්න පුළුවන්.',
     image: '/homepage/marketing.jpg',
+    offerIntro: 'Explore digital marketing solutions designed to reach your audience and support business growth.',
+    offerIntroSi: 'ඔබේ ප්‍රේක්ෂකයන් වෙත ළඟා වී ව්‍යාපාරයේ වර්ධනයට සහාය වන ඩිජිටල් අලෙවිකරණ විසඳුම් සොයා බලන්න.',
+    offerImages: ['digital-advertising.webp', 'seo-content-marketing.webp', 'social-media-management.webp', 'creative-brand-campaigns.webp', 'performance-tracking.webp'],
     offerings: [
       ['Digital advertising', 'Set up targeted campaigns on Google and social platforms with clear goals for enquiries or sales.', 'Enquiries හෝ Sales වැනි පැහැදිලි Goals එක්ක Google සහ Social Platforms වල Ads සැලසුම් කරන්න.'],
       ['SEO & content marketing', 'Improve your site structure, research relevant search terms and publish content that answers customer questions.', 'Website Structure වැඩිදියුණු කර Keywords සොයලා පාරිභෝගික ප්‍රශ්නවලට පිළිතුරු දෙන Content පළ කරන්න.'],

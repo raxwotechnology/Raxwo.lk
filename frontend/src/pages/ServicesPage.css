@@ -1,0 +1,121 @@
+.service-navigation-card {
+  border: 1px solid rgb(255 255 255 / 12%);
+  background: rgb(255 255 255 / 5%);
+  transition: border-color 200ms ease, background-color 200ms ease;
+}
+
+.service-navigation-card[aria-current='page'] {
+  border-color: rgb(56 182 255 / 65%);
+  background: rgb(255 255 255 / 10%);
+}
+
+.service-navigation-card:hover {
+  border-color: var(--brand-blue);
+  background: rgb(56 182 255 / 12%);
+}
+
+.service-navigation-card:focus-visible,
+.service-faq-question:focus-visible {
+  outline: 2px solid var(--brand-blue);
+  outline-offset: 3px;
+}
+
+.service-offers-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.service-offer-card {
+  flex: 0 1 100%;
+  min-width: 0;
+}
+
+.service-offer-card img { display: block; }
+
+.service-faq-section {
+  padding-bottom: 32px;
+  background: #f8fafc;
+}
+
+.service-faq-list { display: grid; gap: 12px; }
+
+.service-faq-item {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--brand-border);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.service-faq-item h3 { margin: 0; }
+
+.service-faq-question {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 22px;
+  border: 0;
+  background: transparent;
+  color: var(--brand-panel);
+  font-family: var(--site-font);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: left;
+  cursor: pointer;
+}
+
+.service-faq-question svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  color: var(--brand-blue);
+}
+
+.service-faq-answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition: grid-template-rows 240ms ease, opacity 240ms ease, visibility 240ms ease;
+}
+
+.service-faq-answer-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+}
+
+.service-faq-answer > div { min-height: 0; overflow: hidden; }
+
+.service-faq-answer p {
+  margin: 0;
+  padding: 0 22px 20px;
+  color: #596174;
+  font-family: var(--site-font);
+  font-size: 15px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 640px) {
+  .service-offer-card { flex-basis: calc((100% - 16px) / 2); }
+  .service-faq-section { padding-bottom: 48px; }
+}
+
+@media (min-width: 1024px) {
+  .service-offer-card { flex-basis: calc((100% - 32px) / 3); }
+  .service-faq-section { padding-bottom: 64px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-navigation-card,
+  .service-faq-answer { transition: none; }
+}
