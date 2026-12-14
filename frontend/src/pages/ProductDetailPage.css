@@ -1,3 +1,8 @@
+/* Clear the fixed 76px navigation without leaving a large gap above the breadcrumb. */
+.product-detail-page {
+  padding-top: 96px;
+}
+
 /* Light overview card styling; secondary Product Detail sections remain unchanged. */
 .product-overview-card {
   position: relative;

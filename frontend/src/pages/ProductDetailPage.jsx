@@ -344,7 +344,7 @@ export default function ProductDetailPage({
   const productAdvantages = getProductAdvantages(p);
 
   return (
-    <div className={`w-full pt-8 pb-32 px-4 sm:px-8 lg:px-16 xl:px-20 transition-colors duration-300 ${
+    <div className={`product-detail-page w-full pb-32 px-4 sm:px-8 lg:px-16 xl:px-20 transition-colors duration-300 ${
       isDark ? 'bg-[#070a16] text-white' : 'bg-[#f8fafc] text-brand-ink'
     }`}>
       

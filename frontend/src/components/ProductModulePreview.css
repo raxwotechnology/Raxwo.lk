@@ -1,0 +1,114 @@
+.device-preview {
+  max-width: 34rem;
+  min-width: 0;
+}
+
+.device-preview--tablet {
+  max-width: 30rem;
+}
+
+.device-preview--mobile {
+  max-width: 19rem;
+}
+
+.device-preview-body {
+  position: relative;
+  padding: 7px 7px 0;
+  border: 1px solid #343a42;
+  border-radius: 7px 7px 5px 5px;
+  background: linear-gradient(115deg, #51565c, #22262b 12%, #111418 76%, #434950);
+  box-shadow: 0 12px 24px -17px rgb(15 23 42 / 58%), 0 2px 5px rgb(15 23 42 / 12%);
+}
+
+.device-preview-screen {
+  min-width: 0;
+  min-height: max-content;
+  overflow: hidden;
+  border: 1px solid #05070a;
+  border-radius: 2px;
+  aspect-ratio: 16 / 10;
+}
+
+.device-preview-lower-edge {
+  height: 11px;
+  border-top: 1px solid #697078;
+  background: linear-gradient(180deg, #a5abb1 0%, #777f87 48%, #535b64 100%);
+}
+
+.device-preview-stand {
+  position: relative;
+  height: 43px;
+  filter: drop-shadow(0 7px 5px rgb(15 23 42 / 13%));
+}
+
+.device-preview-stand-neck {
+  width: 12%;
+  height: 36px;
+  margin: auto;
+  background: linear-gradient(90deg, #858b92, #d4d7db 38%, #b5bac0 72%, #777e86);
+  clip-path: polygon(12% 0, 88% 0, 100% 100%, 0 100%);
+}
+
+.device-preview-stand-base {
+  position: absolute;
+  right: 0;
+  bottom: 2px;
+  left: 0;
+  width: 34%;
+  height: 6px;
+  margin: auto;
+  border: 1px solid #8e959d;
+  border-radius: 55% 55% 3px 3px;
+  background: linear-gradient(180deg, #e0e2e5, #9ca3aa);
+}
+
+.device-preview--tablet .device-preview-body,
+.device-preview--mobile .device-preview-body {
+  padding: 10px;
+  border-color: #555b62;
+  background: linear-gradient(135deg, #b0b4b9 0%, #41464e 3%, #191c21 18%, #191c21 82%, #747b82 98%, #b5b9be 100%);
+  box-shadow: 0 14px 25px -20px rgb(15 23 42 / 60%), 0 3px 8px rgb(15 23 42 / 15%);
+}
+
+.device-preview--tablet .device-preview-body {
+  border-radius: 20px;
+}
+
+.device-preview--tablet .device-preview-screen {
+  border: 2px solid #06080a;
+  border-radius: 10px;
+  aspect-ratio: 4 / 3;
+}
+
+.device-preview-camera {
+  position: absolute;
+  z-index: 1;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #263d54;
+  box-shadow: 0 0 0 1px #05070a, inset 0 0 1px #8caac0;
+}
+
+.device-preview--tablet .device-preview-camera {
+  top: calc(50% - 1px);
+  left: 4px;
+}
+
+.device-preview--mobile .device-preview-body {
+  padding: 12px 5px 6px;
+  border-radius: 29px;
+}
+
+.device-preview--mobile .device-preview-screen {
+  border: 2px solid #05070a;
+  border-radius: 22px;
+  aspect-ratio: 9 / 19;
+}
+
+.device-preview--mobile .device-preview-camera {
+  top: 5px;
+  left: calc(50% - 2px);
+  width: 4px;
+  height: 4px;
+}
