@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
-import { Briefcase, FolderOpen, Globe, House, Info, Layers, LogOut, MessageSquare, Package, ShieldCheck, Tag, Users } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Briefcase, FolderOpen, Globe, House, Info, Layers, LogOut, Menu, MessageSquare, Package, ShieldCheck, Tag, Users, X } from 'lucide-react';
 import { getTranslation } from '../i18n/translations';
 import { careersPortalUrl, isPlainClick, isServiceRoute, routePath } from '../routes';
+import './Navbar.css';
 
 const portalSignInUrl = 'https://manage.raxwo.net/';
 
@@ -19,6 +20,15 @@ export default function Navbar({
 }) {
   const [langDropdown, setLangDropdown] = useState(false);
   const [userDropdown, setUserDropdown] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const updateScroll = () => setIsScrolled(window.scrollY > 60);
+    updateScroll();
+    window.addEventListener('scroll', updateScroll, { passive: true });
+    return () => window.removeEventListener('scroll', updateScroll);
+  }, []);
 
   const isDark = theme === 'dark';
   const isAdmin = currentUser && (currentUser.role === 'super_admin' || currentUser.role === 'sales_admin');
@@ -46,6 +56,7 @@ export default function Navbar({
   const handleLinkClick = (event, link) => {
     if (!isPlainClick(event)) return;
     event.preventDefault();
+    setMobileMenuOpen(false);
     if (onRouteChange) {
       onRouteChange(link.route);
     }
@@ -60,7 +71,7 @@ export default function Navbar({
       <a
         key={link.href || link.route}
         href={link.href || routePath(link.route)}
-        onClick={link.href ? undefined : (event) => handleLinkClick(event, link)}
+        onClick={link.href ? () => setMobileMenuOpen(false) : (event) => handleLinkClick(event, link)}
         aria-current={(currentLang === 'si' && active) || (currentRoute === link.route && !link.href) ? 'page' : undefined}
         className={`site-nav-tab ${active ? 'site-nav-active' : ''} flex min-w-0 items-center gap-2 rounded-xl px-2.5 py-2.5 text-[13px] sm:text-sm leading-snug font-semibold transition-colors hover:bg-white/15 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white focus-visible:ring-2 focus-visible:ring-[#0094ff] ${
           active ? 'bg-white/15 text-white' : 'text-white/80'
@@ -73,37 +84,38 @@ export default function Navbar({
   });
 
   return (
-    <header className="site-header relative z-50 w-full border-b border-white/10 bg-[var(--brand-header)] px-5 sm:px-8 2xl:px-10">
-      <nav aria-label="Main navigation" className="site-nav flex min-h-[74px] w-full flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3 xl:flex-nowrap">
+    <header className={`site-header fixed inset-x-0 z-40 px-4 sm:px-6 ${isScrolled ? 'site-nav-scrolled' : ''}`}>
+      <nav aria-label="Main navigation" className="site-nav relative mx-auto flex min-h-[52px] w-full max-w-[1600px] items-center justify-between gap-3">
         
         {/* Brand Logo */}
         <a
           href="/"
           onClick={(event) => handleLinkClick(event, { route: 'home' })}
-          className="group flex shrink-0 items-center rounded cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+          className="site-logo-link group flex shrink-0 items-center rounded cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
         >
           <img 
             src="/raxwo-logo.png" 
             alt="RAXWO - NEXT LEVEL TECH" 
-            className="h-8 sm:h-9 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02]" 
+            className="site-nav-logo h-8 sm:h-9 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02]"
           />
         </a>
 
-        <div className="site-nav-links order-last flex w-full min-w-0 flex-wrap items-center justify-center gap-1 border-t border-white/10 pt-2 xl:order-none xl:w-auto xl:flex-1 xl:border-0 xl:pt-0">
+        <div id="site-mobile-navigation" className={`site-nav-links ${mobileMenuOpen ? 'site-nav-links-open' : ''}`}>
           {navigationTabs}
         </div>
 
         {/* Right CTA Actions */}
-        <div className="site-nav-actions ml-auto flex flex-wrap items-center justify-end gap-2">
+        <div className="site-nav-actions ml-auto flex items-center justify-end gap-2">
           
           {/* Language Selector */}
           <div className="relative">
             <button
+              aria-label={currentLang === 'si' ? 'භාෂාව තෝරන්න' : 'Select language'}
               onClick={() => {
                 setLangDropdown(!langDropdown);
                 setUserDropdown(false);
               }}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium cursor-pointer transition-colors ${
+              className={`site-language-toggle flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium cursor-pointer transition-colors ${
                 isDark 
                   ? 'text-slate-300 hover:text-white hover:bg-slate-800/60' 
                   : 'text-white hover:text-white hover:bg-white/10 border border-brand-border'
@@ -142,7 +154,7 @@ export default function Navbar({
             <div className="relative">
               <button
                 onClick={() => setUserDropdown(!userDropdown)}
-                className={`flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-semibold cursor-pointer border transition-all ${
+                className={`site-user-button flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-semibold cursor-pointer border transition-all ${
                   isDark 
                     ? 'bg-slate-900 border-slate-700 text-white hover:border-blue-500' 
                     : 'bg-white border-brand-border text-brand-ink hover:border-blue-500'
@@ -206,12 +218,23 @@ export default function Navbar({
           ) : (
             <a
               href={portalSignInUrl}
-              className="px-4 py-1.5 rounded-lg text-sm font-semibold text-white border border-white/20 hover:border-white/60 hover:bg-white/10 transition-all cursor-pointer shadow-sm"
+              className="site-signin px-4 py-1.5 rounded-lg text-sm font-semibold text-white border border-white/20 hover:border-white/60 hover:bg-white/10 transition-all cursor-pointer shadow-sm"
             >
               {t('signIn')}
             </a>
           )}
         </div>
+
+        <button
+          type="button"
+          className="site-nav-toggle"
+          aria-controls="site-mobile-navigation"
+          aria-expanded={mobileMenuOpen}
+          aria-label={currentLang === 'si' ? (mobileMenuOpen ? 'මෙනුව වසන්න' : 'මෙනුව විවෘත කරන්න') : (mobileMenuOpen ? 'Close menu' : 'Open menu')}
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+        >
+          {mobileMenuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+        </button>
 
       </nav>
     </header>

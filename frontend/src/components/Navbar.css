@@ -1,0 +1,108 @@
+html { scroll-padding-top: 88px; }
+
+.site-header {
+  top: 0;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid transparent;
+  background: transparent;
+  transition: background-color 220ms ease, border-color 220ms ease;
+}
+
+.site-header.site-nav-scrolled {
+  border-bottom-color: rgb(255 255 255 / 8%);
+  background: rgb(12 2 39 / 94%);
+  backdrop-filter: blur(14px);
+}
+
+.site-nav-links {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 6px;
+  border: 1px solid rgb(255 255 255 / 15%);
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 5%);
+  backdrop-filter: blur(16px);
+}
+
+.site-nav-links .site-nav-tab { flex: none; white-space: nowrap; }
+.site-nav-links .site-nav-active { border-radius: 9999px; }
+.site-nav-toggle { display: none; }
+
+.site-header + main .reference-hero { padding-top: 104px; }
+.site-header + main .about-hero-inner,
+.site-header + main .software-products-hero-inner,
+.site-header + main .contact-page .contact-hero-inner,
+.site-header + main .legal-hero-inner,
+.site-header + main .portfolio-hero-copy { padding-top: 112px; }
+.site-header + main > div > section.page-hero-dark.px-6:first-child { padding-top: 112px; }
+.site-header + main > div:has(> .service-hero) > div:first-child { padding-top: 96px; }
+
+@media (min-width: 1440px) {
+  .site-nav {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    column-gap: 20px;
+  }
+  .site-nav-actions { justify-self: end; margin-left: 0; }
+}
+
+@media (max-width: 1439px) {
+  .site-nav-links {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    left: 0;
+    display: none;
+    max-height: calc(100vh - 88px);
+    flex-direction: column;
+    align-items: stretch;
+    overflow-y: auto;
+    padding: 8px;
+    border-radius: 18px;
+    background: rgb(12 2 39 / 92%);
+  }
+
+  .site-nav-links-open { display: flex; }
+  .site-nav-links .site-nav-tab { width: 100%; padding: 10px 12px; }
+  .site-nav-toggle {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    flex: none;
+    place-items: center;
+    border: 1px solid rgb(255 255 255 / 20%);
+    border-radius: 10px;
+    background: rgb(12 2 39 / 75%);
+    color: white;
+  }
+  .site-nav-toggle svg { width: 19px; height: 19px; }
+}
+
+@media (max-width: 560px) {
+  .site-header + main .reference-hero,
+  .site-header + main .about-hero-inner,
+  .site-header + main .software-products-hero-inner,
+  .site-header + main .contact-page .contact-hero-inner,
+  .site-header + main .legal-hero-inner,
+  .site-header + main .portfolio-hero-copy { padding-top: 96px; }
+  .site-header + main > div > section.page-hero-dark.px-6:first-child { padding-top: 96px; }
+  .site-header + main > div:has(> .service-hero) > div:first-child { padding-top: 88px; }
+  .site-nav-logo { max-width: 94px; }
+  .site-nav-actions { gap: 4px; }
+  .site-language-toggle { padding-inline: 9px; }
+  .site-signin { padding-inline: 9px; font-size: 12px; }
+  .site-user-button > span { display: none; }
+}
+
+@media (max-width: 380px) {
+  .site-nav-logo { max-width: 72px; }
+  .site-signin { padding-inline: 6px; font-size: 11px; }
+}
+
+@media (max-width: 340px) {
+  .site-language-toggle span { display: none; }
+}

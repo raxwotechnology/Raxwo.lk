@@ -73,13 +73,31 @@ export default function Footer({ theme = 'dark', onRouteChange, lang = 'en' }) {
             {/* Contact */}
             <div className="space-y-1 text-sm pt-1">
               <span className="text-[var(--brand-blue)] font-bold block text-sm sm:text-[15px]">
-                Contact:
+                {t('contactLabel')}
               </span>
               <a
                 href="tel:+94743573333"
                 className="text-white hover:text-[var(--brand-blue)] transition-colors font-bold block text-sm sm:text-[15px]"
               >
                 +94 74 357 3333
+              </a>
+              <a
+                href="tel:+94783573333"
+                className="text-white hover:text-[var(--brand-blue)] transition-colors font-bold block text-sm sm:text-[15px]"
+              >
+                +94 78 357 3333
+              </a>
+            </div>
+
+            <div className="space-y-1 text-sm pt-1">
+              <span className="text-[var(--brand-blue)] font-bold block text-sm sm:text-[15px]">
+                {t('emailLabel')}
+              </span>
+              <a href="mailto:contact@raxwo.net" className="text-white hover:text-[var(--brand-blue)] transition-colors font-bold block break-words text-sm sm:text-[15px]">
+                contact@raxwo.net
+              </a>
+              <a href="mailto:raxwotechnology@gmail.com" className="text-white hover:text-[var(--brand-blue)] transition-colors font-bold block break-words text-sm sm:text-[15px]">
+                raxwotechnology@gmail.com
               </a>
             </div>
 
