@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Briefcase, FolderOpen, Globe, House, Info, Layers, LogOut, Menu, MessageSquare, Package, ShieldCheck, Tag, Users, X } from 'lucide-react';
+import { Briefcase, Check, FolderOpen, Globe, House, Info, Layers, LogOut, Menu, MessageSquare, Package, ShieldCheck, Tag, Users, X } from 'lucide-react';
 import { getTranslation } from '../i18n/translations';
 import { careersPortalUrl, isPlainClick, isServiceRoute, routePath } from '../routes';
 import './Navbar.css';
@@ -125,23 +125,20 @@ export default function Navbar({
               <span>{languages.find(l => l.code === currentLang)?.label || 'English'}</span>
             </button>
             {langDropdown && (
-              <div className={`absolute right-0 mt-2 w-32 rounded-xl shadow-2xl py-1 z-50 ${
-                isDark ? 'bg-slate-900 border border-slate-700' : 'bg-white border border-brand-border'
-              }`}>
+              <div className="site-language-menu absolute right-0 top-full z-50 w-36" role="group" aria-label="Languages">
                 {languages.map(l => (
                   <button
                     key={l.code}
+                    type="button"
+                    aria-pressed={currentLang === l.code}
                     onClick={() => {
                       onLangChange(l.code);
                       setLangDropdown(false);
                     }}
-                    className={`w-full text-left px-3 py-1.5 text-sm transition-colors cursor-pointer ${
-                      currentLang === l.code 
-                        ? 'bg-indigo-600/20 text-cyan-500 font-semibold' 
-                        : isDark ? 'text-slate-300 hover:bg-slate-800' : 'text-slate-700 hover:bg-brand-tint'
-                    }`}
+                    className={`site-language-option ${currentLang === l.code ? 'site-language-option-selected' : ''}`}
                   >
-                    {l.label}
+                    <span>{l.label}</span>
+                    {currentLang === l.code && <Check size={15} aria-hidden="true" />}
                   </button>
                 ))}
               </div>

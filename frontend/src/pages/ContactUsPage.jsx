@@ -56,15 +56,27 @@ export default function ContactUsPage({
   const faqs = [
     {
       q: lang === 'si' 
-        ? 'අපගේ වෙළඳසැලට පද්ධතිය ස්ථාපනය කිරීමට කොපමණ කාලයක් ගතවේද?' 
+        ? 'දැනට පවතින පද්ධතියක් ස්ථාපනය කිරීමට කොපමණ කාලයක් ගතවේද?'
         : lang === 'ta'
-        ? 'எங்கள் வணிகத்தில் மென்பொருளை எவ்வளவு விரைவாக நிறுவ முடியும்?'
-        : 'How quickly can your system be deployed in our business?',
+        ? 'ஏற்கனவே உள்ள அமைப்பை நிறுவ எவ்வளவு நேரம் ஆகும்?'
+        : 'How long does it take to install an existing system?',
       a: lang === 'si' 
-        ? 'දුරස්ථව (Remote - AnyDesk) පැය 1ක් ඇතුළත සම්පූර්ණයෙන්ම සකසා දිය හැක. සෘජුවම පැමිණ (On-site setup) පැය 3-4ක් ඇතුළත ප්‍රින්ටර්, බාර්කෝඩ් ස්කෑනර් සහ පරිගණක සියල්ල සම්බන්ධ කර සේවකයන්ට පුහුණුව ලබාදේ.' 
+        ? 'දැනට පවතින පද්ධති පැය 24ක කාලයක් තුළ ස්ථාපනය කර සකසා දිය හැකිය.'
         : lang === 'ta'
-        ? 'AnyDesk வழியாக 1 மணி நேரத்திற்குள் தொலைநிலையாக அமைப்பை முடிக்க முடியும். நேரடி நிறுவலுக்கு, 3 மணி நேரத்திற்குள் ரசீது அச்சுப்பொறிகள், பார்கோடு ஸ்கேனர்கள் கட்டமைக்கப்பட்டு பயிற்சி அளிக்கப்படும்.'
-        : 'Remote setup can be completed within 1 hour via AnyDesk. For on-site installations across Sri Lanka, our engineers configure receipt printers, barcode scanners, and cash drawers, plus train your staff in under 3 hours.'
+        ? 'ஏற்கனவே உள்ள மென்பொருள் அமைப்புகளை 24 மணி நேரத்திற்குள் நிறுவி கட்டமைக்க முடியும்.'
+        : 'Existing software systems can be installed and configured within 24 hours.'
+    },
+    {
+      q: lang === 'si'
+        ? 'නව පද්ධතියක් නිර්මාණය කිරීමට කොපමණ කාලයක් ගතවේද?'
+        : lang === 'ta'
+        ? 'புதிய அமைப்பை உருவாக்க எவ்வளவு நேரம் ஆகும்?'
+        : 'How long does it take to develop a new system?',
+      a: lang === 'si'
+        ? 'නව පද්ධති නිර්මාණය කිරීම සඳහා දින 3ත් 5ත් අතර කාලයක් ගතවේ.'
+        : lang === 'ta'
+        ? 'புதிய மென்பொருள் அமைப்புகளை 3 முதல் 5 நாட்களுக்குள் உருவாக்க முடியும்.'
+        : 'New software systems can be developed within 3 to 5 days.'
     },
     {
       q: lang === 'si' 
@@ -95,12 +107,12 @@ export default function ContactUsPage({
         ? 'මාසික ගාස්තු හෝ සැඟවුණු වියදම් තිබේද?' 
         : lang === 'ta'
         ? 'மாதாந்திர சந்தா கட்டணங்கள் அல்லது மறைக்கப்பட்ட கட்டணங்கள் ஏதேனும் உள்ளதா?'
-        : 'Are there any monthly subscription fees or hidden recurrent charges?',
+        : 'Are there any monthly fees or hidden charges?',
       a: lang === 'si' 
-        ? 'කිසිසේත්ම නැත! ඔබ ගෙවන්නේ එක් වරක් පමණි (One-time payment). සම්පූර්ණ මෘදුකාංගය සහ එහි හිමිකාරිත්වය (Lifetime License & Source Code) ඔබට හිමිවේ. කිසිදු මාසික බිල්පතක් නොමැත.' 
+        ? 'නැත. මාසික දායකත්ව ගාස්තු අය නොකෙරේ. සම්පූර්ණ මුදල මාස 3ක් තුළ වාරික වශයෙන් ගෙවීමට හෝ එකවර ගෙවා අවසන් කිරීමට පහසුකම් ඇත. සම්පූර්ණ මෘදුකාංගය, ජීවිත කාලීන බලපත්‍රය සහ Source Code ඔබට හිමිවේ.'
         : lang === 'ta'
-        ? 'எதுவுமில்லை. நீங்கள் ஒரு முறை செலுத்தி வாழ்நாள் உரிம உரிமையுடன் கணினியை நிரந்தரமாக சொந்தமாக்கிக் கொள்ளலாம். தொடர்ச்சியான மாதாந்திர கட்டணம் எதுவும் இல்லை.'
-        : 'None whatsoever. You pay once and own the system permanently with lifetime license ownership. No recurring monthly or annual subscription fees.'
+        ? 'இல்லை. மாதாந்திர சந்தா கட்டணம் இல்லை. முழுத் தொகையை மூன்று மாதங்களுக்குள் தவணைகளாகவோ ஒரே முறையிலோ செலுத்தலாம். முழு மென்பொருள், வாழ்நாள் உரிமம் மற்றும் மூலக் குறியீடு உங்களுக்குக் கிடைக்கும்.'
+        : 'No. There are no monthly subscription fees. Customers have the flexibility to pay the total amount in installments within three months or complete the payment in a single transaction. You receive the complete software, lifetime license and source code.'
     },
     {
       q: lang === 'si' 
@@ -146,7 +158,7 @@ export default function ContactUsPage({
           <h1 className="contact-hero-title page-hero-title hero-typography-title mb-4">
             {lang === 'si' ? 'ඔබගේ ව්‍යාපාරික අවශ්‍යතා සාකච්ඡා කරන්න' : lang === 'ta' ? 'உங்கள் வணிகத் தேவைகளைப் பற்றி விவாதிக்கவும்' : 'Discuss Your Business Requirements'}
             <span className="contact-hero-accent page-hero-accent hero-typography-accent block mt-1.5">
-              {lang === 'si' ? 'Raxwo ඉංජිනේරුවන් සමඟ' : lang === 'ta' ? 'Raxwo பொறியாளர்களுடன்' : 'with Raxwo Engineers'}
+              {lang === 'si' ? 'අප සමඟ' : lang === 'ta' ? 'Raxwo பொறியாளர்களுடன்' : 'with Raxwo Engineers'}
             </span>
           </h1>
 
@@ -457,13 +469,25 @@ export default function ContactUsPage({
                   <Clock className="w-5 h-5 contact-office-icon shrink-0 mt-0.5" />
                   <div>
                     <strong className={`block ${isDark ? 'text-white' : 'text-brand-ink'}`}>
-                      {lang === 'si' ? 'සේවා කාලය:' : lang === 'ta' ? 'வேலை நேரம்:' : 'Working Hours:'}
+                      {lang === 'si' ? 'සේවා කාලය:' : lang === 'ta' ? 'வேலை நேரம்:' : 'Business Hours:'}
+                    </strong>
+                    <span className={`block ${isDark ? 'text-slate-300' : 'text-brand-muted'}`}>
+                      {lang === 'si' ? 'සඳුදා සිට සිකුරාදා දක්වා' : lang === 'ta' ? 'திங்கள் முதல் வெள்ளி வரை' : 'Monday – Friday'}
+                    </span>
+                    <span className={`block ${isDark ? 'text-slate-300' : 'text-brand-muted'}`}>
+                      {lang === 'si' ? 'පෙ.ව. 8:30 – ප.ව. 6:30' : lang === 'ta' ? 'காலை 8:30 – மாலை 6:30' : '8:30 AM – 6:30 PM'}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3.5">
+                  <Headphones className="w-5 h-5 contact-office-icon shrink-0 mt-0.5" />
+                  <div>
+                    <strong className={`block ${isDark ? 'text-white' : 'text-brand-ink'}`}>
+                      {lang === 'si' ? 'පාරිභෝගික සේවාව:' : lang === 'ta' ? 'வாடிக்கையாளர் ஆதரவு:' : 'Customer Support:'}
                     </strong>
                     <span className={isDark ? 'text-slate-300' : 'text-brand-muted'}>
-                      {lang === 'si' ? 'සඳුදා – සෙනසුරාදා: පෙ.ව. 8:30 – ප.ව. 7:00' : lang === 'ta' ? 'திங்கள் – சனி: காலை 8:30 – மாலை 7:00' : 'Monday – Saturday: 8:30 AM – 7:00 PM (IST)'}
-                    </span>
-                    <span className="contact-office-support block mt-1 font-semibold">
-                      {lang === 'si' ? '● සක්‍රීය වෙළඳසැල් සඳහා 24/7 WhatsApp හදිසි තාක්ෂණික සහාය' : lang === 'ta' ? '● செயலில் உள்ள கடைகளுக்கு 24/7 WhatsApp அவசர உதவி' : '● 24/7 WhatsApp emergency support for active stores'}
+                      {lang === 'si' ? '24/7 පාරිභෝගික සේවාව සපයනු ලැබේ.' : lang === 'ta' ? '24/7 வாடிக்கையாளர் ஆதரவு கிடைக்கும்.' : '24/7 Customer Support Available'}
                     </span>
                   </div>
                 </div>

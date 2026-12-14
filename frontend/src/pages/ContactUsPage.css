@@ -79,7 +79,15 @@
 }
 
 .contact-page.contact-theme-dark .contact-methods-section { background: var(--bg-page); }
-.contact-page .contact-main-section { padding: 0 24px 36px; }
+.contact-page .contact-main-section { padding: 64px 24px 36px; }
+
+@media (max-width: 1023px) {
+  .contact-page .contact-main-section { padding-top: 48px; }
+}
+
+@media (max-width: 640px) {
+  .contact-page .contact-main-section { padding-top: 32px; }
+}
 
 .contact-page .contact-methods-grid,
 .contact-page .contact-main-grid {
@@ -248,9 +256,7 @@
   font-size: var(--site-copy-size);
 }
 
-.contact-page .contact-office-icon,
-.contact-page .contact-office-support { color: var(--brand-link); }
-.contact-page .contact-office-support { font-size: var(--site-label-size); }
+.contact-page .contact-office-icon { color: var(--brand-link); }
 
 .contact-page .contact-review-card {
   display: none;

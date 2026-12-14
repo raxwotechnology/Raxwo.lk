@@ -90,7 +90,7 @@ export default function ProductsPage({
   const categoryLabels = {
     'All': lang === 'si' ? 'සියල්ල' : lang === 'ta' ? 'அனைத்தும்' : 'All',
     'Retail': lang === 'si' ? 'සිල්ලර' : lang === 'ta' ? 'சில்ලறை' : 'Retail',
-    'Hospitality': lang === 'si' ? 'හෝටල්' : lang === 'ta' ? 'விருந்தோம்பல்' : 'Hospitality',
+    'Hospitality': lang === 'si' ? 'හෝටල්' : lang === 'ta' ? 'விருந்தோம்பல்' : 'Hotel',
     'Education': lang === 'si' ? 'අධ්‍යාපන' : lang === 'ta' ? 'கல்வி' : 'Education',
     'Healthcare': lang === 'si' ? 'සෞඛ්‍ය' : lang === 'ta' ? 'சுகாதாரம்' : 'Healthcare',
     'Construction': lang === 'si' ? 'ඉදිකිරීම්' : lang === 'ta' ? 'கட்டுமானம்' : 'Construction',
