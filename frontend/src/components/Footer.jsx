@@ -5,6 +5,17 @@ import { careersPortalUrl, isPlainClick, navigate, routePath } from '../routes';
 
 export default function Footer({ theme = 'dark', onRouteChange, lang = 'en' }) {
   const t = (k) => getTranslation(lang, k);
+  const quickLinks = [
+    { route: 'home', label: t('home') },
+    { route: 'services', label: t('services') },
+    { route: 'products', label: t('products') },
+    { route: 'pricing', label: t('pricing') },
+    { href: careersPortalUrl, label: t('careers') },
+    { route: 'portfolio', label: t('portfolio') },
+    { href: 'https://manage.raxwo.net/team', label: t('ourTeam') },
+    { route: 'about', label: t('about') },
+    { route: 'contact', label: t('contact') },
+  ];
   const handleNav = (event, route, hash) => {
     if (!isPlainClick(event)) return;
     event.preventDefault();
@@ -157,53 +168,16 @@ export default function Footer({ theme = 'dark', onRouteChange, lang = 'en' }) {
               {lang === 'si' ? t('quickLinks') : 'Quick links'}
             </h4>
             <ul className="space-y-3.5 text-sm sm:text-[15px] font-bold text-white">
-              <li>
-                <a href={routePath('home')}
-                  onClick={(event) => handleNav(event, 'home')}
-                  className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-left"
-                >
-                  {lang === 'si' ? t('home') : 'Home'}
-                </a>
-              </li>
-              <li>
-                <a href={routePath('about')}
-                  onClick={(event) => handleNav(event, 'about')}
-                  className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-left"
-                >
-                  {lang === 'si' ? t('whoWeAre') : 'Who We Are'}
-                </a>
-              </li>
-              <li>
-                <a href={routePath('contact')}
-                  onClick={(event) => handleNav(event, 'contact')}
-                  className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-left"
-                >
-                  Let's Talk
-                </a>
-              </li>
-              <li>
-                <a href={routePath('contact') + '#contact-faq'}
-                  onClick={(event) => handleNav(event, 'contact', '#contact-faq')}
-                  className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-left"
-                >
-                  {lang === 'si' ? t('faqs') : "FAQ's"}
-                </a>
-              </li>
-              <li>
-                <a href={routePath('our-team')}
-                  onClick={(event) => handleNav(event, 'our-team')}
-                  className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-left"
-                >
-                  Our Team
-                </a>
-              </li>
-              <li>
-                <a href={careersPortalUrl}
-                  className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-left"
-                >
-                  {lang === 'si' ? t('careers') : 'Careers'}
-                </a>
-              </li>
+              {quickLinks.map(({ route, href, label }) => (
+                <li key={route || href}>
+                  <a href={href || routePath(route)}
+                    onClick={href ? undefined : (event) => handleNav(event, route)}
+                    className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-left"
+                  >
+                    {label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -253,6 +227,14 @@ export default function Footer({ theme = 'dark', onRouteChange, lang = 'en' }) {
                   {lang === 'si' ? t('servicesProducts') : 'Services & Products'}
                 </a>
               </li>
+              <li>
+                <a href={routePath('products')}
+                  onClick={(event) => handleNav(event, 'products')}
+                  className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-left"
+                >
+                  {t('products')}
+                </a>
+              </li>
             </ul>
           </div>
 
@@ -262,14 +244,6 @@ export default function Footer({ theme = 'dark', onRouteChange, lang = 'en' }) {
               {lang === 'si' ? t('products') : 'Products'}
             </h4>
             <ul className="space-y-3.5 text-sm sm:text-[15px] font-bold text-white">
-              <li>
-                <a href={routePath('products')}
-                  onClick={(event) => handleNav(event, 'products')}
-                  className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-left"
-                >
-                  Software Products
-                </a>
-              </li>
               <li>
                 <a href={routePath('products')}
                   onClick={(event) => handleNav(event, 'products')}
@@ -306,6 +280,15 @@ export default function Footer({ theme = 'dark', onRouteChange, lang = 'en' }) {
                   <span>🏗️</span>
                 </a>
               </li>
+              <li>
+                <a href={routePath('products')}
+                  onClick={(event) => handleNav(event, 'products')}
+                  className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-left flex items-center gap-1.5"
+                >
+                  <span>Retail &amp; Grocery POS</span>
+                  <span>🛒</span>
+                </a>
+              </li>
             </ul>
           </div>
 
@@ -319,15 +302,15 @@ export default function Footer({ theme = 'dark', onRouteChange, lang = 'en' }) {
           <p>©2026 – Raxwo (Pvt) ltd. | All Rights Reserved</p>
 
           <div className="flex items-center gap-3">
-            <a href={routePath('about')}
-              onClick={(event) => handleNav(event, 'about')}
+            <a href={routePath('privacy-policy')}
+              onClick={(event) => handleNav(event, 'privacy-policy')}
               className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-white font-bold"
             >
               {lang === 'si' ? t('privacyPolicy') : 'Privacy Policy'}
             </a>
             <span className="text-brand-muted font-normal">|</span>
-            <a href={routePath('about')}
-              onClick={(event) => handleNav(event, 'about')}
+            <a href={routePath('terms-conditions')}
+              onClick={(event) => handleNav(event, 'terms-conditions')}
               className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-white font-bold"
             >
               {lang === 'si' ? t('termsConditions') : 'Terms & Conditions'}

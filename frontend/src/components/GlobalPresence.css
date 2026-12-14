@@ -1,0 +1,10 @@
+.global-presence {
+  font-family: var(--site-font);
+}
+
+.global-presence-map {
+  display: block;
+  width: min(100%, 1400px);
+  height: auto;
+  margin: 36px auto 0;
+}

@@ -28,6 +28,7 @@ import OrderSuccessPage from './pages/OrderSuccessPage';
 import MyOrdersPage from './pages/MyOrdersPage';
 import ContactUsPage from './pages/ContactUsPage';
 import AboutUsPage from './pages/AboutUsPage';
+import { PrivacyPolicyPage, TermsAndConditionsPage } from './pages/LegalPages';
 import SignInPage from './pages/SignInPage';
 import OurTeamPage from './pages/OurTeamPage';
 import CareersPage from './pages/CareersPage';
@@ -761,6 +762,10 @@ export default function App() {
           )}
 
           {currentRoute === 'our-team' && <OurTeamPage lang={lang} />}
+
+          {currentRoute === 'privacy-policy' && <PrivacyPolicyPage lang={lang} />}
+
+          {currentRoute === 'terms-conditions' && <TermsAndConditionsPage lang={lang} />}
 
           {currentRoute === 'careers' && <CareersPage lang={lang} />}
 

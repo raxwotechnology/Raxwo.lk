@@ -24,6 +24,8 @@ export const routePaths = {
   admin: '/admin',
   'admin-signin': '/admin-signin',
   about: '/about',
+  'privacy-policy': '/privacy-policy',
+  'terms-conditions': '/terms-conditions-tc',
   portfolio: '/portfolio',
   'our-team': '/our-team',
   careers: '/careers',

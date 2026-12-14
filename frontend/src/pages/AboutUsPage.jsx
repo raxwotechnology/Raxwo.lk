@@ -4,6 +4,7 @@ import './PageHero.css';
 import '../HeroTypography.css';
 import HeroBadge from '../components/HeroBadge';
 import OurProducts from '../components/OurProducts';
+import GlobalPresence from '../components/GlobalPresence';
 import ClientLogos from '../components/ClientLogos';
 import { 
   ShieldCheck, 
@@ -841,6 +842,7 @@ function ReferenceAboutUsPage({ onContactClick, lang = 'en' }) {
       </section>
 
       <ClientLogos lang={lang} />
+      <GlobalPresence lang={lang} />
       <section className="about-cta" aria-labelledby="about-cta-title">
         <div className="about-container about-cta-inner">
           <h2 id="about-cta-title">{isSi ? 'අප සමඟ වැඩ කිරීමට' : 'Ready to'} <span>{isSi ? 'සූදානම්ද?' : 'Work With Us?'}</span></h2>

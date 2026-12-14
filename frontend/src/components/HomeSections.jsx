@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Eye, Flag, Handshake, Star } from 'lucide-react';
 import ProductGrid from './ProductGrid';
 import ClientLogos from './ClientLogos';
+import GlobalPresence from './GlobalPresence';
 import { isPlainClick, navigate, routePath } from '../routes';
 import './TechnologiesSection.css';
 import './HomeFeedback.css';
@@ -322,6 +323,8 @@ export default function HomeSections({ onProduct, onExploreProducts, onOpenSandb
           <p className="raxwo-tech-stack__caption"><span aria-hidden="true" />Modern tools. Reliable engineering.</p>
         </div>
       </section>
+
+      <GlobalPresence lang={lang} />
 
       <section className="reference-section reference-tint home-feedback">
         <div className="reference-container">
