@@ -10,7 +10,7 @@ export default function GlobalPresence({ lang = 'en' }) {
       <div className="our-products-intro">
         <span className="reference-label">{isSi ? 'අපගේ ජාත්‍යන්තර පැවැත්ම' : 'Our Global Presence'}</span>
         <h2 id="global-presence-title">
-          {isSi ? 'අපගේ සේවාවන් ' : 'Where Our Work '}<span>{isSi ? 'ලොව පුරා' : 'Lands'}</span>
+          {isSi ? 'අපගේ සේවාවන් ' : 'Where Our '}<span>{isSi ? 'ලොව පුරා' : 'Work Lands'}</span>
         </h2>
         <span className="our-products-underline" aria-hidden="true" />
         <p>{isSi

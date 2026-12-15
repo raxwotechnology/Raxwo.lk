@@ -12,6 +12,7 @@ import {
   ChevronDown,
   Star,
   Navigation,
+  Globe2,
   Zap,
   Users,
   Layers,
@@ -174,7 +175,7 @@ export default function ContactUsPage({
       </section>
 
       <section className="contact-methods-section">
-        <div className="contact-methods-grid mx-auto grid grid-cols-1 md:grid-cols-3">
+        <div className="contact-methods-grid mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
           <article className="contact-method-card">
             <Mail className="contact-method-icon" aria-hidden="true" />
             <h3>{lang === 'si' ? 'ඊමේල්' : lang === 'ta' ? 'மின்னஞ்சல்' : 'Email'}</h3>
@@ -182,7 +183,8 @@ export default function ContactUsPage({
               {lang === 'si' ? 'නිල පද්ධති විස්තර, මිල ගණන් සහ නිල යෝජනා සඳහා.' : lang === 'ta' ? 'முறைசார்ந்த விவரக்குறிப்புகள் மற்றும் மேற்கோள்களுக்கு.' : 'For formal system specifications, quotations, and official proposals.'}
             </p>
             <div className="contact-method-detail">
-              <a href="mailto:sales@raxwo.lk?subject=Inquiry%20about%20Raxwo%20ERP%20Solutions">sales@raxwo.lk</a>
+              <a href="mailto:contact@raxwo.net">contact@raxwo.net</a>
+              <a href="mailto:raxwotechnology@gmail.com">raxwotechnology@gmail.com</a>
             </div>
           </article>
 
@@ -194,6 +196,7 @@ export default function ContactUsPage({
             </p>
             <div className="contact-method-detail">
               <a href="tel:+94743573333">+94 74 357 3333</a>
+              <a href="tel:+94783573333">+94 78 357 3333</a>
               <a
                 href="https://wa.me/94743573333?text=Hi%20Raxwo%20Team%2C%20I%20would%20like%20to%20discuss%20my%20business%20software%20requirements."
                 target="_blank"
@@ -218,6 +221,16 @@ export default function ContactUsPage({
               >
                 {lang === 'si' ? '71/1/4 වතුරගම පාර, ගම්පහ' : lang === 'ta' ? '71/1/4 வதுருகம வீதி, கம்பஹா' : '71/1/4 Wathurugama Rd, Gampaha'}
               </a>
+            </div>
+          </article>
+          <article className="contact-method-card">
+            <Globe2 className="contact-method-icon" aria-hidden="true" />
+            <h3>{lang === 'si' ? 'ගෝලීය වෙබ් අඩවිය' : lang === 'ta' ? 'உலகளாவிய வலைத்தளம்' : 'Global Website'}</h3>
+            <p>
+              {lang === 'si' ? 'අපගේ ගෝලීය ඩිජිටල් විසඳුම් සහ සේවාවන් ගවේෂණය කරන්න.' : lang === 'ta' ? 'எங்கள் உலகளாவிய டிஜிட்டல் தீர்வுகள் மற்றும் சேவைகளை ஆராயுங்கள்.' : 'Explore our global digital solutions and services.'}
+            </p>
+            <div className="contact-method-detail">
+              <a href="https://raxwo.net" target="_blank" rel="noopener noreferrer">manage.raxwo.net</a>
             </div>
           </article>
         </div>

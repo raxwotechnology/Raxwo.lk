@@ -11,7 +11,7 @@ const contacts = [
     { value: 'contact@raxwo.net', href: 'mailto:contact@raxwo.net' },
     { value: 'raxwotechnology@gmail.com', href: 'mailto:raxwotechnology@gmail.com' },
   ] },
-  { icon: Globe2, label: ['Global Website', 'ගෝලීය වෙබ් අඩවිය', 'Global Website'], value: 'raxwo.net', href: 'https://raxwo.net', target: '_blank', rel: 'noopener noreferrer' },
+  { icon: Globe2, label: ['Global Website', 'ගෝලීය වෙබ් අඩවිය', 'Global Website'], value: 'manage.raxwo.net', href: 'https://raxwo.net', target: '_blank', rel: 'noopener noreferrer' },
 ];
 
 export default function ContactSection({
