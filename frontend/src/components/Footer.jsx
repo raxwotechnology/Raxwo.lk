@@ -105,10 +105,10 @@ export default function Footer({ theme = 'dark', onRouteChange, lang = 'en' }) {
             <div className="flex items-center gap-2.5 pt-2">
               {/* Facebook */}
               <a
-                href="https://facebook.com"
+                href="https://web.facebook.com/Raxwo"
                 target="_blank"
-                rel="noreferrer"
-                aria-label="Facebook"
+                rel="noopener noreferrer"
+                aria-label={lang === 'si' ? 'Raxwo Facebook පිටුව' : 'Raxwo on Facebook'}
                 className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[var(--brand-blue)] hover:bg-brand-link flex items-center justify-center text-white transition-transform hover:scale-110 shadow-md shadow-blue-500/20"
               >
                 <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
@@ -118,10 +118,10 @@ export default function Footer({ theme = 'dark', onRouteChange, lang = 'en' }) {
 
               {/* Instagram */}
               <a
-                href="https://instagram.com"
+                href="https://www.instagram.com/raxwo/"
                 target="_blank"
-                rel="noreferrer"
-                aria-label="Instagram"
+                rel="noopener noreferrer"
+                aria-label={lang === 'si' ? 'Raxwo Instagram පිටුව' : 'Raxwo on Instagram'}
                 className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[var(--brand-blue)] hover:bg-brand-link flex items-center justify-center text-white transition-transform hover:scale-110 shadow-md shadow-blue-500/20"
               >
                 <svg className="w-3.5 h-3.5 fill-none stroke-current stroke-2" viewBox="0 0 24 24">
@@ -133,10 +133,10 @@ export default function Footer({ theme = 'dark', onRouteChange, lang = 'en' }) {
 
               {/* YouTube */}
               <a
-                href="https://youtube.com"
+                href="https://www.youtube.com/@RaxwoTechnology"
                 target="_blank"
-                rel="noreferrer"
-                aria-label="YouTube"
+                rel="noopener noreferrer"
+                aria-label={lang === 'si' ? 'Raxwo YouTube නාලිකාව' : 'Raxwo on YouTube'}
                 className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[var(--brand-blue)] hover:bg-brand-link flex items-center justify-center text-white transition-transform hover:scale-110 shadow-md shadow-blue-500/20"
               >
                 <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
@@ -146,10 +146,10 @@ export default function Footer({ theme = 'dark', onRouteChange, lang = 'en' }) {
 
               {/* LinkedIn */}
               <a
-                href="https://linkedin.com"
+                href="https://www.linkedin.com/company/raxwo/"
                 target="_blank"
-                rel="noreferrer"
-                aria-label="LinkedIn"
+                rel="noopener noreferrer"
+                aria-label={lang === 'si' ? 'Raxwo LinkedIn පිටුව' : 'Raxwo on LinkedIn'}
                 className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[var(--brand-blue)] hover:bg-brand-link flex items-center justify-center text-white transition-transform hover:scale-110 shadow-md shadow-blue-500/20"
               >
                 <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
@@ -159,10 +159,10 @@ export default function Footer({ theme = 'dark', onRouteChange, lang = 'en' }) {
 
               {/* TikTok */}
               <a
-                href="https://tiktok.com"
+                href="https://www.tiktok.com/@raxwotech"
                 target="_blank"
-                rel="noreferrer"
-                aria-label="TikTok"
+                rel="noopener noreferrer"
+                aria-label={lang === 'si' ? 'Raxwo TikTok පිටුව' : 'Raxwo on TikTok'}
                 className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[var(--brand-blue)] hover:bg-brand-link flex items-center justify-center text-white transition-transform hover:scale-110 shadow-md shadow-blue-500/20"
               >
                 <svg className="w-3 h-3 fill-current" viewBox="0 0 24 24">
