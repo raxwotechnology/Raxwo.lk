@@ -49,7 +49,7 @@ html:lang(si) .about-legacy-page > section:first-child h1 { color: #fff; }
 .about-intro-image { width: 100%; aspect-ratio: 1.43; object-fit: cover; border-radius: 15px; display: block; }
 .about-badge { display: inline-block; border-radius: 10px; padding: 5px 10px; background: var(--brand-purple); color: #fff; font-size: 12px; font-weight: 600; line-height: 1.8; }
 .about-intro h2, .about-intro h3, .about-section-heading h2, .about-purpose-heading h2, .about-leaders-intro h2, .about-cta h2,
-.about-page .our-products-intro h2, .about-page .client-logos-intro h2 {
+.about-page .our-products-intro h2 {
   font-family: var(--site-font);
   font-size: var(--site-heading-size);
   font-weight: 700;
@@ -57,9 +57,9 @@ html:lang(si) .about-legacy-page > section:first-child h1 { color: #fff; }
   letter-spacing: normal;
 }
 .about-intro h2, .about-section-heading h2, .about-purpose-heading h2, .about-leaders-intro h2,
-.about-page .our-products-intro h2, .about-page .client-logos-intro h2 { color: var(--brand-panel); }
+.about-page .our-products-intro h2 { color: var(--brand-panel); }
 .about-intro p, .about-section-heading p, .about-purpose-heading > p, .about-leaders-intro > p, .about-cta p,
-.about-page .our-products-intro p, .about-page .client-logos-intro p {
+.about-page .our-products-intro p {
   color: var(--section-copy);
   font-family: var(--site-font);
   font-size: var(--site-copy-size);
@@ -192,10 +192,10 @@ html:lang(si) .about-legacy-page > section:first-child h1 { color: #fff; }
 
 @media (max-width: 1024px) {
   .about-intro h2, .about-intro h3, .about-section-heading h2, .about-purpose-heading h2, .about-leaders-intro h2, .about-cta h2,
-  .about-page .our-products-intro h2, .about-page .client-logos-intro h2 { font-size: var(--site-heading-size); }
+  .about-page .our-products-intro h2 { font-size: var(--site-heading-size); }
 }
 
 @media (max-width: 880px) {
   .about-intro h2, .about-intro h3, .about-section-heading h2, .about-purpose-heading h2, .about-leaders-intro h2, .about-cta h2,
-  .about-page .our-products-intro h2, .about-page .client-logos-intro h2 { font-size: var(--site-heading-size); }
+  .about-page .our-products-intro h2 { font-size: var(--site-heading-size); }
 }

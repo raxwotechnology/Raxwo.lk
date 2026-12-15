@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ArrowDown, ArrowLeft, ArrowRight, ExternalLink, Globe2, Layers3, MapPin, Quote, ShieldCheck, Users } from 'lucide-react';
 import CaseStudyModal from '../components/CaseStudyModal';
+import ClientLogos from '../components/ClientLogos';
 import ClientAvatar from '../components/ClientAvatar';
 import { fetchPortfolioLinks, getPortfolioProjects, getPortfolioTestimonials, portfolioCategories, portfolioStats } from '../data/portfolio';
 import { localizePortfolioProject, portfolioText } from '../i18n/portfolio';
@@ -72,7 +73,7 @@ export default function PortfolioPage({ onContact, projects = defaultProjects, l
   const moveFeedback = (step) => setFeedbackIndex((index) => (index + step + testimonials.length) % testimonials.length);
   const scrollToWork = () => document.getElementById('featured-projects')?.scrollIntoView({ behavior: 'smooth' });
 
-  return <div className="portfolio-page">
+  return <><div className="portfolio-page">
     <section className="portfolio-hero"><div className="portfolio-container portfolio-hero-grid"><div className="portfolio-hero-copy"><HeroBadge icon={Layers3}>{lang === 'si' ? 'අපගේ ව්‍යාපෘති' : lang === 'ta' ? 'எங்கள் போர்ட்ஃபோலியோ' : 'Our Portfolio'}</HeroBadge><h1 className="hero-typography-title">{t('Digital Solutions')} <span className="hero-typography-accent">{t('Built for Growth')}</span></h1><p className="hero-typography-copy">{t('We design and build practical ERP, POS, and business systems that make everyday work clearer and more efficient.')}</p><p className="hero-typography-copy">{t('Explore selected projects across retail, distribution, and service businesses.')}</p><div className="portfolio-hero-actions"><button className="portfolio-button portfolio-button-primary" onClick={scrollToWork}>{t('View Our Work')} <ArrowDown size={17} /></button><button className="portfolio-button portfolio-button-hero-outline" onClick={onContact}>{t('Start a Project')}</button></div></div><div className="portfolio-hero-art"><img src="/portfolio/hero-showcase.png" alt={lang === 'si' ? 'ලැප්ටොප් සහ ජංගම උපාංගවල Raxwo ඩිජිටල් විසඳුම්' : 'Raxwo digital solutions shown on laptop and mobile devices'} fetchPriority="high" /></div></div></section>
 
     <div className="portfolio-container"><section className="portfolio-stats" aria-label={t('Portfolio statistics')}>{portfolioStats.map((stat, index) => { const Icon = statIcons[index]; const plusValue = stat.value.endsWith('+'); return <div key={stat.label}><span className="portfolio-stat-icon"><Icon size={28} /></span><div><strong>{plusValue ? <>{stat.value.slice(0, -1)}<span className="portfolio-stat-plus">+</span></> : stat.value}</strong><span>{t(stat.label)}</span></div></div>; })}</section></div>
@@ -83,5 +84,5 @@ export default function PortfolioPage({ onContact, projects = defaultProjects, l
 
     <section className="portfolio-container portfolio-cta"><div><h2 className="reference-title">{t('Start Your')} <span className="reference-accent inline">{t('Next Project')}</span></h2><p>{t("Let's build a digital solution that creates real results for your business.")}</p></div><div><button className="portfolio-button portfolio-button-white" onClick={onContact}>{t('Get a Free Quote')} <ArrowRight size={17} /></button><button className="portfolio-button portfolio-button-hero-outline" onClick={onContact}>{t('Contact Us')}</button></div></section>
     <CaseStudyModal key={selectedProject?.id || 'closed'} project={selectedProject} onClose={closeCaseStudy} onContact={onContact} lang={lang} />
-  </div>;
+  </div><ClientLogos lang={lang} /></>;
 }

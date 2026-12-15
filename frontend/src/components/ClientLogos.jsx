@@ -1,15 +1,7 @@
 import React from 'react';
+import { Building2 } from 'lucide-react';
+import { clients } from '../data/clients';
 import './ClientLogos.css';
-
-// Replace these placeholders with supplied client logo assets as they become available.
-const clientLogos = [
-  { name: 'Client 01' },
-  { name: 'Client 02' },
-  { name: 'Client 03' },
-  { name: 'Client 04' },
-  { name: 'Client 05' },
-  { name: 'Client 06' },
-];
 
 export default function ClientLogos({ lang = 'en' }) {
   return (
@@ -21,17 +13,16 @@ export default function ClientLogos({ lang = 'en' }) {
         <p>{lang === 'si' ? 'Raxwo සමඟ වර්ධනය වන ව්‍යාපාරවල විශ්වාසය දිනා ඇත.' : 'Trusted by businesses growing with Raxwo.'}</p>
       </div>
 
-      <div className="client-logos-viewport" tabIndex={0} aria-label="Client names; scroll horizontally to see more">
-        <div className="client-logos-track">
-          {[false, true].map((duplicate) => (
-            <div className="client-logos-group" key={String(duplicate)} aria-hidden={duplicate ? 'true' : undefined}>
-              {clientLogos.map(({ name }) => (
-                <span className="client-logo-placeholder" key={name}>{name}</span>
-              ))}
-            </div>
-          ))}
-        </div>
-      </div>
+      <ul className="client-logos-grid">
+        {clients.map(({ id, name, logo }) => (
+          <li className="client-logo-card" key={id}>
+            <span className="client-logo-card-icon" aria-hidden="true">
+              {logo ? <img src={logo} alt="" /> : <Building2 size={24} strokeWidth={1.8} />}
+            </span>
+            <span className="client-logo-card-name">{name}</span>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

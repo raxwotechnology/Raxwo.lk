@@ -2,6 +2,7 @@ import React, { useCallback, useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import OurProducts from './components/OurProducts';
+import ClientLogos from './components/ClientLogos';
 import WhyChooseRaxwo from './components/WhyChooseRaxwo';
 import HomeSections from './components/HomeSections';
 import ContactSection from './components/ContactSection';
@@ -651,6 +652,7 @@ export default function App() {
                 lang={lang}
               />
               <OurProducts lang={lang} />
+              <ClientLogos lang={lang} />
             </>
           )}
 
