@@ -242,14 +242,6 @@ export default function Footer({ theme = 'dark', onRouteChange, lang = 'en' }) {
                   onClick={(event) => handleNav(event, 'products')}
                   className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-left"
                 >
-                  {lang === 'si' ? t('servicesProducts') : 'Services & Products'}
-                </a>
-              </li>
-              <li>
-                <a href={routePath('products')}
-                  onClick={(event) => handleNav(event, 'products')}
-                  className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-left"
-                >
                   {t('products')}
                 </a>
               </li>

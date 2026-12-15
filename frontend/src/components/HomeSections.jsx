@@ -57,17 +57,17 @@ const services = [
 
 const sinhalaServices = {
   'development-hub': {
-    title: 'ඔබේ ව්‍යාපාරයට Custom Software',
+    title: <>ඔබේ ව්‍යාපාරයට <span className="sinhala-heading-latin">Custom Software</span></>,
     description: <>ඔබේ වැඩ කරන ක්‍රමයට ගැළපෙන <strong>ERP සහ POS පද්ධති</strong>, <strong>Web සහ Mobile Apps</strong> සහ ආරක්ෂිත <strong>On-premises Solutions</strong> අපි නිර්මාණය කරනවා. ඒවා ඔබ දැනට භාවිත කරන Tools සමඟත් සම්බන්ධ කරන්න පුළුවන්.</>,
     action: 'Development Hub බලන්න',
   },
   'creative-design-studio': {
-    title: 'ඔබේ අදහස්වලට Creative Design',
+    title: <>ඔබේ අදහස්වලට <span className="sinhala-heading-latin">Creative Design</span></>,
     description: <>ඔබේ අදහස් භාවිතයට පහසු Digital Experiences බවට පත් කරමු. අපි <strong>UI/UX Design</strong>, <strong>Brand Identity</strong>, <strong>Interactive Prototypes</strong> සහ <strong>Digital Content</strong> සඳහා සහාය දෙනවා.</>,
     action: 'Creative Studio බලන්න',
   },
   'marketing-lab': {
-    title: 'ව්‍යාපාර වර්ධනයට Digital Marketing',
+    title: <>ව්‍යාපාර වර්ධනයට <span className="sinhala-heading-latin">Digital Marketing</span></>,
     description: <>ඔබේ Brand එක වැඩි පිරිසකට හඳුන්වා දෙන්න අපි <strong>SEO සහ Website Optimization</strong>, <strong>Social Media Management</strong> සහ <strong>Meta හා Google Ads</strong> භාවිත කරනවා. <strong>Analytics සහ Reports</strong> මඟින් ප්‍රතිඵල මැනගන්න පුළුවන්.</>,
     action: 'Marketing Lab බලන්න',
   },
@@ -208,7 +208,7 @@ export default function HomeSections({ onProduct, onExploreProducts, onOpenSandb
                 <div className="reveal-on-scroll">
                   <span className="reference-label">{service.label}</span>
                   <h2 className="reference-title">
-                    {content.title} <span className="reference-accent block">{service.accent}</span>
+                    {content.title} <span className={`reference-accent block ${lang === 'si' ? 'sinhala-heading-latin' : ''}`}>{service.accent}</span>
                   </h2>
                   <p className="home-copy">{content.description}</p>
                   <a
@@ -234,7 +234,7 @@ export default function HomeSections({ onProduct, onExploreProducts, onOpenSandb
         <div className="reference-container digital-products-container">
           <div className="reference-heading reveal-on-scroll">
             <span className="reference-label">{copy('Digital Business Products', 'ව්‍යාපාරික Software Products')}</span>
-            <h2 className="reference-title">{copy('Custom-Built Systems to Manage, Grow & Streamline', 'ඔබේ ව්‍යාපාරය කළමනාකරණය කර වර්ධනය කරන්න')} <span className="reference-accent">{copy('Your Business', 'ERP Solutions')}</span></h2>
+            <h2 className="reference-title">{copy('Custom-Built Systems to Manage, Grow & Streamline', 'ඔබේ ව්‍යාපාරය කළමනාකරණය කර වර්ධනය කරන්න')} <span className={`reference-accent ${lang === 'si' ? 'sinhala-heading-latin' : ''}`}>{copy('Your Business', 'ERP Solutions')}</span></h2>
             <p className="home-copy">{copy('Explore ERP systems designed for mobile shops, restaurants, retailers, and gyms.', 'Mobile shops, restaurants, retail stores සහ gyms සඳහා නිර්මාණය කළ ERP Systems බලන්න.')}</p>
           </div>
           {products.length > 0 && (
@@ -281,7 +281,7 @@ export default function HomeSections({ onProduct, onExploreProducts, onOpenSandb
         <div className="reference-container">
           <div className="reference-heading reveal-on-scroll">
             <span className="reference-label">{copy('Our Process', 'අපේ ක්‍රියාවලිය')}</span>
-            <h2 className="reference-title">{copy('How We Assess Your', 'අපි ඔබේ ව්‍යාපාරය ඇගයීමට භාවිත කරන')} <span className="reference-accent">Digital Assets</span></h2>
+            <h2 className="reference-title">{copy('How We Assess Your', 'අපි ඔබේ ව්‍යාපාරය ඇගයීමට භාවිත කරන')} <span className={`reference-accent ${lang === 'si' ? 'sinhala-heading-latin' : ''}`}>Digital Assets</span></h2>
           </div>
           <div className="reference-grid">
             {process.map(({ icon: Icon, title, description }, index) => (
@@ -299,7 +299,7 @@ export default function HomeSections({ onProduct, onExploreProducts, onOpenSandb
         <div className="raxwo-tech-stack__container reveal-on-scroll">
           <header className="raxwo-tech-stack__header reference-heading">
             <span className="reference-label">{copy('Our Technology Stack', 'අපගේ තාක්ෂණයන්')}</span>
-            <h2 id="raxwo-tech-title" className="reference-title">{copy('Technologies We Use to', 'අපි භාවිත කරන Technologies')} <span className="reference-accent">{copy('Power Scalable Solutions', 'ව්‍යාපාරයට ගැළපෙන Solutions')}</span></h2>
+            <h2 id="raxwo-tech-title" className="reference-title">{lang === 'si' ? <>අපි භාවිත කරන <span className="sinhala-heading-latin">Technologies</span></> : 'Technologies We Use to'} <span className="reference-accent">{lang === 'si' ? <>ව්‍යාපාරයට ගැළපෙන <span className="sinhala-heading-latin">Solutions</span></> : 'Power Scalable Solutions'}</span></h2>
             <p className="home-copy">The right tools. Built around your business.</p>
           </header>
           <div className="raxwo-tech-stack__grid">

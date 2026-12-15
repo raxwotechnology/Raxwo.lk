@@ -25,7 +25,7 @@ export default function OurProducts({ className = '', lang = 'en' }) {
         <span className="reference-label">{lang === 'si' ? 'අපගේ විසඳුම්' : 'Our Solutions'}</span>
         <h2 id="our-products-title">{lang === 'si' ? <>අපගේ <span>නිෂ්පාදන</span></> : <>Our <span>Products</span></>}</h2>
         <span className="our-products-underline" aria-hidden="true" />
-        <p>Purpose-built software for growing businesses.</p>
+        <p>{lang === 'si' ? 'වර්ධනය වන ව්‍යාපාර සඳහා විශේෂයෙන් නිර්මාණය කළ මෘදුකාංග විසඳුම්.' : 'Purpose-built software for growing businesses.'}</p>
       </div>
       <div className="our-products-viewport" tabIndex={0} aria-label="Product logos; scroll horizontally to see more">
         <div className="our-products-track">

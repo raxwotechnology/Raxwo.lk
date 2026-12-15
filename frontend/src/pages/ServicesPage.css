@@ -5,11 +5,6 @@
   transition: border-color 200ms ease, background-color 200ms ease;
 }
 
-.service-navigation-card[aria-current='page'] {
-  border-color: rgb(56 182 255 / 65%);
-  background: rgb(56 182 255 / 12%);
-}
-
 .service-navigation-card-all,
 .service-navigation-card-all[aria-current='page'] {
   border-color: rgb(56 182 255 / 65%);
@@ -17,9 +12,10 @@
   color: #fff;
 }
 
-.service-navigation-card:hover {
+.service-navigation-card:not(.service-navigation-card-all):is([aria-current='page'], :hover, :focus-visible, :active) {
   border-color: var(--brand-blue);
-  background: #f0f9ff;
+  background: #fff;
+  color: var(--brand-panel);
 }
 
 .service-navigation-card-all:hover { background: rgb(56 182 255 / 12%); }

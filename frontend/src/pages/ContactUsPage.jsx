@@ -233,7 +233,7 @@ export default function ContactUsPage({
               
               <div className="mb-8">
                 <h2 className="reference-title">
-                  {lang === 'si' ? 'අපට පණිවිඩයක් එවන්න' : lang === 'ta' ? 'எங்களுக்கு ஒரு செய்தி அனுப்பவும்' : 'Send Us a Message'}
+                  {lang === 'si' ? <>අපට <span className="reference-accent inline">පණිවිඩයක් එවන්න</span></> : lang === 'ta' ? 'எங்களுக்கு ஒரு செய்தி அனுப்பவும்' : <>Send Us <span className="reference-accent inline">a Message</span></>}
                 </h2>
                 <p className="contact-form-intro">
                   {lang === 'si' 
@@ -738,10 +738,11 @@ export default function ContactUsPage({
       <section className="contact-why-section w-full px-4 sm:px-8 lg:px-16 xl:px-20">
         <div className="contact-why-inner max-w-6xl mx-auto">
           <div className="text-center mb-8">
+            {lang === 'si' && <span className="reference-label">අපගේ සේවාව</span>}
             <h2 className={`contact-section-title text-2xl sm:text-3xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-brand-ink'}`}>
-              {lang === 'si' ? 'Raxwo අමතන්නේ ඇයි?' : lang === 'ta' ? 'Raxwo-வை ஏன் தொடர்பு கொள்ள வேண்டும்?' : 'Why Contact '}
-              <span className="contact-section-accent">{lang === 'si' || lang === 'ta' ? '' : 'Raxwo?'}</span>
+              {lang === 'si' ? <><span className="sinhala-heading-latin">Raxwo</span> <span className="contact-section-accent">අමතන්නේ ඇයි?</span></> : lang === 'ta' ? 'Raxwo-வை ஏன் தொடர்பு கொள்ள வேண்டும்?' : <>Why Contact <span className="contact-section-accent">Raxwo?</span></>}
             </h2>
+            {lang === 'si' && <span className="our-products-underline" aria-hidden="true" />}
           </div>
 
           <div className="contact-why-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -832,15 +833,15 @@ export default function ContactUsPage({
         </div>
       </section>
 
-      <OurProducts />
-      <ClientLogos />
+      <OurProducts lang={lang} />
+      <ClientLogos lang={lang} />
 
       {/* 4. FREQUENTLY ASKED QUESTIONS (Clean & Spacious Accordion) */}
       <section id="contact-faq" className="w-full px-4 sm:px-8 lg:px-16 xl:px-20">
         <div className="max-w-3xl mx-auto">
           
           <div className="text-center mb-10">
-            <span className={`inline-block px-4 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase mb-4 shadow-sm ${
+            <span className={lang === 'si' ? 'reference-label' : `inline-block px-4 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase mb-4 shadow-sm ${
               isDark ? 'bg-white text-brand-ink' : 'bg-[#0a0f24] text-white'
             }`}>
               {lang === 'si' ? 'පොදු ප්‍රශ්න' : lang === 'ta' ? 'பொதுவான கேள்விகள்' : 'FAQ'}
@@ -851,6 +852,7 @@ export default function ContactUsPage({
                 {lang === 'si' ? 'ප්‍රශ්න සහ පිළිතුරු' : lang === 'ta' ? 'கேள்விகள் மற்றும் பதில்கள்' : 'Questions & Answers'}
               </span>
             </h2>
+            {lang === 'si' && <span className="our-products-underline" aria-hidden="true" />}
             <p className={`text-sm mt-3 max-w-xl mx-auto leading-relaxed ${isDark ? 'text-slate-300' : 'text-brand-muted'}`}>
               {lang === 'si' ? 'අපගේ මෘදුකාංග, බලපත්‍ර සහ දෘඩාංග පිළිබඳ පොදු ප්‍රශ්න.' : lang === 'ta' ? 'மென்பொருள், உரிமங்கள் மற்றும் வன்பொருள் பற்றிய பொதுவான கேள்விகள்.' : 'Common questions about our software deployments, licenses, and hardware.'}
             </p>

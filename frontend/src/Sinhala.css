@@ -13,16 +13,6 @@ html:lang(si) .site-nav-tab svg {
   height: 14px;
 }
 
-html:lang(si) .site-nav-active::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border: 1px solid var(--brand-blue);
-  border-radius: inherit;
-  box-shadow: 0 0 7px rgb(30 180 232 / 25%);
-  pointer-events: none;
-}
-
 @media (min-width: 1366px) {
   html:lang(si) .site-nav,
   html:lang(si) .site-nav-links,
@@ -107,5 +97,45 @@ html:lang(si) .service-hero .page-hero-copy {
   html:lang(si) .about-legacy-page .about-hero h1 {
     font-size: 28px;
     line-height: 1.4;
+  }
+}
+
+/* Match the Home About Raxwo heading across Sinhala secondary sections. */
+html:lang(si) { --sinhala-section-heading-size: calc(var(--site-heading-size) - 3px); }
+
+html:lang(si) :is(
+  h2.reference-title,
+  .about-intro h2,
+  .about-intro h3,
+  .about-section-heading h2,
+  .about-purpose-heading h2,
+  .about-leaders-intro h2,
+  .about-cta h2,
+  .contact-page .contact-section-title,
+  .contact-page .contact-faq-title,
+  .our-products-intro h2,
+  .client-logos-intro h2
+) {
+  font-size: var(--sinhala-section-heading-size);
+}
+
+html:lang(si) .sinhala-heading-latin {
+  font-size: .94em;
+}
+
+/* The Services intro is a hero heading, so it retains its current size. */
+html:lang(si) .service-hero .our-products-intro h2 {
+  font-size: calc(clamp(30px, 3vw, 36px) - 3px);
+}
+
+html:lang(si) .contact-page .contact-form-card h2.reference-title {
+  font-size: var(--site-heading-size);
+}
+
+@media (max-width: 640px) {
+  html:lang(si) { --sinhala-section-heading-size: calc(var(--site-heading-size) - 2px); }
+
+  html:lang(si) .service-hero .our-products-intro h2 {
+    font-size: calc(clamp(30px, 3vw, 36px) - 2px);
   }
 }

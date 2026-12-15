@@ -48,7 +48,7 @@ export default function WhyChooseRaxwo({ onContactClick, lang = 'en' }) {
             <span className="reference-label">{copy('The Raxwo Approach', 'Raxwo ක්‍රමවේදය')}</span>
             <h2 id="why-choose-title">
               {copy('Why Choose', 'ඇයි තෝරාගන්නේ')}{' '}
-              <span>{copy('Raxwo?', 'Raxwo?')}</span>
+              <span className={lang === 'si' ? 'sinhala-heading-latin' : undefined}>{copy('Raxwo?', 'Raxwo?')}</span>
             </h2>
             <span className="our-products-underline" aria-hidden="true" />
             <p>{copy('A clear path from your business needs to a working solution.', 'ඔබේ ව්‍යාපාරික අවශ්‍යතාවල සිට ක්‍රියාත්මක විසඳුමක් දක්වා පැහැදිලි මාර්ගයක්.')}</p>

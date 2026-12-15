@@ -46,7 +46,7 @@
 .case-close{width:32px;height:32px}
 .case-content{padding:14px 22px 18px}
 .case-content h3{font-size:14px;margin-bottom:6px;gap:8px}
-.case-content .case-two-columns h3,.case-content .case-three-columns h3,.case-content .case-gallery-grid h3{font-family:var(--site-font);font-size:16px;font-weight:600;color:var(--brand-panel)}
+.case-content .case-two-columns h3,.case-content .case-three-columns h3,.case-content .case-gallery-grid h3,.case-content .case-impact-intro h3{font-family:var(--site-font);font-size:16px;font-weight:600;color:var(--brand-panel)}
 .case-content p,.case-content li{font-size:var(--site-copy-size);line-height:1.6}
 .case-heading-icon{width:29px;height:29px;border-radius:var(--site-corner)}
 .case-two-columns{gap:16px}

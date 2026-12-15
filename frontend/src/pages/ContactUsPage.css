@@ -314,6 +314,8 @@
 }
 .contact-page .contact-faq-title + p { font-size: var(--site-copy-size); font-weight: 500; line-height: 1.8; }
 
+.contact-page #contact-faq { padding-top: 32px; }
+
 @media (max-width: 1024px) {
   .contact-page .contact-section-title,
   .contact-page .contact-faq-title { font-size: var(--site-heading-size); }

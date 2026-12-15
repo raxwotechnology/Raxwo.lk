@@ -28,8 +28,11 @@ export default function Hero({ lang = 'en', onQuote }) {
               <span className="text-white/80">— {lang === 'si' ? 'ලොව පුරා සේවය' : lang === 'ta' ? 'உலகளாவிய சேவை' : 'Serving Globally'}</span>
             </p>
             <h1 className="hero-title reveal-on-scroll">
-              <span className="block text-[var(--hero-blue)]">{lang === 'si' ? 'නව්‍ය' : lang === 'ta' ? 'புதுமையான' : 'Innovative'}</span>
-              {lang === 'si' ? 'ශ්‍රී ලංකාවේ Software Solutions' : lang === 'ta' ? 'இலங்கையில் மென்பொருள் தீர்வுகள்' : <>Software Solutions<br />in Sri Lanka</>}
+              {lang === 'si' ? (
+                <><span className="block text-[var(--hero-blue)] sm:whitespace-nowrap">නව්‍ය ශ්‍රී ලංකාවේ</span>Software Solutions</>
+              ) : (
+                <><span className="block text-[var(--hero-blue)]">{lang === 'ta' ? 'புதுமையான' : 'Innovative'}</span>{lang === 'ta' ? 'இலங்கையில் மென்பொருள் தீர்வுகள்' : <>Software Solutions<br />in Sri Lanka</>}</>
+              )}
             </h1>
             <p className="hero-description reveal-on-scroll reveal-delay-100">
               {lang === 'si'
@@ -87,7 +90,7 @@ export default function Hero({ lang = 'en', onQuote }) {
               {lang === 'si' ? 'අපගේ සමාගම' : lang === 'ta' ? 'எங்கள் நிறுவனம்' : 'Our company'}
             </span>
             <h2 className="reference-title">
-              {lang === 'si' ? 'Raxwo ගැන' : lang === 'ta' ? 'Raxwo பற்றி' : 'About Raxwo'}
+              {lang === 'si' ? <><span className="sinhala-heading-latin inline">Raxwo</span> ගැන</> : lang === 'ta' ? 'Raxwo பற்றி' : 'About Raxwo'}
               <span className="reference-accent block">
                 {lang === 'si' ? 'ගෝලීය මෘදුකාංග සහ ඩිජිටල් විසඳුම්' : lang === 'ta' ? 'உலகளாவிய மென்பொருள் மற்றும் டிஜிட்டல் தீர்வுகள்' : 'Global Software & Digital Solutions'}
               </span>

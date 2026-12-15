@@ -730,7 +730,7 @@ function ReferenceAboutUsPage({ onContactClick, lang = 'en' }) {
           <img className="about-intro-image" src="/homepage/team-background.jpg" alt="Team members collaborating around a table with laptops" />
           <div className="about-intro-copy">
             <span className="about-badge">{isSi ? 'අපගේ සමාගම' : 'Our Company'}</span>
-            <h2 id="about-company-title">{isSi ? 'Raxwo Pvt Ltd ගැන' : 'About Raxwo Pvt Ltd'}</h2>
+            <h2 id="about-company-title">{isSi ? <><span className="sinhala-heading-latin">Raxwo Pvt Ltd</span> ගැන</> : 'About Raxwo Pvt Ltd'}</h2>
             <h3 className="reference-accent">{isSi ? 'ඔබේ විශ්වාසදායක මෘදුකාංග සංවර්ධන සහ ඩිජිටල් විසඳුම් හවුල්කරු' : 'Your Trusted Software Development & Digital Solutions Partner'}</h3>
             <p>{isSi ? <> <strong>Raxwo Pvt Ltd</strong> යනු ශ්‍රී ලංකාවේ පිහිටි නවීන <strong>මෘදුකාංග සංවර්ධන සමාගමකි</strong>. ලොව පුරා ව්‍යාපාර සඳහා <strong>අභිරුචි මෘදුකාංග, නිෂ්පාදන සංවර්ධනය, වෙබ් නිර්මාණ</strong> සහ <strong>ඩිජිටල් අලෙවිකරණ විසඳුම්</strong> සපයමින්, ව්‍යාපාරික අභියෝග සැබෑ ප්‍රතිඵල ලබා දෙන පුළුල් කළ හැකි ඩිජිටල් විසඳුම් බවට පරිවර්තනය කිරීම අපගේ මෙහෙවරයි.</> : <>At <strong>Raxwo Pvt Ltd</strong>, we are a forward-thinking <strong>software development company based in Sri Lanka</strong>, delivering <strong>custom software, product development, web design,</strong> and <strong>digital marketing solutions</strong> for businesses worldwide. Our mission is simple — to transform business challenges into scalable, digital-first solutions that generate real results.</>}</p>
             <button className="about-primary-button reference-button" type="button" onClick={onContactClick}>{isSi ? 'ඔබගේ ව්‍යාපෘතිය අරඹන්න' : 'Start Your Project'} <ArrowRight aria-hidden="true" /></button>
@@ -781,7 +781,7 @@ function ReferenceAboutUsPage({ onContactClick, lang = 'en' }) {
         <div className="about-container">
           <div className="about-purpose-heading">
             <span className="about-badge">{isSi ? 'අපගේ අරමුණ' : 'Our Purpose'}</span>
-            <h2 id="about-purpose-title">{isSi ? 'ශ්‍රී ලංකාවේ මෘදුකාංග සමාගම සහ' : 'Software Company in Sri Lanka &'}{' '}<span>{isSi ? 'ගම්පහ | Raxwo' : 'Gampaha | Raxwo'}</span></h2>
+            <h2 id="about-purpose-title">{isSi ? 'ශ්‍රී ලංකාවේ මෘදුකාංග සමාගම සහ' : 'Software Company in Sri Lanka &'}{' '}<span>{isSi ? <>ගම්පහ | <span className="sinhala-heading-latin">Raxwo</span></> : 'Gampaha | Raxwo'}</span></h2>
             <p>{isSi ? 'Raxwo යනු වර්ධනය වන සමාගම් සඳහා අභිරුචි මෘදුකාංග, ERP, POS, වෙබ් සංවර්ධන, ඩිජිටල් අලෙවිකරණ සහ ව්‍යාපාරික විසඳුම් සපයන ශ්‍රී ලංකාවේ මෘදුකාංග සමාගමකි.' : 'Raxwo is a software company in Sri Lanka providing custom software, ERP, POS, web development, digital marketing and business solutions for growing companies.'}</p>
           </div>
           <div className="about-purpose-cards">
@@ -812,7 +812,7 @@ function ReferenceAboutUsPage({ onContactClick, lang = 'en' }) {
               <span className="about-badge">{isSi ? 'නායකත්ව කණ්ඩායම' : 'Leadership Team'}</span>
               <h2 id="about-leaders-title">
                 <span>{isSi ? 'අපි කවුද?' : 'Who We Are'}</span>
-                <strong>{isSi ? <>Raxwo<br />කණ්ඩායම හමුවන්න</> : <>Meet the<br />Raxwo Team</>}</strong>
+                <strong>{isSi ? <><span className="sinhala-heading-latin">Raxwo</span><br />කණ්ඩායම හමුවන්න</> : <>Meet the<br />Raxwo Team</>}</strong>
               </h2>
               <p>{isSi ? 'Raxwo Pvt Ltd හි විශිෂ්ට මෘදුකාංගයක් ආරම්භ වන්නේ විශිෂ්ට කණ්ඩායමකින් බව අපි විශ්වාස කරමු. අපගේ සාර්ථකත්වය දක්ෂ වෘත්තීයවේදීන්ගේ විවිධ කණ්ඩායමක බලයෙන් ගොඩනැගේ.' : 'At Raxwo Pvt Ltd, we believe that great software starts with a great team. Our success is powered by a diverse group of skilled professionals.'}</p>
             </div>
