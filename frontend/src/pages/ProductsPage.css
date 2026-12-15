@@ -69,6 +69,11 @@
 }
 
 @media (max-width: 767px) {
+  .product-subfilters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .product-subfilter { width: 100%; min-width: 0; gap: 4px; padding-inline: 8px; }
+  .product-subfilter svg { display: none; }
+  .product-subfilter select { min-width: 0; flex: 1; font-size: 11px; }
+  .product-subfilter-reset { grid-column: 1 / -1; justify-self: center; }
   .software-products-hero { min-height: 220px; }
   .software-products-hero-inner { width: min(100% - 36px, 520px); }
   .software-products-route > .our-products {
@@ -78,6 +83,11 @@
   .software-products-route > .our-products .our-products-viewport {
     margin-top: 34px;
   }
+}
+
+@media (max-width: 380px) {
+  .product-subfilter { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .product-subfilter select { width: 100%; }
 }
 
 @media (max-width: 640px) {

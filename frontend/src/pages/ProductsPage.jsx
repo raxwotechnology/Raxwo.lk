@@ -177,10 +177,10 @@ export default function ProductsPage({
           </div>
 
           {/* Sub-Filters: Tech Stack & Price Tiers */}
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-2 text-xs">
+          <div className="product-subfilters flex flex-wrap items-center justify-center gap-3 pt-2 text-xs">
             
             {/* Tech Stack Dropdown */}
-            <div className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border text-xs font-semibold transition-all ${
+            <div className={`product-subfilter inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border text-xs font-semibold transition-all ${
               isDark
                 ? 'bg-slate-900/90 border-slate-700 text-slate-200'
                 : 'bg-white border-brand-border text-slate-700 shadow-sm hover:border-slate-300'
@@ -201,7 +201,7 @@ export default function ProductsPage({
             </div>
 
             {/* Price Tier Dropdown */}
-            <div className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border text-xs font-semibold transition-all ${
+            <div className={`product-subfilter inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border text-xs font-semibold transition-all ${
               isDark
                 ? 'bg-slate-900/90 border-slate-700 text-slate-200'
                 : 'bg-white border-brand-border text-slate-700 shadow-sm hover:border-slate-300'
@@ -229,7 +229,7 @@ export default function ProductsPage({
                   setActivePriceTier('All');
                   setSearchQuery('');
                 }}
-                className={`px-3 py-2 rounded-xl border text-xs font-semibold cursor-pointer transition-all ${
+                className={`product-subfilter-reset px-3 py-2 rounded-xl border text-xs font-semibold cursor-pointer transition-all ${
                   isDark 
                     ? 'text-cyan-300 border-cyan-500/40 hover:bg-cyan-950/40 bg-slate-900' 
                     : 'text-brand-link bg-brand-soft border-brand-border hover:bg-blue-100'

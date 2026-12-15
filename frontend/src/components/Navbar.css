@@ -129,13 +129,13 @@ html { scroll-padding-top: 88px; }
   .site-nav-logo { max-width: 94px; }
   .site-nav-actions { gap: 4px; }
   .site-language-toggle { padding-inline: 9px; }
-  .site-signin { padding-inline: 9px; font-size: 12px; }
+  .site-signin { padding: 6px 11px; font-size: 13px; line-height: 20px; white-space: nowrap; }
   .site-user-button > span { display: none; }
 }
 
 @media (max-width: 380px) {
   .site-nav-logo { max-width: 72px; }
-  .site-signin { padding-inline: 6px; font-size: 11px; }
+  .site-signin { padding-inline: 8px; font-size: 12px; }
 }
 
 @media (max-width: 340px) {
