@@ -115,7 +115,7 @@ export default function Navbar({
                 setLangDropdown(!langDropdown);
                 setUserDropdown(false);
               }}
-              className={`site-language-toggle flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium cursor-pointer transition-colors ${
+              className={`site-language-toggle flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-sm font-medium cursor-pointer transition-colors ${
                 isDark 
                   ? 'text-slate-300 hover:text-white hover:bg-slate-800/60' 
                   : 'text-white hover:text-white hover:bg-white/10 border border-brand-border'

@@ -40,7 +40,7 @@ function ServiceNavigation({ route, lang, onNavigate }) {
             route={card.route}
             onNavigate={onNavigate}
             aria-current={card.route === route ? 'page' : undefined}
-            className="service-navigation-card flex min-w-0 flex-col items-center justify-between gap-3 rounded-2xl px-3 py-4 text-center text-xs font-semibold text-white sm:gap-4 sm:px-5 sm:py-6 sm:text-sm"
+            className={`service-navigation-card ${card.route === 'services' ? 'service-navigation-card-all' : ''} flex min-w-0 flex-col items-center justify-between gap-3 rounded-2xl px-3 py-4 text-center text-xs font-semibold sm:gap-4 sm:px-5 sm:py-6 sm:text-sm`}
           >
             <span className="flex h-22 w-full max-w-44 items-center justify-center sm:h-32 lg:h-36">
               {card.route === 'services' ? (

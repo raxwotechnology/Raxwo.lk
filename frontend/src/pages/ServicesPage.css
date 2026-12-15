@@ -1,18 +1,28 @@
 .service-navigation-card {
-  border: 1px solid rgb(255 255 255 / 12%);
-  background: rgb(255 255 255 / 5%);
+  border: 1px solid var(--brand-border);
+  background: #fff;
+  color: var(--brand-panel);
   transition: border-color 200ms ease, background-color 200ms ease;
 }
 
 .service-navigation-card[aria-current='page'] {
   border-color: rgb(56 182 255 / 65%);
+  background: rgb(56 182 255 / 12%);
+}
+
+.service-navigation-card-all,
+.service-navigation-card-all[aria-current='page'] {
+  border-color: rgb(56 182 255 / 65%);
   background: rgb(255 255 255 / 10%);
+  color: #fff;
 }
 
 .service-navigation-card:hover {
   border-color: var(--brand-blue);
-  background: rgb(56 182 255 / 12%);
+  background: #f0f9ff;
 }
+
+.service-navigation-card-all:hover { background: rgb(56 182 255 / 12%); }
 
 .service-navigation-card:focus-visible,
 .service-faq-question:focus-visible {
