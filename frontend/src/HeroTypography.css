@@ -71,26 +71,6 @@
   }
 }
 
-/* Sinhala first-hero headings on public non-Home pages. */
-html:lang(si) .hero-typography-title.hero-typography-title,
-html:lang(si) .hero-typography-title.hero-typography-title .hero-typography-accent {
-  font-family: Poppins, "Noto Sans Sinhala", system-ui, sans-serif;
-  font-size: 38px;
-  font-weight: 700;
-  line-height: 1.35;
-  letter-spacing: normal;
-  font-variation-settings: normal;
-  font-synthesis: weight style small-caps;
-}
-
-@media (max-width: 640px) {
-  html:lang(si) .hero-typography-title.hero-typography-title,
-  html:lang(si) .hero-typography-title.hero-typography-title .hero-typography-accent {
-    font-size: 28px;
-    line-height: 1.35;
-  }
-}
-
 /* Keep the supplied values ahead of page-specific legacy hero rules. */
 .page-hero-dark .hero-typography-title,
 .software-products-hero .hero-typography-title,

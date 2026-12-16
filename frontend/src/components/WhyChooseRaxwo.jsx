@@ -9,25 +9,33 @@ const steps = [
   {
     number: '01',
     title: 'How do you understand our business?',
+    titleSi: 'අපි ඔබේ ව්‍යාපාරය හඳුනා ගන්නේ කෙසේද?',
     description: 'We listen to your goals and understand how your business works.',
+    descriptionSi: 'ඔබේ අරමුණුවලට සවන් දී ව්‍යාපාරය ක්‍රියාත්මක වන ආකාරය හඳුනා ගනිමු.',
     icon: MessagesSquare,
   },
   {
     number: '02',
     title: 'How do you choose the right solution?',
+    titleSi: 'නිවැරදි විසඳුම තෝරා ගන්නේ කෙසේද?',
     description: 'Choose the right product and plan the changes your business needs.',
+    descriptionSi: 'ඔබේ ව්‍යාපාරයට ගැළපෙන නිෂ්පාදනය තෝරාගෙන අවශ්‍ය වෙනස්කම් සැලසුම් කරමු.',
     icon: Puzzle,
   },
   {
     number: '03',
     title: 'How do you test and launch?',
+    titleSi: 'පද්ධතිය පරීක්ෂා කර ක්‍රියාත්මක කරන්නේ කෙසේද?',
     description: 'Check the solution, prepare your setup, and get ready to go live.',
+    descriptionSi: 'විසඳුම පරීක්ෂා කර අවශ්‍ය සැකසුම් සම්පූර්ණ කර පද්ධතිය භාවිතයට සූදානම් කරමු.',
     icon: Rocket,
   },
   {
     number: '04',
     title: 'How do you support our growth?',
+    titleSi: 'ඔබේ ව්‍යාපාරයේ වර්ධනයට අපි සහාය වන්නේ කෙසේද?',
     description: 'Discuss support and future improvements as your needs evolve.',
+    descriptionSi: 'ඔබේ ව්‍යාපාරික අවශ්‍යතා වෙනස් වන විට අවශ්‍ය තාක්ෂණික සහාය සහ ඉදිරි වැඩිදියුණු කිරීම් පිළිබඳ සාකච්ඡා කරමු.',
     icon: Headphones,
   },
 ];
@@ -63,15 +71,15 @@ export default function WhyChooseRaxwo({ onContactClick, lang = 'en' }) {
         </div>
 
         <div className="why-choose-steps" aria-label="The Raxwo approach">
-          {steps.map(({ number, title, description, icon: Icon }) => (
+          {steps.map(({ number, title, titleSi, description, descriptionSi, icon: Icon }) => (
             <article className="why-choose-step" key={number}>
               <div className="why-choose-marker" aria-hidden="true">{number}</div>
               <div className="why-choose-card">
                 <div className="why-choose-question">
                   <Icon className="why-choose-icon" size={38} strokeWidth={1.8} aria-hidden="true" />
-                  <span className="why-choose-question-title">{title}</span>
+                  <span className="why-choose-question-title">{copy(title, titleSi)}</span>
                 </div>
-                <p>{description}</p>
+                <p>{copy(description, descriptionSi)}</p>
               </div>
             </article>
           ))}

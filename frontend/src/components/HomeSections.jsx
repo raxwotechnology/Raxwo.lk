@@ -81,9 +81,9 @@ const featuredImages = {
 };
 
 const process = [
-  { icon: Eye, title: 'Strategic Vision', description: 'Define where your business needs to go and which digital tools will help you get there.' },
-  { icon: Flag, title: 'Core Mission', description: 'Build software and digital campaigns around your business goals and how your teams work.' },
-  { icon: Handshake, title: 'Our Commitment', description: 'Deliver reliable systems that can adapt as your operations grow.' },
+  { icon: Eye, title: 'Strategic Vision', titleSi: 'උපායමාර්ගික දැක්ම', description: 'Define where your business needs to go and which digital tools will help you get there.', descriptionSi: 'ඔබේ ව්‍යාපාරය ගමන් කළ යුතු දිශාව සහ ඒ සඳහා උපකාරී වන ඩිජිටල් මෙවලම් හඳුනා ගනිමු.' },
+  { icon: Flag, title: 'Core Mission', titleSi: 'මූලික මෙහෙවර', description: 'Build software and digital campaigns around your business goals and how your teams work.', descriptionSi: 'ඔබේ ව්‍යාපාරික අරමුණු සහ කණ්ඩායම්වල වැඩ කරන ආකාරයට ගැළපෙන මෘදුකාංග සහ ඩිජිටල් ප්‍රචාරණ වැඩසටහන් නිර්මාණය කරමු.' },
+  { icon: Handshake, title: 'Our Commitment', titleSi: 'අපගේ කැපවීම', description: 'Deliver reliable systems that can adapt as your operations grow.', descriptionSi: 'ඔබේ ව්‍යාපාරික කටයුතු වර්ධනය වන විට ඒ අනුව වෙනස් කළ හැකි විශ්වාසදායක පද්ධති ලබා දෙමු.' },
 ];
 
 const testimonials = [
@@ -284,11 +284,11 @@ export default function HomeSections({ onProduct, onExploreProducts, onOpenSandb
             <h2 className="reference-title">{copy('How We Assess Your', 'අපි ඔබේ ව්‍යාපාරය ඇගයීමට භාවිත කරන')} <span className={`reference-accent ${lang === 'si' ? 'sinhala-heading-latin' : ''}`}>Digital Assets</span></h2>
           </div>
           <div className="reference-grid">
-            {process.map(({ icon: Icon, title, description }, index) => (
+            {process.map(({ icon: Icon, title, titleSi, description, descriptionSi }, index) => (
               <article key={title} className="reference-process reveal-on-scroll" style={{ '--reveal-delay': `${index * 200}ms` }}>
                 <Icon size={34} aria-hidden="true" />
-                <h3>{title}</h3>
-                <p className="home-copy">{description}</p>
+                <h3>{copy(title, titleSi)}</h3>
+                <p className="home-copy">{copy(description, descriptionSi)}</p>
               </article>
             ))}
           </div>

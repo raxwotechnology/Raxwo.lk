@@ -578,7 +578,7 @@ export default function App() {
         />
 
         {/* Dynamic Route Content */}
-        <main className={`flex-1 w-full ${currentRoute === 'home' ? '' : 'site-main'} ${isAdminRoute ? 'pt-[80px]' : ''}`}>
+        <main data-page={currentRoute} className={`flex-1 w-full ${currentRoute === 'home' ? 'home-page' : 'site-main'} ${isAdminRoute ? 'pt-[80px]' : ''}`}>
           
           {/* 1. HOME ROUTE */}
           {currentRoute === 'home' && (

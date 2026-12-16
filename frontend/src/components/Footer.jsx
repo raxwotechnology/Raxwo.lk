@@ -30,7 +30,7 @@ export default function Footer({ theme = 'dark', onRouteChange, onProductSelect,
   };
 
   return (
-    <footer className="relative w-full bg-black text-white pt-14 pb-8 px-6 sm:px-10 lg:px-16 xl:px-20 overflow-hidden font-sans">
+    <footer className="raxwo-footer relative w-full bg-black text-white pt-14 pb-8 px-6 sm:px-10 lg:px-16 xl:px-20 overflow-hidden font-sans">
 
       {/* World Map Silhouette Background */}
       <div
@@ -43,7 +43,7 @@ export default function Footer({ theme = 'dark', onRouteChange, onProductSelect,
       <div className="relative z-10 max-w-7xl mx-auto">
 
         {/* 4 Columns Top Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 sm:gap-12 pb-12">
+        <div className="raxwo-footer-columns grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 sm:gap-12 pb-12">
 
           {/* Column 1: Brand Logo & Contact */}
           <div className="flex flex-col space-y-5">
@@ -62,7 +62,7 @@ export default function Footer({ theme = 'dark', onRouteChange, onProductSelect,
             </div>
 
             {/* Head Office */}
-            <div className="space-y-1 text-sm pt-1">
+            <div className="raxwo-footer-contact space-y-1 text-sm pt-1">
               <span className="text-[var(--brand-blue)] font-bold block text-sm sm:text-[15px]">
                 Head Office:
               </span>
@@ -77,7 +77,7 @@ export default function Footer({ theme = 'dark', onRouteChange, onProductSelect,
             </div>
 
             {/* Contact */}
-            <div className="space-y-1 text-sm pt-1">
+            <div className="raxwo-footer-contact space-y-1 text-sm pt-1">
               <span className="text-[var(--brand-blue)] font-bold block text-sm sm:text-[15px]">
                 {t('contactLabel')}
               </span>
@@ -95,7 +95,7 @@ export default function Footer({ theme = 'dark', onRouteChange, onProductSelect,
               </a>
             </div>
 
-            <div className="space-y-1 text-sm pt-1">
+            <div className="raxwo-footer-contact space-y-1 text-sm pt-1">
               <span className="text-[var(--brand-blue)] font-bold block text-sm sm:text-[15px]">
                 {t('emailLabel')}
               </span>
@@ -329,7 +329,7 @@ export default function Footer({ theme = 'dark', onRouteChange, onProductSelect,
         <div className="w-full border-t border-[#1a1a1a] mb-6"></div>
 
         {/* Bottom Bar: Copyright & Privacy / Terms */}
-        <div className="flex flex-col sm:flex-row items-center justify-between text-xs sm:text-sm font-bold text-white gap-3">
+        <div className="raxwo-footer-legal flex flex-col sm:flex-row items-center justify-between text-xs sm:text-sm font-bold text-white gap-3">
           <p>©2026 – Raxwo (Pvt) ltd. | All Rights Reserved</p>
 
           <div className="flex items-center gap-3">
