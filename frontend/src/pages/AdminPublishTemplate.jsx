@@ -1,0 +1,278 @@
+import { useEffect, useState } from 'react';
+import AdminCatalogPreview from '../components/AdminCatalogPreview';
+import { portfolioCategories } from '../data/portfolio';
+
+const templates = {
+  portfolio: {
+    title: 'New portfolio project', endpoint: '/api/admin/portfolio-projects', page: 'Portfolio',
+    groups: [
+      ['Portfolio card', [
+        ['title', 'Project title', 'text', true], ['subtitle', 'Subtitle', 'text', true],
+        ['categoryId', 'Category', 'select', true, portfolioCategories.filter(item => item.id !== 'all').map(item => [item.id, item.name])],
+        ['coverImage', 'Cover image URL', 'text', true], ['coverImageAlt', 'Cover image alt text'],
+        ['features', 'Feature tags', 'lines', true], ['websiteUrl', 'Client website URL', 'url'],
+      ]],
+      ['Client details', [
+        ['companyName', 'Company name', 'text', true], ['location', 'Company location', 'text', true],
+        ['companyLogo', 'Company logo URL'],
+      ]],
+      ['Testimonial (optional)', [
+        ['quote', 'Testimonial', 'textarea'], ['clientName', 'Author name'], ['designation', 'Author position'],
+        ['avatar', 'Author photo URL'], ['rating', 'Star rating', 'select', false, [1, 2, 3, 4, 5].map(value => [value, value]), 5],
+      ]],
+      ['Case study', [
+        ['overview', 'Project overview', 'textarea', true], ['result', 'Project result', 'textarea', true],
+        ['solution', 'Our solution', 'textarea', true], ['requirements', 'Client requirements', 'lines'],
+        ['services', 'Services provided', 'lines'], ['gallery', 'Additional gallery image URLs', 'lines'],
+        ['detailsUrl', 'More details URL', 'url'],
+      ]],
+    ],
+  },
+  plan: {
+    title: 'New pricing plan', endpoint: '/api/admin/pricing-plans', page: 'Pricing',
+    groups: [
+      ['Pricing card', [
+        ['displayName', 'Plan name', 'text', true], ['emoji', 'Icon or emoji'],
+        ['tagline', 'Short description', 'textarea', true],
+        ['priceType', 'Price type', 'select', true, [['fixed', 'Fixed one-time price'], ['quote', 'Custom quote']]],
+        ['priceLKR', 'Price (LKR)', 'number', true], ['features', 'Included features', 'lines', true],
+        ['support', 'Support details'], ['popular', 'Show Most Popular badge', 'checkbox'],
+      ]],
+    ],
+  },
+  product: {
+    title: 'New software product', endpoint: '/api/admin/software-products', page: 'Software Products',
+    groups: [
+      ['Product card', [
+        ['name', 'Product name', 'text', true], ['subtitle', 'Subtitle', 'text', true],
+        ['category', 'Category', 'text', true], ['badge', 'Badge label'],
+        ['image', 'Product image URL', 'text', true], ['tagline', 'Card description', 'textarea', true],
+        ['features', 'Product features', 'lines', true], ['techStack', 'Technology stack', 'lines', true],
+        ['priceLKR', 'Price (LKR)', 'number', true], ['priceUSD', 'Price (USD)', 'number', true],
+      ]],
+      ['Product details', [
+        ['fullDescription', 'Detailed description', 'textarea', true], ['audience', 'Who it is for', 'lines'],
+        ['demoUrl', 'Live demo URL', 'url'],
+      ]],
+    ],
+  },
+};
+
+const fieldClass = 'mt-1 block w-full rounded-xl border border-brand-border bg-white px-3 py-2 text-brand-ink focus-visible:outline-brand-link';
+
+function TemplateField({ field, value, onPriceTypeChange }) {
+  const [name, label, type = 'text', required = false, options = [], defaultValue = ''] = field;
+  if (type === 'checkbox') {
+    return <label className="flex items-center gap-2 self-center text-sm font-semibold"><input name={name} type="checkbox" defaultChecked={value === true} />{label}</label>;
+  }
+
+  const props = { name, required, className: fieldClass };
+  const multiline = type === 'textarea' || type === 'lines';
+  return (
+    <label className={`block text-sm font-semibold ${multiline ? 'sm:col-span-2' : ''}`}>
+      {label}
+      {type === 'select' ? (
+        <select {...props} defaultValue={value ?? (defaultValue || options[0][0])} onChange={name === 'priceType' ? onPriceTypeChange : undefined}>
+          {options.map(([value, caption]) => <option key={value} value={value}>{caption}</option>)}
+        </select>
+      ) : multiline ? (
+        <textarea {...props} defaultValue={value ?? ''} rows={3} maxLength={4000} placeholder={type === 'lines' ? 'One per line' : undefined} />
+      ) : (
+        <input {...props} defaultValue={value ?? ''} type={type} min={type === 'number' ? (name === 'priceUSD' ? '0.01' : '1') : undefined}
+          step={type === 'number' ? (name === 'priceUSD' ? '0.01' : '1') : undefined} />
+      )}
+    </label>
+  );
+}
+
+const entryName = entry => entry.title || entry.displayName || entry.name;
+
+function formValues(entry, kind) {
+  if (!entry) return {};
+  const values = { ...entry, features: entry.features.join('\n') };
+  if (kind === 'plan') return { ...values, priceType: entry.priceLKR === null ? 'quote' : 'fixed' };
+  if (kind === 'product') return {
+    ...values, audience: entry.audience?.join('\n'), techStack: entry.techStack?.join('\n'),
+  };
+  return {
+    ...values,
+    ...entry.testimonial,
+    companyName: entry.company.name,
+    location: entry.company.location,
+    companyLogo: entry.company.logo,
+    overview: entry.caseStudy.overview,
+    result: entry.caseStudy.result,
+    solution: entry.caseStudy.solution,
+    requirements: entry.caseStudy.requirements.join('\n'),
+    services: entry.caseStudy.services.join('\n'),
+    gallery: entry.caseStudy.gallery.slice(1).map(image => image.src).join('\n'),
+  };
+}
+
+export default function AdminPublishTemplate({ kind, getAuthHeaders, onProductChange, theme }) {
+  const template = templates[kind];
+  const [entries, setEntries] = useState(null);
+  const [loadError, setLoadError] = useState('');
+  const [attempt, setAttempt] = useState(0);
+  const [editing, setEditing] = useState(null);
+  const [confirmDelete, setConfirmDelete] = useState(null);
+  const [priceType, setPriceType] = useState('fixed');
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState('');
+  const [message, setMessage] = useState('');
+  const [draft, setDraft] = useState({});
+  const values = formValues(editing, kind);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    const token = localStorage.getItem('raxwo_token') || '';
+    fetch(template.endpoint, { headers: { Authorization: `Bearer ${token}` }, signal: controller.signal })
+      .then(async response => {
+        if (response.status === 404) throw new Error('The backend does not have this publishing route. Restart the local server or update the deployed backend.');
+        if (response.status === 401 || response.status === 403) throw new Error('Sign in again as a Super Admin to manage published entries.');
+        if (!response.ok) throw new Error('Could not load the published entries.');
+        const result = await response.json();
+        if (!Array.isArray(result.data)) throw new Error('Could not load the published entries.');
+        if (!controller.signal.aborted) setEntries(result.data);
+      })
+      .catch(error => {
+        if (!controller.signal.aborted) setLoadError(error.message || 'Could not load the published entries.');
+      });
+    return () => controller.abort();
+  }, [template.endpoint, attempt]);
+
+  function selectEntry(entry) {
+    setEditing(entry);
+    setDraft({});
+    setPriceType(entry?.priceLKR === null ? 'quote' : 'fixed');
+    setConfirmDelete(null);
+    setError('');
+    setMessage('');
+  }
+
+  async function save(event) {
+    event.preventDefault();
+    if (saving) return;
+    const form = event.currentTarget;
+    const data = Object.fromEntries(new FormData(form));
+    if (kind === 'plan') data.popular = data.popular === 'on';
+    setSaving(true);
+    setError('');
+    setMessage('');
+    try {
+      const response = await fetch(editing ? `${template.endpoint}/${editing.id}` : template.endpoint, {
+        method: editing ? 'PUT' : 'POST', headers: getAuthHeaders(), body: JSON.stringify(data),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.message || 'Could not save this entry.');
+      setEntries(entries => editing
+        ? entries.map(entry => entry.id === editing.id ? result.data : entry)
+        : [...entries, result.data]);
+      if (kind === 'product') onProductChange(result.data.id, result.data);
+      setMessage(editing
+        ? `${entryName(result.data)} was updated.`
+        : `${entryName(result.data)} is now published on the public ${template.page} page.`);
+      form.reset();
+      setDraft({});
+      setEditing(null);
+      setPriceType('fixed');
+    } catch (error) {
+      setError(error.message);
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function remove(entry) {
+    if (saving) return;
+    setSaving(true);
+    setMessage('');
+    setError('');
+    try {
+      const response = await fetch(`${template.endpoint}/${entry.id}`, {
+        method: 'DELETE', headers: getAuthHeaders(),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.message || 'Could not delete this entry.');
+      setEntries(entries => entries.filter(item => item.id !== entry.id));
+      if (kind === 'product') onProductChange(entry.id, null);
+      if (editing?.id === entry.id) selectEntry(null);
+      setConfirmDelete(null);
+      setMessage(`${entryName(entry)} was deleted from the public ${template.page} page.`);
+    } catch (error) {
+      setError(error.message);
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  return (
+    <section className="mt-8 max-w-7xl space-y-6 text-[var(--text-main)]">
+      <section aria-labelledby="published-entries-heading">
+        <h2 id="published-entries-heading" className="text-2xl font-bold">Published {template.page} entries</h2>
+        {loadError ? (
+          <p role="alert" className="mt-3">{loadError} <button type="button" className="underline" onClick={() => {
+            setLoadError('');
+            setAttempt(value => value + 1);
+          }}>Try again</button></p>
+        ) : entries === null ? (
+          <p role="status" className="mt-3">Loading published entries…</p>
+        ) : entries.length === 0 ? (
+          <p className="mt-3">No entries have been published with this template.</p>
+        ) : (
+          <ul className="mt-3 divide-y divide-brand-border rounded-xl border border-brand-border">
+            {entries.map(entry => (
+              <li key={entry.id} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+                <strong>{entryName(entry)}</strong>
+                {confirmDelete?.id === entry.id ? (
+                  <div className="flex flex-wrap items-center gap-3 text-sm">
+                    <span>Remove this entry from the public page?</span>
+                    <button type="button" className="font-semibold text-rose-600 underline" disabled={saving} onClick={() => remove(entry)}>Confirm delete</button>
+                    <button type="button" className="font-semibold underline" disabled={saving} onClick={() => setConfirmDelete(null)}>Cancel</button>
+                  </div>
+                ) : (
+                  <div className="flex gap-4 text-sm">
+                    <button type="button" className="font-semibold underline" disabled={saving} onClick={() => selectEntry(entry)}>Edit</button>
+                    <button type="button" className="font-semibold text-rose-600 underline" disabled={saving} onClick={() => {
+                      setConfirmDelete(entry);
+                      setError('');
+                      setMessage('');
+                    }}>Delete</button>
+                  </div>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      {error && <p role="alert" className="text-rose-600">{error}</p>}
+      {message && <p role="status">{message}</p>}
+      <h2 className="text-2xl font-bold">{editing ? `Edit ${entryName(editing)}` : template.title}</h2>
+      <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]">
+        <form key={editing?.id ?? 'new'} className="min-w-0 space-y-6" onSubmit={save}
+          onChange={event => {
+            const fields = new FormData(event.currentTarget);
+            setDraft({ ...Object.fromEntries(fields), popular: fields.has('popular') });
+          }}
+        >
+          {template.groups.map(([title, fields]) => (
+            <fieldset key={title} disabled={saving || entries === null} className="grid gap-4 rounded-2xl border border-brand-border bg-[var(--card-bg)] p-5 sm:grid-cols-2">
+              <legend className="px-2 font-semibold">{title}</legend>
+              {fields.filter(([name]) => name !== 'priceLKR' || priceType !== 'quote').map(field => (
+                <TemplateField key={field[0]} field={field} value={values[field[0]]} onPriceTypeChange={event => setPriceType(event.target.value)} />
+              ))}
+            </fieldset>
+          ))}
+          <div className="flex flex-wrap items-center gap-4">
+            <button type="submit" disabled={saving || entries === null} className="reference-button disabled:opacity-60">
+              {saving ? 'Working…' : editing ? 'Save changes' : 'Publish'}
+            </button>
+            {editing && <button type="button" disabled={saving} className="text-sm font-semibold underline" onClick={() => selectEntry(null)}>Cancel edit</button>}
+          </div>
+        </form>
+        <AdminCatalogPreview kind={kind} draft={{ ...values, ...draft, priceType }} theme={theme} />
+      </div>
+    </section>
+  );
+}

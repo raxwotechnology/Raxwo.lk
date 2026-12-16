@@ -1,9 +1,13 @@
 import { useEffect, useState } from 'react';
 import { fetchPortfolioLinks, getPortfolioProjects } from '../data/portfolio';
 
-const projects = getPortfolioProjects();
+import usePublishedEntries from '../hooks/usePublishedEntries';
+
+const defaultProjects = getPortfolioProjects();
 
 export default function AdminPortfolioLinks({ getAuthHeaders }) {
+  const published = usePublishedEntries('/api/portfolio-projects');
+  const projects = [...defaultProjects, ...published];
   const [links, setLinks] = useState(null);
   const [status, setStatus] = useState(null);
   const [saving, setSaving] = useState(false);

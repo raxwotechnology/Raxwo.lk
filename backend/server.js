@@ -15,8 +15,10 @@ const Sale = require('./models/Sale');
 const { router: authRouter, provisionAdmin } = require('./routes/auth');
 const adminRouter = require('./routes/admin');
 const ordersRouter = require('./routes/orders');
-const { verifyToken, requireRole, optionalAuth } = require('./middleware/auth');
-const { inMemoryInquiries, addInquiry, getProductOverrides, updateProductOverride, getPortfolioLinks } = require('./store');
+const { verifyToken, requireRole } = require('./middleware/auth');
+const { inMemoryInquiries, addInquiry, getProductOverrides, updateProductOverride, getPortfolioLinks, readPublishedEntries } = require('./store');
+
+const { buildEntry, listEntries, publishEntry } = require('./catalogPublishing');
 
 const app = express();
 const PORT = process.env.PORT || 5050;
@@ -38,6 +40,16 @@ app.use('/api/company', require('./routes/company'));
 app.get('/api/portfolio-links', (req, res) => {
   res.set('Cache-Control', 'no-store').json({ success: true, data: getPortfolioLinks() });
 });
+
+for (const [path, kind] of [['portfolio-projects', 'portfolio'], ['pricing-plans', 'plan']]) {
+  app.get(`/api/${path}`, async (req, res, next) => {
+    try {
+      res.json({ success: true, data: await listEntries(kind) });
+    } catch (error) {
+      next(error);
+    }
+  });
+}
 
 // In-memory / mock database store
 let liveStats = {
@@ -623,7 +635,7 @@ app.get('/api/products', async (req, res) => {
   }
 
   const overrides = getProductOverrides();
-  let filtered = erpProducts.map(p => overrides[p.id] ? { ...p, ...overrides[p.id] } : p);
+  let filtered = [...erpProducts, ...readPublishedEntries('product')].map(p => overrides[p.id] ? { ...p, ...overrides[p.id] } : p);
 
   if (category && category !== 'All') {
     filtered = filtered.filter(p => p.category.toLowerCase().includes(category.toLowerCase()));
@@ -646,70 +658,61 @@ app.get('/api/products', async (req, res) => {
   });
 });
 
-app.put('/api/products/:id', optionalAuth, async (req, res) => {
+app.put('/api/products/:id', verifyToken, requireRole(['super_admin', 'sales_admin']), async (req, res, next) => {
   const { id } = req.params;
-  const updates = req.body;
-
-  // Pricing changes are strictly restricted to Super Admin
-  if (updates.priceLKR !== undefined) {
-    if (!req.user || req.user.role !== 'super_admin') {
-      return res.status(403).json({ 
-        success: false, 
-        message: 'Permission denied. Only Super Administrator can change product prices.' 
-      });
+  const { priceLKR, image } = req.body ?? {};
+  const updates = {};
+  if (priceLKR !== undefined) {
+    if (req.user.role !== 'super_admin') {
+      return res.status(403).json({ success: false, message: 'Only Super Administrators can change product prices.' });
     }
-  }
-
-  // Photo updates require super_admin or sales_admin
-  if (updates.image !== undefined) {
-    if (!req.user || (req.user.role !== 'super_admin' && req.user.role !== 'sales_admin')) {
-      return res.status(403).json({ 
-        success: false, 
-        message: 'Permission denied. Only Administrators can change product photos.' 
-      });
+    if (typeof priceLKR !== 'number' || !Number.isFinite(priceLKR) || priceLKR <= 0) {
+      return res.status(400).json({ success: false, message: 'Enter a valid LKR price.' });
     }
+    updates.priceLKR = priceLKR;
   }
-
-  // Persist override to disk so it survives restarts
-  updateProductOverride(id, updates);
-
-  if (isMongoConnected) {
-    try {
-      await Product.findOneAndUpdate(
-        { $or: [{ id: id }, { _id: id.match(/^[0-9a-fA-F]{24}$/) ? id : null }] },
-        { $set: updates },
-        { new: true }
-      );
-    } catch (e) {
-      console.warn('[MongoDB] Update product error:', e.message);
+  if (image !== undefined) {
+    if (typeof image !== 'string' || !image.trim() || image.length > 2048) {
+      return res.status(400).json({ success: false, message: 'Enter a valid product image.' });
     }
+    updates.image = image.trim();
   }
+  if (!Object.keys(updates).length) return res.status(400).json({ success: false, message: 'Enter a price or image.' });
 
-  const idx = erpProducts.findIndex(p => p.id === id);
-  if (idx !== -1) {
-    erpProducts[idx] = { ...erpProducts[idx], ...updates };
-    return res.json({ success: true, message: 'Product updated successfully', data: erpProducts[idx] });
+  try {
+    let product;
+    if (mongoose.connection.readyState === 1) {
+      product = await Product.findOneAndUpdate(
+        { $or: [{ id }, { _id: /^[0-9a-f]{24}$/i.test(id) ? id : null }] },
+        { $set: updates }, { new: true }
+      ).lean();
+    } else {
+      const original = [...erpProducts, ...readPublishedEntries('product')].find(item => item.id === id);
+      if (original) product = { ...original, ...getProductOverrides()[id], ...updates };
+    }
+    if (!product) return res.status(404).json({ success: false, message: 'Product not found.' });
+    updateProductOverride(product.id, updates);
+    return res.json({ success: true, data: product });
+  } catch (error) {
+    return next(error);
   }
-
-  res.status(404).json({ success: false, message: 'Product not found' });
 });
 
-app.post('/api/products', async (req, res) => {
-  const newProduct = {
-    id: req.body.id || `erp-${Date.now()}`,
-    ...req.body
-  };
-
-  if (isMongoConnected) {
-    try {
-      await Product.create(newProduct);
-    } catch (e) {
-      console.warn('[MongoDB] Create product error:', e.message);
-    }
+app.post('/api/products', verifyToken, requireRole(['super_admin']), async (req, res, next) => {
+  let product;
+  try {
+    product = buildEntry('product', req.body);
+  } catch (error) {
+    return res.status(400).json({ success: false, message: error.message });
   }
-
-  erpProducts.unshift(newProduct);
-  res.status(201).json({ success: true, message: 'Product created successfully', data: newProduct });
+  try {
+    if (!await publishEntry('product', product)) {
+      return res.status(503).json({ success: false, message: 'The catalog database is temporarily unavailable.' });
+    }
+    return res.status(201).json({ success: true, data: product });
+  } catch (error) {
+    return next(error);
+  }
 });
 
 let cachedRates = { ...currencyRates };

@@ -1,18 +1,14 @@
 const express = require('express');
 const router = express.Router();
 const mongoose = require('mongoose');
-const { randomUUID } = require('node:crypto');
-const bcrypt = require('bcryptjs');
 const Product = require('../models/Product');
 const Inquiry = require('../models/Inquiry');
 const Order = require('../models/Order');
 const User = require('../models/User');
-const { canUsePassword } = require('./auth');
-const { verifyToken, requireRole, isAdminRole } = require('../middleware/auth');
-const {
-  inMemoryOrders, inMemoryInquiries, saveStore, updatePortfolioLink,
-  findUserByEmail, localAdminCreationEnabled, addLocalAdmin
-} = require('../store');
+const { verifyToken, requireRole } = require('../middleware/auth');
+const { inMemoryOrders, inMemoryInquiries, saveStore, updatePortfolioLink } = require('../store');
+
+const { buildEntry, isManagedId, listManagedEntries, publishEntry, changeEntry } = require('../catalogPublishing');
 
 function isDBConnected() {
   return mongoose.connection && mongoose.connection.readyState === 1;
@@ -22,41 +18,46 @@ function isDBConnected() {
 router.use(verifyToken);
 router.use(requireRole(['super_admin', 'sales_admin']));
 
-router.post('/accounts', requireRole(['super_admin']), async (req, res, next) => {
-  const { name, email, password, role } = req.body ?? {};
-  const normalizedEmail = typeof email === 'string' ? email.trim().toLowerCase() : '';
-  if (typeof name !== 'string' || !name.trim() || name.trim().length > 100 ||
-      normalizedEmail.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail) ||
-      typeof password !== 'string' || password.length < 16 || Buffer.byteLength(password, 'utf8') > 72 ||
-      !isAdminRole(role)) {
-    return res.status(400).json({ message: 'Enter a name, valid email, admin role, and password of at least 16 characters and at most 72 bytes.' });
-  }
-  if (!canUsePassword({ role }, password)) {
-    return res.status(400).json({ message: 'Choose a different password.' });
-  }
+const superAdminOnly = requireRole(['super_admin']);
 
-  const conflict = () => res.status(409).json({ message: 'An account with this email already exists.' });
-  const account = { name: name.trim(), email: normalizedEmail, role };
+for (const [path, kind] of [['portfolio-projects', 'portfolio'], ['pricing-plans', 'plan'], ['software-products', 'product']]) {
+  router.get(`/${path}`, superAdminOnly, async (req, res, next) => {
+    try {
+      return res.json({ success: true, data: await listManagedEntries(kind) });
+    } catch (error) {
+      return next(error);
+    }
+  });
+
+  router.post(`/${path}`, superAdminOnly, (req, res, next) => saveEntry(req, res, next, kind));
+  router.put(`/${path}/:id`, superAdminOnly, (req, res, next) => saveEntry(req, res, next, kind));
+  router.delete(`/${path}/:id`, superAdminOnly, (req, res, next) => saveEntry(req, res, next, kind));
+}
+
+async function saveEntry(req, res, next, kind) {
+  const { id } = req.params;
+  const deleting = req.method === 'DELETE';
+  if (id && !isManagedId(kind, id)) return res.status(404).json({ success: false, message: 'Published entry not found.' });
+
+  let entry;
+  if (!deleting) {
+    try {
+      entry = buildEntry(kind, req.body, id);
+    } catch (error) {
+      return res.status(400).json({ success: false, message: error.message });
+    }
+  }
 
   try {
-    if (findUserByEmail(normalizedEmail)) return conflict();
-
-    if (isDBConnected()) {
-      await User.create({ ...account, password });
-    } else if (localAdminCreationEnabled) {
-      const id = randomUUID();
-      const hash = await bcrypt.hash(password, 10);
-      if (!addLocalAdmin({ ...account, id, _id: id, password: hash, active: true })) return conflict();
-    } else {
-      return res.status(503).json({ message: 'The account database is temporarily unavailable.' });
-    }
-
-    return res.status(201).json({ success: true, account });
+    const status = id ? await changeEntry(kind, id, entry)
+      : await publishEntry(kind, entry) ? 'saved' : 'unavailable';
+    if (status === 'missing') return res.status(404).json({ success: false, message: 'Published entry not found.' });
+    if (status === 'unavailable') return res.status(503).json({ success: false, message: 'The catalog database is temporarily unavailable.' });
+    return res.status(id ? 200 : 201).json({ success: true, data: entry });
   } catch (error) {
-    if (error.code === 11000) return conflict();
     return next(error);
   }
-});
+}
 
 router.put('/portfolio-links/:projectId', (req, res, next) => {
   const { projectId } = req.params;

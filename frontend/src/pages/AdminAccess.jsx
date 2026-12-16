@@ -82,7 +82,7 @@ export function AdminSignInPage({ onLoginSuccess, lang }) {
   );
 }
 
-export function AdminAccess({ onSessionExpired, onLogout, theme }) {
+export function AdminAccess({ onSessionExpired, onLogout, theme, onProductChange }) {
   const [user, setUser] = useState(null);
   const [error, setError] = useState(false);
   const [attempt, setAttempt] = useState(0);
@@ -123,7 +123,7 @@ export function AdminAccess({ onSessionExpired, onLogout, theme }) {
     return () => controller.abort();
   }, [attempt, onSessionExpired]);
 
-  if (user) return <AdminDashboardPage theme={theme} currentUser={user} onLogout={onLogout} />;
+  if (user) return <AdminDashboardPage theme={theme} currentUser={user} onLogout={onLogout} onProductChange={onProductChange} />;
 
   return (
     <AccessPanel>

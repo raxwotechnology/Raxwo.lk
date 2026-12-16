@@ -3,13 +3,13 @@ import {
   Users, DollarSign, ShoppingCart, ShieldCheck, 
   Search, Filter, CheckCircle2, FileText,
   ArrowUpRight, LogOut, RefreshCw,
-  Package, Edit3, X, Lock, Check, Image as ImageIcon, Link2, UserPlus
+  Package, Edit3, X, Lock, Check, Image as ImageIcon, Link2
 } from 'lucide-react';
+import AdminPublishTemplate from './AdminPublishTemplate';
 import AdminPortfolioLinks from './AdminPortfolioLinks';
-import AdminCreateAccount from './AdminCreateAccount';
 import { curatedPresets, defaultProductImages } from '../data/productImages';
 
-export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogout }) {
+export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogout, onProductChange }) {
   const isDark = theme === 'dark';
   const isSuperAdmin = currentUser && currentUser.role === 'super_admin';
 
@@ -358,8 +358,12 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
           { id: 'crm', label: 'CRM Leads & Pipeline', icon: Users, badge: inquiries.length },
           { id: 'pricing', label: 'Product Pricing', icon: DollarSign, badge: adminProducts.length },
           { id: 'portfolio', label: 'Portfolio Links', icon: Link2 },
-          { id: 'accounts', label: 'Create Account', icon: UserPlus }
-        ].filter(tab => tab.id !== 'accounts' || isSuperAdmin).map(tab => {
+          ...(isSuperAdmin ? [
+            { id: 'publish-portfolio', label: 'Add Portfolio', icon: ImageIcon },
+            { id: 'publish-plan', label: 'Add Pricing Plan', icon: DollarSign },
+            { id: 'publish-product', label: 'Add Software Product', icon: Package },
+          ] : [])
+        ].map(tab => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;
           return (
@@ -391,7 +395,23 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
       </div>
 
       {activeTab === 'portfolio' && <AdminPortfolioLinks getAuthHeaders={getAuthHeaders} />}
-      {isSuperAdmin && activeTab === 'accounts' && <AdminCreateAccount getAuthHeaders={getAuthHeaders} />}
+
+      {isSuperAdmin && activeTab.startsWith('publish-') && (
+        <AdminPublishTemplate
+          key={activeTab}
+          kind={activeTab.slice('publish-'.length)}
+          theme={theme}
+          getAuthHeaders={getAuthHeaders}
+          onProductChange={(id, product) => {
+            setAdminProducts(products => {
+              if (!product) return products.filter(item => item.id !== id);
+              if (products.some(item => item.id === id)) return products.map(item => item.id === id ? product : item);
+              return [...products, product];
+            });
+            onProductChange(id, product);
+          }}
+        />
+      )}
 
       {/* MODULE 1: ORDERS & PAYMENTS */}
       {activeTab === 'orders' && (

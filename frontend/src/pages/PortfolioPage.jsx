@@ -8,6 +8,7 @@ import { localizePortfolioProject, portfolioText } from '../i18n/portfolio';
 import './PortfolioPage.css';
 import '../HeroTypography.css';
 import '../components/OurProducts.css';
+import usePublishedEntries from '../hooks/usePublishedEntries';
 import HeroBadge from '../components/HeroBadge';
 
 const defaultProjects = getPortfolioProjects();
@@ -21,7 +22,7 @@ function CompanyMark({ company, lang }) {
   return <span className="portfolio-company-logo portfolio-company-initial" aria-hidden="true">{initials}</span>;
 }
 
-function ProjectCard({ project, onView, lang }) {
+export function ProjectCard({ project, onView, lang = 'en' }) {
   const t = (text) => portfolioText(lang, text);
   const category = portfolioCategories.find((item) => item.id === project.categoryId);
   const websiteUrl = validWebsite(project.websiteUrl) ? project.websiteUrl : null;
@@ -61,7 +62,8 @@ export default function PortfolioPage({ onContact, projects = defaultProjects, l
   const [selectedProjectId, setSelectedProjectId] = useState(null);
   const closeCaseStudy = useCallback(() => setSelectedProjectId(null), []);
   const [feedbackIndex, setFeedbackIndex] = useState(0);
-  const localizedProjects = projects.map((project) => localizePortfolioProject(project, lang));
+  const published = usePublishedEntries('/api/portfolio-projects');
+  const localizedProjects = [...projects, ...published].map((project) => localizePortfolioProject(project, lang));
   const project = localizedProjects.find((item) => item.id === selectedProjectId);
   const selectedProject = project ? {
     ...project,

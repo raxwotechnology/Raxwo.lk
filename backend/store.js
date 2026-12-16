@@ -72,6 +72,7 @@ let storeData = {
   orders: [...DEFAULT_ORDERS],
   inquiries: [...DEFAULT_INQUIRIES],
   productOverrides: {},
+  publishedEntries: {},
   portfolioLinks: {}
 };
 
@@ -86,6 +87,7 @@ function loadStore() {
         storeData.orders = Array.isArray(parsed.orders) ? parsed.orders : [...DEFAULT_ORDERS];
         storeData.inquiries = Array.isArray(parsed.inquiries) ? parsed.inquiries : [...DEFAULT_INQUIRIES];
         storeData.productOverrides = (parsed.productOverrides && typeof parsed.productOverrides === 'object') ? parsed.productOverrides : {};
+        storeData.publishedEntries = parsed.publishedEntries ?? {};
         storeData.portfolioLinks = parsed.portfolioLinks ?? {};
       }
     } else {
@@ -116,15 +118,39 @@ function saveStore() {
 loadStore();
 
 module.exports = {
-  addLocalAdmin(user) {
+  readPublishedEntries(kind) {
+    return storeData.publishedEntries[kind] || [];
+  },
+  addPublishedEntry(kind, entry) {
     if (!localStorePath) return false;
-    if (storeData.users.some(existing => existing.email === user.email)) return false;
-    const users = [...storeData.users, user];
-    writeStore({ ...storeData, users });
-    storeData.users = users;
+    const publishedEntries = {
+      ...storeData.publishedEntries,
+      [kind]: [...(storeData.publishedEntries[kind] || []), entry],
+    };
+    writeStore({ ...storeData, publishedEntries });
+    storeData.publishedEntries = publishedEntries;
     return true;
   },
-  localAdminCreationEnabled: Boolean(localStorePath),
+  changePublishedEntry(kind, id, replacement) {
+    if (!localStorePath) return 'unavailable';
+    const entries = storeData.publishedEntries[kind] || [];
+    if (!entries.some(entry => entry.id === id)) return 'missing';
+
+    const publishedEntries = {
+      ...storeData.publishedEntries,
+      [kind]: replacement
+        ? entries.map(entry => entry.id === id ? replacement : entry)
+        : entries.filter(entry => entry.id !== id),
+    };
+    const productOverrides = { ...storeData.productOverrides };
+    const portfolioLinks = { ...storeData.portfolioLinks };
+    if (kind === 'product') delete productOverrides[id];
+    if (kind === 'portfolio') delete portfolioLinks[id];
+    const updated = { ...storeData, publishedEntries, productOverrides, portfolioLinks };
+    writeStore(updated);
+    storeData = updated;
+    return 'saved';
+  },
   get inMemoryUsers() {
     return storeData.users;
   },
@@ -177,6 +203,13 @@ module.exports = {
   },
   getPortfolioLinks() {
     return storeData.portfolioLinks;
+  },
+  clearPortfolioLink(projectId) {
+    if (!Object.hasOwn(storeData.portfolioLinks, projectId)) return;
+    const portfolioLinks = { ...storeData.portfolioLinks };
+    delete portfolioLinks[projectId];
+    writeStore({ ...storeData, portfolioLinks });
+    storeData.portfolioLinks = portfolioLinks;
   },
   updatePortfolioLink(projectId, url) {
     const portfolioLinks = { ...storeData.portfolioLinks, [projectId]: url };

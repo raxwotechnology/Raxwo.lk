@@ -333,6 +333,10 @@ export default function App() {
 
   // Open Sandbox Modal
   const handleOpenSandbox = (product) => {
+    if (/^https?:\/\//i.test(product?.demoUrl || '')) {
+      window.open(product.demoUrl, '_blank', 'noopener,noreferrer');
+      return;
+    }
     setSandboxTargetProduct(product);
     setIsSandboxModalOpen(true);
   };
@@ -755,6 +759,14 @@ export default function App() {
             <AdminAccess
               theme={theme}
               onSessionExpired={handleAdminSessionExpired}
+              onProductChange={(id, product) => {
+                setProducts(products => {
+                  if (!product) return products.filter(item => item.id !== id);
+                  if (products.some(item => item.id === id)) return products.map(item => item.id === id ? product : item);
+                  return [...products, product];
+                });
+                setSelectedProduct(selected => selected?.id === id ? product : selected);
+              }}
               onLogout={handleLogout}
             />
           )}

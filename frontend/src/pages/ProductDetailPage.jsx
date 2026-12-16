@@ -404,11 +404,13 @@ export default function ProductDetailPage({
 
             {/* Star Rating & Highlights */}
             <div className="product-overview-highlights flex flex-wrap items-center gap-6 mt-6 text-xs sm:text-sm">
-              <div className="flex items-center text-amber-400 gap-1 font-bold">
-                <Star className="w-4 h-4 fill-amber-400 text-amber-400" />
-                <span className="text-brand-ink">{p.rating || 4.9}</span>
-                <span className="text-brand-muted">({p.reviewsCount || 84}+ {t('productVerifiedDeployments')})</span>
-              </div>
+              {p.reviewsCount !== 0 && (
+                <div className="flex items-center text-amber-400 gap-1 font-bold">
+                  <Star className="w-4 h-4 fill-amber-400 text-amber-400" />
+                  <span className="text-brand-ink">{p.rating || 4.9}</span>
+                  <span className="text-brand-muted">({p.reviewsCount || 84}+ {t('productVerifiedDeployments')})</span>
+                </div>
+              )}
               <div className="flex items-center gap-1.5 font-semibold text-emerald-600">
                 <Check className="w-4 h-4" />
                 <span>{t('productNoMonthlyFees')}</span>

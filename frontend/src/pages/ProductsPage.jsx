@@ -33,7 +33,7 @@ export default function ProductsPage({
 
   const isDark = theme === 'dark';
 
-  const categories = [
+  const categories = [...new Set([
     'All',
     'Retail',
     'Hospitality',
@@ -41,8 +41,9 @@ export default function ProductsPage({
     'Healthcare',
     'Construction',
     'Transport',
-    'Business Services'
-  ];
+    'Business Services',
+    ...productList.map(product => product.category).filter(Boolean),
+  ])];
 
   const techStacks = [
     'All',
