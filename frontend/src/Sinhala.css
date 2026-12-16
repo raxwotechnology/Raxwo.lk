@@ -103,23 +103,23 @@ html:lang(si) .product-detail-page .product-module-title {
 }
 
 /* Keep translated product-card actions inside the shared three-column cards. */
-html:lang(si) main[data-page="products"] .product-card-footer {
+html:lang(si) .product-card-footer {
   min-width: 0;
   column-gap: 8px;
 }
 
-html:lang(si) main[data-page="products"] .product-card-price {
+html:lang(si) .product-card-price {
   min-width: 0;
 }
 
-html:lang(si) main[data-page="products"] .product-card-actions {
+html:lang(si) .product-card-actions {
   min-width: 0;
   flex: 1 1 auto;
   flex-shrink: 1;
   gap: 6px;
 }
 
-html:lang(si) main[data-page="products"] .product-card-action {
+html:lang(si) .product-card-action {
   min-width: 0;
   min-height: 32px;
   flex: 1 1 0;
@@ -133,7 +133,7 @@ html:lang(si) main[data-page="products"] .product-card-action {
 }
 
 @media (max-width: 1279px) {
-  html:lang(si) main[data-page="products"] .product-card-actions {
+  html:lang(si) .product-card-actions {
     flex-basis: 100%;
     width: 100%;
   }

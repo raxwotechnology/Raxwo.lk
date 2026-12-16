@@ -3,9 +3,10 @@ import {
   Users, DollarSign, ShoppingCart, ShieldCheck, 
   Search, Filter, CheckCircle2, FileText,
   ArrowUpRight, LogOut, RefreshCw,
-  Package, Edit3, X, Lock, Check, Image as ImageIcon, Link2
+  Package, Edit3, X, Lock, Check, Image as ImageIcon, Link2, UserPlus
 } from 'lucide-react';
 import AdminPortfolioLinks from './AdminPortfolioLinks';
+import AdminCreateAccount from './AdminCreateAccount';
 import { curatedPresets, defaultProductImages } from '../data/productImages';
 
 export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogout }) {
@@ -356,8 +357,9 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
           { id: 'quotes', label: 'Quotation Builder', icon: FileText },
           { id: 'crm', label: 'CRM Leads & Pipeline', icon: Users, badge: inquiries.length },
           { id: 'pricing', label: 'Product Pricing', icon: DollarSign, badge: adminProducts.length },
-          { id: 'portfolio', label: 'Portfolio Links', icon: Link2 }
-        ].map(tab => {
+          { id: 'portfolio', label: 'Portfolio Links', icon: Link2 },
+          { id: 'accounts', label: 'Create Account', icon: UserPlus }
+        ].filter(tab => tab.id !== 'accounts' || isSuperAdmin).map(tab => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;
           return (
@@ -389,6 +391,7 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
       </div>
 
       {activeTab === 'portfolio' && <AdminPortfolioLinks getAuthHeaders={getAuthHeaders} />}
+      {isSuperAdmin && activeTab === 'accounts' && <AdminCreateAccount getAuthHeaders={getAuthHeaders} />}
 
       {/* MODULE 1: ORDERS & PAYMENTS */}
       {activeTab === 'orders' && (

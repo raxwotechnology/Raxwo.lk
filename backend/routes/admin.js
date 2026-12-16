@@ -1,12 +1,18 @@
 const express = require('express');
 const router = express.Router();
 const mongoose = require('mongoose');
+const { randomUUID } = require('node:crypto');
+const bcrypt = require('bcryptjs');
 const Product = require('../models/Product');
 const Inquiry = require('../models/Inquiry');
 const Order = require('../models/Order');
 const User = require('../models/User');
-const { verifyToken, requireRole } = require('../middleware/auth');
-const { inMemoryOrders, inMemoryInquiries, saveStore, updatePortfolioLink } = require('../store');
+const { canUsePassword } = require('./auth');
+const { verifyToken, requireRole, isAdminRole } = require('../middleware/auth');
+const {
+  inMemoryOrders, inMemoryInquiries, saveStore, updatePortfolioLink,
+  findUserByEmail, localAdminCreationEnabled, addLocalAdmin
+} = require('../store');
 
 function isDBConnected() {
   return mongoose.connection && mongoose.connection.readyState === 1;
@@ -15,6 +21,42 @@ function isDBConnected() {
 // All admin routes require authentication and either 'super_admin' or 'sales_admin' role
 router.use(verifyToken);
 router.use(requireRole(['super_admin', 'sales_admin']));
+
+router.post('/accounts', requireRole(['super_admin']), async (req, res, next) => {
+  const { name, email, password, role } = req.body ?? {};
+  const normalizedEmail = typeof email === 'string' ? email.trim().toLowerCase() : '';
+  if (typeof name !== 'string' || !name.trim() || name.trim().length > 100 ||
+      normalizedEmail.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail) ||
+      typeof password !== 'string' || password.length < 16 || Buffer.byteLength(password, 'utf8') > 72 ||
+      !isAdminRole(role)) {
+    return res.status(400).json({ message: 'Enter a name, valid email, admin role, and password of at least 16 characters and at most 72 bytes.' });
+  }
+  if (!canUsePassword({ role }, password)) {
+    return res.status(400).json({ message: 'Choose a different password.' });
+  }
+
+  const conflict = () => res.status(409).json({ message: 'An account with this email already exists.' });
+  const account = { name: name.trim(), email: normalizedEmail, role };
+
+  try {
+    if (findUserByEmail(normalizedEmail)) return conflict();
+
+    if (isDBConnected()) {
+      await User.create({ ...account, password });
+    } else if (localAdminCreationEnabled) {
+      const id = randomUUID();
+      const hash = await bcrypt.hash(password, 10);
+      if (!addLocalAdmin({ ...account, id, _id: id, password: hash, active: true })) return conflict();
+    } else {
+      return res.status(503).json({ message: 'The account database is temporarily unavailable.' });
+    }
+
+    return res.status(201).json({ success: true, account });
+  } catch (error) {
+    if (error.code === 11000) return conflict();
+    return next(error);
+  }
+});
 
 router.put('/portfolio-links/:projectId', (req, res, next) => {
   const { projectId } = req.params;

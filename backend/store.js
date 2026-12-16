@@ -2,7 +2,10 @@ const fs = require('fs');
 const path = require('path');
 const bcrypt = require('bcryptjs');
 
-const STORE_PATH = path.join(__dirname, 'data', 'store.json');
+const localStorePath = process.env.NODE_ENV === 'development' && process.env.HOST === '127.0.0.1'
+  ? process.env.RAXWO_LOCAL_STORE_PATH
+  : '';
+const STORE_PATH = localStorePath || path.join(__dirname, 'data', 'store.json');
 
 // Default initial seed data
 const DEFAULT_USERS = [
@@ -113,6 +116,15 @@ function saveStore() {
 loadStore();
 
 module.exports = {
+  addLocalAdmin(user) {
+    if (!localStorePath) return false;
+    if (storeData.users.some(existing => existing.email === user.email)) return false;
+    const users = [...storeData.users, user];
+    writeStore({ ...storeData, users });
+    storeData.users = users;
+    return true;
+  },
+  localAdminCreationEnabled: Boolean(localStorePath),
   get inMemoryUsers() {
     return storeData.users;
   },

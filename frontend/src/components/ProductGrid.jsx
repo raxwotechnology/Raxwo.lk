@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowRight, Check, Layers, Zap } from 'lucide-react';
 import { defaultProductImages } from '../data/productImages';
+import { getLocalizedProduct } from '../data/productDetailTranslations';
 import { getTranslation } from '../i18n/translations';
 
 export default function ProductGrid({
@@ -22,7 +23,7 @@ export default function ProductGrid({
       setCompareList(compareList.filter(p => p.id !== product.id));
     } else {
       if (compareList.length >= 3) {
-        alert('You can compare a maximum of 3 ERP systems at a time.');
+        alert(t('productCompareLimit'));
         return;
       }
       setCompareList([...compareList, product]);
@@ -34,6 +35,7 @@ export default function ProductGrid({
       {/* Products Grid with Beautiful Product Images & Crisp Contrast */}
       <div className={className}>
         {products.map((product, index) => {
+          const { badge, category, subtitle, tagline, features } = getLocalizedProduct(product, lang);
           const isComparing = compareList.some(p => p.id === product.id);
           const productImage = product.image || fallbackImages[product.id] || defaultProductImages[product.id] || defaultProductImages.mobixa;
 
@@ -73,7 +75,7 @@ export default function ProductGrid({
                       type="button"
                       aria-pressed={isComparing}
                       onClick={() => toggleCompare(product)}
-                      title="Add to 3-way comparison matrix"
+                      title={t(isComparing ? 'productRemoveFromCompare' : 'productAddToCompare')}
                       className={`px-2.5 py-1.5 rounded-lg text-[10px] font-bold flex items-center gap-1 border transition-all cursor-pointer backdrop-blur-md ${
                         isComparing
                           ? 'bg-cyan-500/90 text-white border-cyan-400'
@@ -81,12 +83,12 @@ export default function ProductGrid({
                       }`}
                     >
                       <Layers className="w-3 h-3" />
-                      <span>{isComparing ? 'Comparing' : 'Compare'}</span>
+                      <span>{t(isComparing ? 'productComparing' : 'compare')}</span>
                     </button>
 
                     {/* Category Pill */}
                     <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1.5 rounded-lg bg-brand-primary/90 text-white border border-blue-400/40 backdrop-blur-md shadow-sm">
-                      {product.badge || product.category}
+                      {badge || category}
                     </span>
                   </div>
 
@@ -96,7 +98,7 @@ export default function ProductGrid({
                       {product.name}
                     </h3>
                     <p className="text-xs font-medium text-[#E2E8F0] drop-shadow-sm truncate">
-                      {product.subtitle || `${product.category} ERP System`}
+                      {subtitle || `${category} ${t('productErpSystem')}`}
                     </p>
                   </div>
                 </div>
@@ -107,13 +109,13 @@ export default function ProductGrid({
                   <p className={`text-xs sm:text-sm leading-relaxed ${
                     isDark ? 'text-slate-300' : 'text-brand-muted'
                   }`}>
-                    {product.tagline}
+                    {tagline}
                   </p>
 
                   {/* Key Features Bullet List Preview */}
-                  {product.features && product.features.length > 0 && (
+                  {features?.length > 0 && (
                     <div className="mt-4 space-y-1.5">
-                      {product.features.slice(0, 2).map((feat, fIdx) => (
+                      {features.slice(0, 2).map((feat, fIdx) => (
                         <div key={fIdx} className={`flex items-start gap-2 text-xs font-medium ${
                           isDark ? 'text-slate-200' : 'text-slate-700'
                         }`}>
@@ -152,7 +154,7 @@ export default function ProductGrid({
                   <span className={`text-[10px] uppercase font-bold tracking-wider block ${
                     isDark ? 'text-slate-400' : 'text-brand-muted'
                   }`}>
-                    Full Source Code
+                    {t('productFullSourceCode')}
                   </span>
                   <span className={`text-base font-semibold tabular-nums ${
                     isDark ? 'text-white' : 'text-brand-ink'
@@ -208,7 +210,7 @@ export default function ProductGrid({
             </div>
             <div>
               <span className={`text-xs font-bold block ${isDark ? 'text-white' : 'text-brand-ink'}`}>
-                {compareList.length} of 3 ERP systems selected
+                {t('productCompareSelected').replace('{count}', compareList.length)}
               </span>
               <span className={`text-[11px] ${isDark ? 'text-slate-300' : 'text-brand-muted'}`}>
                 {compareList.map(p => p.name).join(', ')}
@@ -223,14 +225,14 @@ export default function ProductGrid({
                 isDark ? 'text-slate-400 hover:text-white' : 'text-brand-muted hover:text-brand-ink'
               }`}
             >
-              Clear
+              {t('productCompareClear')}
             </button>
             <button
               onClick={() => onOpenCompare && onOpenCompare(compareList)}
               className="px-4 py-2 rounded-xl text-xs font-bold bg-brand-primary hover:bg-brand-primary text-white shadow-md shadow-blue-500/25 flex items-center gap-1.5 cursor-pointer"
             >
               <Layers className="w-3.5 h-3.5" />
-              <span>Compare Matrix</span>
+              <span>{t('productCompareMatrix')}</span>
             </button>
           </div>
         </div>
