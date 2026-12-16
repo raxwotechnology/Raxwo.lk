@@ -31,6 +31,7 @@ export default function Navbar({
   }, []);
 
   const isDark = theme === 'dark';
+  const hasDarkHeader = isScrolled || ['product-detail', 'admin', 'admin-signin'].includes(currentRoute);
   const isAdmin = currentUser && (currentUser.role === 'super_admin' || currentUser.role === 'sales_admin');
   const t = (k) => getTranslation(currentLang, k);
 
@@ -84,7 +85,7 @@ export default function Navbar({
   });
 
   return (
-    <header className={`site-header fixed inset-x-0 z-40 px-4 sm:px-6 ${isScrolled || currentRoute === 'product-detail' ? 'site-nav-scrolled' : ''}`}>
+    <header className={`site-header fixed inset-x-0 z-40 px-4 sm:px-6 ${hasDarkHeader ? 'site-nav-scrolled' : ''}`}>
       <nav aria-label="Main navigation" className="site-nav relative mx-auto flex min-h-[52px] w-full max-w-[1600px] items-center justify-between gap-3">
         
         {/* Brand Logo */}

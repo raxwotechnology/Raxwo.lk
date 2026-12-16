@@ -8,7 +8,7 @@
     "backend": "node backend/server.js",
     "frontend": "npm run dev --prefix frontend",
     "dev": "concurrently -n \"BACKEND,FRONTEND\" -c \"blue,cyan\" \"npm run backend\" \"npm run frontend\"",
-    "build": "node -e \"console.log('Production frontend/dist already built and ready.')\"",
+    "build": "node scripts/check-frontend-build.js",
     "build:frontend": "npm run build --prefix frontend",
     "build:all": "npm install --prefix backend && npm install --prefix frontend && npm run build --prefix frontend",
     "install:all": "npm install && npm install --prefix backend && npm install --prefix frontend",

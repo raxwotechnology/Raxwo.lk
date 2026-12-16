@@ -33,6 +33,7 @@ app.use(express.json());
 app.use('/api/auth', authRouter);
 app.use('/api/admin', adminRouter);
 app.use('/api/orders', ordersRouter);
+app.use('/api/company', require('./routes/company'));
 
 app.get('/api/portfolio-links', (req, res) => {
   res.set('Cache-Control', 'no-store').json({ success: true, data: getPortfolioLinks() });

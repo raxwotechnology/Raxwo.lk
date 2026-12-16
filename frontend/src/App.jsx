@@ -556,6 +556,7 @@ export default function App() {
   };
 
   const isDark = theme === 'dark';
+  const isAdminRoute = currentRoute === 'admin' || currentRoute === 'admin-signin';
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-[var(--bg-page)] font-sans text-[var(--text-main)] selection:bg-brand-accent selection:text-brand-ink">
@@ -577,7 +578,7 @@ export default function App() {
         />
 
         {/* Dynamic Route Content */}
-        <main className={`flex-1 w-full ${currentRoute === 'home' ? '' : 'site-main'}`}>
+        <main className={`flex-1 w-full ${currentRoute === 'home' ? '' : 'site-main'} ${isAdminRoute ? 'pt-[80px]' : ''}`}>
           
           {/* 1. HOME ROUTE */}
           {currentRoute === 'home' && (
