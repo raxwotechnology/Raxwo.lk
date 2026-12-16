@@ -39,6 +39,10 @@ html:lang(si) .about-legacy-page .about-hero h1 {
   letter-spacing: normal;
 }
 
+html:lang(si) .reference-hero .hero-title {
+  font-size: clamp(27px, 2.4vw, 34px);
+}
+
 html:lang(si) .reference-hero .hero-title,
 html:lang(si) .about-legacy-page .about-hero h1 {
   color: #fff;
