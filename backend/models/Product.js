@@ -17,7 +17,10 @@ const productSchema = new mongoose.Schema({
   audience: [{ type: String }],
   techStack: [{ type: String }],
   demoUrl: { type: String },
-  image: { type: String }
+  image: { type: String },
+  // Optional locale content. Existing products remain valid and the frontend
+  // falls back to English when a Sinhala field is not supplied.
+  translations: { type: mongoose.Schema.Types.Mixed, default: {} }
 }, {
   timestamps: true
 });

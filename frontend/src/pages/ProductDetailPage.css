@@ -90,6 +90,16 @@
   text-align: center;
 }
 
+.product-detail-page .product-walkthrough-description {
+  width: 100%;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.product-detail-page .product-walkthrough-section {
+  scroll-margin-top: 96px;
+}
+
 @media (min-width: 1024px) {
   .product-overview-copy {
     border-right: 1px solid #b9d9ec;

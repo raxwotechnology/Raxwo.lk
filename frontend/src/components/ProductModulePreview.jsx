@@ -1,4 +1,5 @@
 import { ArrowRight, Check, CheckCircle2, LayoutGrid, List, Monitor, Smartphone, Tablet } from 'lucide-react';
+import { getTranslation } from '../i18n/translations';
 import './ProductModulePreview.css';
 
 const previewDevices = {
@@ -11,9 +12,10 @@ export default function ProductModulePreview({ productName, module, mode, lang }
   const isMobile = mode === 'mobile';
   const { label: deviceLabel, Icon: DeviceIcon } = previewDevices[mode] ?? previewDevices.pc;
   const isTouch = mode === 'tablet' || isMobile;
-  const previewLabel = lang === 'si' ? 'උදාහරණ Preview' : 'Sample workflow';
-  const actionLabel = lang === 'si' ? 'කරන දේ' : 'What you do';
-  const resultLabel = lang === 'si' ? 'ප්‍රතිඵලය' : 'What you get';
+  const t = (key) => getTranslation(lang, key);
+  const previewLabel = t('productSampleWorkflow');
+  const actionLabel = t('productWhatYouDo');
+  const resultLabel = t('productWhatYouGet');
   const [task, fields, action, result] = module.example ?? [];
   const rows = fields ?? module.bullets.map(({ label }) => [label]);
 

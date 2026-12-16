@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import ProductModulePreview from '../components/ProductModulePreview';
 import { expandProductWalkthrough } from '../data/productWalkthrough';
+import { getLocalizedProduct, localizeProductModules } from '../data/productDetailTranslations';
+import { getTranslation } from '../i18n/translations';
 import { isPlainClick } from '../routes';
-import { ArrowRight, Check, CheckCircle2, Monitor, PackageCheck, Smartphone, Star, Tablet, Wrench } from 'lucide-react';
+import { ArrowDown, ArrowRight, Check, CheckCircle2, Monitor, PackageCheck, Smartphone, Star, Tablet, Wrench } from 'lucide-react';
 import './PageHero.css';
 import '../HeroTypography.css';
 import '../components/OurProducts.css';
@@ -23,6 +25,8 @@ export default function ProductDetailPage({
 }) {
   const isDark = theme === 'dark';
   const [previewMode, setPreviewMode] = useState('pc');
+  const t = (key) => getTranslation(lang, key);
+  const walkthroughId = `product-walkthrough-${product?.id || 'default'}`;
 
   const handleBack = () => {
     if (onBackToProducts) {
@@ -33,7 +37,7 @@ export default function ProductDetailPage({
   };
 
   // Fallback product if none selected
-  const p = product || {
+  const sourceProduct = product || {
     id: "dineflow",
     name: "DineFlow",
     subtitle: "Restaurant & Cafe ERP",
@@ -57,6 +61,7 @@ export default function ProductDetailPage({
       "Delivery aggregator consolidated billing"
     ]
   };
+  const p = getLocalizedProduct(sourceProduct, lang);
 
   const formatPrice = (lkrAmount) => {
     if (!currencyRates || !currencyRates[currency]) {
@@ -274,7 +279,11 @@ export default function ProductDetailPage({
       type: "generic-client"
     }
   ];
-  const currentModules = expandProductWalkthrough(p, baseModules);
+  const currentModules = localizeProductModules(
+    p,
+    expandProductWalkthrough(sourceProduct, baseModules),
+    lang
+  );
 
   const getProductAdvantages = (prod) => {
     const id = prod?.id?.toLowerCase() || '';
@@ -341,7 +350,7 @@ export default function ProductDetailPage({
     ];
   };
 
-  const productAdvantages = getProductAdvantages(p);
+  const productAdvantages = p.advantages?.length ? p.advantages : getProductAdvantages(p);
 
   return (
     <div className={`product-detail-page w-full pb-32 px-4 sm:px-8 lg:px-16 xl:px-20 transition-colors duration-300 ${
@@ -355,7 +364,7 @@ export default function ProductDetailPage({
           onClick={(event) => { if (isPlainClick(event) && onBackToHome) { event.preventDefault(); onBackToHome(); } }}
           className={`cursor-pointer transition-colors ${isDark ? 'hover:text-cyan-400' : 'hover:text-brand-link'}`}
         >
-          {lang === 'si' ? 'මුල් පිටුව' : lang === 'ta' ? 'முகப்பு' : 'Home'}
+          {t('home')}
         </a>
         <span>/</span>
         <a
@@ -363,7 +372,7 @@ export default function ProductDetailPage({
           onClick={(event) => { if (isPlainClick(event) && onBackToProducts) { event.preventDefault(); handleBack(); } }}
           className={`cursor-pointer transition-colors ${isDark ? 'hover:text-cyan-400' : 'hover:text-brand-link'}`}
         >
-          {lang === 'si' ? 'ERP පද්ධති' : lang === 'ta' ? 'ERP அமைப்புகள்' : 'ERP Solutions'}
+          {t('productBreadcrumb')}
         </a>
         <span>/</span>
         <span className={isDark ? 'text-white font-medium' : 'text-brand-ink font-medium'}>
@@ -378,9 +387,9 @@ export default function ProductDetailPage({
           <div className="product-overview-copy max-w-3xl hero-typography-light">
             {/* Category Badge & Tech Tag */}
             <div className="product-overview-badges flex flex-wrap items-center gap-2.5 mb-4">
-              <HeroBadge icon={PackageCheck}>{lang === 'si' ? 'ව්‍යාපාරික මෘදුකාංග විසඳුම' : lang === 'ta' ? 'வணிக மென்பொருள் தீர்வு' : (p.badge || p.category)}</HeroBadge>
+              <HeroBadge icon={PackageCheck}>{p.badge || p.category}</HeroBadge>
               <span className="product-license-badge text-[11px] font-semibold">
-                100% Full Source Code &amp; Lifetime License
+                {t('productLicense')}
               </span>
             </div>
 
@@ -398,15 +407,15 @@ export default function ProductDetailPage({
               <div className="flex items-center text-amber-400 gap-1 font-bold">
                 <Star className="w-4 h-4 fill-amber-400 text-amber-400" />
                 <span className="text-brand-ink">{p.rating || 4.9}</span>
-                <span className="text-brand-muted">({p.reviewsCount || 84}+ verified deployments)</span>
+                <span className="text-brand-muted">({p.reviewsCount || 84}+ {t('productVerifiedDeployments')})</span>
               </div>
               <div className="flex items-center gap-1.5 font-semibold text-emerald-600">
                 <Check className="w-4 h-4" />
-                <span>Zero Monthly Fees</span>
+                <span>{t('productNoMonthlyFees')}</span>
               </div>
               <div className="flex items-center gap-1.5 font-semibold text-brand-link">
                 <Check className="w-4 h-4" />
-                <span>Sri Lanka VAT &amp; SSCL Ready</span>
+                <span>{t('productVatReady')}</span>
               </div>
             </div>
           </div>
@@ -415,7 +424,7 @@ export default function ProductDetailPage({
           <div className="product-overview-pricing p-6 sm:p-7 rounded-2xl border flex flex-col justify-between shrink-0 min-w-[280px]">
             <div>
               <span className="product-overview-investment text-[11px] font-bold uppercase tracking-wider block">
-                One-Time Perpetual Investment
+                {t('productInvestment')}
               </span>
               <div className="flex items-baseline gap-2 mt-1">
                 <span className="text-xl sm:text-2xl font-semibold tabular-nums text-brand-ink">
@@ -423,7 +432,7 @@ export default function ProductDetailPage({
                 </span>
               </div>
               <span className="text-xs block mt-1 text-brand-muted">
-                Includes unminified React / Node code
+                {t('productCodeIncluded')}
               </span>
             </div>
 
@@ -432,7 +441,7 @@ export default function ProductDetailPage({
                 onClick={() => onChoosePackage(p)}
                 className="w-full py-3.5 px-6 rounded-xl font-bold text-sm text-white bg-brand-primary hover:bg-brand-link shadow-lg shadow-brand-primary/30 transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2"
               >
-                <span>Choose Package</span>
+                <span>{t('productChoosePackage')}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
 
@@ -441,7 +450,7 @@ export default function ProductDetailPage({
                 className="w-full py-3 px-5 rounded-xl font-semibold text-xs transition-colors flex items-center justify-center gap-2 cursor-pointer border bg-white text-brand-ink border-brand-link hover:bg-brand-soft"
               >
                 <Wrench className="w-3.5 h-3.5 text-brand-link" />
-                <span>Request Customization</span>
+                <span>{t('productRequestCustomization')}</span>
               </button>
             </div>
           </div>
@@ -460,10 +469,10 @@ export default function ProductDetailPage({
           {/* Left Column: Pill Badge & Two-tone Title */}
           <div className="lg:col-span-5">
             <span className="text-xs font-bold px-4 py-1.5 rounded-full bg-white text-black inline-block mb-4 shadow-sm">
-              Our Advantages
+              {t('productAdvantages')}
             </span>
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white leading-tight">
-              Why Choose Raxwo’s
+              {t('productWhyChoose')}
               <span className="text-brand-accent block mt-1.5">
                 {p.name} {p.name?.toLowerCase().includes('erp') || p.name?.toLowerCase().includes('pos') ? '' : 'ERP'}?
               </span>
@@ -485,21 +494,30 @@ export default function ProductDetailPage({
         </div>
       </div>
 
+      <div className="product-more-details-cta flex justify-center mb-12 sm:mb-16">
+        <button
+          type="button"
+          onClick={() => document.getElementById(walkthroughId)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+          className="inline-flex items-center gap-2 rounded-xl bg-brand-accent px-7 py-3.5 text-sm font-bold text-brand-ink shadow-lg shadow-brand-accent/25 transition-all hover:bg-brand-link hover:text-white hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-link"
+        >
+          <span>{t('productMoreDetails')}</span>
+          <ArrowDown aria-hidden="true" className="h-4 w-4" />
+        </button>
+      </div>
+
       {/* 3. Section Divider with Header */}
-      <div className="our-products-intro text-[#14243c] max-w-3xl mx-auto mb-16 sm:mb-20">
-        <span className="reference-label">Interactive Module Walkthrough</span>
+      <div id={walkthroughId} className="product-walkthrough-section our-products-intro text-[#14243c] max-w-3xl mx-auto mb-16 sm:mb-20">
+        <span className="reference-label">{t('productWalkthroughBadge')}</span>
         <h2>
-          Explore How {p.name} Powers <span>Your Daily Operations</span>
+          {t('productWalkthroughTitle')} {p.name} <span>{t('productWalkthroughTitleAccent')}</span>
         </h2>
         <span className="our-products-underline" aria-hidden="true" />
-        <p className="max-w-xl mx-auto">
-          {lang === 'si'
-            ? 'පහත modules වල previews බලන්න PC, Tablet හෝ Mobile තෝරන්න.'
-            : 'Choose PC, Tablet, or Mobile to see a different layout for each module preview.'}
+        <p className="product-walkthrough-description max-w-xl mx-auto">
+          {t('productWalkthroughDescription')}
         </p>
         <div
           role="group"
-          aria-label={lang === 'si' ? 'Preview එකේ device එක' : 'Module preview device'}
+          aria-label={t('productPreviewDevice')}
           className={`mt-6 inline-flex max-w-full flex-wrap justify-center gap-1 rounded-xl border p-1 shadow-sm ${isDark ? 'border-slate-700 bg-slate-900' : 'border-brand-border bg-white'}`}
         >
           {[
@@ -545,7 +563,7 @@ export default function ProductDetailPage({
                 isReverse ? 'lg:order-2' : 'lg:order-1'
               }`}>
                 {/* Module Pill Badge (Exact match to Picture 1 "Our Advantages" pill style) */}
-                <span className={`text-[11px] font-bold tracking-wider uppercase px-3.5 py-1 rounded-full mb-3.5 inline-flex items-center gap-2 shadow-sm ${
+                <span className={`product-module-badge text-[11px] font-bold tracking-wider uppercase px-3.5 py-1 rounded-full mb-3.5 inline-flex items-center gap-2 shadow-sm ${
                   isDark ? 'bg-white text-brand-ink' : 'bg-slate-900 text-white'
                 }`}>
                   <span aria-hidden="true" className="text-sm leading-none">{mod.emoji}</span>
@@ -553,14 +571,14 @@ export default function ProductDetailPage({
                 </span>
 
                 {/* Main Module Title */}
-                <h3 className={`text-2xl sm:text-2xl lg:text-2xl font-semibold tracking-tight leading-[1.2] mb-4 ${
+                <h3 className={`product-module-title text-2xl sm:text-2xl lg:text-2xl font-semibold tracking-tight leading-[1.2] mb-4 ${
                   isDark ? 'text-white' : 'text-brand-ink'
                 }`}>
                   {mod.title}
                 </h3>
 
                 {/* Paragraph Description */}
-                {mod.description && <p className={`text-sm sm:text-base leading-relaxed mb-6 ${
+                {mod.description && <p className={`product-detail-module-description text-sm sm:text-base leading-relaxed mb-6 ${
                   isDark ? 'text-slate-300' : 'text-brand-muted'
                 }`}>
                   {mod.description}
@@ -609,13 +627,13 @@ export default function ProductDetailPage({
           : 'bg-white border-brand-border shadow-xl'
       }`}>
         <div className="product-overview-cta our-products-intro text-[#14243c] mb-8">
-          <span className="reference-label">Get This Production-Ready Solution</span>
+          <span className="reference-label">{t('productCtaBadge')}</span>
           <h2>
-            Ready to Deploy {p.name} <span>for Your Business?</span>
+            {t('productCtaTitle')} {p.name} <span>{t('productCtaTitleAccent')}</span>
           </h2>
           <span className="our-products-underline" aria-hidden="true" />
           <p className="product-overview-cta-copy max-w-xl mx-auto">
-            Pay once, own forever. Receive the full Git repository, deployment instructions, and 12-month Sri Lankan hardware warranty.
+            {t('productCtaDescription')}
           </p>
         </div>
 
@@ -624,7 +642,7 @@ export default function ProductDetailPage({
             onClick={() => onChoosePackage(p)}
             className="px-8 py-4 rounded-2xl font-bold text-sm text-white bg-brand-primary hover:bg-brand-link shadow-lg shadow-brand-primary/30 transition-all hover:scale-105 active:scale-95 cursor-pointer flex items-center gap-2"
           >
-            <span>Choose Your Package</span>
+            <span>{t('productChooseYourPackage')}</span>
             <ArrowRight className="w-4 h-4" />
           </button>
 
@@ -636,7 +654,7 @@ export default function ProductDetailPage({
                 : 'bg-slate-100 text-slate-800 border-slate-300 hover:bg-slate-200'
             }`}
           >
-            Request Custom Changes
+            {t('productRequestCustomChanges')}
           </button>
         </div>
       </div>
