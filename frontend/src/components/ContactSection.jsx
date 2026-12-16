@@ -11,7 +11,10 @@ const contacts = [
     { value: 'contact@raxwo.net', href: 'mailto:contact@raxwo.net' },
     { value: 'raxwotechnology@gmail.com', href: 'mailto:raxwotechnology@gmail.com' },
   ] },
-  { icon: Globe2, label: ['Global Website', 'ගෝලීය වෙබ් අඩවිය', 'Global Website'], value: 'manage.raxwo.net', href: 'https://raxwo.net', target: '_blank', rel: 'noopener noreferrer' },
+  { icon: Globe2, label: ['Global Website', 'ගෝලීය වෙබ් අඩවිය', 'Global Website'], links: [
+    { value: 'raxwo.net', href: 'https://raxwo.net', target: '_blank', rel: 'noopener noreferrer' },
+    { value: 'manage.raxwo.net', href: 'https://manage.raxwo.net', target: '_blank', rel: 'noopener noreferrer' },
+  ] },
 ];
 
 export default function ContactSection({
@@ -54,7 +57,7 @@ export default function ContactSection({
                 </span>
                 <div className="min-w-0">
                   <p className={`text-xs font-medium tracking-wide uppercase ${isDark ? 'text-slate-300' : 'text-brand-muted'}`}>{translate(...label)}</p>
-                  {links ? links.map((link) => <a key={link.href} href={link.href} className="block break-words text-sm font-semibold hover:underline">{link.value}</a>)
+                  {links ? links.map((link) => <a key={link.href} href={link.href} target={link.target} rel={link.rel} className="block break-words text-sm font-semibold hover:underline">{link.value}</a>)
                     : href ? <a href={href} target={target} rel={rel} className="break-words text-sm font-semibold hover:underline">{value}</a>
                     : <p className="text-sm font-semibold">{value}</p>}
                 </div>

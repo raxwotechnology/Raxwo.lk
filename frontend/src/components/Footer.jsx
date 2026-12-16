@@ -3,8 +3,14 @@ import { Lock } from 'lucide-react';
 import { getTranslation } from '../i18n/translations';
 import { careersPortalUrl, isPlainClick, navigate, routePath } from '../routes';
 
-export default function Footer({ theme = 'dark', onRouteChange, lang = 'en' }) {
+export default function Footer({ theme = 'dark', onRouteChange, onProductSelect, lang = 'en' }) {
   const t = (k) => getTranslation(lang, k);
+  const additionalProducts = [
+    { id: 'gymora', label: 'footerGymora', icon: '🏋️' },
+    { id: 'pharmacare', label: 'footerPharmaCare', icon: '💊' },
+    { id: 'eduportal', label: 'footerEduPortal', icon: '🎓' },
+    { id: 'swiftlogix', label: 'footerSwiftLogix', icon: '🚚' },
+  ];
   const quickLinks = [
     { route: 'home', label: t('home') },
     { route: 'services', label: t('services') },
@@ -259,7 +265,7 @@ export default function Footer({ theme = 'dark', onRouteChange, lang = 'en' }) {
                   onClick={(event) => handleNav(event, 'products')}
                   className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-left flex items-center gap-1.5"
                 >
-                  <span>Mobile Shop ERP</span>
+                  <span>{t('footerMobileShop')}</span>
                   <span>📱</span>
                 </a>
               </li>
@@ -268,7 +274,7 @@ export default function Footer({ theme = 'dark', onRouteChange, lang = 'en' }) {
                   onClick={(event) => handleNav(event, 'products')}
                   className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-left flex items-center gap-1.5"
                 >
-                  <span>Salon Management ERP</span>
+                  <span>{t('footerSalon')}</span>
                   <span>💇</span>
                 </a>
               </li>
@@ -277,7 +283,7 @@ export default function Footer({ theme = 'dark', onRouteChange, lang = 'en' }) {
                   onClick={(event) => handleNav(event, 'products')}
                   className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-left flex items-center gap-1.5"
                 >
-                  <span>Restaurant & Hotel ERP</span>
+                  <span>{t('footerRestaurantHotel')}</span>
                   <span>🍽️</span>
                 </a>
               </li>
@@ -286,7 +292,7 @@ export default function Footer({ theme = 'dark', onRouteChange, lang = 'en' }) {
                   onClick={(event) => handleNav(event, 'products')}
                   className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-left flex items-center gap-1.5"
                 >
-                  <span>Hardware & Distribution ERP</span>
+                  <span>{t('footerHardwareDistribution')}</span>
                   <span>🏗️</span>
                 </a>
               </li>
@@ -295,10 +301,25 @@ export default function Footer({ theme = 'dark', onRouteChange, lang = 'en' }) {
                   onClick={(event) => handleNav(event, 'products')}
                   className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-left flex items-center gap-1.5"
                 >
-                  <span>Retail &amp; Grocery POS</span>
+                  <span>{t('footerRetailGrocery')}</span>
                   <span>🛒</span>
                 </a>
               </li>
+              {additionalProducts.map(({ id, label, icon }) => (
+                <li key={id}>
+                  <a href={`${routePath('product-detail')}?product=${id}`}
+                    onClick={(event) => {
+                      if (!isPlainClick(event)) return;
+                      event.preventDefault();
+                      onProductSelect?.(id);
+                    }}
+                    className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-left flex items-center gap-1.5"
+                  >
+                    <span>{t(label)}</span>
+                    <span>{icon}</span>
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 

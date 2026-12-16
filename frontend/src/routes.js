@@ -58,9 +58,9 @@ export function redirectLegacyHash() {
   }
 }
 
-export function navigate(route, { replace = false, hash = '' } = {}) {
-  const url = `${routePath(route)}${hash}`;
-  if (window.location.pathname + window.location.hash !== url) {
+export function navigate(route, { replace = false, search = '', hash = '' } = {}) {
+  const url = `${routePath(route)}${search}${hash}`;
+  if (window.location.pathname + window.location.search + window.location.hash !== url) {
     window.history[replace ? 'replaceState' : 'pushState'](null, '', url);
   }
   window.dispatchEvent(new Event('routechange'));

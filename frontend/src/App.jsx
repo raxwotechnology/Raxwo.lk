@@ -408,6 +408,12 @@ export default function App() {
     handleRouteChange('product-detail');
   };
 
+  const handleFooterProductSelect = (productId) => {
+    const product = products.find(item => item.id === productId);
+    if (product) setSelectedProduct(product);
+    navigate('product-detail', { search: `?product=${encodeURIComponent(productId)}` });
+  };
+
   const handleChoosePackage = (product) => {
     setSelectedProduct(product);
     handleRouteChange('pricing');
@@ -625,7 +631,7 @@ export default function App() {
           {/* 3. PRODUCT DETAIL */}
           {currentRoute === 'product-detail' && (
             <ProductDetailPage
-              product={selectedProduct || products[0]}
+              product={products.find(product => product.id === new URLSearchParams(window.location.search).get('product')) || selectedProduct || products[0]}
               onBackToHome={() => handleRouteChange('home')}
               onBackToProducts={() => handleRouteChange('products')}
               onChoosePackage={handleChoosePackage}
@@ -797,7 +803,7 @@ export default function App() {
 
         {/* Global Footer (Hidden when logged in as admin to keep backoffice isolated) */}
         {currentRoute !== 'admin' && (
-          <Footer theme={theme} onRouteChange={handleRouteChange} lang={lang} />
+          <Footer theme={theme} onRouteChange={handleRouteChange} onProductSelect={handleFooterProductSelect} lang={lang} />
         )}
 
       </div>

@@ -119,6 +119,10 @@ html:lang(si) :is(
   font-size: var(--sinhala-section-heading-size);
 }
 
+html:lang(si) #about-raxwo h2.reference-title {
+  font-size: calc(var(--sinhala-section-heading-size) * .9);
+}
+
 html:lang(si) .sinhala-heading-latin {
   font-size: .94em;
 }

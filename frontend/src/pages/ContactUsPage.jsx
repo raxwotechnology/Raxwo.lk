@@ -230,7 +230,8 @@ export default function ContactUsPage({
               {lang === 'si' ? 'අපගේ ගෝලීය ඩිජිටල් විසඳුම් සහ සේවාවන් ගවේෂණය කරන්න.' : lang === 'ta' ? 'எங்கள் உலகளாவிய டிஜிட்டல் தீர்வுகள் மற்றும் சேவைகளை ஆராயுங்கள்.' : 'Explore our global digital solutions and services.'}
             </p>
             <div className="contact-method-detail">
-              <a href="https://raxwo.net" target="_blank" rel="noopener noreferrer">manage.raxwo.net</a>
+              <a href="https://raxwo.net" target="_blank" rel="noopener noreferrer">raxwo.net</a>
+              <a href="https://manage.raxwo.net" target="_blank" rel="noopener noreferrer">manage.raxwo.net</a>
             </div>
           </article>
         </div>

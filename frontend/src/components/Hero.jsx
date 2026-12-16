@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { ArrowRight } from 'lucide-react';
 import heroPosDevices from '../assets/hero-pos-devices.png';
+import { isPlainClick, navigate, routePath } from '../routes';
 
 export default function Hero({ lang = 'en', onQuote }) {
   const videoRef = useRef(null);
@@ -52,9 +53,10 @@ export default function Hero({ lang = 'en', onQuote }) {
               <button type="button" onClick={onQuote}>
                 {lang === 'si' ? 'Free Quote එකක් ගන්න' : lang === 'ta' ? 'இலவச விலை மதிப்பீடு' : 'Get a Free Quote'}
               </button>
-              <a href="#solutions" onClick={(event) => {
+              <a href={routePath('services')} onClick={(event) => {
+                if (!isPlainClick(event)) return;
                 event.preventDefault();
-                document.getElementById('solutions')?.scrollIntoView();
+                navigate('services');
               }}>
                 {lang === 'si' ? 'අපේ Services බලන්න' : lang === 'ta' ? 'எங்கள் சேவைகளைப் பாருங்கள்' : 'View Our Services'}
               </a>
