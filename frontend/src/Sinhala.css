@@ -102,6 +102,41 @@ html:lang(si) .product-detail-page .product-module-title {
   letter-spacing: normal;
 }
 
+/* Keep translated product-card actions inside the shared three-column cards. */
+html:lang(si) main[data-page="products"] .product-card-footer {
+  min-width: 0;
+  column-gap: 8px;
+}
+
+html:lang(si) main[data-page="products"] .product-card-price {
+  min-width: 0;
+}
+
+html:lang(si) main[data-page="products"] .product-card-actions {
+  min-width: 0;
+  flex: 1 1 auto;
+  flex-shrink: 1;
+  gap: 6px;
+}
+
+html:lang(si) main[data-page="products"] .product-card-action {
+  min-width: 0;
+  min-height: 32px;
+  flex: 1 1 0;
+  justify-content: center;
+  gap: 4px;
+  padding-inline: 8px;
+  font-size: 10px;
+  line-height: 1.2;
+}
+
+@media (max-width: 1279px) {
+  html:lang(si) main[data-page="products"] .product-card-actions {
+    flex-basis: 100%;
+    width: 100%;
+  }
+}
+
 html:lang(si) .reference-hero .hero-title > span,
 html:lang(si) .software-products-hero h1 .page-hero-accent,
 html:lang(si) .about-legacy-page > section:first-child h1 span,
