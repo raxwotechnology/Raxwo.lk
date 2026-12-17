@@ -1,28 +1,48 @@
 .service-navigation-card {
-  border: 1px solid var(--brand-border);
+  position: relative;
+  border: 1px solid transparent;
   background: #fff;
   color: var(--brand-panel);
-  transition: border-color 200ms ease, background-color 200ms ease;
+  transition: background-color 200ms ease, color 200ms ease;
 }
 
-.service-navigation-card-all,
-.service-navigation-card-all[aria-current='page'] {
-  border-color: rgb(56 182 255 / 65%);
+.service-navigation-card-all {
   background: rgb(255 255 255 / 10%);
   color: #fff;
 }
 
-.service-navigation-card:not(.service-navigation-card-all):is([aria-current='page'], :hover, :focus-visible, :active) {
-  border-color: var(--brand-blue);
-  background: #fff;
+.service-navigation-card-all > span:last-child svg {
+  color: var(--brand-blue);
+}
+
+.service-navigation-card:not(.service-navigation-card-all)[aria-current='page'] {
+  background: var(--brand-blue);
   color: var(--brand-panel);
 }
 
-.service-navigation-card-all:hover { background: rgb(56 182 255 / 12%); }
+.service-navigation-card:not(.service-navigation-card-all)[aria-current='page'] > span:last-child svg {
+  color: var(--brand-panel);
+}
 
-/* The primary service hero keeps its existing dark-navy color while sharing
-   the approved Portfolio typography. */
-.service-hero .hero-typography-title { color: #14243c; }
+.service-navigation-check {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--brand-blue);
+  color: var(--brand-panel);
+  pointer-events: none;
+}
+
+.service-navigation-check svg {
+  width: 12px;
+  height: 12px;
+  color: var(--brand-panel);
+}
 
 .service-detail-intro .our-products-intro > p {
   font-size: 16px;

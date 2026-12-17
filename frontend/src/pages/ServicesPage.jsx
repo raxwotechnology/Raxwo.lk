@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, CheckCircle2, Minus, Plus } from 'lucide-react';
+import { ArrowRight, Check, CheckCircle2, Minus, Plus } from 'lucide-react';
 import devices from '../assets/hero-pos-devices.png';
 import { servicePages } from '../data/servicePages';
 import { serviceFaqs } from '../data/serviceFaqs';
@@ -59,6 +59,11 @@ function ServiceNavigation({ route, lang, onNavigate }) {
             aria-current={card.route === route ? 'page' : undefined}
             className={`service-navigation-card ${card.route === 'services' ? 'service-navigation-card-all' : ''} flex min-w-0 flex-col items-center justify-between gap-3 rounded-2xl px-3 py-4 text-center text-xs font-semibold sm:gap-4 sm:px-5 sm:py-6 sm:text-sm`}
           >
+            {card.route === 'services' && card.route === route && (
+              <span className="service-navigation-check" aria-label={lang === 'si' ? 'තෝරා ඇත' : 'Selected'}>
+                <Check aria-hidden="true" />
+              </span>
+            )}
             <span className="flex h-22 w-full max-w-44 items-center justify-center sm:h-32 lg:h-36">
               {card.route === 'services' ? (
                 <img src={card.image} alt="" className="h-full w-full object-contain" />
@@ -201,7 +206,7 @@ export default function ServicesPage({ route, lang, onNavigate }) {
       <section className={`service-hero ${service ? 'service-detail-intro ' : ''}mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16 ${service ? 'grid items-center gap-8 md:grid-cols-2 lg:gap-14' : 'text-center'}`}>
         <div className="our-products-intro text-[#14243c]">
           <span className="reference-label">{copy('Our Services', 'අපගේ සේවා')}</span>
-          <h2 className="hero-typography-title">{heading[0]} <span className="hero-typography-accent">{heading[1]}</span></h2>
+          <h2>{heading[0]} <span>{heading[1]}</span></h2>
           <span className="our-products-underline" aria-hidden="true" />
           <p>{description}</p>
           <ServiceLink route="contact" onNavigate={onNavigate} className="reference-button mt-6 gap-2">
