@@ -246,6 +246,23 @@ html:lang(si) main.home-page :is(
   margin-top: 14px;
 }
 
+/* Keep the Home process cards on the approved Sinhala card type scale. */
+html:lang(si) main.home-page .reference-process h3 {
+  font-family: var(--site-font);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: normal;
+}
+
+html:lang(si) main.home-page .reference-process p.home-copy {
+  font-family: var(--site-font);
+  font-size: var(--site-copy-size);
+  font-weight: 500;
+  line-height: 1.8;
+  letter-spacing: normal;
+}
+
 /* Keep the dark Journey section legible on its existing background. */
 html:lang(si) main.home-page .reference-section.reference-team .reference-heading > :is(h2, p.home-copy) {
   color: #fff;

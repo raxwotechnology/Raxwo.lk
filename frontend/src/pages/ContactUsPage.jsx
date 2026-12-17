@@ -239,10 +239,10 @@ export default function ContactUsPage({
 
       {/* 3. MAIN FORM & LOCATION SECTION (Comfortable 2-Column Grid) */}
       <section className="contact-main-section w-full px-4 sm:px-8 lg:px-16 xl:px-20 mb-20">
-        <div className="contact-main-grid max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <div className="contact-main-grid max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
           
           {/* LEFT: Clean, Friendly Contact Form (7 Cols) */}
-          <div className="lg:col-span-7 w-full">
+          <div className="contact-main-column lg:col-span-7 w-full">
             <div className="contact-form-card">
               
               <div className="mb-8">
@@ -402,12 +402,12 @@ export default function ContactUsPage({
           </div>
 
           {/* RIGHT: Office Location, Hours & Map (5 Cols) */}
-          <div className="lg:col-span-5 w-full space-y-6">
+          <div className="contact-main-column lg:col-span-5 w-full">
             
             {/* 1. Google Map & Office Card */}
             <div className="contact-map-card">
               
-              <div className="contact-map-frame relative w-full h-72 sm:h-80 bg-slate-950 overflow-hidden">
+              <div className="contact-map-frame relative w-full bg-slate-950 overflow-hidden">
                 <iframe
                   title="Raxwo (PVT) LTD Office Location Map"
                   src="https://maps.google.com/maps?q=Raxwo%20(PVT)%20LTD%2071%2F1%2F4%20Wathurugama%20Rd%20Gampaha&t=&z=14&ie=UTF8&iwloc=&output=embed"
@@ -466,8 +466,8 @@ export default function ContactUsPage({
                 </div>
               </div>
 
-              <div className="contact-office-details space-y-5">
-                <div className="flex items-start gap-3.5">
+              <div className="contact-office-details">
+                <div className="contact-office-info flex items-start gap-3.5">
                   <Building2 className="w-5 h-5 contact-office-icon shrink-0 mt-0.5" />
                   <div>
                     <strong className={`block ${isDark ? 'text-white' : 'text-brand-ink'}`}>
@@ -479,7 +479,7 @@ export default function ContactUsPage({
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3.5">
+                <div className="contact-office-info flex items-start gap-3.5">
                   <Clock className="w-5 h-5 contact-office-icon shrink-0 mt-0.5" />
                   <div>
                     <strong className={`block ${isDark ? 'text-white' : 'text-brand-ink'}`}>
@@ -494,7 +494,7 @@ export default function ContactUsPage({
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3.5">
+                <div className="contact-office-info flex items-start gap-3.5">
                   <Headphones className="w-5 h-5 contact-office-icon shrink-0 mt-0.5" />
                   <div>
                     <strong className={`block ${isDark ? 'text-white' : 'text-brand-ink'}`}>
@@ -506,7 +506,19 @@ export default function ContactUsPage({
                   </div>
                 </div>
 
-                <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="contact-office-info flex items-start gap-3.5">
+                  <Mail className="w-5 h-5 contact-office-icon shrink-0 mt-0.5" />
+                  <div>
+                    <strong className={`block ${isDark ? 'text-white' : 'text-brand-ink'}`}>
+                      {lang === 'si' ? 'අපට විද්‍යුත් තැපෑලක් එවන්න:' : lang === 'ta' ? 'எங்களுக்கு மின்னஞ்சல் அனுப்பவும்:' : 'Email Us:'}
+                    </strong>
+                    <a href="mailto:contact@raxwo.net" className={isDark ? 'text-slate-300' : 'text-brand-muted'}>
+                      contact@raxwo.net
+                    </a>
+                  </div>
+                </div>
+
+                <div className="contact-office-actions pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <a
                     href="https://www.google.com/maps/place/?q=place_id:ChIJsYkM3zr_4joRR7-Gq67e8rc"
                     target="_blank"

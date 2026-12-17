@@ -128,6 +128,28 @@
   line-height: 1.55;
 }
 
+/* Match the approved Sinhala card typography used by the Home process cards.
+   The component previously inherited Poppins without the loaded Sinhala fallback. */
+html:lang(si) .why-choose {
+  font-family: var(--site-font);
+}
+
+html:lang(si) .why-choose .why-choose-question-title {
+  font-family: var(--site-font);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: normal;
+}
+
+html:lang(si) .why-choose .why-choose-card p.home-copy {
+  font-family: var(--site-font);
+  font-size: var(--site-copy-size);
+  font-weight: 500;
+  line-height: 1.8;
+  letter-spacing: normal;
+}
+
 .why-choose-cta {
   gap: 12px;
   margin: 64px auto 0;

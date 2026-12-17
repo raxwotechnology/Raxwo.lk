@@ -29,12 +29,14 @@ export const servicePages = [
     image: '/homepage/creative-design-studio.webp',
     offerIntro: 'Discover creative solutions that help your brand communicate with clarity and consistency.',
     offerIntroSi: 'ඔබේ සන්නාමයට පැහැදිලිව සහ එකම රටාවකින් අදහස් ප්‍රකාශ කිරීමට උපකාර වන නිර්මාණාත්මක විසඳුම් සොයා බලන්න.',
-    offerImages: ['brand-identity.webp', 'web-app-design.webp', 'graphic-design-digital-media.webp', 'motion-graphics-animation.webp'],
+    offerImages: ['brand-identity.webp', 'web-app-design.webp', 'graphic-design-digital-media.webp', 'motion-graphics-animation.webp', 'packaging-merchandise-design.webp', 'print-editorial-design.webp'],
     offerings: [
       ['Brand identity', 'Define your logo, color palette, typography and brand guidelines so your business looks consistent across channels.', 'Logo, Colours, Typography සහ Brand Guidelines හරහා හැම Channel එකකම එකම පෙනුමක් තබාගන්න.'],
       ['Web & app design', 'Plan navigation, design responsive screens and test interactive prototypes before development.', 'Navigation සැලසුම් කර Responsive Screens සහ Interactive Prototypes Development එකට කලින් පරීක්ෂා කරන්න.'],
       ['Graphic design & digital media', 'Create campaign graphics, social posts and marketing materials that fit your brand.', 'ඔබේ Brand එකට ගැළපෙන Campaign Graphics, Social Posts සහ Marketing Materials හදන්න.'],
       ['Motion graphics & animation', 'Use animated explainers and short promotional visuals to show what your product does.', 'Animated Explainers සහ කෙටි Promo Visuals මඟින් ඔබේ Product එක කරන දේ පෙන්වන්න.'],
+      ['Packaging & merchandise design', 'Design product packaging, branded merchandise and promotional materials that reflect your brand identity.', 'ඔබේ සන්නාම අනන්‍යතාවය පිළිබිඹු කරන නිෂ්පාදන ඇසුරුම්, සන්නාමගත වෙළඳ භාණ්ඩ සහ ප්‍රවර්ධන ද්‍රව්‍ය නිර්මාණය කරන්න.'],
+      ['Print & editorial design', 'Create professional brochures, catalogues, company profiles and printed materials with clear and consistent visual layouts.', 'පැහැදිලි සහ එකම රටාවකින් යුත් දෘශ්‍ය පිරිසැලසුම් සහිත වෘත්තීයමය බ්‍රෝෂර්, නාමාවලි, සමාගම් පැතිකඩ සහ මුද්‍රිත ද්‍රව්‍ය නිර්මාණය කරන්න.'],
     ],
   },
   {
@@ -47,13 +49,14 @@ export const servicePages = [
     image: '/homepage/digital-growth-marketing.webp',
     offerIntro: 'Explore digital marketing solutions designed to reach your audience and support business growth.',
     offerIntroSi: 'ඔබේ ප්‍රේක්ෂකයන් වෙත ළඟා වී ව්‍යාපාරයේ වර්ධනයට සහාය වන ඩිජිටල් අලෙවිකරණ විසඳුම් සොයා බලන්න.',
-    offerImages: ['digital-advertising.webp', 'seo-content-marketing.webp', 'social-media-management.webp', 'creative-brand-campaigns.webp', 'performance-tracking.webp'],
+    offerImages: ['digital-advertising.webp', 'seo-content-marketing.webp', 'social-media-management.webp', 'creative-brand-campaigns.webp', 'performance-tracking.webp', 'email-marketing-automation.webp'],
     offerings: [
       ['Digital advertising', 'Set up targeted campaigns on Google and social platforms with clear goals for enquiries or sales.', 'Enquiries හෝ Sales වැනි පැහැදිලි Goals එක්ක Google සහ Social Platforms වල Ads සැලසුම් කරන්න.'],
       ['SEO & content marketing', 'Improve your site structure, research relevant search terms and publish content that answers customer questions.', 'Website Structure වැඩිදියුණු කර Keywords සොයලා පාරිභෝගික ප්‍රශ්නවලට පිළිතුරු දෙන Content පළ කරන්න.'],
       ['Social media management', 'Plan posts, manage publishing and track engagement across the channels your audience uses.', 'ඔබේ Audience එක භාවිත කරන Channels වල Posts සැලසුම් කර Engagement බලන්න.'],
       ['Creative brand campaigns', 'Develop a campaign message and visuals that work across ads, social channels and landing pages.', 'Ads, Social Channels සහ Landing Pages වලට ගැළපෙන Campaign Message සහ Visuals හදන්න.'],
       ['Performance tracking', 'Review traffic, clicks and conversions to see which campaigns are bringing results.', 'Traffic, Clicks සහ Conversions බලලා හොඳ ප්‍රතිඵල ගෙන එන Campaigns හඳුනාගන්න.'],
+      ['Email marketing & automation', 'Create targeted email campaigns and automated customer journeys to nurture leads, strengthen relationships and encourage repeat business.', 'Leads පෝෂණය කිරීමට, සබඳතා ශක්තිමත් කිරීමට සහ නැවත ව්‍යාපාර ලබා ගැනීමට ඉලක්කගත Email Campaigns සහ ස්වයංක්‍රීය Customer Journeys නිර්මාණය කරන්න.'],
     ],
   },
 ];

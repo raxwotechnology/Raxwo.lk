@@ -517,7 +517,7 @@ export default function ProductDetailPage({
         <button
           type="button"
           onClick={() => document.getElementById(walkthroughId)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-          className="inline-flex items-center gap-2 rounded-xl bg-brand-accent px-7 py-3.5 text-sm font-bold text-brand-ink shadow-lg shadow-brand-accent/25 transition-all hover:bg-brand-link hover:text-white hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-link"
+          className="inline-flex min-w-[200px] items-center justify-center gap-2 rounded-xl border border-brand-primary bg-brand-primary px-9 py-3.5 text-sm font-bold text-white shadow-sm transition-colors hover:border-brand-accent hover:bg-brand-accent hover:text-brand-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
         >
           <span>{t('productMoreDetails')}</span>
           <ArrowDown aria-hidden="true" className="h-4 w-4" />

@@ -8,20 +8,6 @@
   font-family: var(--site-font);
 }
 
-.raxwo-tech-stack::before,
-.raxwo-tech-stack::after {
-  content: '';
-  position: absolute;
-  width: 88px;
-  height: 70px;
-  opacity: .85;
-  background: radial-gradient(circle, #72cdeb 2px, transparent 3px) 0 0 / 22px 22px;
-  pointer-events: none;
-  z-index: -1;
-}
-
-.raxwo-tech-stack::before { top: 20px; left: 18px; }
-.raxwo-tech-stack::after { right: 18px; bottom: 20px; }
 .raxwo-tech-stack * { box-sizing: border-box; }
 .raxwo-tech-stack__container { width: min(1200px, 100%); margin-inline: auto; }
 .raxwo-tech-stack__header { text-align: center; }

@@ -240,9 +240,17 @@ export default function Footer({ theme = 'dark', onRouteChange, onProductSelect,
           {/* Column 4: Products */}
           <div className="space-y-4">
             <h4 className="text-[var(--brand-blue)] font-bold text-sm sm:text-[15px]">
-              {lang === 'si' ? t('products') : 'Products'}
+              {t('footerProductsHeading')}
             </h4>
             <ul className="space-y-3.5 text-sm sm:text-[15px] font-bold text-white">
+              <li>
+                <a href={routePath('products')}
+                  onClick={(event) => handleNav(event, 'products')}
+                  className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-left flex items-center gap-1.5"
+                >
+                  <span>{t('allSoftwareProducts')}</span>
+                </a>
+              </li>
               <li>
                 <a href={routePath('products')}
                   onClick={(event) => handleNav(event, 'products')}

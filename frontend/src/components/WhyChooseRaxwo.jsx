@@ -79,7 +79,7 @@ export default function WhyChooseRaxwo({ onContactClick, lang = 'en' }) {
                   <Icon className="why-choose-icon" size={38} strokeWidth={1.8} aria-hidden="true" />
                   <span className="why-choose-question-title">{copy(title, titleSi)}</span>
                 </div>
-                <p>{copy(description, descriptionSi)}</p>
+                <p className={lang === 'si' ? 'home-copy' : undefined}>{copy(description, descriptionSi)}</p>
               </div>
             </article>
           ))}

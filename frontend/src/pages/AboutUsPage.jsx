@@ -781,7 +781,7 @@ function ReferenceAboutUsPage({ onContactClick, lang = 'en' }) {
         <div className="about-container">
           <div className="about-purpose-heading">
             <span className="about-badge">{isSi ? 'අපගේ අරමුණ' : 'Our Purpose'}</span>
-            <h2 id="about-purpose-title">{isSi ? 'ශ්‍රී ලංකාවේ මෘදුකාංග සමාගම සහ' : 'Software Company in Sri Lanka &'}{' '}<span>{isSi ? <>ගම්පහ | <span className="sinhala-heading-latin">Raxwo</span></> : 'Gampaha | Raxwo'}</span></h2>
+            <h2 id="about-purpose-title">{isSi ? 'ශ්‍රී ලංකාවේ මෘදුකාංග සමාගම සහ' : 'Software Company in Sri Lanka &'}{' '}<span>{isSi ? <span className="about-purpose-nowrap">ගම්පහ | <span className="sinhala-heading-latin">Raxwo</span></span> : 'Gampaha | Raxwo'}</span></h2>
             <p>{isSi ? 'Raxwo යනු වර්ධනය වන සමාගම් සඳහා අභිරුචි මෘදුකාංග, ERP, POS, වෙබ් සංවර්ධන, ඩිජිටල් අලෙවිකරණ සහ ව්‍යාපාරික විසඳුම් සපයන ශ්‍රී ලංකාවේ මෘදුකාංග සමාගමකි.' : 'Raxwo is a software company in Sri Lanka providing custom software, ERP, POS, web development, digital marketing and business solutions for growing companies.'}</p>
           </div>
           <div className="about-purpose-cards">
