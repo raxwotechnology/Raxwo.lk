@@ -80,6 +80,7 @@ export default function Hero({ lang = 'en', onQuote }) {
             ref={videoRef}
             className="reference-media reveal-on-scroll reveal-slide-left"
             src="/homepage/office.mp4"
+            autoPlay
             muted
             loop
             playsInline
