@@ -39,6 +39,7 @@
 .service-offer-card {
   flex: 0 1 100%;
   min-width: 0;
+  scroll-margin-top: 96px;
 }
 
 .service-offer-card img { display: block; }

@@ -11,6 +11,23 @@ import '../components/OurProducts.css';
 import HeroBadge from '../components/HeroBadge';
 import './ProductDetailPage.css';
 
+function splitModuleTitle(title) {
+  const separator = /\s+(?:&|and|සහ)\s+/i;
+  const match = separator.exec(title);
+  if (match) {
+    return [title.slice(0, match.index).trim(), title.slice(match.index).trim()];
+  }
+
+  const words = title.trim().split(/\s+/);
+  const midpoint = Math.ceil(words.length / 2);
+  return [words.slice(0, midpoint).join(' '), words.slice(midpoint).join(' ')];
+}
+
+function ModuleHeading({ title }) {
+  const [primary, accent] = splitModuleTitle(title);
+  return <>{primary}{accent && <> <span className="reference-accent inline">{accent}</span></>}</>;
+}
+
 export default function ProductDetailPage({ 
   product, 
   onBackToHome,
@@ -576,7 +593,7 @@ export default function ProductDetailPage({
                 <h3 className={`product-module-title text-2xl sm:text-2xl lg:text-2xl font-semibold tracking-tight leading-[1.2] mb-4 ${
                   isDark ? 'text-white' : 'text-brand-ink'
                 }`}>
-                  {mod.title}
+                  <ModuleHeading title={mod.title} />
                 </h3>
 
                 {/* Paragraph Description */}

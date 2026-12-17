@@ -22,6 +22,18 @@ export default function Footer({ theme = 'dark', onRouteChange, onProductSelect,
     { route: 'about', label: t('about') },
     { route: 'contact', label: t('contact') },
   ];
+  const serviceLinks = [
+    { route: 'services', label: lang === 'si' ? t('allServices') : 'All Services' },
+    { route: 'development-hub', hash: 'service-development-custom-software', label: lang === 'si' ? 'අභිරුචි මෘදුකාංග සංවර්ධනය' : 'Custom Software Development' },
+    { route: 'development-hub', hash: 'service-development-web-mobile', label: lang === 'si' ? 'Web සහ Mobile App සංවර්ධනය' : 'Web & Mobile App Development' },
+    { route: 'development-hub', hash: 'service-development-erp-pos', label: lang === 'si' ? 'ERP සහ POS සංවර්ධනය' : 'ERP & POS Development' },
+    { route: 'creative-design-studio', hash: 'service-creative-ui-ux', label: lang === 'si' ? 'UI/UX නිර්මාණය' : 'UI/UX Design' },
+    { route: 'creative-design-studio', hash: 'service-creative-brand-identity', label: lang === 'si' ? 'Brand Identity නිර්මාණය' : 'Brand Identity Design' },
+    { route: 'creative-design-studio', hash: 'service-creative-graphic-design', label: lang === 'si' ? 'Graphic සහ Digital Design' : 'Graphic & Digital Design' },
+    { route: 'marketing-lab', hash: 'service-marketing-seo', label: lang === 'si' ? 'SEO සහ Website Optimization' : 'SEO & Website Optimization' },
+    { route: 'marketing-lab', hash: 'service-marketing-social', label: lang === 'si' ? 'Social Media කළමනාකරණය' : 'Social Media Management' },
+    { route: 'marketing-lab', hash: 'service-marketing-advertising', label: lang === 'si' ? 'ඩිජිටල් ප්‍රචාරණය' : 'Digital Advertising' },
+  ];
   const handleNav = (event, route, hash) => {
     if (!isPlainClick(event)) return;
     event.preventDefault();
@@ -211,46 +223,17 @@ export default function Footer({ theme = 'dark', onRouteChange, onProductSelect,
               {lang === 'si' ? t('services') : 'Services'}
             </h4>
             <ul className="space-y-3.5 text-sm sm:text-[15px] font-bold text-white">
-              <li>
-                <a href={routePath('services')}
-                  onClick={(event) => handleNav(event, 'services')}
-                  className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-left"
-                >
-                  {lang === 'si' ? t('allServices') : 'All Services'}
-                </a>
-              </li>
-              <li>
-                <a href={routePath('development-hub')}
-                  onClick={(event) => handleNav(event, 'development-hub')}
-                  className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-left"
-                >
-                  {lang === 'si' ? t('devHub') : 'Development Hub'}
-                </a>
-              </li>
-              <li>
-                <a href={routePath('creative-design-studio')}
-                  onClick={(event) => handleNav(event, 'creative-design-studio')}
-                  className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-left"
-                >
-                  {lang === 'si' ? t('designStudio') : 'Creative & Design Studio'}
-                </a>
-              </li>
-              <li>
-                <a href={routePath('marketing-lab')}
-                  onClick={(event) => handleNav(event, 'marketing-lab')}
-                  className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-left"
-                >
-                  {lang === 'si' ? t('marketingLab') : 'Marketing Lab'}
-                </a>
-              </li>
-              <li>
-                <a href={routePath('products')}
-                  onClick={(event) => handleNav(event, 'products')}
-                  className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-left"
-                >
-                  {t('products')}
-                </a>
-              </li>
+              {serviceLinks.map(({ route, hash, label }) => (
+                <li key={hash || route}>
+                  <a
+                    href={`${routePath(route)}${hash ? `#${hash}` : ''}`}
+                    onClick={(event) => handleNav(event, route, hash)}
+                    className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-left"
+                  >
+                    {label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 

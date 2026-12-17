@@ -10,6 +10,23 @@ import '../HeroTypography.css';
 import '../components/OurProducts.css';
 
 const serviceCards = [{ route: 'services', label: 'All Services', image: devices }, ...servicePages];
+const serviceOfferingAnchorIds = {
+  'development-hub': {
+    'Business websites': 'service-development-web-mobile',
+    'Custom ERP systems': 'service-development-custom-software',
+    'POS systems': 'service-development-erp-pos',
+  },
+  'creative-design-studio': {
+    'Brand identity': 'service-creative-brand-identity',
+    'Web & app design': 'service-creative-ui-ux',
+    'Graphic design & digital media': 'service-creative-graphic-design',
+  },
+  'marketing-lab': {
+    'Digital advertising': 'service-marketing-advertising',
+    'SEO & content marketing': 'service-marketing-seo',
+    'Social media management': 'service-marketing-social',
+  },
+};
 
 function ServiceLink({ route, onNavigate, children, ...props }) {
   return (
@@ -78,9 +95,9 @@ function ServiceSectionHeading({ id, badge, badgeSi, title, titleSi, description
   );
 }
 
-function ServiceOfferCard({ name, description, image, lang }) {
+function ServiceOfferCard({ name, description, image, lang, id }) {
   return (
-    <li className="service-offer-card overflow-hidden rounded-xl border border-brand-border bg-white">
+    <li id={id} className="service-offer-card overflow-hidden rounded-xl border border-brand-border bg-white">
       <img
         src={`/services/${image}`}
         alt={name}
@@ -230,6 +247,7 @@ export default function ServicesPage({ route, lang, onNavigate }) {
                   name={name}
                   description={[text, textSi]}
                   image={service.offerImages[index]}
+                  id={serviceOfferingAnchorIds[service.route]?.[name]}
                   lang={lang}
                 />
               ))}
