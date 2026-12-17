@@ -50,4 +50,10 @@ export const clients = [
   { id: 'client-48', name: 'Client 48', logo: null },
   { id: 'client-49', name: 'Client 49', logo: null },
   { id: 'client-50', name: 'Client 50', logo: null },
+  { id: 'client-51', name: 'Client 51', logo: null },
+  { id: 'client-52', name: 'Client 52', logo: null },
+  { id: 'client-53', name: 'Client 53', logo: null },
+  { id: 'client-54', name: 'Client 54', logo: null },
+  { id: 'client-55', name: 'Client 55', logo: null },
+  { id: 'client-56', name: 'Client 56', logo: null },
 ];
