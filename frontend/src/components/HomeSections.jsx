@@ -31,7 +31,7 @@ const services = [
       Our studio helps businesses with <strong>interface design</strong>, <strong>brand identity</strong>,{' '}
       <strong>interactive prototypes</strong>, and <strong>digital content</strong>.
     </>,
-    image: 'design.jpg',
+    image: 'creative-design-studio.webp',
     alt: 'Creative design workspace',
     link: 'creative-design-studio',
     action: 'Visit Creative Studio',
@@ -48,7 +48,7 @@ const services = [
       <strong>targeted advertising campaigns on Meta and Google platforms</strong>, and{' '}
       <strong>comprehensive performance analytics and reporting</strong> to ensure measurable ROI.
     </>,
-    image: 'marketing.jpg',
+    image: 'digital-growth-marketing.webp',
     alt: 'Marketing analytics dashboard on a laptop',
     link: 'marketing-lab',
     action: 'Go to Marketing Lab',
