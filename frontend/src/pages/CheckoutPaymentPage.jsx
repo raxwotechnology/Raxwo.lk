@@ -13,6 +13,8 @@ export default function CheckoutPaymentPage({
   const [selectedMethod, setSelectedMethod] = useState('bank');
   const [agreedToTerms, setAgreedToTerms] = useState(false);
   const [showTermsError, setShowTermsError] = useState(false);
+  const [placingOrder, setPlacingOrder] = useState(false);
+  const [orderError, setOrderError] = useState('');
 
   const isDark = theme === 'dark';
 
@@ -29,15 +31,21 @@ export default function CheckoutPaymentPage({
     return `LKR ${Number(lkrAmount).toLocaleString()}`;
   };
 
-  const handleOrderSubmit = () => {
+  const handleOrderSubmit = async () => {
+    if (placingOrder) return;
     if (!agreedToTerms) {
       setShowTermsError(true);
       return;
     }
-    onPlaceOrder({
-      paymentMethod: selectedMethod,
-      agreedToTerms: true
-    });
+    setPlacingOrder(true);
+    setOrderError('');
+    try {
+      await onPlaceOrder({ paymentMethod: selectedMethod, agreedToTerms: true });
+    } catch {
+      setOrderError('We could not confirm your order. Please check My Orders before trying again.');
+    } finally {
+      setPlacingOrder(false);
+    }
   };
 
   return (
@@ -258,6 +266,8 @@ export default function CheckoutPaymentPage({
               )}
             </div>
 
+            {orderError && <p role="alert" className="mb-4 text-sm text-rose-600">{orderError}</p>}
+
             {/* Bottom Actions */}
             <div className="flex items-center justify-between pt-6 border-t border-slate-800/60">
               <button
@@ -276,10 +286,11 @@ export default function CheckoutPaymentPage({
               <button
                 type="button"
                 onClick={handleOrderSubmit}
+                disabled={placingOrder}
                 className="flex items-center gap-2 px-7 py-3 rounded-2xl font-semibold text-xs sm:text-sm text-white bg-brand-primary hover:bg-brand-link cursor-pointer transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
               >
                 <ShieldCheck className="w-4 h-4" />
-                <span>Place Order</span>
+                <span>{placingOrder ? 'Placing order…' : 'Place Order'}</span>
               </button>
             </div>
 

@@ -35,6 +35,7 @@ app.use(express.json());
 app.use('/api/auth', authRouter);
 app.use('/api/admin', adminRouter);
 app.use('/api/orders', ordersRouter);
+app.use('/api/integrations/management-orders', require('./routes/managementOrders'));
 app.use('/api/company', require('./routes/company'));
 
 app.get('/api/portfolio-links', (req, res) => {

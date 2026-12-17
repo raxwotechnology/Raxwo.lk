@@ -13,6 +13,7 @@ const orderSchema = new mongoose.Schema({
   items: [{
     productId: { type: String, required: true },
     name: { type: String, required: true },
+    packageType: { type: String },
     priceLKR: { type: Number, required: true },
     priceUSD: { type: Number, required: true },
     quantity: { type: Number, default: 1 }
@@ -22,7 +23,7 @@ const orderSchema = new mongoose.Schema({
   currency: { type: String, default: 'LKR' },
   paymentMethod: {
     type: String,
-    enum: ['payhere', 'stripe', 'bank_transfer'],
+    enum: ['payhere', 'stripe', 'bank_transfer', 'card', 'local'],
     default: 'payhere'
   },
   paymentStatus: {
