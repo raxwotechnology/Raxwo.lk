@@ -12,16 +12,19 @@ export default function OrderSuccessPage({
   const isDark = theme === 'dark';
 
   const orderId = orderData?.orderId || '#RX-2025-1048';
-  const product = orderData?.product?.name || 'Mobixa';
-  const packageType = orderData?.product?.subtitle || 'Professional';
+  const product = orderData?.items?.[0]?.name || orderData?.product?.name || 'Mobixa';
+  const packageType = orderData?.items?.[0]?.packageType || orderData?.product?.subtitle || 'Professional';
   const paymentMethod = orderData?.paymentMethod === 'card' 
     ? 'Card Payment' 
     : orderData?.paymentMethod === 'local' 
       ? 'Local Payment' 
       : 'Bank Transfer';
 
-  const totalAmount = orderData?.total || 120000;
-  const orderDate = orderData?.date || '14 August 2025';
+  const totalAmount = orderData?.totalLKR ?? orderData?.total ?? 120000;
+  const createdAt = orderData?.createdAt ? new Date(orderData.createdAt) : null;
+  const orderDate = createdAt && Number.isFinite(createdAt.getTime())
+    ? createdAt.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+    : orderData?.date || '—';
 
   const formatPrice = (lkrAmount) => {
     return `LKR ${Number(lkrAmount).toLocaleString()}`;
@@ -51,7 +54,7 @@ export default function OrderSuccessPage({
       <p className={`text-sm sm:text-base text-center max-w-xl mb-12 ${
         isDark ? 'text-slate-400' : 'text-brand-muted'
       }`}>
-        Your order has been submitted successfully. We have sent a confirmation to your email.
+        Your order has been submitted successfully.
       </p>
 
       {/* Main Order Details Card */}

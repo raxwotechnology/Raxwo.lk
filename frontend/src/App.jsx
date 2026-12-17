@@ -35,7 +35,7 @@ import OurTeamPage from './pages/OurTeamPage';
 import CareersPage from './pages/CareersPage';
 import PortfolioPage from './pages/PortfolioPage';
 import ServicesPage from './pages/ServicesPage';
-import { isServiceRoute, navigate, redirectLegacyHash, routeFromPath } from './routes';
+import { isServiceRoute, navigate, redirectLegacyHash, routeFromPath, startsBelowHeader } from './routes';
 
 import { CheckCircle2, X } from 'lucide-react';
 import AIChatWidget from './components/AIChatWidget';
@@ -501,6 +501,7 @@ export default function App() {
         {
           productId: cartItem?.product?.id || 'mobixa',
           name: cartItem?.product?.name || 'Mobixa Mobile Shop ERP',
+          packageType: cartItem?.product?.subtitle,
           priceLKR: cartItem?.estimatedTotal || 75000,
           priceUSD: Math.round((cartItem?.estimatedTotal || 75000) * 0.0033),
           quantity: 1
@@ -512,55 +513,27 @@ export default function App() {
       paymentMethod: paymentDetails.paymentMethod === 'bank' ? 'bank_transfer' : paymentDetails.paymentMethod
     };
 
-    try {
-      const token = localStorage.getItem('raxwo_token');
-      const headers = { 'Content-Type': 'application/json' };
-      if (token) headers['Authorization'] = `Bearer ${token}`;
+    const token = localStorage.getItem('raxwo_token');
+    const headers = { 'Content-Type': 'application/json' };
+    if (token) headers.Authorization = `Bearer ${token}`;
 
-      const res = await fetch('/api/orders/create', {
-        method: 'POST',
-        headers,
-        body: JSON.stringify(payload)
-      });
-      const data = await res.json();
-
-      if (data.success && data.order) {
-        setLatestOrder(data.order);
-        setUserOrders(prev => [data.order, ...prev]);
-        handleRouteChange('order-success');
-        triggerToast(`🎉 Order confirmed! Order ID: ${data.order.orderId}`);
-        return;
-      }
-    } catch (e) {
-      console.warn('Falling back to local order recording:', e);
+    const res = await fetch('/api/orders/create', {
+      method: 'POST',
+      headers,
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (!res.ok || !data.success || !data.order) {
+      throw new Error(data.message || 'Could not place the order.');
     }
 
-    // Local fallback
-    const orderNumber = `ORD-2026-${Math.floor(100000 + Math.random() * 900000)}`;
-    const fallbackOrder = {
-      orderId: orderNumber,
-      id: orderNumber,
-      invoiceNumber: `INV-2026-${orderNumber.replace('ORD-2026-', '')}`,
-      licenseKey: `RAXWO-PRO-${Math.random().toString(36).substring(2, 6).toUpperCase()}`,
-      productName: cartItem?.product?.name || 'Mobixa Mobile Shop ERP',
-      packageType: 'Full Source Code License',
-      total: cartItem?.estimatedTotal || 75000,
-      amountLKR: cartItem?.estimatedTotal || 75000,
-      totalLKR: cartItem?.estimatedTotal || 75000,
-      date: new Date().toLocaleDateString('en-GB'),
-      paymentMethod: paymentDetails.paymentMethod,
-      customer: customerData,
-      status: paymentDetails.paymentMethod === 'bank' ? 'Pending' : 'Active'
-    };
-
-    setLatestOrder(fallbackOrder);
-    setUserOrders(prev => [fallbackOrder, ...prev]);
+    setLatestOrder(data.order);
+    setUserOrders(prev => [data.order, ...prev]);
     handleRouteChange('order-success');
-    triggerToast(`🎉 Order received! Order ID: ${orderNumber}`);
+    triggerToast(`Order confirmed! Order ID: ${data.order.orderId}`);
   };
 
   const isDark = theme === 'dark';
-  const isAdminRoute = currentRoute === 'admin' || currentRoute === 'admin-signin';
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-[var(--bg-page)] font-sans text-[var(--text-main)] selection:bg-brand-accent selection:text-brand-ink">
@@ -582,7 +555,7 @@ export default function App() {
         />
 
         {/* Dynamic Route Content */}
-        <main data-page={currentRoute} className={`flex-1 w-full ${currentRoute === 'home' ? 'home-page' : 'site-main'} ${isAdminRoute ? 'pt-[80px]' : ''}`}>
+        <main data-page={currentRoute} className={`flex-1 w-full ${currentRoute === 'home' ? 'home-page' : 'site-main'} ${startsBelowHeader(currentRoute) ? 'pt-[80px]' : ''}`}>
           
           {/* 1. HOME ROUTE */}
           {currentRoute === 'home' && (

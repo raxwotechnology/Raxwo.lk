@@ -9,6 +9,13 @@ export const careersPortalUrl = 'https://manage.raxwo.net/careers';
 
 export const isServiceRoute = (route) => Object.hasOwn(servicePaths, route);
 
+const routesBelowHeader = new Set([
+  'admin', 'admin-signin', 'order', 'checkout-customer', 'checkout-payment', 'order-success',
+  'my-orders',
+]);
+
+export const startsBelowHeader = (route) => routesBelowHeader.has(route);
+
 export const routePaths = {
   home: '/',
   ...servicePaths,

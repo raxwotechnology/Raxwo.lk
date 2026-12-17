@@ -170,9 +170,9 @@ module.exports = {
     return storeData.users.find(u => (u.email || '').toLowerCase().trim() === normalized);
   },
   addOrder(order) {
-    // Put newest orders first
-    storeData.orders.unshift(order);
-    saveStore();
+    const orders = [order, ...storeData.orders];
+    writeStore({ ...storeData, orders });
+    storeData.orders = orders;
     return order;
   },
   updateOrder(orderId, updateFields) {

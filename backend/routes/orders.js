@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const mongoose = require('mongoose');
 const Order = require('../models/Order');
+const { sendOrderNotification } = require('../orderNotification');
 const { optionalAuth, verifyToken } = require('../middleware/auth');
 const { inMemoryOrders, addOrder, saveStore } = require('../store');
 
@@ -34,7 +35,7 @@ router.post('/create', optionalAuth, async (req, res) => {
       return res.status(400).json({ success: false, message: 'Customer name, email, and phone are required.' });
     }
 
-    if (!items || items.length === 0) {
+    if (!Array.isArray(items) || items.length === 0 || items.some(item => !item || typeof item !== 'object')) {
       return res.status(400).json({ success: false, message: 'Order must contain at least one item.' });
     }
 
@@ -65,11 +66,13 @@ router.post('/create', optionalAuth, async (req, res) => {
       createdAt: new Date().toISOString()
     };
 
+    let savedToDatabase = false;
     if (isDBConnected()) {
       try {
         const order = new Order(orderData);
         await order.save();
         orderData.id = order._id;
+        savedToDatabase = true;
       } catch (dbErr) {
         console.warn('[Orders DB Save Warning]:', dbErr.message);
       }
@@ -77,13 +80,27 @@ router.post('/create', optionalAuth, async (req, res) => {
 
     // Always persist in local disk store
     orderData.id = orderData.id || `ord_${Date.now()}`;
-    addOrder(orderData);
+    try {
+      addOrder(orderData);
+    } catch (error) {
+      if (!savedToDatabase) throw error;
+      console.warn('[Orders] Local copy could not be saved.');
+    }
+
+    try {
+      const notification = await sendOrderNotification(orderData);
+      if (notification === 'unconfigured') console.warn('[Orders] Email delivery is unconfigured for', orderId);
+    } catch (error) {
+      console.warn('[Orders] Notification failed for', orderId, error.message);
+    }
 
     res.status(201).json({
       success: true,
       message: isInstantCard 
         ? 'Payment authorized successfully! License key issued.' 
-        : 'Order created! Please complete payment via bank transfer.',
+        : paymentMethod === 'bank_transfer'
+          ? 'Order created! Please complete payment via bank transfer.'
+          : 'Order created. Payment is pending.',
       order: {
         id: orderData.id,
         orderId: orderData.orderId,

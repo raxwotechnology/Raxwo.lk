@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Briefcase, Check, FolderOpen, Globe, House, Info, Layers, LogOut, Menu, MessageSquare, Package, ShieldCheck, Tag, Users, X } from 'lucide-react';
 import { getTranslation } from '../i18n/translations';
-import { careersPortalUrl, isPlainClick, isServiceRoute, routePath } from '../routes';
+import { careersPortalUrl, isPlainClick, isServiceRoute, routePath, startsBelowHeader } from '../routes';
 import './Navbar.css';
 
 const portalSignInUrl = 'https://manage.raxwo.net/';
@@ -31,7 +31,7 @@ export default function Navbar({
   }, []);
 
   const isDark = theme === 'dark';
-  const hasDarkHeader = isScrolled || ['product-detail', 'admin', 'admin-signin'].includes(currentRoute);
+  const hasDarkHeader = isScrolled || currentRoute === 'product-detail' || startsBelowHeader(currentRoute);
   const isAdmin = currentUser && (currentUser.role === 'super_admin' || currentUser.role === 'sales_admin');
   const t = (k) => getTranslation(currentLang, k);
 
