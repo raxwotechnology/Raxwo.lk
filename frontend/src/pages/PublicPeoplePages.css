@@ -490,6 +490,10 @@ html:lang(si) .public-people-page :is(.people-search, .people-select, .people-fo
   color: #fff;
 }
 
+.people-team-page .people-hero .hero-typography-badge {
+  color: var(--brand-blue);
+}
+
 .people-team-page .people-group-header { align-items: center; }
 .people-team-page .people-group-header h2 {
   font-family: var(--site-font);
