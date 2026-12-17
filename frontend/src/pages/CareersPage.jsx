@@ -1,53 +1,58 @@
-import React from 'react';
-import { ArrowRight, BriefcaseBusiness } from 'lucide-react';
-import './PageHero.css';
-import '../HeroTypography.css';
-import HeroBadge from '../components/HeroBadge';
-import useCompanyList from '../hooks/useCompanyList';
+import React, { useEffect, useMemo, useState } from 'react';
+import { ArrowRight, Banknote, BriefcaseBusiness, Clock3, MapPin, Search, TrendingUp, Users } from 'lucide-react';
+import { getTranslation } from '../i18n/translations';
+import { getPublicJobs } from '../data/publicCompanyData';
+import { navigatePath } from '../routes';
+import './PublicPeoplePages.css';
+
+const benefits = [
+  { icon: BriefcaseBusiness, title: 'careerBenefitProjects', description: 'careerBenefitProjectsDescription' },
+  { icon: TrendingUp, title: 'careerBenefitGrowth', description: 'careerBenefitGrowthDescription' },
+  { icon: Banknote, title: 'careerBenefitPay', description: 'careerBenefitPayDescription' },
+];
+
+function salaryLabel(job, t) {
+  if (!job.salaryRange?.min) return null;
+  const max = job.salaryRange.max ? ` – ${job.salaryRange.max.toLocaleString()}` : '';
+  return `${job.salaryRange.currency || 'LKR'} ${job.salaryRange.min.toLocaleString()}${max} ${t('careerPerMonth')}`;
+}
 
 export default function CareersPage({ lang = 'en' }) {
-  const isSi = lang === 'si';
-  const { items: jobs, status } = useCompanyList('careers', 'jobs');
+  const t = key => getTranslation(lang, key);
+  const [jobs, setJobs] = useState([]);
+  const [status, setStatus] = useState('loading');
+  const [search, setSearch] = useState('');
+  const [department, setDepartment] = useState('all');
+  const go = path => navigatePath(path);
+  const ctaAccent = lang === 'si' ? 'නොපෙනේද?' : 'right role?';
+  const ctaLead = t('careerCtaTitle').slice(0, -ctaAccent.length).trimEnd();
+
+  useEffect(() => {
+    let active = true;
+    getPublicJobs().then(data => { if (active) { setJobs(data.jobs || []); setStatus('ready'); } }).catch(() => active && setStatus('error'));
+    return () => { active = false; };
+  }, []);
+
+  const departments = useMemo(() => [...new Set(jobs.map(job => job.department).filter(Boolean))], [jobs]);
+  const filteredJobs = useMemo(() => {
+    const term = search.trim().toLowerCase();
+    return jobs.filter(job => {
+      const matchesSearch = !term || [job.title, job.department, job.location, job.type].some(value => String(value || '').toLowerCase().includes(term));
+      return matchesSearch && (department === 'all' || job.department === department);
+    });
+  }, [department, jobs, search]);
+
   return (
-    <div className="bg-white text-brand-ink font-sans">
-      <section className="page-hero-dark bg-[var(--brand-purple)] px-6 py-16 text-white sm:px-10 lg:px-16">
-        <div className="mx-auto max-w-7xl">
-          <HeroBadge icon={BriefcaseBusiness}>{isSi ? 'වෘත්තීය අවස්ථා' : 'Career Opportunities'}</HeroBadge>
-          <h1 className="page-hero-title page-hero-banner-title hero-typography-title">Careers</h1>
-          <nav aria-label="Breadcrumb" className="mt-5 flex items-center gap-2 text-sm text-white/80">
-            <a href="/" className="hover:text-[var(--brand-blue)]">Home</a><span aria-hidden="true">/</span><span aria-current="page">Careers</span>
-          </nav>
-        </div>
-      </section>
-      <section className="mx-auto max-w-7xl px-6 py-16 sm:px-10 lg:px-16">
-        <span className="font-semibold uppercase tracking-wider text-[var(--brand-blue)]">Work with Raxwo</span>
-        <h2 className="page-hero-title mt-3">Join our work in software and digital solutions</h2>
-        <p className="page-hero-copy mt-4 max-w-3xl">Our team works across software development, design, and digital marketing for businesses in Sri Lanka and beyond.</p>
-        <h3 className="mt-10 text-xl font-bold">Current opportunities</h3>
-        {status === 'loading' && <p className="mt-2 text-brand-muted" role="status">Loading current opportunities…</p>}
-        {status === 'error' && (
-          <p className="mt-2 text-brand-muted" role="status">
-            Current opportunities are temporarily unavailable. <a className="underline" href="https://manage.raxwo.net/careers">Visit Raxwo Careers</a>.
-          </p>
-        )}
-        {status === 'ready' && jobs.length === 0 && (
-          <p className="mt-2 text-brand-muted" role="status">There are no open roles at the moment.</p>
-        )}
-        {jobs.length > 0 && (
-          <ul className="mt-5 grid gap-4 md:grid-cols-2">
-            {jobs.map(job => (
-              <li key={job.id} className="rounded-2xl border border-brand-border bg-brand-tint p-6 shadow-sm">
-                <h4 className="text-xl font-bold">{job.title}</h4>
-                <p className="mt-2 text-brand-muted">{[job.department, job.type, job.location].filter(Boolean).join(' · ')}</p>
-                <a href={job.url} className="mt-4 inline-flex items-center gap-2 font-semibold underline" aria-label={`View role and apply for ${job.title}`}>
-                  View role and apply <ArrowRight size={18} aria-hidden="true" />
-                </a>
-              </li>
-            ))}
-          </ul>
-        )}
-        <a href="/our-team" className="mt-10 inline-flex items-center gap-2 rounded-xl bg-[var(--brand-purple)] px-5 py-3 font-semibold text-white hover:bg-[#33284d]">Meet our team <ArrowRight size={18} aria-hidden="true" /></a>
-      </section>
+    <div className="public-people-page">
+      <section className="people-hero"><div className="people-hero-inner"><span className="hero-typography-badge"><BriefcaseBusiness size={14} /> {t('careerHeroBadge')}</span><h1>{t('careerHeroTitleBefore')} <span>{t('careerHeroTitleAccent')}</span></h1><p className="people-hero-copy">{t('careerHeroDescription')}</p><div className="people-breadcrumb"><a href="/" onClick={event => { event.preventDefault(); go('/'); }}>{t('home')}</a><span>/</span><span>{t('careers')}</span></div><div className="career-benefits">{benefits.map(({ icon: Icon, title, description }) => <div className="career-benefit" key={title}><div className="career-benefit-icon"><Icon size={20} /></div><h3>{t(title)}</h3><p>{t(description)}</p></div>)}</div></div></section>
+
+      <section className="people-section"><div className="people-container"><div className="people-section-heading"><span className="people-eyebrow">{t('careerJobsBadge')}</span><h2>{t('careerJobsTitleBefore')} <span>{t('careerJobsTitleAccent')}</span></h2><p>{t('careerJobsDescription')}</p></div><div className="career-toolbar"><div className="people-search-wrap"><Search size={17} aria-hidden="true" /><input className="people-search" value={search} onChange={event => setSearch(event.target.value)} placeholder={t('careerSearchPlaceholder')} aria-label={t('careerSearchLabel')} /></div><select className="people-select" value={department} onChange={event => setDepartment(event.target.value)} aria-label={t('careerDepartmentLabel')}><option value="all">{t('allDepartments')}</option>{departments.map(dept => <option key={dept} value={dept}>{dept}</option>)}</select></div>
+        {status === 'loading' && <div className="people-status" role="status">{t('loadingJobs')}</div>}
+        {status === 'error' && <div className="people-empty" role="status"><BriefcaseBusiness size={30} /><h3>{t('careerErrorTitle')}</h3><p>{t('careerErrorDescription')}</p></div>}
+        {status === 'ready' && filteredJobs.length === 0 && <div className="people-empty"><BriefcaseBusiness size={30} /><h3>{t('careerEmptyTitle')}</h3><p>{t('careerEmptyDescription')}</p></div>}
+        {status === 'ready' && filteredJobs.length > 0 && <div className="career-list">{filteredJobs.map(job => <article className="people-job-card" key={job.id}><div className="people-job-icon"><BriefcaseBusiness size={21} /></div><div className="people-job-main"><h3>{job.title}</h3><div className="people-job-meta"><span><BriefcaseBusiness size={13} /> {job.department}</span><span><MapPin size={13} /> {job.location}</span><span><Clock3 size={13} /> {job.type}</span>{salaryLabel(job, t) && <span className="people-job-salary"><Banknote size={13} /> {salaryLabel(job, t)}</span>}</div></div><div className="people-job-actions"><a className="people-outline-button" href={`/careers/${job.id}`} onClick={event => { event.preventDefault(); go(`/careers/${job.id}`); }}>{t('careerViewDetails')}</a><a className="people-primary-button" href={`/careers/${job.id}/apply`} onClick={event => { event.preventDefault(); go(`/careers/${job.id}/apply`); }}>{t('careerApplyNow')} <ArrowRight size={14} /></a></div></article>)}</div>}
+      </div></section>
+      <section className="people-section" style={{ paddingTop: 0 }}><div className="people-container"><div className="people-cta"><div><span className="hero-typography-badge" style={{ marginBottom: 0 }}><Users size={14} /> {t('careerCtaBadge')}</span><h2 className="career-cta-title"><span className="career-cta-ink">{ctaLead}</span>{' '}<span className="career-cta-accent">{ctaAccent}</span></h2><p>{t('careerCtaDescription')}</p></div><a className="people-secondary-button" href="/our-team" onClick={event => { event.preventDefault(); go('/our-team'); }}>{t('careerMeetTeam')} <ArrowRight size={16} /></a></div></div></section>
     </div>
   );
 }

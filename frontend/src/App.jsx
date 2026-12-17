@@ -33,6 +33,8 @@ import { PrivacyPolicyPage, TermsAndConditionsPage } from './pages/LegalPages';
 import SignInPage from './pages/SignInPage';
 import OurTeamPage from './pages/OurTeamPage';
 import CareersPage from './pages/CareersPage';
+import JobDetailPage from './pages/JobDetailPage';
+import ApplyPage from './pages/ApplyPage';
 import PortfolioPage from './pages/PortfolioPage';
 import ServicesPage from './pages/ServicesPage';
 import { isServiceRoute, navigate, redirectLegacyHash, routeFromPath } from './routes';
@@ -789,6 +791,10 @@ export default function App() {
           {currentRoute === 'terms-conditions' && <TermsAndConditionsPage lang={lang} />}
 
           {currentRoute === 'careers' && <CareersPage lang={lang} />}
+
+          {currentRoute === 'career-detail' && <JobDetailPage jobId={window.location.pathname.split('/')[2]} lang={lang} onNavigate={handleRouteChange} />}
+
+          {currentRoute === 'career-apply' && <ApplyPage jobId={window.location.pathname.split('/')[2]} lang={lang} />}
 
           {currentRoute === 'portfolio' && <PortfolioPage onContact={() => handleRouteChange('contact')} lang={lang} />}
 
