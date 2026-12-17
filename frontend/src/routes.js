@@ -45,6 +45,8 @@ pathRoutes['/products'] = 'products'; // Existing pathname bookmarks.
 pathRoutes['/support'] = 'contact';
 
 export function routeFromPath(pathname = window.location.pathname) {
+  if (/^\/careers\/[^/]+\/apply\/?$/.test(pathname)) return 'career-apply';
+  if (/^\/careers\/[^/]+\/?$/.test(pathname)) return 'career-detail';
   return pathRoutes[pathname.replace(/\/$/, '') || '/'] || 'home';
 }
 
@@ -69,6 +71,14 @@ export function navigate(route, { replace = false, search = '', hash = '' } = {}
   const url = `${routePath(route)}${search}${hash}`;
   if (window.location.pathname + window.location.search + window.location.hash !== url) {
     window.history[replace ? 'replaceState' : 'pushState'](null, '', url);
+  }
+  window.dispatchEvent(new Event('routechange'));
+}
+
+export function navigatePath(pathname, { replace = false } = {}) {
+  const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+  if (current !== pathname) {
+    window.history[replace ? 'replaceState' : 'pushState'](null, '', pathname);
   }
   window.dispatchEvent(new Event('routechange'));
 }

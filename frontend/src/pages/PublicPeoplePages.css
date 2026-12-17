@@ -1,0 +1,599 @@
+.public-people-page {
+  --people-navy: var(--brand-purple);
+  --people-blue: var(--brand-blue);
+  background: #fbfbfe;
+  color: var(--brand-panel);
+}
+
+.people-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 112px 24px 76px;
+  background: var(--people-navy);
+  color: #fff;
+}
+
+.people-hero::before,
+.people-dot-pattern::before {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: '';
+  opacity: .28;
+  background-image: radial-gradient(rgba(56, 182, 255, .42) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(135deg, black, transparent 65%);
+}
+
+.people-hero::after {
+  position: absolute;
+  right: 4%;
+  bottom: -180px;
+  width: 420px;
+  height: 420px;
+  border-radius: 999px;
+  background: rgba(56, 182, 255, .11);
+  filter: blur(42px);
+  content: '';
+}
+
+.people-hero-inner,
+.people-container {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 1200px);
+  margin-inline: auto;
+}
+
+.people-hero-inner { text-align: center; }
+
+.people-hero h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -.035em;
+}
+
+.people-hero h1 span { color: var(--people-blue); }
+
+.people-hero-copy {
+  max-width: 680px;
+  margin: 18px auto 0;
+  color: rgba(255, 255, 255, .78);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.people-breadcrumb {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 24px;
+  color: rgba(255, 255, 255, .72);
+  font-size: 13px;
+}
+
+.people-breadcrumb a:hover { color: var(--people-blue); }
+
+.people-section { padding: 64px 24px; }
+
+.people-section-heading { max-width: 730px; margin: 0 auto 34px; text-align: center; }
+
+.people-section-heading h2,
+.people-section h2 {
+  margin: 10px 0 0;
+  color: var(--brand-panel);
+  font-size: clamp(1.55rem, 3vw, 2.15rem);
+  font-weight: 700;
+  line-height: 1.28;
+}
+
+.people-section-heading h2 span,
+.people-section h2 span { color: var(--people-blue); }
+
+.people-section-heading p,
+.people-lead {
+  margin-top: 12px;
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.8;
+}
+
+.people-eyebrow {
+  display: inline-flex;
+  padding: 5px 10px;
+  border: 1px solid var(--people-navy);
+  border-radius: var(--site-corner);
+  background: var(--people-navy);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  line-height: 1.8;
+  text-transform: uppercase;
+}
+
+.people-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  max-width: 780px;
+  margin: -28px auto 0;
+  position: relative;
+  z-index: 2;
+}
+
+.people-stat {
+  padding: 18px 12px;
+  border: 1px solid var(--brand-border);
+  border-radius: var(--site-corner);
+  background: #fff;
+  box-shadow: 0 8px 26px rgba(27, 20, 53, .07);
+  text-align: center;
+}
+
+.people-stat strong { display: block; color: var(--people-blue); font-size: 28px; line-height: 1; }
+.people-stat span { display: block; margin-top: 8px; color: var(--text-muted); font-size: 11px; font-weight: 600; }
+
+.people-filter,
+.people-card,
+.people-job-card,
+.people-form-card,
+.people-detail-card {
+  border: 1px solid var(--brand-border);
+  border-radius: var(--site-corner);
+  background: #fff;
+  box-shadow: 0 6px 26px rgba(27, 20, 53, .06);
+}
+
+.people-filter { padding: 18px; margin-bottom: 42px; }
+
+.people-search-wrap { position: relative; flex: 1 1 300px; }
+.people-search-wrap svg { position: absolute; left: 14px; top: 50%; color: #8990a3; transform: translateY(-50%); }
+.people-search,
+.people-select,
+.people-form-input {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--brand-border);
+  border-radius: var(--site-corner);
+  background: #fff;
+  color: var(--brand-panel);
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.people-search { padding: 10px 40px 10px 42px; }
+.people-select { padding: 10px 34px 10px 12px; }
+.people-search:focus,
+.people-select:focus,
+.people-form-input:focus { border-color: var(--people-blue); box-shadow: 0 0 0 3px rgba(56, 182, 255, .14); }
+
+.people-filter-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.people-view-toggle { display: inline-flex; gap: 4px; padding: 4px; border-radius: 9px; background: #f0f1f6; }
+.people-view-toggle button,
+.people-pill,
+.people-clear-button {
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.people-view-toggle button { padding: 8px 11px; }
+.people-view-toggle button.active { background: #fff; color: var(--brand-panel); box-shadow: 0 2px 7px rgba(27, 20, 53, .1); }
+.people-pills { display: flex; gap: 8px; overflow-x: auto; padding-top: 16px; }
+.people-pill { flex: 0 0 auto; padding: 8px 12px; border-radius: 999px; background: #f0f1f6; }
+.people-pill:hover { background: #e4e6ee; }
+.people-pill.active { background: var(--people-navy); color: #fff; }
+.people-pill.department-active { background: var(--people-blue); color: #fff; }
+
+.people-group { margin-top: 42px; }
+.people-group-header { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 18px; padding-bottom: 11px; border-bottom: 1px solid var(--brand-border); }
+.people-group-header h2 { margin: 0; font-size: 21px; }
+.people-group-header p { margin: 4px 0 0; color: var(--text-muted); font-size: 12px; }
+.people-count { flex: 0 0 auto; padding: 6px 10px; border: 1px solid var(--brand-border); border-radius: 999px; color: var(--text-muted); font-size: 11px; font-weight: 700; }
+.people-team-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.people-team-grid.specialists,
+.people-team-grid.all-members { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.people-card { position: relative; padding: 20px; cursor: pointer; text-align: left; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+.people-card:hover { border-color: var(--people-blue); box-shadow: 0 13px 30px rgba(27, 20, 53, .12); transform: translateY(-3px); }
+.people-card::before { position: absolute; inset: 0 0 auto; height: 3px; border-radius: var(--site-corner) var(--site-corner) 0 0; background: var(--people-blue); content: ''; opacity: 0; transition: opacity .2s ease; }
+.people-card:hover::before { opacity: 1; }
+.people-card-top { display: flex; align-items: center; gap: 13px; min-width: 0; }
+.people-avatar { display: grid; flex: 0 0 60px; width: 60px; height: 60px; place-items: center; overflow: hidden; border: 1px solid #dce7f0; border-radius: 16px; background: var(--brand-soft); color: var(--brand-panel); font-size: 23px; font-weight: 800; }
+.people-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.people-card h3 { overflow: hidden; margin: 0; color: var(--brand-panel); font-size: 15px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.people-designation { overflow: hidden; margin-top: 4px; color: var(--people-blue); font-size: 12px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.people-department { overflow: hidden; margin-top: 4px; color: var(--text-muted); font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+.people-card-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 17px; padding-top: 14px; border-top: 1px solid #eef0f5; color: #8a90a0; font-size: 11px; font-weight: 700; }
+.people-level { padding: 5px 8px; border: 1px solid #dce7f0; border-radius: 999px; background: var(--brand-soft); color: var(--brand-link); font-size: 10px; }
+
+.people-empty { padding: 58px 20px; border: 1px solid var(--brand-border); border-radius: var(--site-corner); background: #fff; text-align: center; }
+.people-empty svg { color: #9aa1b0; }
+.people-empty h3 { margin: 12px 0 0; color: var(--brand-panel); font-size: 18px; }
+.people-empty p { margin: 6px 0 0; color: var(--text-muted); font-size: 13px; }
+.people-clear-button { margin-top: 15px; padding: 9px 13px; background: #f0f1f6; }
+
+.people-culture { position: relative; overflow: hidden; padding: 70px 24px; background: #f5f5ff; }
+.people-culture > .people-container { z-index: 1; }
+.people-value-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.people-value-card { padding: 22px; border: 1px solid var(--brand-border); border-radius: var(--site-corner); background: #fff; box-shadow: 0 6px 26px rgba(27, 20, 53, .05); }
+.people-value-icon { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 12px; background: var(--brand-soft); color: var(--people-blue); }
+.people-value-card h3 { margin: 15px 0 0; color: var(--brand-panel); font-size: 16px; }
+.people-value-card p { margin: 8px 0 0; color: var(--text-muted); font-size: 12px; line-height: 1.7; }
+
+.people-cta { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 58px; padding: 30px 34px; border-radius: 14px; background: var(--people-navy); color: #fff; }
+.people-cta h2 { margin: 10px 0 0; color: #fff; font-size: clamp(1.35rem, 2.5vw, 1.9rem); }
+.people-cta p { max-width: 620px; margin: 8px 0 0; color: rgba(255, 255, 255, .72); font-size: 13px; line-height: 1.7; }
+.people-cta-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.people-primary-button,
+.people-secondary-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 10px 16px; border-radius: var(--site-corner); font-size: 13px; font-weight: 700; transition: filter .2s ease, background .2s ease; }
+.people-primary-button { border: 1px solid var(--people-blue); background: var(--people-blue); color: var(--people-navy); }
+.people-secondary-button { border: 1px solid rgba(255, 255, 255, .35); color: #fff; }
+.people-primary-button:hover, .people-secondary-button:hover { filter: brightness(1.08); }
+
+.people-modal-backdrop { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 18px; background: rgba(12, 2, 39, .66); backdrop-filter: blur(5px); }
+.people-modal { width: min(100%, 450px); overflow: hidden; border: 1px solid var(--brand-border); border-radius: 16px; background: #fff; box-shadow: 0 24px 70px rgba(12, 2, 39, .35); }
+.people-modal-header { position: relative; padding: 25px; background: var(--people-navy); color: #fff; }
+.people-modal-close { position: absolute; top: 15px; right: 15px; display: grid; width: 32px; height: 32px; place-items: center; border: 1px solid rgba(255,255,255,.2); border-radius: 8px; background: transparent; color: #fff; cursor: pointer; }
+.people-modal-profile { display: flex; align-items: center; gap: 13px; padding-right: 35px; }
+.people-modal-profile .people-avatar { border-color: rgba(255,255,255,.3); background: rgba(255,255,255,.1); color: #fff; }
+.people-modal h3 { color: #fff; }
+.people-modal-body { padding: 22px; }
+.people-modal-row { display: flex; justify-content: space-between; gap: 18px; padding: 11px 0; border-bottom: 1px solid #eef0f5; font-size: 12px; }
+.people-modal-row span:first-child { color: var(--text-muted); }
+.people-modal-row span:last-child { color: var(--brand-panel); font-weight: 700; text-align: right; text-transform: capitalize; }
+.people-modal-bio { margin: 17px 0 0; color: var(--text-muted); font-size: 13px; line-height: 1.7; }
+
+.career-benefits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 38px; }
+.career-benefit { padding: 22px; border: 1px solid rgba(255, 255, 255, .16); border-radius: var(--site-corner); background: rgba(255, 255, 255, .08); text-align: center; }
+.career-benefit-icon { display: grid; width: 43px; height: 43px; margin: 0 auto 13px; place-items: center; border-radius: 12px; background: rgba(56, 182, 255, .15); color: var(--people-blue); }
+.career-benefit h3 { margin: 0; color: #fff; font-size: 15px; }
+.career-benefit p { margin: 7px 0 0; color: rgba(255,255,255,.67); font-size: 12px; line-height: 1.6; }
+
+.career-toolbar { display: flex; gap: 12px; margin-bottom: 28px; }
+.career-toolbar .people-select { flex: 0 0 220px; }
+.career-list { display: grid; gap: 15px; }
+.people-job-card { display: flex; align-items: center; gap: 16px; padding: 20px; }
+.people-job-icon { display: grid; flex: 0 0 45px; width: 45px; height: 45px; place-items: center; border-radius: 12px; background: var(--brand-soft); color: var(--people-blue); }
+.people-job-main { flex: 1; min-width: 0; }
+.people-job-main h3 { margin: 0; color: var(--brand-panel); font-size: 16px; }
+.people-job-meta { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 8px; color: var(--text-muted); font-size: 11px; }
+.people-job-meta span { display: inline-flex; align-items: center; gap: 5px; }
+.people-job-salary { color: var(--brand-link); font-weight: 700; }
+.people-job-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.people-outline-button { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; padding: 8px 12px; border: 1px solid var(--brand-border); border-radius: var(--site-corner); color: var(--brand-panel); font-size: 12px; font-weight: 700; }
+.people-outline-button:hover { border-color: var(--people-blue); color: var(--brand-link); }
+.people-job-actions .people-primary-button { min-height: 38px; padding: 8px 12px; color: var(--people-navy); }
+
+.people-detail-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(280px, .8fr); gap: 24px; }
+.people-detail-stack { display: grid; gap: 18px; }
+.people-detail-card { padding: 24px; }
+.people-detail-card h2, .people-detail-card h3 { margin: 0; color: var(--brand-panel); }
+.people-detail-card h2 { font-size: 20px; }
+.people-detail-card h3 { font-size: 16px; }
+.people-detail-card p { margin: 12px 0 0; color: var(--text-muted); font-size: 13px; line-height: 1.8; white-space: pre-line; }
+.people-check-list { display: grid; gap: 10px; margin: 16px 0 0; padding: 0; list-style: none; }
+.people-check-list li { display: flex; gap: 9px; color: var(--text-muted); font-size: 13px; line-height: 1.6; }
+.people-check-list svg { flex: 0 0 auto; margin-top: 3px; color: var(--people-blue); }
+.people-skill-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.people-skill { padding: 6px 10px; border: 1px solid #cce9f7; border-radius: 999px; background: var(--brand-soft); color: var(--brand-link); font-size: 11px; font-weight: 700; }
+.people-detail-side { position: sticky; top: 80px; height: fit-content; }
+.people-detail-side .people-primary-button { width: 100%; }
+.people-detail-side .people-outline-button { width: 100%; margin-top: 9px; }
+.people-fact-list { display: grid; gap: 10px; margin-top: 18px; padding-top: 17px; border-top: 1px solid #eef0f5; }
+.people-fact { display: flex; justify-content: space-between; gap: 12px; color: var(--text-muted); font-size: 12px; }
+.people-fact strong { color: var(--brand-panel); text-align: right; }
+
+.people-form-card { max-width: 820px; margin-inline: auto; padding: 28px; }
+.people-form-notice { margin-bottom: 22px; padding: 12px 14px; border: 1px solid #cce9f7; border-radius: var(--site-corner); background: var(--brand-soft); color: var(--brand-link); font-size: 12px; line-height: 1.65; }
+.people-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px; }
+.people-form-field { display: grid; gap: 7px; }
+.people-form-field.full { grid-column: 1 / -1; }
+.people-form-field label { color: var(--brand-panel); font-size: 12px; font-weight: 700; }
+.people-form-input { padding: 10px 12px; }
+textarea.people-form-input { resize: vertical; }
+.people-form-error { margin: 0; color: #bd3d4b; font-size: 11px; }
+.people-file-label { display: grid; min-height: 130px; place-items: center; padding: 18px; border: 2px dashed var(--brand-border); border-radius: var(--site-corner); color: var(--text-muted); cursor: pointer; text-align: center; }
+.people-file-label:hover { border-color: var(--people-blue); background: var(--brand-soft); }
+.people-file-label.has-file { border-color: #6acb9a; background: #f1fcf6; color: #258153; }
+.people-file-label svg { margin-bottom: 7px; color: var(--people-blue); }
+.people-file-label input { display: none; }
+.people-form-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 24px; }
+.people-form-actions .people-outline-button { min-width: 112px; }
+.people-form-actions .people-primary-button { border: 0; cursor: pointer; }
+.people-form-actions .people-primary-button:disabled { cursor: not-allowed; opacity: .65; }
+
+.people-status { padding: 55px 20px; color: var(--text-muted); font-size: 13px; text-align: center; }
+
+@media (max-width: 1024px) {
+  .people-team-grid.specialists,
+  .people-team-grid.all-members { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .people-value-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  .people-hero { padding: 95px 18px 58px; }
+  .people-section { padding: 48px 18px; }
+  .people-stats { margin: -20px 18px 0; }
+  .people-stat strong { font-size: 23px; }
+  .people-team-grid,
+  .people-team-grid.specialists,
+  .people-team-grid.all-members { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .people-cta { align-items: flex-start; flex-direction: column; padding: 25px; }
+  .career-benefits { grid-template-columns: 1fr; }
+  .career-toolbar { flex-direction: column; }
+  .career-toolbar .people-select { flex-basis: auto; }
+  .people-job-card { align-items: flex-start; flex-wrap: wrap; }
+  .people-job-actions { width: 100%; padding-left: 61px; }
+  .people-detail-grid { grid-template-columns: 1fr; }
+  .people-detail-side { position: static; }
+}
+
+@media (max-width: 520px) {
+  .people-stats { gap: 7px; margin-inline: 12px; }
+  .people-stat { padding: 14px 5px; }
+  .people-stat span { font-size: 9px; }
+  .people-filter { padding: 13px; }
+  .people-filter-row { align-items: stretch; }
+  .people-view-toggle { width: 100%; }
+  .people-view-toggle button { flex: 1; }
+  .people-team-grid,
+  .people-team-grid.specialists,
+  .people-team-grid.all-members,
+  .people-value-grid,
+  .people-form-grid { grid-template-columns: 1fr; }
+  .people-group-header { align-items: flex-start; flex-direction: column; }
+  .people-form-card { padding: 20px 16px; }
+  .people-form-field.full { grid-column: auto; }
+  .people-form-actions { flex-direction: column-reverse; }
+  .people-form-actions a, .people-form-actions button { width: 100%; }
+}
+
+/* Match the Sinhala type scale already used by About, Services, Portfolio,
+   and Software Products. English page styles remain unchanged. */
+html:lang(si) .public-people-page {
+  font-family: var(--site-font);
+}
+
+html:lang(si) .public-people-page .people-hero h1 {
+  font-family: var(--site-font);
+  font-size: clamp(27px, 2.4vw, 34px);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: normal;
+}
+
+html:lang(si) .public-people-page .people-hero .hero-typography-badge,
+html:lang(si) .public-people-page .people-cta .hero-typography-badge {
+  font-family: var(--site-font);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 18.975px;
+  letter-spacing: normal;
+  padding: 7px 14px;
+}
+
+html:lang(si) .public-people-page .people-hero-copy {
+  font-family: var(--site-font);
+  font-size: clamp(13px, 1.05vw, 15px);
+  font-weight: 400;
+  line-height: 1.75;
+  letter-spacing: normal;
+}
+
+html:lang(si) .public-people-page .people-breadcrumb {
+  font-family: var(--site-font);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.8;
+  letter-spacing: normal;
+}
+
+html:lang(si) .public-people-page .people-section-heading h2,
+html:lang(si) .public-people-page .people-cta h2,
+html:lang(si) .public-people-page .people-form-card .people-section-heading h2 {
+  font-family: var(--site-font);
+  font-size: calc(var(--sinhala-section-heading-size) * .9);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: normal;
+}
+
+html:lang(si) .public-people-page :is(.people-section-heading h2, .people-cta h2) > span {
+  font: inherit;
+  color: var(--people-blue);
+}
+
+html:lang(si) .public-people-page .people-eyebrow {
+  font-family: var(--site-font);
+  font-size: var(--site-label-size);
+  font-weight: 600;
+  line-height: 1.8;
+  letter-spacing: normal;
+  padding: 5px 10px;
+}
+
+html:lang(si) .public-people-page :is(.people-section-heading p, .people-cta p, .people-detail-card p, .people-form-notice, .people-modal-bio) {
+  font-family: var(--site-font);
+  font-size: var(--site-copy-size);
+  font-weight: 500;
+  line-height: 1.8;
+  letter-spacing: normal;
+}
+
+html:lang(si) .public-people-page :is(.people-group-header h2, .people-detail-card h2) {
+  font-family: var(--site-font);
+  font-size: var(--site-card-heading-size);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: normal;
+}
+
+html:lang(si) .public-people-page :is(.people-card h3, .people-value-card h3, .career-benefit h3, .people-job-main h3, .people-detail-card h3, .people-modal h3, .people-empty h3) {
+  font-family: var(--site-font);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: normal;
+}
+
+html:lang(si) .public-people-page :is(.people-stat span, .people-group-header p, .people-count, .people-designation, .people-department, .people-card-footer, .people-value-card p, .career-benefit p, .people-job-meta, .people-fact, .people-modal-row, .people-check-list li, .people-empty p, .people-form-error) {
+  font-family: var(--site-font);
+  font-size: 12px;
+  line-height: 1.7;
+  letter-spacing: normal;
+}
+
+html:lang(si) .public-people-page :is(.people-search, .people-select, .people-form-input, .people-form-field label, .people-file-label, .people-view-toggle button, .people-pill, .people-clear-button, .people-primary-button, .people-secondary-button, .people-outline-button, .people-modal-close) {
+  font-family: var(--site-font);
+  font-size: var(--site-label-size);
+  font-weight: 600;
+  line-height: 1.8;
+  letter-spacing: normal;
+}
+
+@media (max-width: 640px) {
+  html:lang(si) .public-people-page .people-hero h1 {
+    font-size: 28px;
+    line-height: 1.4;
+  }
+}
+
+@media (max-width: 520px) {
+  html:lang(si) .public-people-page .people-stat span {
+    font-size: 10px;
+  }
+}
+
+/* Page-specific use of the approved hero and section heading treatments. */
+.people-team-page .people-hero h1,
+.people-job-detail-page .people-hero h1,
+.people-job-apply-page .people-hero h1 {
+  font-family: var(--site-font);
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.025em;
+}
+
+.people-team-page .people-hero-copy,
+.people-job-detail-page .people-hero-copy,
+.people-job-apply-page .people-hero-copy {
+  font-family: var(--site-font);
+  font-size: var(--site-hero-copy-size);
+  font-weight: 400;
+  line-height: 1.625;
+}
+
+.people-team-page .people-hero .hero-typography-badge,
+.people-job-detail-page .people-hero .hero-typography-badge,
+.people-job-apply-page .people-hero .hero-typography-badge {
+  color: #fff;
+}
+
+.people-team-page .people-group-header { align-items: center; }
+.people-team-page .people-group-header h2 {
+  font-family: var(--site-font);
+  font-size: var(--site-card-heading-size);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: normal;
+}
+.people-team-page .people-group-header h2 span,
+.people-team-page .people-cta h2 span,
+.people-job-detail-page .people-detail-heading :is(h2, h3) span { color: var(--people-blue); }
+
+.people-team-page .people-section-heading .our-products-underline,
+.people-job-apply-page .people-section-heading .our-products-underline { margin-inline: auto; }
+.people-team-page .people-cta h2 { color: #fff; }
+.people-team-page .people-cta h2.reference-title {
+  font-family: var(--site-font);
+  font-size: var(--site-heading-size);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: normal;
+}
+
+.people-job-detail-page .people-hero-nav-row,
+.people-job-apply-page .people-hero-nav-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 21px;
+}
+.people-hero-nav-row .hero-typography-badge { margin: 0; }
+
+.people-job-detail-page .people-job-meta {
+  font-family: var(--site-font);
+  font-size: var(--site-label-size);
+  font-weight: 500;
+  line-height: 1.8;
+}
+
+.people-job-detail-page .people-detail-heading .our-products-underline {
+  margin-left: 0;
+  margin-right: 0;
+}
+.people-job-detail-page .people-detail-heading .people-eyebrow { margin-bottom: 12px; }
+.people-job-detail-page .people-detail-heading h2,
+.people-job-detail-page .people-detail-heading h3 {
+  font-family: var(--site-font);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: normal;
+}
+.people-job-detail-page .people-detail-stack article:first-child .people-detail-heading h2 {
+  font-size: var(--site-heading-size);
+}
+.people-job-detail-page .people-detail-stack article:not(:first-child) .people-detail-heading h2 {
+  font-size: var(--site-card-heading-size);
+}
+
+html:lang(si) .public-people-page.people-team-page .people-hero h1,
+html:lang(si) .public-people-page.people-job-detail-page .people-hero h1,
+html:lang(si) .public-people-page.people-job-apply-page .people-hero h1 {
+  font-size: clamp(27px, 2.4vw, 34px);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: normal;
+}
+html:lang(si) .public-people-page.people-team-page .people-hero-copy,
+html:lang(si) .public-people-page.people-job-detail-page .people-hero-copy,
+html:lang(si) .public-people-page.people-job-apply-page .people-hero-copy {
+  font-size: clamp(13px, 1.05vw, 15px);
+  line-height: 1.75;
+}
+html:lang(si) .public-people-page.people-job-detail-page .people-detail-stack article:first-child .people-detail-heading h2 {
+  font-size: calc(var(--sinhala-section-heading-size) * .9);
+}
+
+/* Keep both CTA heading colors above the generic Sinhala span rule. */
+.public-people-page .people-cta h2.career-cta-title > .career-cta-ink {
+  color: #fff;
+  background: transparent;
+}
+.public-people-page .people-cta h2.career-cta-title > .career-cta-accent { color: #38b6ff; }
+html:lang(si) .public-people-page.people-team-page .people-cta h2.reference-title {
+  font-size: calc(var(--sinhala-section-heading-size) * .9);
+}
+
+@media (max-width: 640px) {
+  .people-team-page .people-hero h1,
+  .people-job-detail-page .people-hero h1,
+  .people-job-apply-page .people-hero h1 { font-size: 26.25px; line-height: 1.25; }
+  html:lang(si) .public-people-page.people-team-page .people-hero h1,
+  html:lang(si) .public-people-page.people-job-detail-page .people-hero h1,
+  html:lang(si) .public-people-page.people-job-apply-page .people-hero h1 { font-size: 28px; line-height: 1.4; }
+}

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Lock } from 'lucide-react';
 import { getTranslation } from '../i18n/translations';
-import { careersPortalUrl, isPlainClick, navigate, routePath } from '../routes';
+import { isPlainClick, navigate, routePath } from '../routes';
 
 export default function Footer({ theme = 'dark', onRouteChange, onProductSelect, lang = 'en' }) {
   const t = (k) => getTranslation(lang, k);
@@ -16,9 +16,9 @@ export default function Footer({ theme = 'dark', onRouteChange, onProductSelect,
     { route: 'services', label: t('services') },
     { route: 'products', label: t('products') },
     { route: 'pricing', label: t('pricing') },
-    { href: careersPortalUrl, label: t('careers') },
+    { route: 'careers', label: t('careers') },
     { route: 'portfolio', label: t('portfolio') },
-    { href: 'https://manage.raxwo.net/team', label: t('ourTeam') },
+    { route: 'our-team', label: t('ourTeam') },
     { route: 'about', label: t('about') },
     { route: 'contact', label: t('contact') },
   ];

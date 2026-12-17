@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Briefcase, Check, FolderOpen, Globe, House, Info, Layers, LogOut, Menu, MessageSquare, Package, ShieldCheck, Tag, Users, X } from 'lucide-react';
 import { getTranslation } from '../i18n/translations';
-import { careersPortalUrl, isPlainClick, isServiceRoute, routePath, startsBelowHeader } from '../routes';
+import { isPlainClick, isServiceRoute, routePath, startsBelowHeader } from '../routes';
 import './Navbar.css';
 
 const portalSignInUrl = 'https://manage.raxwo.net/';
@@ -42,9 +42,9 @@ export default function Navbar({
     { label: t('services'), Icon: Layers, route: 'services' },
     { label: t('products'), Icon: Package, route: 'products' },
     { label: t('pricing'), Icon: Tag, route: 'pricing' },
-    { label: t('careers'), Icon: Briefcase, route: 'careers', href: careersPortalUrl },
+    { label: t('careers'), Icon: Briefcase, route: 'careers' },
     { label: t('portfolio'), Icon: FolderOpen, route: 'portfolio' },
-    { label: t('ourTeam'), Icon: Users, route: 'our-team', href: 'https://manage.raxwo.net/team' },
+    { label: t('ourTeam'), Icon: Users, route: 'our-team' },
     { label: t('about'), Icon: Info, route: 'about' },
     { label: t('contact'), Icon: MessageSquare, route: 'contact' }
   ];
