@@ -66,17 +66,6 @@
   line-height: 1.75;
 }
 
-.people-breadcrumb {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  margin-top: 24px;
-  color: rgba(255, 255, 255, .72);
-  font-size: 13px;
-}
-
-.people-breadcrumb a:hover { color: var(--people-blue); }
-
 .people-section { padding: 64px 24px; }
 
 .people-section-heading { max-width: 730px; margin: 0 auto 34px; text-align: center; }
@@ -113,7 +102,6 @@
   font-weight: 700;
   letter-spacing: .08em;
   line-height: 1.8;
-  text-transform: uppercase;
 }
 
 .people-stats {
@@ -229,8 +217,8 @@
 .people-culture > .people-container { z-index: 1; }
 .people-value-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
 .people-value-card { padding: 22px; border: 1px solid var(--brand-border); border-radius: var(--site-corner); background: #fff; box-shadow: 0 6px 26px rgba(27, 20, 53, .05); }
-.people-value-icon { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 12px; background: var(--brand-soft); color: var(--people-blue); }
-.people-value-card h3 { margin: 15px 0 0; color: var(--brand-panel); font-size: 16px; }
+.people-value-icon { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 12px; background: var(--brand-soft); color: var(--people-blue); font-size: 22px; line-height: 1; }
+.people-value-card h3 { margin: 15px 0 0; color: var(--brand-panel); font-size: 16px; font-weight: 600; }
 .people-value-card p { margin: 8px 0 0; color: var(--text-muted); font-size: 12px; line-height: 1.7; }
 
 .people-cta { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 58px; padding: 30px 34px; border-radius: 14px; background: var(--people-navy); color: #fff; }
@@ -258,8 +246,8 @@
 
 .career-benefits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 38px; }
 .career-benefit { padding: 22px; border: 1px solid rgba(255, 255, 255, .16); border-radius: var(--site-corner); background: rgba(255, 255, 255, .08); text-align: center; }
-.career-benefit-icon { display: grid; width: 43px; height: 43px; margin: 0 auto 13px; place-items: center; border-radius: 12px; background: rgba(56, 182, 255, .15); color: var(--people-blue); }
-.career-benefit h3 { margin: 0; color: #fff; font-size: 15px; }
+.career-benefit-icon { display: grid; width: 42px; height: 42px; margin: 0 auto 13px; place-items: center; border-radius: 12px; background: rgba(56, 182, 255, .15); color: var(--people-blue); font-size: 22px; line-height: 1; }
+.career-benefit h3 { margin: 0; color: #fff; font-size: 15px; font-weight: 600; }
 .career-benefit p { margin: 7px 0 0; color: rgba(255,255,255,.67); font-size: 12px; line-height: 1.6; }
 
 .career-toolbar { display: flex; gap: 12px; margin-bottom: 28px; }
@@ -268,9 +256,18 @@
 .people-job-card { display: flex; align-items: center; gap: 16px; padding: 20px; }
 .people-job-icon { display: grid; flex: 0 0 45px; width: 45px; height: 45px; place-items: center; border-radius: 12px; background: var(--brand-soft); color: var(--people-blue); }
 .people-job-main { flex: 1; min-width: 0; }
-.people-job-main h3 { margin: 0; color: var(--brand-panel); font-size: 16px; }
-.people-job-meta { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 8px; color: var(--text-muted); font-size: 11px; }
+.people-job-main h3 { margin: 0; color: var(--brand-panel); font-size: 16px; font-weight: 600; }
+.people-job-meta { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 8px; color: var(--text-muted); font-size: 11px; font-weight: 500; }
 .people-job-meta span { display: inline-flex; align-items: center; gap: 5px; }
+.people-job-meta-tag {
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: #EAF6FC;
+  color: var(--brand-panel);
+  font-weight: 500;
+}
+.people-job-meta-tag svg { color: var(--people-blue); }
+.people-job-type { text-transform: capitalize; }
 .people-job-salary { color: var(--brand-link); font-weight: 700; }
 .people-job-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .people-outline-button { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; padding: 8px 12px; border: 1px solid var(--brand-border); border-radius: var(--site-corner); color: var(--brand-panel); font-size: 12px; font-weight: 700; }
@@ -389,14 +386,6 @@ html:lang(si) .public-people-page .people-hero-copy {
   font-size: clamp(13px, 1.05vw, 15px);
   font-weight: 400;
   line-height: 1.75;
-  letter-spacing: normal;
-}
-
-html:lang(si) .public-people-page .people-breadcrumb {
-  font-family: var(--site-font);
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.8;
   letter-spacing: normal;
 }
 

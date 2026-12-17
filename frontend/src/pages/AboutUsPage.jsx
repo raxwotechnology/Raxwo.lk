@@ -727,7 +727,7 @@ function ReferenceAboutUsPage({ onContactClick, lang = 'en' }) {
 
       <section className="about-intro" aria-labelledby="about-company-title">
         <div className="about-container about-intro-grid">
-          <img className="about-intro-image" src="/homepage/team-background.jpg" alt="Team members collaborating around a table with laptops" />
+          <img className="about-intro-image" src="/homepage/about-company.png" alt="Team members collaborating around a table with laptops" />
           <div className="about-intro-copy">
             <span className="about-badge">{isSi ? 'අපගේ සමාගම' : 'Our Company'}</span>
             <h2 id="about-company-title">{isSi ? <><span className="sinhala-heading-latin">Raxwo Pvt Ltd</span> ගැන</> : 'About Raxwo Pvt Ltd'}</h2>

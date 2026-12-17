@@ -1,7 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import {
-  ArrowRight, Grid2X2, HeartHandshake, Layers3, Lightbulb,
-  Search, ShieldCheck, TrendingUp, Users, X,
+  ArrowRight, Grid2X2, Layers3, Search, Users, X,
 } from 'lucide-react';
 import { getTranslation } from '../i18n/translations';
 import { classifyEmployee, getPublicEmployees } from '../data/publicCompanyData';
@@ -17,10 +16,10 @@ const levelLabels = {
 };
 
 const cultureItems = [
-  { icon: Lightbulb, title: 'teamCultureInnovation', description: 'teamCultureInnovationDescription' },
-  { icon: HeartHandshake, title: 'teamCultureCollaboration', description: 'teamCultureCollaborationDescription' },
-  { icon: TrendingUp, title: 'teamCultureGrowth', description: 'teamCultureGrowthDescription' },
-  { icon: ShieldCheck, title: 'teamCultureQuality', description: 'teamCultureQualityDescription' },
+  { emoji: '💡', title: 'teamCultureInnovation', description: 'teamCultureInnovationDescription' },
+  { emoji: '🤝', title: 'teamCultureCollaboration', description: 'teamCultureCollaborationDescription' },
+  { emoji: '📈', title: 'teamCultureGrowth', description: 'teamCultureGrowthDescription' },
+  { emoji: '🛡️', title: 'teamCultureQuality', description: 'teamCultureQualityDescription' },
 ];
 const EMPTY_LIST = [];
 
@@ -97,7 +96,7 @@ export default function OurTeamPage({ lang = 'en' }) {
 
   return (
     <div className="public-people-page people-team-page">
-      <section className="people-hero"><div className="people-hero-inner"><span className="hero-typography-badge"><Users size={14} /> {t('teamHeroBadge')}</span><h1 className="hero-typography-title">{t('teamHeroTitleBefore')} <span className="hero-typography-accent">{t('teamHeroTitleAccent')}</span></h1><p className="people-hero-copy">{t('teamHeroDescription')}</p><div className="people-breadcrumb"><a href="/" onClick={event => { event.preventDefault(); go('/'); }}>{t('home')}</a><span>/</span><span>{t('ourTeam')}</span></div></div></section>
+      <section className="people-hero"><div className="people-hero-inner"><span className="hero-typography-badge"><Users size={14} /> {t('teamHeroBadge')}</span><h1 className="hero-typography-title">{t('teamHeroTitleBefore')} <span className="hero-typography-accent">{t('teamHeroTitleAccent')}</span></h1><p className="people-hero-copy">{t('teamHeroDescription')}</p></div></section>
       {status === 'ready' && <div className="people-stats" aria-label={t('teamStatistics')}>{[['director', 'teamLeadershipShort'], ['manager', 'teamManagersShort'], ['employee', 'teamSpecialistsShort']].map(([level, label]) => <div className="people-stat" key={level}><strong>{employees.filter(member => classifyEmployee(member) === level).length}</strong><span>{t(label)}</span></div>)}</div>}
 
       <section className="people-section"><div className="people-container">
@@ -109,7 +108,7 @@ export default function OurTeamPage({ lang = 'en' }) {
         {status === 'ready' && filteredEmployees.length > 0 && (viewMode === 'hierarchy' ? <div>{['director', 'manager', 'employee'].map(level => groups[level].length > 0 && <div className="people-group" key={level}><div className="people-group-header"><div><h2><TwoToneHeading text={t(levelLabels[level].title)} /></h2><p>{t(levelLabels[level].description)}</p></div><span className="people-count">{groups[level].length} {t(groups[level].length === 1 ? 'teamMember' : 'teamMembers')}</span></div><div className={`people-team-grid ${level === 'employee' ? 'specialists' : ''}`}>{groups[level].map(member => <TeamCard key={member.id} member={member} level={level} onSelect={setSelectedMember} t={t} />)}</div></div>)}</div> : <div className="people-group"><div className="people-group-header"><div><h2><TwoToneHeading text={t('teamAllMembers')} /></h2></div><span className="people-count">{filteredEmployees.length} {t(filteredEmployees.length === 1 ? 'teamMember' : 'teamMembers')}</span></div><div className="people-team-grid all-members">{filteredEmployees.map(member => <TeamCard key={member.id} member={member} level={classifyEmployee(member)} onSelect={setSelectedMember} t={t} />)}</div></div>)}
       </div></section>
 
-      <section className="people-culture people-dot-pattern"><div className="people-container"><div className="people-section-heading"><span className="people-eyebrow">{t('teamCultureBadge')}</span><h2>{t('teamCultureTitleBefore')} <span>{t('teamCultureTitleAccent')}</span></h2><span className="our-products-underline" aria-hidden="true" /><p>{t('teamCultureDescription')}</p></div><div className="people-value-grid">{cultureItems.map(({ icon: Icon, title, description }) => <div className="people-value-card" key={title}><div className="people-value-icon"><Icon size={21} /></div><h3>{t(title)}</h3><p>{t(description)}</p></div>)}</div><div className="people-cta"><div><span className="hero-typography-badge" style={{ marginBottom: 0 }}>{t('teamCtaBadge')}</span><h2 className="reference-title"><TwoToneHeading text={t('teamCtaTitle')} /></h2><p>{t('teamCtaDescription')}</p></div><div className="people-cta-actions"><a className="people-primary-button" href="/careers" onClick={event => { event.preventDefault(); go('/careers'); }}>{t('teamExploreCareers')} <ArrowRight size={16} /></a><a className="people-secondary-button" href="/contact" onClick={event => { event.preventDefault(); go('/contact'); }}>{t('teamContactUs')}</a></div></div></div></section>
+      <section className="people-culture people-dot-pattern"><div className="people-container"><div className="people-section-heading"><span className="people-eyebrow">{t('teamCultureBadge')}</span><h2>{t('teamCultureTitleBefore')} <span>{t('teamCultureTitleAccent')}</span></h2><span className="our-products-underline" aria-hidden="true" /><p>{t('teamCultureDescription')}</p></div><div className="people-value-grid">{cultureItems.map(({ emoji, title, description }) => <div className="people-value-card" key={title}><div className="people-value-icon" aria-hidden="true">{emoji}</div><h3>{t(title)}</h3><p>{t(description)}</p></div>)}</div><div className="people-cta"><div><span className="hero-typography-badge" style={{ marginBottom: 0 }}>{t('teamCtaBadge')}</span><h2 className="reference-title"><TwoToneHeading text={t('teamCtaTitle')} /></h2><p>{t('teamCtaDescription')}</p></div><div className="people-cta-actions"><a className="people-primary-button" href="/careers" onClick={event => { event.preventDefault(); go('/careers'); }}>{t('teamExploreCareers')} <ArrowRight size={16} /></a><a className="people-secondary-button" href="/contact" onClick={event => { event.preventDefault(); go('/contact'); }}>{t('teamContactUs')}</a></div></div></div></section>
       <TeamModal member={selectedMember} onClose={() => setSelectedMember(null)} t={t} />
     </div>
   );
