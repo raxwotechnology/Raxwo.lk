@@ -52,10 +52,10 @@ export default function Footer({ theme = 'dark', onRouteChange, onProductSelect,
         }}
       />
 
-      <div className="relative z-10 max-w-7xl mx-auto">
+      <div className="raxwo-footer-inner relative z-10">
 
         {/* 4 Columns Top Grid */}
-        <div className="raxwo-footer-columns grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 sm:gap-12 pb-12">
+        <div className="raxwo-footer-columns grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 sm:gap-14 pb-12">
 
           {/* Column 1: Brand Logo & Contact */}
           <div className="flex flex-col space-y-5">
@@ -200,10 +200,10 @@ export default function Footer({ theme = 'dark', onRouteChange, onProductSelect,
 
           {/* Column 2: Quick links */}
           <div className="space-y-4">
-            <h4 className="text-[var(--brand-blue)] font-bold text-sm sm:text-[15px]">
+            <h4 className="text-[var(--brand-blue)] font-bold text-[17px] sm:text-[18px]">
               {lang === 'si' ? t('quickLinks') : 'Quick links'}
             </h4>
-            <ul className="space-y-3.5 text-sm sm:text-[15px] font-bold text-white">
+            <ul className="space-y-3.5 text-[13px] sm:text-[14px] font-bold text-white">
               {quickLinks.map(({ route, href, label }) => (
                 <li key={route || href}>
                   <a href={href || routePath(route)}
@@ -219,10 +219,10 @@ export default function Footer({ theme = 'dark', onRouteChange, onProductSelect,
 
           {/* Column 3: Services */}
           <div className="space-y-4">
-            <h4 className="text-[var(--brand-blue)] font-bold text-sm sm:text-[15px]">
+            <h4 className="text-[var(--brand-blue)] font-bold text-[17px] sm:text-[18px]">
               {lang === 'si' ? t('services') : 'Services'}
             </h4>
-            <ul className="space-y-3.5 text-sm sm:text-[15px] font-bold text-white">
+            <ul className="space-y-3.5 text-[13px] sm:text-[14px] font-bold text-white">
               {serviceLinks.map(({ route, hash, label }) => (
                 <li key={hash || route}>
                   <a
@@ -239,10 +239,10 @@ export default function Footer({ theme = 'dark', onRouteChange, onProductSelect,
 
           {/* Column 4: Products */}
           <div className="space-y-4">
-            <h4 className="text-[var(--brand-blue)] font-bold text-sm sm:text-[15px]">
+            <h4 className="text-[var(--brand-blue)] font-bold text-[17px] sm:text-[18px]">
               {t('footerProductsHeading')}
             </h4>
-            <ul className="space-y-3.5 text-sm sm:text-[15px] font-bold text-white">
+            <ul className="space-y-3.5 text-[13px] sm:text-[14px] font-bold text-white">
               <li>
                 <a href={routePath('products')}
                   onClick={(event) => handleNav(event, 'products')}

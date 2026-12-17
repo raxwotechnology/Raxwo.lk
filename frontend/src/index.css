@@ -37,6 +37,14 @@
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
+/* Keep the footer's right edge aligned with the existing layout while allowing
+   the left content edge to follow the wider reference-footer composition. */
+.raxwo-footer-inner {
+  width: min(100%, calc(50% + 640px));
+  margin-left: 0;
+  margin-right: auto;
+}
+
 @font-face {
   font-family: Poppins;
   font-style: normal;
