@@ -1,27 +1,22 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { ArrowLeft, ArrowRight, CheckCircle2, FileText, UploadCloud } from 'lucide-react';
 import { getTranslation } from '../i18n/translations';
 import { getPublicJob } from '../data/publicCompanyData';
 import { navigatePath } from '../routes';
+import usePublicResource from '../hooks/usePublicResource';
 import './PublicPeoplePages.css';
 
 const initialForm = { name: '', email: '', phone: '', linkedin: '', portfolio: '', coverLetter: '' };
 
 export default function ApplyPage({ jobId, lang = 'en' }) {
   const t = key => getTranslation(lang, key);
-  const [job, setJob] = useState(null);
-  const [status, setStatus] = useState('loading');
   const [form, setForm] = useState(initialForm);
   const [file, setFile] = useState(null);
   const [errors, setErrors] = useState({});
   const [notice, setNotice] = useState('');
   const go = path => navigatePath(path);
-
-  useEffect(() => {
-    let active = true;
-    getPublicJob(jobId).then(data => { if (active) { setJob(data); setStatus(data ? 'ready' : 'empty'); } }).catch(() => active && setStatus('error'));
-    return () => { active = false; };
-  }, [jobId]);
+  const loadJob = useCallback(() => getPublicJob(jobId), [jobId]);
+  const { data: job, status, error } = usePublicResource(loadJob);
 
   const setField = (field, value) => setForm(current => ({ ...current, [field]: value }));
   const validate = () => {
@@ -49,7 +44,7 @@ export default function ApplyPage({ jobId, lang = 'en' }) {
   };
 
   if (status === 'loading') return <div className="public-people-page"><div className="people-status" role="status">{t('loadingJob')}</div></div>;
-  if (!job) return <div className="public-people-page"><section className="people-section"><div className="people-empty"><h3>{t('jobNotFound')}</h3><button type="button" className="people-primary-button" style={{ marginTop: 18 }} onClick={() => go('/careers')}>{t('backToCareers')}</button></div></section></div>;
+  if (!job) return <div className="public-people-page"><section className="people-section"><div className="people-empty"><h3>{error?.status === 404 ? t('jobNotFound') : t('jobUnavailableTitle')}</h3><p>{error?.status === 404 ? t('jobNotFoundDescription') : t('jobUnavailableDescription')}</p><button type="button" className="people-primary-button" style={{ marginTop: 18 }} onClick={() => go('/careers')}>{t('backToCareers')}</button></div></section></div>;
 
   return (
     <div className="public-people-page people-job-apply-page">

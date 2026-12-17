@@ -1,8 +1,9 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { ArrowRight, Banknote, BriefcaseBusiness, Clock3, MapPin, Search, TrendingUp, Users } from 'lucide-react';
 import { getTranslation } from '../i18n/translations';
 import { getPublicJobs } from '../data/publicCompanyData';
 import { navigatePath } from '../routes';
+import usePublicResource from '../hooks/usePublicResource';
 import './PublicPeoplePages.css';
 
 const benefits = [
@@ -10,6 +11,7 @@ const benefits = [
   { icon: TrendingUp, title: 'careerBenefitGrowth', description: 'careerBenefitGrowthDescription' },
   { icon: Banknote, title: 'careerBenefitPay', description: 'careerBenefitPayDescription' },
 ];
+const EMPTY_LIST = [];
 
 function salaryLabel(job, t) {
   if (!job.salaryRange?.min) return null;
@@ -19,19 +21,14 @@ function salaryLabel(job, t) {
 
 export default function CareersPage({ lang = 'en' }) {
   const t = key => getTranslation(lang, key);
-  const [jobs, setJobs] = useState([]);
-  const [status, setStatus] = useState('loading');
   const [search, setSearch] = useState('');
   const [department, setDepartment] = useState('all');
   const go = path => navigatePath(path);
   const ctaAccent = lang === 'si' ? 'නොපෙනේද?' : 'right role?';
   const ctaLead = t('careerCtaTitle').slice(0, -ctaAccent.length).trimEnd();
 
-  useEffect(() => {
-    let active = true;
-    getPublicJobs().then(data => { if (active) { setJobs(data.jobs || []); setStatus('ready'); } }).catch(() => active && setStatus('error'));
-    return () => { active = false; };
-  }, []);
+  const { data: jobData, status, error } = usePublicResource(getPublicJobs);
+  const jobs = jobData?.jobs || EMPTY_LIST;
 
   const departments = useMemo(() => [...new Set(jobs.map(job => job.department).filter(Boolean))], [jobs]);
   const filteredJobs = useMemo(() => {
@@ -48,7 +45,7 @@ export default function CareersPage({ lang = 'en' }) {
 
       <section className="people-section"><div className="people-container"><div className="people-section-heading"><span className="people-eyebrow">{t('careerJobsBadge')}</span><h2>{t('careerJobsTitleBefore')} <span>{t('careerJobsTitleAccent')}</span></h2><p>{t('careerJobsDescription')}</p></div><div className="career-toolbar"><div className="people-search-wrap"><Search size={17} aria-hidden="true" /><input className="people-search" value={search} onChange={event => setSearch(event.target.value)} placeholder={t('careerSearchPlaceholder')} aria-label={t('careerSearchLabel')} /></div><select className="people-select" value={department} onChange={event => setDepartment(event.target.value)} aria-label={t('careerDepartmentLabel')}><option value="all">{t('allDepartments')}</option>{departments.map(dept => <option key={dept} value={dept}>{dept}</option>)}</select></div>
         {status === 'loading' && <div className="people-status" role="status">{t('loadingJobs')}</div>}
-        {status === 'error' && <div className="people-empty" role="status"><BriefcaseBusiness size={30} /><h3>{t('careerErrorTitle')}</h3><p>{t('careerErrorDescription')}</p></div>}
+        {status === 'error' && <div className="people-empty" role="status"><BriefcaseBusiness size={30} /><h3>{error?.code === 'CONFIG_MISSING' ? t('careerConfigTitle') : t('careerErrorTitle')}</h3><p>{error?.code === 'CONFIG_MISSING' ? t('careerConfigDescription') : t('careerErrorDescription')}</p></div>}
         {status === 'ready' && filteredJobs.length === 0 && <div className="people-empty"><BriefcaseBusiness size={30} /><h3>{t('careerEmptyTitle')}</h3><p>{t('careerEmptyDescription')}</p></div>}
         {status === 'ready' && filteredJobs.length > 0 && <div className="career-list">{filteredJobs.map(job => <article className="people-job-card" key={job.id}><div className="people-job-icon"><BriefcaseBusiness size={21} /></div><div className="people-job-main"><h3>{job.title}</h3><div className="people-job-meta"><span><BriefcaseBusiness size={13} /> {job.department}</span><span><MapPin size={13} /> {job.location}</span><span><Clock3 size={13} /> {job.type}</span>{salaryLabel(job, t) && <span className="people-job-salary"><Banknote size={13} /> {salaryLabel(job, t)}</span>}</div></div><div className="people-job-actions"><a className="people-outline-button" href={`/careers/${job.id}`} onClick={event => { event.preventDefault(); go(`/careers/${job.id}`); }}>{t('careerViewDetails')}</a><a className="people-primary-button" href={`/careers/${job.id}/apply`} onClick={event => { event.preventDefault(); go(`/careers/${job.id}/apply`); }}>{t('careerApplyNow')} <ArrowRight size={14} /></a></div></article>)}</div>}
       </div></section>

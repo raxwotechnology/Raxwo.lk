@@ -1,8 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback } from 'react';
 import { ArrowLeft, ArrowRight, Banknote, BriefcaseBusiness, CalendarDays, Check, Clock3, MapPin } from 'lucide-react';
 import { getTranslation } from '../i18n/translations';
 import { getPublicJob } from '../data/publicCompanyData';
 import { navigatePath } from '../routes';
+import usePublicResource from '../hooks/usePublicResource';
 import './PublicPeoplePages.css';
 
 function dateLabel(value, lang) {
@@ -16,19 +17,13 @@ function TwoToneHeading({ text }) {
 
 export default function JobDetailPage({ jobId, lang = 'en', onNavigate }) {
   const t = key => getTranslation(lang, key);
-  const [job, setJob] = useState(null);
-  const [status, setStatus] = useState('loading');
   const go = path => navigatePath(path);
   const backToCareers = () => go('/careers');
-
-  useEffect(() => {
-    let active = true;
-    getPublicJob(jobId).then(data => { if (active) { setJob(data); setStatus(data ? 'ready' : 'empty'); } }).catch(() => active && setStatus('error'));
-    return () => { active = false; };
-  }, [jobId]);
+  const loadJob = useCallback(() => getPublicJob(jobId), [jobId]);
+  const { data: job, status, error } = usePublicResource(loadJob);
 
   if (status === 'loading') return <div className="public-people-page"><div className="people-status" role="status">{t('loadingJob')}</div></div>;
-  if (!job) return <div className="public-people-page"><section className="people-section"><div className="people-empty"><BriefcaseBusiness size={30} /><h3>{t('jobNotFound')}</h3><p>{t('jobNotFoundDescription')}</p><button type="button" className="people-primary-button" style={{ marginTop: 18 }} onClick={backToCareers}>{t('backToCareers')}</button></div></section></div>;
+  if (!job) return <div className="public-people-page"><section className="people-section"><div className="people-empty"><BriefcaseBusiness size={30} /><h3>{error?.status === 404 ? t('jobNotFound') : t('jobUnavailableTitle')}</h3><p>{error?.status === 404 ? t('jobNotFoundDescription') : t('jobUnavailableDescription')}</p><button type="button" className="people-primary-button" style={{ marginTop: 18 }} onClick={backToCareers}>{t('backToCareers')}</button></div></section></div>;
 
   const salary = job.salaryRange?.min ? `${job.salaryRange.currency || 'LKR'} ${job.salaryRange.min.toLocaleString()}${job.salaryRange.max ? ` – ${job.salaryRange.max.toLocaleString()}` : ''} ${t('careerPerMonth')}` : null;
   return (
