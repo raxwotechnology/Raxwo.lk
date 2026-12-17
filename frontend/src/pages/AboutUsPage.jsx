@@ -716,7 +716,7 @@ function ReferenceAboutUsPage({ onContactClick, lang = 'en' }) {
       <section className="about-hero page-hero-dark" aria-labelledby="about-page-title">
         <div className="about-container about-hero-inner">
           <HeroBadge>{isSi ? 'අපගේ සමාගම' : isTa ? 'எங்கள் நிறுவனம்' : 'About Our Company'}</HeroBadge>
-          <h1 id="about-page-title" className="type-dark-hero-title hero-typography-title">{isSi ? 'අපි' : 'Who We'} <span className="type-dark-hero-accent hero-typography-accent">{isSi ? 'කවුද?' : 'Are'}</span></h1>
+          <h1 id="about-page-title" className="hero-typography-title">{isSi ? 'අපි' : 'Who We'} <span className="hero-typography-accent">{isSi ? 'කවුද?' : 'Are'}</span></h1>
           <nav className="about-breadcrumb" aria-label="Breadcrumb">
             <a href="/"><Globe2 aria-hidden="true" />{isSi ? 'මුල් පිටුව' : 'Home'}</a>
             <span aria-hidden="true" className="about-breadcrumb-divider">|</span>

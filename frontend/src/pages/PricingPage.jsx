@@ -156,10 +156,10 @@ export default function PricingPage({
           <HeroBadge icon={Sparkles}>{translate('Pricing Plans', 'මිල සැලසුම්', 'விலைத் திட்டங்கள்')}</HeroBadge>
           <h1 id="pricing-hero-title" className="hero-typography-title">
           {lang === 'si'
-            ? <>සරල Pricing සහ <span className="page-hero-accent">පැහැදිලි මිල ගණන්</span></>
+              ? <>සරල Pricing සහ <span className="page-hero-accent hero-typography-accent">පැහැදිලි මිල ගණන්</span></>
             : lang === 'ta'
               ? 'எளிய மற்றும் வெளிப்படையான விலை'
-              : <> <span>Simple &amp;</span>{' '}<span className="page-hero-accent">Transparent Pricing</span></>}
+              : <> <span>Simple &amp;</span>{' '}<span className="page-hero-accent hero-typography-accent">Transparent Pricing</span></>}
           </h1>
           <p className="hero-typography-copy">
           {lang === 'si' 

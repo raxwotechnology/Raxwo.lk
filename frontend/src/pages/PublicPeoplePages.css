@@ -47,8 +47,9 @@
 
 .people-hero-inner { text-align: center; }
 
-.people-hero h1 {
-  margin: 0;
+.people-hero h1 { margin: 0; }
+
+.people-hero h1:not(.hero-typography-title) {
   font-size: clamp(2rem, 4vw, 3rem);
   font-weight: 800;
   line-height: 1.08;
@@ -360,13 +361,12 @@ textarea.people-form-input { resize: vertical; }
   .people-form-actions a, .people-form-actions button { width: 100%; }
 }
 
-/* Match the Sinhala type scale already used by About, Services, Portfolio,
-   and Software Products. English page styles remain unchanged. */
+/* Keep the non-hero headings on the existing Sinhala people-page scale. */
 html:lang(si) .public-people-page {
   font-family: var(--site-font);
 }
 
-html:lang(si) .public-people-page .people-hero h1 {
+html:lang(si) .public-people-page .people-hero h1:not(.hero-typography-title) {
   font-family: var(--site-font);
   font-size: clamp(27px, 2.4vw, 34px);
   font-weight: 700;
@@ -464,7 +464,7 @@ html:lang(si) .public-people-page :is(.people-search, .people-select, .people-fo
 }
 
 @media (max-width: 640px) {
-  html:lang(si) .public-people-page .people-hero h1 {
+  html:lang(si) .public-people-page .people-hero h1:not(.hero-typography-title) {
     font-size: 28px;
     line-height: 1.4;
   }
@@ -477,7 +477,6 @@ html:lang(si) .public-people-page :is(.people-search, .people-select, .people-fo
 }
 
 /* Page-specific use of the approved hero and section heading treatments. */
-.people-team-page .people-hero h1,
 .people-job-detail-page .people-hero h1,
 .people-job-apply-page .people-hero h1 {
   font-family: var(--site-font);
@@ -561,7 +560,6 @@ html:lang(si) .public-people-page :is(.people-search, .people-select, .people-fo
   font-size: var(--site-card-heading-size);
 }
 
-html:lang(si) .public-people-page.people-team-page .people-hero h1,
 html:lang(si) .public-people-page.people-job-detail-page .people-hero h1,
 html:lang(si) .public-people-page.people-job-apply-page .people-hero h1 {
   font-size: clamp(27px, 2.4vw, 34px);
@@ -590,10 +588,8 @@ html:lang(si) .public-people-page.people-team-page .people-cta h2.reference-titl
 }
 
 @media (max-width: 640px) {
-  .people-team-page .people-hero h1,
   .people-job-detail-page .people-hero h1,
   .people-job-apply-page .people-hero h1 { font-size: 26.25px; line-height: 1.25; }
-  html:lang(si) .public-people-page.people-team-page .people-hero h1,
   html:lang(si) .public-people-page.people-job-detail-page .people-hero h1,
   html:lang(si) .public-people-page.people-job-apply-page .people-hero h1 { font-size: 28px; line-height: 1.4; }
 }

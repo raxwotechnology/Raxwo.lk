@@ -156,9 +156,9 @@ export default function ContactUsPage({
           
           <HeroBadge icon={Phone}>{lang === 'si' ? 'සම්බන්ධ වන්න' : lang === 'ta' ? 'எங்களைத் தொடர்பு கொள்ள' : 'Get in Touch'}</HeroBadge>
 
-          <h1 className="contact-hero-title page-hero-title hero-typography-title mb-4">
+          <h1 className="contact-hero-title hero-typography-title mb-4">
             {lang === 'si' ? 'ඔබගේ ව්‍යාපාරික අවශ්‍යතා සාකච්ඡා කරන්න' : lang === 'ta' ? 'உங்கள் வணிகத் தேவைகளைப் பற்றி விவாதிக்கவும்' : 'Discuss Your Business Requirements'}
-            <span className="contact-hero-accent page-hero-accent hero-typography-accent block mt-1.5">
+            <span className="contact-hero-accent hero-typography-accent block mt-1.5">
               {lang === 'si' ? 'අප සමඟ' : lang === 'ta' ? 'Raxwo பொறியாளர்களுடன்' : 'with Raxwo Engineers'}
             </span>
           </h1>

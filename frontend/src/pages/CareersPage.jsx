@@ -5,6 +5,7 @@ import { getPublicJobs } from '../data/publicCompanyData';
 import { navigatePath } from '../routes';
 import usePublicResource from '../hooks/usePublicResource';
 import './PublicPeoplePages.css';
+import '../HeroTypography.css';
 
 const benefits = [
   { icon: BriefcaseBusiness, title: 'careerBenefitProjects', description: 'careerBenefitProjectsDescription' },
@@ -41,7 +42,7 @@ export default function CareersPage({ lang = 'en' }) {
 
   return (
     <div className="public-people-page">
-      <section className="people-hero"><div className="people-hero-inner"><span className="hero-typography-badge"><BriefcaseBusiness size={14} /> {t('careerHeroBadge')}</span><h1>{t('careerHeroTitleBefore')} <span>{t('careerHeroTitleAccent')}</span></h1><p className="people-hero-copy">{t('careerHeroDescription')}</p><div className="people-breadcrumb"><a href="/" onClick={event => { event.preventDefault(); go('/'); }}>{t('home')}</a><span>/</span><span>{t('careers')}</span></div><div className="career-benefits">{benefits.map(({ icon: Icon, title, description }) => <div className="career-benefit" key={title}><div className="career-benefit-icon"><Icon size={20} /></div><h3>{t(title)}</h3><p>{t(description)}</p></div>)}</div></div></section>
+      <section className="people-hero"><div className="people-hero-inner"><span className="hero-typography-badge"><BriefcaseBusiness size={14} /> {t('careerHeroBadge')}</span><h1 className="hero-typography-title">{t('careerHeroTitleBefore')} <span className="hero-typography-accent">{t('careerHeroTitleAccent')}</span></h1><p className="people-hero-copy">{t('careerHeroDescription')}</p><div className="people-breadcrumb"><a href="/" onClick={event => { event.preventDefault(); go('/'); }}>{t('home')}</a><span>/</span><span>{t('careers')}</span></div><div className="career-benefits">{benefits.map(({ icon: Icon, title, description }) => <div className="career-benefit" key={title}><div className="career-benefit-icon"><Icon size={20} /></div><h3>{t(title)}</h3><p>{t(description)}</p></div>)}</div></div></section>
 
       <section className="people-section"><div className="people-container"><div className="people-section-heading"><span className="people-eyebrow">{t('careerJobsBadge')}</span><h2>{t('careerJobsTitleBefore')} <span>{t('careerJobsTitleAccent')}</span></h2><p>{t('careerJobsDescription')}</p></div><div className="career-toolbar"><div className="people-search-wrap"><Search size={17} aria-hidden="true" /><input className="people-search" value={search} onChange={event => setSearch(event.target.value)} placeholder={t('careerSearchPlaceholder')} aria-label={t('careerSearchLabel')} /></div><select className="people-select" value={department} onChange={event => setDepartment(event.target.value)} aria-label={t('careerDepartmentLabel')}><option value="all">{t('allDepartments')}</option>{departments.map(dept => <option key={dept} value={dept}>{dept}</option>)}</select></div>
         {status === 'loading' && <div className="people-status" role="status">{t('loadingJobs')}</div>}

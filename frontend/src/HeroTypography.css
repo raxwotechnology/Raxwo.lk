@@ -76,7 +76,8 @@
 .software-products-hero .hero-typography-title,
 .portfolio-hero .hero-typography-title,
 .product-detail-hero .hero-typography-title,
-.service-hero .hero-typography-title {
+.service-hero .hero-typography-title,
+.people-hero .hero-typography-title {
   font-family: 'Poppins', sans-serif;
   font-size: 42px;
   font-weight: 700;
@@ -110,7 +111,8 @@
   .software-products-hero .hero-typography-title,
   .portfolio-hero .hero-typography-title,
   .product-detail-hero .hero-typography-title,
-  .service-hero .hero-typography-title {
+  .service-hero .hero-typography-title,
+  .people-hero .hero-typography-title {
     font-size: 26.25px;
     line-height: 1.25;
   }

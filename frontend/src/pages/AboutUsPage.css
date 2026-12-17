@@ -36,7 +36,6 @@ html:lang(si) .about-legacy-page > section:first-child h1 { color: #fff; }
 .about-hero, .about-cta { background: #0d0526; color: #fff; }
 .about-hero { min-height: 270px; display: grid; place-items: center; text-align: center; }
 .about-hero-inner { padding-block: 64px; }
-.about-hero h1 { font-family: var(--site-font); font-size: var(--site-hero-size); font-weight: 800; line-height: 1.04; letter-spacing: -.025em; }
 .about-hero h1 .type-dark-hero-accent { color: var(--brand-blue); }
 .about-breadcrumb { display: flex; align-items: center; justify-content: center; gap: 9px; margin-top: 12px; font-size: 13px; font-weight: 500; }
 .about-breadcrumb a, .about-breadcrumb span[aria-current] { display: inline-flex; align-items: center; gap: 4px; color: #f4f2fb; text-decoration: none; }

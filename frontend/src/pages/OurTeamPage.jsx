@@ -8,6 +8,7 @@ import { classifyEmployee, getPublicEmployees } from '../data/publicCompanyData'
 import usePublicResource from '../hooks/usePublicResource';
 import { navigatePath } from '../routes';
 import './PublicPeoplePages.css';
+import '../HeroTypography.css';
 
 const levelLabels = {
   director: { title: 'teamLeadershipTitle', description: 'teamLeadershipDescription', badge: 'teamExecutiveBadge' },
@@ -96,7 +97,7 @@ export default function OurTeamPage({ lang = 'en' }) {
 
   return (
     <div className="public-people-page people-team-page">
-      <section className="people-hero"><div className="people-hero-inner"><span className="hero-typography-badge"><Users size={14} /> {t('teamHeroBadge')}</span><h1>{t('teamHeroTitleBefore')} <span>{t('teamHeroTitleAccent')}</span></h1><p className="people-hero-copy">{t('teamHeroDescription')}</p><div className="people-breadcrumb"><a href="/" onClick={event => { event.preventDefault(); go('/'); }}>{t('home')}</a><span>/</span><span>{t('ourTeam')}</span></div></div></section>
+      <section className="people-hero"><div className="people-hero-inner"><span className="hero-typography-badge"><Users size={14} /> {t('teamHeroBadge')}</span><h1 className="hero-typography-title">{t('teamHeroTitleBefore')} <span className="hero-typography-accent">{t('teamHeroTitleAccent')}</span></h1><p className="people-hero-copy">{t('teamHeroDescription')}</p><div className="people-breadcrumb"><a href="/" onClick={event => { event.preventDefault(); go('/'); }}>{t('home')}</a><span>/</span><span>{t('ourTeam')}</span></div></div></section>
       {status === 'ready' && <div className="people-stats" aria-label={t('teamStatistics')}>{[['director', 'teamLeadershipShort'], ['manager', 'teamManagersShort'], ['employee', 'teamSpecialistsShort']].map(([level, label]) => <div className="people-stat" key={level}><strong>{employees.filter(member => classifyEmployee(member) === level).length}</strong><span>{t(label)}</span></div>)}</div>}
 
       <section className="people-section"><div className="people-container">

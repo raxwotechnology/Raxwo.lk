@@ -16,11 +16,6 @@
 .software-products-hero h1 {
   margin: 0;
   color: #fff;
-  font-family: var(--site-font);
-  font-size: var(--site-hero-size);
-  font-weight: 800;
-  line-height: 1.04;
-  letter-spacing: -0.025em;
 }
 
 .software-products-hero h1 span { color: #fff; }

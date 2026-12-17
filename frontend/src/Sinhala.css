@@ -329,25 +329,6 @@ html:lang(si) main:is([data-page="services"], [data-page="products"], [data-page
   font-weight: 700;
 }
 
-/* Service detail intros use the same approved Sinhala Home secondary type scale. */
-html:lang(si) .service-detail-intro .our-products-intro > h2 {
-  font-family: var(--site-font);
-  font-size: calc(var(--sinhala-section-heading-size) * .9);
-  font-weight: 700;
-  line-height: 1.3;
-  letter-spacing: normal;
-  color: var(--brand-panel);
-}
-
-html:lang(si) .service-detail-intro .our-products-intro > h2 > span {
-  font-family: inherit;
-  font-size: inherit;
-  font-weight: inherit;
-  line-height: inherit;
-  letter-spacing: inherit;
-  color: var(--brand-blue);
-}
-
 html:lang(si) .service-detail-intro .our-products-intro > p {
   font-family: var(--site-font);
   font-size: var(--site-copy-size);
@@ -532,10 +513,11 @@ html:lang(si) .raxwo-footer .raxwo-footer-legal {
 
 /* First hero headings on public pages follow the approved Sinhala Home hero. */
 html:lang(si) :is(
-  main[data-page="services"] .service-hero .our-products-intro > h2,
+  .service-hero .hero-typography-title,
   .page-hero-dark h1.hero-typography-title,
   .product-detail-hero h1.hero-typography-title,
   .portfolio-hero h1.hero-typography-title,
+  .public-people-page .people-hero h1.hero-typography-title,
   .about-legacy-page > section:first-child h1
 ) {
   font-family: Poppins, 'Noto Sans Sinhala', system-ui, sans-serif;
@@ -547,10 +529,11 @@ html:lang(si) :is(
 
 @media (max-width: 640px) {
   html:lang(si) :is(
-    main[data-page="services"] .service-hero .our-products-intro > h2,
+    .service-hero .hero-typography-title,
     .page-hero-dark h1.hero-typography-title,
     .product-detail-hero h1.hero-typography-title,
     .portfolio-hero h1.hero-typography-title,
+    .public-people-page .people-hero h1.hero-typography-title,
     .about-legacy-page > section:first-child h1
   ) {
     font-size: 28px;

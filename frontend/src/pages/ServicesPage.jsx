@@ -201,7 +201,7 @@ export default function ServicesPage({ route, lang, onNavigate }) {
       <section className={`service-hero ${service ? 'service-detail-intro ' : ''}mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16 ${service ? 'grid items-center gap-8 md:grid-cols-2 lg:gap-14' : 'text-center'}`}>
         <div className="our-products-intro text-[#14243c]">
           <span className="reference-label">{copy('Our Services', 'අපගේ සේවා')}</span>
-          <h2>{heading[0]} <span>{heading[1]}</span></h2>
+          <h2 className="hero-typography-title">{heading[0]} <span className="hero-typography-accent">{heading[1]}</span></h2>
           <span className="our-products-underline" aria-hidden="true" />
           <p>{description}</p>
           <ServiceLink route="contact" onNavigate={onNavigate} className="reference-button mt-6 gap-2">
