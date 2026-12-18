@@ -1,16 +1,16 @@
 import React from 'react';
+import { defaultFooterProducts, defaultFooterProductIds } from '../data/footerProducts';
 import { Lock } from 'lucide-react';
 import { getTranslation } from '../i18n/translations';
 import { isPlainClick, navigate, routePath } from '../routes';
 
-export default function Footer({ theme = 'dark', onRouteChange, onProductSelect, lang = 'en' }) {
+export default function Footer({ theme = 'dark', onRouteChange, onProductSelect, products = [], footerProductIds, lang = 'en' }) {
   const t = (k) => getTranslation(lang, k);
-  const additionalProducts = [
-    { id: 'gymora', label: 'footerGymora', icon: '🏋️' },
-    { id: 'pharmacare', label: 'footerPharmaCare', icon: '💊' },
-    { id: 'eduportal', label: 'footerEduPortal', icon: '🎓' },
-    { id: 'swiftlogix', label: 'footerSwiftLogix', icon: '🚚' },
-  ];
+  const featuredProducts = new Map(defaultFooterProducts.map(product => [product.id, product]));
+  const catalog = new Map(products.map(product => [product.id, product]));
+  const footerProducts = (footerProductIds ?? defaultFooterProductIds)
+    .map(id => featuredProducts.get(id) || catalog.get(id))
+    .filter(Boolean);
   const quickLinks = [
     { route: 'home', label: t('home') },
     { route: 'services', label: t('services') },
@@ -251,54 +251,9 @@ export default function Footer({ theme = 'dark', onRouteChange, onProductSelect,
                   <span>{t('allSoftwareProducts')}</span>
                 </a>
               </li>
-              <li>
-                <a href={routePath('products')}
-                  onClick={(event) => handleNav(event, 'products')}
-                  className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-left flex items-center gap-1.5"
-                >
-                  <span>{t('footerMobileShop')}</span>
-                  <span>📱</span>
-                </a>
-              </li>
-              <li>
-                <a href={routePath('products')}
-                  onClick={(event) => handleNav(event, 'products')}
-                  className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-left flex items-center gap-1.5"
-                >
-                  <span>{t('footerSalon')}</span>
-                  <span>💇</span>
-                </a>
-              </li>
-              <li>
-                <a href={routePath('products')}
-                  onClick={(event) => handleNav(event, 'products')}
-                  className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-left flex items-center gap-1.5"
-                >
-                  <span>{t('footerRestaurantHotel')}</span>
-                  <span>🍽️</span>
-                </a>
-              </li>
-              <li>
-                <a href={routePath('products')}
-                  onClick={(event) => handleNav(event, 'products')}
-                  className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-left flex items-center gap-1.5"
-                >
-                  <span>{t('footerHardwareDistribution')}</span>
-                  <span>🏗️</span>
-                </a>
-              </li>
-              <li>
-                <a href={routePath('products')}
-                  onClick={(event) => handleNav(event, 'products')}
-                  className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-left flex items-center gap-1.5"
-                >
-                  <span>{t('footerRetailGrocery')}</span>
-                  <span>🛒</span>
-                </a>
-              </li>
-              {additionalProducts.map(({ id, label, icon }) => (
+              {footerProducts.map(({ id, label, name, icon }) => (
                 <li key={id}>
-                  <a href={`${routePath('product-detail')}?product=${id}`}
+                  <a href={`${routePath('product-detail')}?product=${encodeURIComponent(id)}`}
                     onClick={(event) => {
                       if (!isPlainClick(event)) return;
                       event.preventDefault();
@@ -306,8 +261,8 @@ export default function Footer({ theme = 'dark', onRouteChange, onProductSelect,
                     }}
                     className="hover:text-[var(--brand-blue)] transition-colors cursor-pointer text-left flex items-center gap-1.5"
                   >
-                    <span>{t(label)}</span>
-                    <span>{icon}</span>
+                    <span>{label ? t(label) : name}</span>
+                    {icon && <span aria-hidden="true">{icon}</span>}
                   </a>
                 </li>
               ))}

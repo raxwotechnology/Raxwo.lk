@@ -73,6 +73,7 @@ let storeData = {
   inquiries: [...DEFAULT_INQUIRIES],
   productOverrides: {},
   publishedEntries: {},
+  footerProductIds: null,
   portfolioLinks: {}
 };
 
@@ -88,6 +89,7 @@ function loadStore() {
         storeData.inquiries = Array.isArray(parsed.inquiries) ? parsed.inquiries : [...DEFAULT_INQUIRIES];
         storeData.productOverrides = (parsed.productOverrides && typeof parsed.productOverrides === 'object') ? parsed.productOverrides : {};
         storeData.publishedEntries = parsed.publishedEntries ?? {};
+        storeData.footerProductIds = Array.isArray(parsed.footerProductIds) ? parsed.footerProductIds : null;
         storeData.portfolioLinks = parsed.portfolioLinks ?? {};
       }
     } else {
@@ -200,6 +202,13 @@ module.exports = {
   },
   getProductOverrides() {
     return storeData.productOverrides || {};
+  },
+  getFooterProductIds() {
+    return storeData.footerProductIds;
+  },
+  updateFooterProductIds(footerProductIds) {
+    writeStore({ ...storeData, footerProductIds });
+    storeData.footerProductIds = footerProductIds;
   },
   getPortfolioLinks() {
     return storeData.portfolioLinks;

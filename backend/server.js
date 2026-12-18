@@ -16,7 +16,7 @@ const { router: authRouter, provisionAdmin } = require('./routes/auth');
 const adminRouter = require('./routes/admin');
 const ordersRouter = require('./routes/orders');
 const { verifyToken, requireRole } = require('./middleware/auth');
-const { inMemoryInquiries, addInquiry, getProductOverrides, updateProductOverride, getPortfolioLinks, readPublishedEntries } = require('./store');
+const { inMemoryInquiries, addInquiry, getProductOverrides, updateProductOverride, getPortfolioLinks, getFooterProductIds, readPublishedEntries } = require('./store');
 
 const { buildEntry, listEntries, publishEntry } = require('./catalogPublishing');
 
@@ -37,6 +37,10 @@ app.use('/api/admin', adminRouter);
 app.use('/api/orders', ordersRouter);
 app.use('/api/integrations/management-orders', require('./routes/managementOrders'));
 app.use('/api/company', require('./routes/company'));
+
+app.get('/api/footer-products', (req, res) => {
+  res.set('Cache-Control', 'no-store').json({ productIds: getFooterProductIds() });
+});
 
 app.get('/api/portfolio-links', (req, res) => {
   res.set('Cache-Control', 'no-store').json({ success: true, data: getPortfolioLinks() });

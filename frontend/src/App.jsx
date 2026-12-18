@@ -7,6 +7,7 @@ import WhyChooseRaxwo from './components/WhyChooseRaxwo';
 import HomeSections from './components/HomeSections';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
+import { fetchFooterProductIds } from './data/footerProducts';
 import NewSaleModal from './components/NewSaleModal';
 import InquiryModal from './components/InquiryModal';
 
@@ -88,6 +89,7 @@ export default function App() {
   });
 
   const [products, setProducts] = useState([]);
+  const [footerProductIds, setFooterProductIds] = useState(null);
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [cartItem, setCartItem] = useState({
     product: {
@@ -248,6 +250,12 @@ export default function App() {
       setToastMessage(null);
     }, 4000);
   };
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetchFooterProductIds(controller.signal).then(setFooterProductIds).catch(() => {});
+    return () => controller.abort();
+  }, []);
 
   // Fetch initial data
   useEffect(() => {
@@ -735,6 +743,7 @@ export default function App() {
             <AdminAccess
               theme={theme}
               onSessionExpired={handleAdminSessionExpired}
+              onFooterProductsSave={setFooterProductIds}
               onProductChange={(id, product) => {
                 setProducts(products => {
                   if (!product) return products.filter(item => item.id !== id);
@@ -796,7 +805,7 @@ export default function App() {
 
         {/* Global Footer (Hidden when logged in as admin to keep backoffice isolated) */}
         {currentRoute !== 'admin' && (
-          <Footer theme={theme} onRouteChange={handleRouteChange} onProductSelect={handleFooterProductSelect} lang={lang} />
+          <Footer theme={theme} onRouteChange={handleRouteChange} onProductSelect={handleFooterProductSelect} products={products} footerProductIds={footerProductIds} lang={lang} />
         )}
 
       </div>

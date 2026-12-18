@@ -6,7 +6,7 @@ const Inquiry = require('../models/Inquiry');
 const Order = require('../models/Order');
 const User = require('../models/User');
 const { verifyToken, requireRole } = require('../middleware/auth');
-const { inMemoryOrders, inMemoryInquiries, saveStore, updatePortfolioLink } = require('../store');
+const { inMemoryOrders, inMemoryInquiries, saveStore, updatePortfolioLink, updateFooterProductIds } = require('../store');
 
 const { buildEntry, isManagedId, listManagedEntries, publishEntry, changeEntry } = require('../catalogPublishing');
 
@@ -19,6 +19,22 @@ router.use(verifyToken);
 router.use(requireRole(['super_admin', 'sales_admin']));
 
 const superAdminOnly = requireRole(['super_admin']);
+
+router.put('/footer-products', superAdminOnly, (req, res, next) => {
+  const { productIds } = req.body ?? {};
+  if (!Array.isArray(productIds) || productIds.length > 500 ||
+      productIds.some(id => typeof id !== 'string' || !id.trim() || id.length > 128) ||
+      new Set(productIds).size !== productIds.length) {
+    return res.status(400).json({ message: 'Provide a list of unique product IDs.' });
+  }
+
+  try {
+    updateFooterProductIds(productIds);
+    return res.json({ productIds });
+  } catch (error) {
+    return next(error);
+  }
+});
 
 for (const [path, kind] of [['portfolio-projects', 'portfolio'], ['pricing-plans', 'plan'], ['software-products', 'product']]) {
   router.get(`/${path}`, superAdminOnly, async (req, res, next) => {

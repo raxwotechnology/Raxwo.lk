@@ -5,11 +5,12 @@ import {
   ArrowUpRight, LogOut, RefreshCw,
   Package, Edit3, X, Lock, Check, Image as ImageIcon, Link2
 } from 'lucide-react';
+import AdminFooterProducts from './AdminFooterProducts';
 import AdminPublishTemplate from './AdminPublishTemplate';
 import AdminPortfolioLinks from './AdminPortfolioLinks';
 import { curatedPresets, defaultProductImages } from '../data/productImages';
 
-export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogout, onProductChange }) {
+export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogout, onProductChange, onFooterProductsSave }) {
   const isDark = theme === 'dark';
   const isSuperAdmin = currentUser && currentUser.role === 'super_admin';
 
@@ -359,6 +360,7 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
           { id: 'pricing', label: 'Product Pricing', icon: DollarSign, badge: adminProducts.length },
           { id: 'portfolio', label: 'Portfolio Links', icon: Link2 },
           ...(isSuperAdmin ? [
+            { id: 'footer-products', label: 'Footer Products', icon: Link2 },
             { id: 'publish-portfolio', label: 'Add Portfolio', icon: ImageIcon },
             { id: 'publish-plan', label: 'Add Pricing Plan', icon: DollarSign },
             { id: 'publish-product', label: 'Add Software Product', icon: Package },
@@ -395,6 +397,10 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
       </div>
 
       {activeTab === 'portfolio' && <AdminPortfolioLinks getAuthHeaders={getAuthHeaders} />}
+
+      {isSuperAdmin && activeTab === 'footer-products' && (
+        <AdminFooterProducts products={adminProducts} getAuthHeaders={getAuthHeaders} onSave={onFooterProductsSave} />
+      )}
 
       {isSuperAdmin && activeTab.startsWith('publish-') && (
         <AdminPublishTemplate
