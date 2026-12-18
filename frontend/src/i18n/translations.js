@@ -1,5 +1,17 @@
 export const translations = {
   en: {
+    clientsLoading: 'Loading clients…',
+    clientsLoadError: 'Unable to load clients. Please try again later.',
+    clientsEmpty: 'No clients to display yet.',
+    viewAllClients: 'View All Clients',
+    clientsHeroBadge: 'Our Clients',
+    clientsHeroTitleFirst: 'Trusted by Businesses',
+    clientsHeroTitleSecond: 'Across Sri Lanka',
+    clientsHeroDescription: 'We are proud to support businesses across diverse industries with reliable software solutions, innovative technology and long-term partnerships.',
+    clientsDirectoryBadge: 'Trusted By',
+    clientsDirectoryTitleFirst: 'Meet Our Valued',
+    clientsDirectoryTitleSecond: 'Clients',
+    clientsDirectoryDescription: 'Discover the businesses that trust Raxwo to power their growth and digital transformation.',
     // Navbar
     home: "Home",
     products: "Software Products",
@@ -320,6 +332,18 @@ export const translations = {
   },
 
   si: {
+    clientsLoading: 'සේවාලාභීන් පූරණය වෙමින් පවතී…',
+    clientsLoadError: 'සේවාලාභීන් පූරණය කළ නොහැක. කරුණාකර පසුව නැවත උත්සාහ කරන්න.',
+    clientsEmpty: 'පෙන්වීමට සේවාලාභීන් තවම නොමැත.',
+    viewAllClients: 'සියලුම සේවාලාභීන් බලන්න',
+    clientsHeroBadge: 'අපගේ සේවාලාභීන්',
+    clientsHeroTitleFirst: 'ශ්‍රී ලංකාව පුරා ව්‍යාපාරවල',
+    clientsHeroTitleSecond: 'විශ්වාසය දිනාගෙන',
+    clientsHeroDescription: 'විශ්වාසදායක මෘදුකාංග විසඳුම්, නවීන තාක්ෂණය සහ දිගුකාලීන හවුල්කාරිත්වයන් සමඟ විවිධ ක්ෂේත්‍රවල ව්‍යාපාරවලට සහාය වීම අපට ආඩම්බරයකි.',
+    clientsDirectoryBadge: 'අප කෙරෙහි විශ්වාසය තබන',
+    clientsDirectoryTitleFirst: 'අපගේ වටිනා',
+    clientsDirectoryTitleSecond: 'සේවාලාභීන් හඳුනාගන්න',
+    clientsDirectoryDescription: 'තම වර්ධනයට සහ ඩිජිටල් පරිවර්තනයට Raxwo කෙරෙහි විශ්වාසය තබන ව්‍යාපාර හඳුනාගන්න.',
     // Navbar
     home: "මුල් පිටුව",
     products: "නිෂ්පාදන",

@@ -563,7 +563,23 @@ video.reference-media {
 }
 
 .reference-process:hover { translate: 0 -20px; }
-.reference-process svg { color: var(--section-accent); }
+.reference-process-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 12px;
+}
+
+.reference-process-icon svg {
+  width: 34px;
+  height: 34px;
+  stroke-width: 1.9;
+}
+
+.reference-process-icon-violet { color: #a538fb; background: #faf1ff; }
+.reference-process-icon-blue { color: #2872f4; background: #eef5ff; }
+.reference-process-icon-green { color: #12ad5a; background: #effcf4; }
 
 .reference-testimonial img {
   object-fit: contain;

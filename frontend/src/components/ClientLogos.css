@@ -46,8 +46,13 @@
   color: var(--brand-blue);
 }
 
-.client-logo-card-icon img { max-width: 30px; max-height: 32px; object-fit: contain; }
+.client-logo-card-icon img { display: block; max-width: 30px; max-height: 32px; width: auto; height: auto; object-fit: contain; }
 .client-logo-card-name { min-width: 0; color: var(--brand-panel); font-size: 14px; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+
+.client-logos-action { display: flex; justify-content: center; margin: 36px 20px 0; }
+.client-logos-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 11px 20px; border: 0; border-radius: var(--site-corner); background: #000000; color: #fff; font-family: var(--site-font); font-size: var(--site-copy-size); font-weight: 600; cursor: pointer; transition: transform .18s, box-shadow .18s, background-color .18s; }
+.client-logos-button:hover { transform: translateY(-2px); background: #222222; box-shadow: 0 7px 15px rgba(27, 22, 80, .15); }
+.client-logos-button:focus-visible { outline: 3px solid var(--brand-panel); outline-offset: 3px; }
 
 @media (min-width: 640px) { .client-logos-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (min-width: 1024px) { .client-logos-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }

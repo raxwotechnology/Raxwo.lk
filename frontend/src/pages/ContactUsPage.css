@@ -144,11 +144,18 @@
 .contact-page.contact-theme-dark .contact-method-card { background: var(--contact-surface); }
 
 .contact-page .contact-method-icon {
+  display: grid;
+  place-items: center;
   width: 36px;
   height: 36px;
   margin-bottom: 20px;
-  color: var(--text-muted);
-  stroke-width: 1.5;
+  border-radius: 12px;
+}
+
+.contact-page .contact-method-icon svg {
+  width: 23px;
+  height: 23px;
+  stroke-width: 1.9;
 }
 
 .contact-page .contact-method-card h3 {
@@ -372,10 +379,17 @@
   flex: 0 0 44px;
   align-items: center;
   justify-content: center;
-  border-radius: 999px;
-  background: #eaf5ff;
-  color: #0869e8;
+  border-radius: 12px;
 }
+
+.contact-page .contact-why-icon svg { stroke-width: 1.9; }
+
+.contact-page .contact-icon-gold { color: #e9a300; background: #fffbea; }
+.contact-page .contact-icon-rose { color: #ff374c; background: #fff0f1; }
+.contact-page .contact-icon-blue { color: #2872f4; background: #eef5ff; }
+.contact-page .contact-icon-green { color: #12ad5a; background: #effcf4; }
+.contact-page .contact-icon-violet { color: #a538fb; background: #faf1ff; }
+.contact-page .contact-icon-teal { color: #009b91; background: #ebfaf8; }
 
 .contact-page .contact-reviews-section {
   margin: 0;

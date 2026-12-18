@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Building2 } from 'lucide-react';
-import { fetchClients } from '../data/clients';
+import { fetchClients, normalizeClient } from '../data/clients';
 
 const fieldClass = 'mt-1 block w-full rounded-lg border border-brand-border bg-white px-3 py-2 text-brand-ink';
 
@@ -71,9 +71,10 @@ export default function AdminClientDirectory({ getAuthHeaders }) {
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.message || 'Could not save the client.');
+      const savedClient = normalizeClient(result.client);
       setClients(entries => editing
-        ? entries.map(client => client.id === editing.id ? result.client : client)
-        : [...entries, result.client]);
+        ? entries.map(client => client.id === editing.id ? savedClient : client)
+        : [...entries, savedClient]);
       setMessage(editing ? 'Client updated.' : 'Client added.');
       setEditing(null);
       form.reset();
@@ -125,9 +126,9 @@ export default function AdminClientDirectory({ getAuthHeaders }) {
               <label className="block text-sm font-semibold">Photo or logo
                 <input name="photo" type="file" accept="image/jpeg,image/png,image/webp" className={fieldClass} />
               </label>
-              {editing?.logo && (
+              {editing?.logoUrl && (
                 <label className="flex items-center gap-3 text-sm">
-                  <img src={editing.logo} alt="" className="h-10 w-10 object-contain" />
+                  <img src={editing.logoUrl} alt="" className="h-10 w-10 object-contain" />
                   <input name="removePhoto" type="checkbox" /> Remove current photo
                 </label>
               )}
@@ -145,7 +146,7 @@ export default function AdminClientDirectory({ getAuthHeaders }) {
               {visible.map(client => (
                 <li key={client.id} className="flex flex-wrap items-center justify-between gap-3 p-3">
                   <div className="flex items-center gap-3">
-                    {client.logo ? <img src={client.logo} alt="" loading="lazy" className="h-8 w-8 object-contain" /> : <Building2 size={20} aria-hidden="true" />}
+                    {client.logoUrl ? <img src={client.logoUrl} alt="" loading="lazy" className="h-8 w-8 object-contain" /> : <Building2 size={20} aria-hidden="true" />}
                     <span>{client.name}</span>
                   </div>
                   <div className="flex gap-4 text-sm">

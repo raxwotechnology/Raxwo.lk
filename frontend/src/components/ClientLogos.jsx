@@ -1,26 +1,30 @@
-import React, { useEffect, useState } from 'react';
-import { Building2 } from 'lucide-react';
-import { fetchClients } from '../data/clients';
+import React, { useState } from 'react';
+import { ArrowRight, Building2 } from 'lucide-react';
+import useClients from '../hooks/useClients';
+import { getTranslation } from '../i18n/translations';
+import { navigate } from '../routes';
 import './ClientLogos.css';
 
-function ClientLogo({ logo }) {
+function ClientLogo({ logoUrl }) {
   const [failed, setFailed] = useState(false);
-  return logo && !failed
-    ? <img src={logo} alt="" loading="lazy" onError={() => setFailed(true)} />
+  return logoUrl && !failed
+    ? <img src={logoUrl} alt="" loading="lazy" onError={() => setFailed(true)} />
     : <Building2 size={24} strokeWidth={1.8} />;
 }
 
-export default function ClientLogos({ lang = 'en' }) {
-  const [clients, setClients] = useState([]);
+export function ClientCard({ client: { name, logoUrl } }) {
+  return <li className="client-logo-card">
+    <span className="client-logo-card-icon" aria-hidden="true">
+      <ClientLogo key={logoUrl} logoUrl={logoUrl} />
+    </span>
+    <span className="client-logo-card-name">{name}</span>
+  </li>;
+}
 
-  useEffect(() => {
-    const controller = new AbortController();
-    fetchClients(controller.signal).then(entries => {
-      if (!controller.signal.aborted) setClients(entries);
-    }).catch(() => {});
-    return () => controller.abort();
-  }, []);
+export default function ClientLogos({ lang = 'en', onViewAll = () => navigate('clients') }) {
+  const { clients } = useClients();
 
+  // Preserve main's behavior: omit this promotional section until clients exist.
   if (!clients.length) return null;
 
   return (
@@ -33,15 +37,9 @@ export default function ClientLogos({ lang = 'en' }) {
       </div>
 
       <ul className="client-logos-grid">
-        {clients.map(({ id, name, logo }) => (
-          <li className="client-logo-card" key={id}>
-            <span className="client-logo-card-icon" aria-hidden="true">
-              <ClientLogo key={logo} logo={logo} />
-            </span>
-            <span className="client-logo-card-name">{name}</span>
-          </li>
-        ))}
+        {clients.map((client) => <ClientCard client={client} key={client.id} />)}
       </ul>
+      <div className="client-logos-action"><button type="button" className="client-logos-button" onClick={onViewAll}>{getTranslation(lang, 'viewAllClients')} <ArrowRight size={17} aria-hidden="true" /></button></div>
     </section>
   );
 }

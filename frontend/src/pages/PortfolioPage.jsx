@@ -48,7 +48,7 @@ export function ProjectCard({ project, onView, lang = 'en' }) {
   </article>;
 }
 
-export default function PortfolioPage({ onContact, projects = defaultProjects, lang = 'en' }) {
+export default function PortfolioPage({ onContact, onViewAllClients, projects = defaultProjects, lang = 'en' }) {
   const t = (text) => portfolioText(lang, text);
   const [portfolioLinks, setPortfolioLinks] = useState({});
   useEffect(() => {
@@ -86,5 +86,5 @@ export default function PortfolioPage({ onContact, projects = defaultProjects, l
 
     <section className="portfolio-container portfolio-cta"><div><h2 className="reference-title">{t('Start Your')} <span className="reference-accent inline">{t('Next Project')}</span></h2><p>{t("Let's build a digital solution that creates real results for your business.")}</p></div><div><button className="portfolio-button portfolio-button-white" onClick={onContact}>{t('Get a Free Quote')} <ArrowRight size={17} /></button><button className="portfolio-button portfolio-button-hero-outline" onClick={onContact}>{t('Contact Us')}</button></div></section>
     <CaseStudyModal key={selectedProject?.id || 'closed'} project={selectedProject} onClose={closeCaseStudy} onContact={onContact} lang={lang} />
-  </div><ClientLogos lang={lang} /></>;
+  </div><ClientLogos lang={lang} onViewAll={onViewAllClients} /></>;
 }
