@@ -20,6 +20,8 @@ const { inMemoryInquiries, addInquiry, getProductOverrides, updateProductOverrid
 
 const { buildEntry, listEntries, publishEntry } = require('./catalogPublishing');
 
+const { getClients, publicClient } = require('./clientDirectory');
+
 const app = express();
 const PORT = process.env.PORT || 5050;
 const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/raxwo';
@@ -37,6 +39,17 @@ app.use('/api/admin', adminRouter);
 app.use('/api/orders', ordersRouter);
 app.use('/api/integrations/management-orders', require('./routes/managementOrders'));
 app.use('/api/company', require('./routes/company'));
+
+app.get('/api/client-directory', (req, res) => {
+  res.set('Cache-Control', 'no-store').json({ clients: getClients().map(publicClient) });
+});
+
+app.get('/api/client-directory/:id/photo', (req, res) => {
+  const photo = getClients().find(client => client.id === req.params.id)?.photo;
+  res.set('Cache-Control', 'no-cache');
+  if (!photo) return res.sendStatus(404);
+  return res.type(photo.type).send(Buffer.from(photo.base64, 'base64'));
+});
 
 app.get('/api/seasonal-promotion', (req, res) => {
   res.set('Cache-Control', 'no-store').json({ settings: getSeasonalPromotion() });

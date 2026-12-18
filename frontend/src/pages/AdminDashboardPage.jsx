@@ -5,6 +5,7 @@ import {
   ArrowUpRight, LogOut, RefreshCw,
   Package, Edit3, X, Lock, Check, Image as ImageIcon, Link2
 } from 'lucide-react';
+import AdminClientDirectory from './AdminClientDirectory';
 import AdminSeasonalPromotion from './AdminSeasonalPromotion';
 import AdminFooterProducts from './AdminFooterProducts';
 import AdminPublishTemplate from './AdminPublishTemplate';
@@ -363,6 +364,7 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
           ...(isSuperAdmin ? [
             { id: 'footer-products', label: 'Footer Products', icon: Link2 },
             { id: 'seasonal-promotion', label: 'Homepage Offer Banner', icon: Tag },
+            { id: 'client-directory', label: 'Our Clients', icon: Users },
             { id: 'publish-portfolio', label: 'Add Portfolio', icon: ImageIcon },
             { id: 'publish-plan', label: 'Add Pricing Plan', icon: DollarSign },
             { id: 'publish-product', label: 'Add Software Product', icon: Package },
@@ -399,6 +401,10 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
       </div>
 
       {activeTab === 'portfolio' && <AdminPortfolioLinks getAuthHeaders={getAuthHeaders} />}
+
+      {isSuperAdmin && activeTab === 'client-directory' && (
+        <AdminClientDirectory getAuthHeaders={getAuthHeaders} />
+      )}
 
       {isSuperAdmin && activeTab === 'seasonal-promotion' && (
         <AdminSeasonalPromotion getAuthHeaders={getAuthHeaders} onSave={onSeasonalPromotionSave} />

@@ -8,6 +8,7 @@ const User = require('../models/User');
 const { verifyToken, requireRole } = require('../middleware/auth');
 const { inMemoryOrders, inMemoryInquiries, saveStore, updatePortfolioLink, updateFooterProductIds, updateSeasonalPromotion } = require('../store');
 
+const { saveClient, removeClient } = require('../clientDirectory');
 const { validateSeasonalPromotion } = require('../seasonalPromotion');
 const { buildEntry, isManagedId, listManagedEntries, publishEntry, changeEntry } = require('../catalogPublishing');
 
@@ -20,6 +21,28 @@ router.use(verifyToken);
 router.use(requireRole(['super_admin', 'sales_admin']));
 
 const superAdminOnly = requireRole(['super_admin']);
+
+function saveDirectoryClient(req, res, next) {
+  try {
+    const client = saveClient(req.params.id, req.body);
+    if (!client) return res.status(404).json({ message: 'Client not found.' });
+    return res.status(req.params.id ? 200 : 201).json({ client });
+  } catch (error) {
+    if (error instanceof TypeError) return res.status(400).json({ message: error.message });
+    return next(error);
+  }
+}
+
+router.post('/client-directory', superAdminOnly, saveDirectoryClient);
+router.put('/client-directory/:id', superAdminOnly, saveDirectoryClient);
+router.delete('/client-directory/:id', superAdminOnly, (req, res, next) => {
+  try {
+    if (!removeClient(req.params.id)) return res.status(404).json({ message: 'Client not found.' });
+    return res.sendStatus(204);
+  } catch (error) {
+    return next(error);
+  }
+});
 
 router.put('/seasonal-promotion', superAdminOnly, (req, res, next) => {
   let settings;

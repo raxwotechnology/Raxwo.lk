@@ -1,9 +1,28 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Building2 } from 'lucide-react';
-import { clients } from '../data/clients';
+import { fetchClients } from '../data/clients';
 import './ClientLogos.css';
 
+function ClientLogo({ logo }) {
+  const [failed, setFailed] = useState(false);
+  return logo && !failed
+    ? <img src={logo} alt="" loading="lazy" onError={() => setFailed(true)} />
+    : <Building2 size={24} strokeWidth={1.8} />;
+}
+
 export default function ClientLogos({ lang = 'en' }) {
+  const [clients, setClients] = useState([]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetchClients(controller.signal).then(entries => {
+      if (!controller.signal.aborted) setClients(entries);
+    }).catch(() => {});
+    return () => controller.abort();
+  }, []);
+
+  if (!clients.length) return null;
+
   return (
     <section className="client-logos" aria-labelledby="client-logos-title">
       <div className="client-logos-intro">
@@ -17,7 +36,7 @@ export default function ClientLogos({ lang = 'en' }) {
         {clients.map(({ id, name, logo }) => (
           <li className="client-logo-card" key={id}>
             <span className="client-logo-card-icon" aria-hidden="true">
-              {logo ? <img src={logo} alt="" /> : <Building2 size={24} strokeWidth={1.8} />}
+              <ClientLogo key={logo} logo={logo} />
             </span>
             <span className="client-logo-card-name">{name}</span>
           </li>
