@@ -1,9 +1,20 @@
 import React from 'react';
-import { Building2 } from 'lucide-react';
+import { ArrowRight, Building2 } from 'lucide-react';
 import { clients } from '../data/clients';
+import { getTranslation } from '../i18n/translations';
+import { navigate } from '../routes';
 import './ClientLogos.css';
 
-export default function ClientLogos({ lang = 'en' }) {
+export function ClientCard({ client: { id, name, logoUrl } }) {
+  return <li className="client-logo-card" key={id}>
+    <span className="client-logo-card-icon" aria-hidden="true">
+      {logoUrl ? <img src={logoUrl} alt="" /> : <Building2 size={24} strokeWidth={1.8} />}
+    </span>
+    <span className="client-logo-card-name">{name}</span>
+  </li>;
+}
+
+export default function ClientLogos({ lang = 'en', onViewAll = () => navigate('clients') }) {
   return (
     <section className="client-logos" aria-labelledby="client-logos-title">
       <div className="client-logos-intro">
@@ -14,15 +25,9 @@ export default function ClientLogos({ lang = 'en' }) {
       </div>
 
       <ul className="client-logos-grid">
-        {clients.map(({ id, name, logo }) => (
-          <li className="client-logo-card" key={id}>
-            <span className="client-logo-card-icon" aria-hidden="true">
-              {logo ? <img src={logo} alt="" /> : <Building2 size={24} strokeWidth={1.8} />}
-            </span>
-            <span className="client-logo-card-name">{name}</span>
-          </li>
-        ))}
+        {clients.map((client) => <ClientCard client={client} key={client.id} />)}
       </ul>
+      <div className="client-logos-action"><button type="button" className="client-logos-button" onClick={onViewAll}>{getTranslation(lang, 'viewAllClients')} <ArrowRight size={17} aria-hidden="true" /></button></div>
     </section>
   );
 }

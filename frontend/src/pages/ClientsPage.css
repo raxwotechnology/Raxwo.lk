@@ -1,0 +1,15 @@
+.clients-page .software-products-hero h1 { margin: 0; }
+.clients-page .software-products-hero p { max-width: 780px; }
+.clients-directory .client-logos-grid { margin-top: 48px; }
+
+@media (min-width: 1440px) {
+  .clients-directory .client-logos-grid > :last-child { grid-column: 4; }
+}
+
+@media (min-width: 1024px) and (max-width: 1439px) {
+  .clients-directory .client-logos-grid > :nth-last-child(2) { grid-column: 3; }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .clients-directory .client-logos-grid > :nth-last-child(2) { grid-column: 2; }
+}

@@ -177,7 +177,7 @@ export default function ContactUsPage({
       <section className="contact-methods-section">
         <div className="contact-methods-grid mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
           <article className="contact-method-card">
-            <Mail className="contact-method-icon" aria-hidden="true" />
+            <span className="contact-method-icon contact-icon-rose"><Mail aria-hidden="true" /></span>
             <h3>{lang === 'si' ? 'ඊමේල්' : lang === 'ta' ? 'மின்னஞ்சல்' : 'Email'}</h3>
             <p>
               {lang === 'si' ? 'නිල පද්ධති විස්තර, මිල ගණන් සහ නිල යෝජනා සඳහා.' : lang === 'ta' ? 'முறைசார்ந்த விவரக்குறிப்புகள் மற்றும் மேற்கோள்களுக்கு.' : 'For formal system specifications, quotations, and official proposals.'}
@@ -189,7 +189,7 @@ export default function ContactUsPage({
           </article>
 
           <article className="contact-method-card">
-            <Headphones className="contact-method-icon" aria-hidden="true" />
+            <span className="contact-method-icon contact-icon-blue"><Headphones aria-hidden="true" /></span>
             <h3>{lang === 'si' ? 'දුරකථන' : lang === 'ta' ? 'தொலைபேசி' : 'Phone'}</h3>
             <p>
               {lang === 'si' ? 'ජ්‍යෙෂ්ඨ මෘදුකාංග ඉංජිනේරුවන් සහ උපදේශකයින් සමඟ සෘජුවම කතා කරන්න.' : lang === 'ta' ? 'பொறியாளர்கள் மற்றும் ஆலோசகர்களுடன் நேரடியாக பேசுங்கள்.' : 'Speak directly with senior software architects and sales consultants.'}
@@ -208,7 +208,7 @@ export default function ContactUsPage({
           </article>
 
           <article className="contact-method-card">
-            <Navigation className="contact-method-icon" aria-hidden="true" />
+            <span className="contact-method-icon contact-icon-green"><Navigation aria-hidden="true" /></span>
             <h3>{lang === 'si' ? 'ප්‍රධාන කාර්යාලය' : lang === 'ta' ? 'தலைமை அலுவலகம்' : 'Head Office'}</h3>
             <p>
               {lang === 'si' ? 'දෘඩාංග පරීක්ෂා කිරීම සහ සජීවී ආදර්ශන සඳහා අප කාර්යාලයට පැමිණෙන්න.' : lang === 'ta' ? 'வன்பொருள் சோதனை மற்றும் நேரடி காட்சிகளுக்கு அலுவலகத்திற்கு வருகை தரவும்.' : 'Visit our tech desk for hardware testing and live counter simulations.'}
@@ -224,7 +224,7 @@ export default function ContactUsPage({
             </div>
           </article>
           <article className="contact-method-card">
-            <Globe2 className="contact-method-icon" aria-hidden="true" />
+            <span className="contact-method-icon contact-icon-teal"><Globe2 aria-hidden="true" /></span>
             <h3>{lang === 'si' ? 'ගෝලීය වෙබ් අඩවිය' : lang === 'ta' ? 'உலகளாவிய வலைத்தளம்' : 'Global Website'}</h3>
             <p>
               {lang === 'si' ? 'අපගේ ගෝලීය ඩිජිටල් විසඳුම් සහ සේවාවන් ගවේෂණය කරන්න.' : lang === 'ta' ? 'எங்கள் உலகளாவிய டிஜிட்டல் தீர்வுகள் மற்றும் சேவைகளை ஆராயுங்கள்.' : 'Explore our global digital solutions and services.'}
@@ -775,27 +775,31 @@ export default function ContactUsPage({
             {[
               {
                 icon: Zap,
+                tone: 'gold',
                 title: lang === 'si' ? 'කඩිනම් ප්‍රතිචාර' : lang === 'ta' ? 'விரைவான பதில்' : 'Quick Response',
                 desc: lang === 'si' ? 'සාමාන්‍යයෙන් පැය කිහිපයක් ඇතුළත ප්‍රතිචාර දක්වමු.' : lang === 'ta' ? 'பொதுவாக சில மணி நேரங்களுக்குள் பதிலளிப்போம்.' : 'We typically respond within a few hours.'
               },
               {
                 icon: Users,
+                tone: 'green',
                 title: lang === 'si' ? 'විශේෂඥ උපදේශනය' : lang === 'ta' ? 'நிபுணர் ஆலோசனை' : 'Expert Consultation',
                 desc: lang === 'si' ? 'පළපුරුදු මෘදුකාංග ඉංජිනේරුවන්ගෙන් නිවැරදි උපදෙස් ලබාගන්න.' : lang === 'ta' ? 'அனுபவம் வாய்ந்த மென்பொருள் பொறியாளர்களிடம் ஆலோசனை பெறுங்கள்.' : 'Get advice from experienced software engineers.'
               },
               {
                 icon: Layers,
+                tone: 'violet',
                 title: lang === 'si' ? 'නිවැරදි විසඳුම' : lang === 'ta' ? 'சரியான தீர்வு' : 'Right Solution',
                 desc: lang === 'si' ? 'ඔබගේ ව්‍යාපාරික අවශ්‍යතාවයට ගැලපෙන විසඳුමක්.' : lang === 'ta' ? 'உங்கள் வணிகத் தேவைகளுக்கேற்ற தீர்வு.' : 'A solution tailored to your exact business needs.'
               },
               {
                 icon: Headphones,
+                tone: 'blue',
                 title: lang === 'si' ? 'අඛණ්ඩ සහාය' : lang === 'ta' ? 'தொடர் ஆதரவு' : 'Ongoing Support',
                 desc: lang === 'si' ? 'ස්ථාපනයේ සිට දිගුකාලීන ක්‍රියාකාරීත්වය දක්වා මඟපෙන්වීම.' : lang === 'ta' ? 'அமைப்பிலிருந்து நீண்டகால இயக்கம் வரை வழிகாட்டுதல்.' : 'Guidance from setup to long-term operation.'
               }
-            ].map(({ icon: Icon, title, desc }) => (
+            ].map(({ icon: Icon, tone, title, desc }) => (
               <article key={title} className={`contact-why-item ${isDark ? 'text-white' : 'text-brand-ink'}`}>
-                <div className="contact-why-icon"><Icon className="w-5 h-5" /></div>
+                <div className={`contact-why-icon contact-icon-${tone}`}><Icon className="w-5 h-5" aria-hidden="true" /></div>
                 <div>
                   <h3 className="text-sm font-bold">{title}</h3>
                   <p className={`mt-1 text-xs leading-relaxed ${isDark ? 'text-slate-300' : 'text-brand-muted'}`}>{desc}</p>

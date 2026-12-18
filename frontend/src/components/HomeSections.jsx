@@ -286,7 +286,7 @@ export default function HomeSections({ onProduct, onExploreProducts, onOpenSandb
           <div className="reference-grid">
             {process.map(({ icon: Icon, title, titleSi, description, descriptionSi }, index) => (
               <article key={title} className="reference-process reveal-on-scroll" style={{ '--reveal-delay': `${index * 200}ms` }}>
-                <Icon size={34} aria-hidden="true" />
+                <span className={`reference-process-icon reference-process-icon-${index === 0 ? 'violet' : index === 1 ? 'blue' : 'green'}`}><Icon aria-hidden="true" /></span>
                 <h3>{copy(title, titleSi)}</h3>
                 <p className="home-copy">{copy(description, descriptionSi)}</p>
               </article>

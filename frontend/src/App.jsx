@@ -38,6 +38,7 @@ import CareersPage from './pages/CareersPage';
 import JobDetailPage from './pages/JobDetailPage';
 import ApplyPage from './pages/ApplyPage';
 import PortfolioPage from './pages/PortfolioPage';
+import ClientsPage from './pages/ClientsPage';
 import ServicesPage from './pages/ServicesPage';
 import { isServiceRoute, navigate, redirectLegacyHash, routeFromPath, startsBelowHeader } from './routes';
 
@@ -649,7 +650,7 @@ export default function App() {
                 lang={lang}
               />
               <OurProducts lang={lang} />
-              <ClientLogos lang={lang} />
+              <ClientLogos lang={lang} onViewAll={() => handleRouteChange('clients')} />
             </>
           )}
 
@@ -781,7 +782,9 @@ export default function App() {
 
           {currentRoute === 'career-apply' && <ApplyPage jobId={window.location.pathname.split('/')[2]} lang={lang} />}
 
-          {currentRoute === 'portfolio' && <PortfolioPage onContact={() => handleRouteChange('contact')} lang={lang} />}
+          {currentRoute === 'portfolio' && <PortfolioPage onContact={() => handleRouteChange('contact')} onViewAllClients={() => handleRouteChange('clients')} lang={lang} />}
+
+          {currentRoute === 'clients' && <ClientsPage lang={lang} />}
 
           {/* 14. CONTACT US */}
           {currentRoute === 'contact' && (

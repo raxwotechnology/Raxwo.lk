@@ -34,6 +34,7 @@ export const routePaths = {
   'privacy-policy': '/privacy-policy',
   'terms-conditions': '/terms-conditions-tc',
   portfolio: '/portfolio',
+  clients: '/clients',
   'our-team': '/our-team',
   careers: '/careers',
   contact: '/contact',

@@ -1,4 +1,6 @@
 import React from 'react';
+import { ArrowRight } from 'lucide-react';
+import AnimatedWorldMap from './AnimatedWorldMap';
 import './OurProducts.css';
 import './GlobalPresence.css';
 
@@ -17,15 +19,17 @@ export default function GlobalPresence({ lang = 'en' }) {
           ? 'ශ්‍රී ලංකාවේ සිට ලොව පුරා ව්‍යාපාරවල වර්ධනය සඳහා නව්‍ය ඩිජිටල් විසඳුම් අපි ලබා දෙන්නෙමු.'
           : 'From Sri Lanka to the world, we deliver innovative digital solutions that help businesses grow across borders.'}</p>
       </div>
-      <img
-        className="global-presence-map"
-        src="/global-presence-world-map.webp"
-        alt={isSi ? 'රටවල ධජ සලකුණු සහිත ලෝක සිතියම' : 'World map with country flag location pins'}
-        width="1774"
-        height="670"
-        loading="lazy"
-        decoding="async"
-      />
+      <div className="global-presence-map-container">
+        <AnimatedWorldMap className="global-presence-map" lang={lang} />
+        <aside className="global-presence-office" aria-label={isSi ? 'ප්‍රධාන කාර්යාලය' : 'Head Office'}>
+          <span className="global-presence-office-label">{isSi ? 'ප්‍රධාන කාර්යාලය' : 'Head Office'}</span>
+          <h3>{isSi ? 'ශ්‍රී ලංකාව' : 'Sri Lanka'}</h3>
+          <a className="global-presence-office-phone" href="tel:+94743573333">+94 74 357 3333</a>
+          <a className="global-presence-office-directions" href="https://www.google.com/maps/place/?q=place_id:ChIJsYkM3zr_4joRR7-Gq67e8rc" target="_blank" rel="noopener noreferrer">
+            {isSi ? 'ලිපිනය සහ මාර්ග උපදෙස්' : 'Address and Directions'} <ArrowRight size={15} aria-hidden="true" />
+          </a>
+        </aside>
+      </div>
     </section>
   );
 }

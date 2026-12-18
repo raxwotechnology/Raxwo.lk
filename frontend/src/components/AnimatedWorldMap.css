@@ -1,0 +1,41 @@
+.animated-world-map { color: #20b2f5; background: #fff; }
+.animated-world-map > svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.awm-land { fill: currentColor; opacity: .78; }
+.awm-dot { opacity: 0; transform: scale(.35); transform-box: fill-box; transform-origin: center; }
+.awm-started .awm-dot { animation: awm-dot-in .45s ease-out var(--dot-delay) both; }
+.awm-route { fill: none; stroke: #F87171; stroke-width: 1.6; stroke-linecap: round; opacity: 1; stroke-dasharray: 4 4; stroke-dashoffset: 0; transition: opacity .2s, stroke-width .2s; }
+/* Two 14-unit dash periods at the existing 11 SVG units/second drift speed. */
+.awm-started .awm-route { animation: awm-route-in .8s ease-out var(--route-delay) backwards, awm-dashes 2.545454545s linear var(--route-delay) infinite; }
+.awm-highlighted .awm-route { opacity: 1; stroke-width: 1.6; }
+.awm-particle { fill: #ef4444; opacity: 0; }
+.awm-started .awm-particle { animation: awm-particle-in .3s ease 2s forwards; }
+.awm-hub { fill: #20b2f5; opacity: 0; }
+.awm-started .awm-hub { opacity: 1; }
+.awm-hub-ring { fill: none; stroke: #20b2f5; stroke-width: 1.5; transform-box: fill-box; transform-origin: center; }
+.awm-started .awm-hub-ring { animation: awm-pulse 2.4s ease-out infinite; }
+.awm-marker { opacity: 0; }
+.awm-started .awm-marker { animation: awm-marker-in .35s ease-out var(--marker-delay) both; }
+.awm-pin-entrance, .awm-pin { transform-box: view-box; transform-origin: 0 0; }
+.awm-started .awm-pin-entrance { animation: awm-pin-in .35s ease-out var(--marker-delay) both; }
+.awm-pin { cursor: pointer; transition: transform .2s; outline: none; }
+.awm-pin-body { fill: #0d0526; filter: drop-shadow(0 3px 2px #0d05262b); }
+.awm-pin:hover, .awm-pin:focus-visible, .awm-selected .awm-pin { transform: scale(1.12); }
+.awm-pin:focus-visible .awm-pin-body { stroke: #20b2f5; stroke-width: 2; }
+.awm-leader { stroke: #0d0526; stroke-width: .7; opacity: .3; }
+.awm-anchor { fill: #20b2f5; }
+.awm-tooltip rect { fill: #0d0526; }
+.awm-tooltip text { fill: white; font-family: var(--site-font); font-size: 12px; font-weight: 500; text-anchor: middle; }
+.animated-world-map:not(.awm-visible) * { animation-play-state: paused !important; }
+@keyframes awm-dot-in { to { opacity: 1; transform: scale(1); } }
+@keyframes awm-route-in { from { opacity: 0; } }
+@keyframes awm-dashes { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -28; } }
+@keyframes awm-particle-in { to { opacity: .65; } }
+@keyframes awm-pulse { from { transform: scale(.8); opacity: .8; } to { transform: scale(2.7); opacity: 0; } }
+@keyframes awm-marker-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes awm-pin-in { from { transform: scale(.85); } to { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .animated-world-map * { animation: none !important; transition: none !important; }
+  .awm-dot, .awm-marker, .awm-hub { opacity: 1; transform: none; }
+  .awm-route { stroke-dashoffset: 0; }
+  .awm-particle, .awm-hub-ring { display: none; }
+}
