@@ -109,14 +109,15 @@ export default function App() {
   const [currencyRates, setCurrencyRates] = useState({
     LKR: { symbol: "LKR", rate: 1, name: "Sri Lankan Rupee" }
   });
-  const [lang, setLang] = useState(() => {
-    const savedLang = localStorage.getItem('raxwo_lang');
-    return savedLang === 'si' ? 'si' : 'en';
-  });
+  // Language is intentionally session-local. A fresh app load starts in
+  // English, while the existing state continues to flow through internal
+  // navigation until the user changes it.
+  const [lang, setLang] = useState('en');
 
   useEffect(() => {
     document.documentElement.lang = lang;
-    localStorage.setItem('raxwo_lang', lang);
+    // Clear the legacy persisted preference so it cannot affect future loads.
+    localStorage.removeItem('raxwo_lang');
   }, [lang]);
 
   const handleLangChange = (nextLang) => {
