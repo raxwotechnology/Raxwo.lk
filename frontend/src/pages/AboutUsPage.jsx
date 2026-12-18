@@ -700,8 +700,8 @@ function ReferenceAboutUsPage({ onContactClick, lang = 'en' }) {
     { ...aboutValues[0], title: 'නවෝත්පාදනය පළමුව', description: 'සංකීර්ණ ගැටලු විසඳීමට නව තාක්ෂණයන් සහ නිර්මාණාත්මක ප්‍රවේශයන් භාවිත කරමු.' },
     { ...aboutValues[1], title: 'පාරිභෝගික මූලිකත්වය', description: 'අපගේ සෑම තීරණයකම පාරිභෝගික සාර්ථකත්වය සහ තෘප්තිය මූලික කර ගනිමු.' },
     { ...aboutValues[2], title: 'ගුණාත්මකභාවය සහ විශ්වාසය', description: 'වසර ගණනාවක් විශ්වාසයෙන් භාවිත කළ හැකි ශක්තිමත්, පරීක්ෂිත හා ආරක්ෂිත විසඳුම් ලබා දෙමු.' },
-    { ...aboutValues[3], title: 'සහයෝගී ආත්මය', description: 'දක්ෂ පුද්ගලයන් විවෘතව එකට වැඩ කරන විට හොඳම ප්‍රතිඵල ලැබෙන බව අපි විශ්වාස කරමු.' },
-    { ...aboutValues[4], title: 'ප්‍රතිඵල කේන්ද්‍රිත', description: 'අපගේ වැඩ ඔබේ ව්‍යාපාරයට ගෙනෙන සැබෑ බලපෑමෙන් සාර්ථකත්වය මනිමු.' },
+    { ...aboutValues[3], title: 'කණ්ඩායම් සහයෝගය', description: 'දක්ෂ පුද්ගලයන් විවෘතව එකට වැඩ කරන විට හොඳම ප්‍රතිඵල ලැබෙන බව අපි විශ්වාස කරමු.' },
+    { ...aboutValues[4], title: 'ප්‍රතිඵල', description: 'අපගේ වැඩ ඔබේ ව්‍යාපාරයට ගෙනෙන සැබෑ බලපෑමෙන් සාර්ථකත්වය මනිමු.' },
     { ...aboutValues[5], title: 'ගෝලීය දැක්ම', description: 'ශ්‍රී ලාංකීය මූලයන් සහ ගෝලීය ප්‍රමිතීන් සමඟ රටවල් 15කට වැඩි ගණනක පාරිභෝගිකයන්ට සේවය කරමු.' },
   ] : aboutValues;
   const milestones = isSi ? [
@@ -744,7 +744,7 @@ function ReferenceAboutUsPage({ onContactClick, lang = 'en' }) {
           <div className="about-section-heading">
             <span className="about-badge">{isSi ? 'අපගේ වටිනාකම්' : 'Our Values'}</span>
             <h2 id="about-values-title">{isSi ? 'අපව මෙහෙයවන' : 'What'} <span>{isSi ? 'දේ' : 'Drives Us'}</span></h2>
-            <p>{isSi ? 'සෑම තීරණයක්, සෑම කේත පේළියක් සහ සෑම පාරිභෝගික සම්බන්ධතාවක්ම මෙහෙයවන මූලික වටිනාකම් හයයි.' : 'Six core values that guide every decision, every line of code, and every client interaction.'}</p>
+            <p>{isSi ? 'සෑම තීරණයක්, සෑම කේත පේළියක් සහ සෑම පාරිභෝගික සම්බන්ධතාවක්ම මෙහෙයවන මූලික වටිනාකම් හය.' : 'Six core values that guide every decision, every line of code, and every client interaction.'}</p>
           </div>
           <div className="about-values-grid">
             {values.map(({ icon: Icon, tone, title, description }) => (

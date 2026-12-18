@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Briefcase, Check, FolderOpen, Globe, House, Info, Layers, LogOut, Menu, MessageSquare, Package, ShieldCheck, Tag, Users, X } from 'lucide-react';
 import { getTranslation } from '../i18n/translations';
 import { isPlainClick, isServiceRoute, routePath, startsBelowHeader } from '../routes';
@@ -22,6 +22,7 @@ export default function Navbar({
   const [userDropdown, setUserDropdown] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const languageSelectorRef = useRef(null);
 
   useEffect(() => {
     const updateScroll = () => setIsScrolled(window.scrollY > 60);
@@ -29,6 +30,24 @@ export default function Navbar({
     window.addEventListener('scroll', updateScroll, { passive: true });
     return () => window.removeEventListener('scroll', updateScroll);
   }, []);
+
+  useEffect(() => {
+    if (!langDropdown) return undefined;
+
+    const closeOnOutsidePointer = (event) => {
+      if (!languageSelectorRef.current?.contains(event.target)) setLangDropdown(false);
+    };
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape') setLangDropdown(false);
+    };
+
+    document.addEventListener('pointerdown', closeOnOutsidePointer);
+    document.addEventListener('keydown', closeOnEscape);
+    return () => {
+      document.removeEventListener('pointerdown', closeOnOutsidePointer);
+      document.removeEventListener('keydown', closeOnEscape);
+    };
+  }, [langDropdown]);
 
   const isDark = theme === 'dark';
   const hasDarkHeader = isScrolled || currentRoute === 'product-detail' || startsBelowHeader(currentRoute);
@@ -109,11 +128,11 @@ export default function Navbar({
         <div className="site-nav-actions ml-auto flex items-center justify-end gap-2">
           
           {/* Language Selector */}
-          <div className="relative">
+          <div ref={languageSelectorRef} className="relative">
             <button
               aria-label={currentLang === 'si' ? 'භාෂාව තෝරන්න' : 'Select language'}
               onClick={() => {
-                setLangDropdown(!langDropdown);
+                setLangDropdown(isOpen => !isOpen);
                 setUserDropdown(false);
               }}
               className={`site-language-toggle flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-sm font-medium cursor-pointer transition-colors ${

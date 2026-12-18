@@ -63,11 +63,6 @@ html:lang(si) .about-legacy-page.text-white > section:first-child h1 {
   color: #fff;
 }
 
-html:lang(si) .product-detail-hero .page-hero-copy {
-  font-size: 14px;
-  line-height: 1.8;
-}
-
 /* Product-detail sections reuse the approved Home subsection type scale. */
 html:lang(si) .product-detail-page .our-products-intro > h2 {
   font-family: var(--site-font);
@@ -78,11 +73,13 @@ html:lang(si) .product-detail-page .our-products-intro > h2 {
 }
 
 html:lang(si) .product-detail-page .our-products-intro > p,
+html:lang(si) .product-detail-page .product-detail-hero .page-hero-copy,
+html:lang(si) .product-detail-page .product-walkthrough-description,
 html:lang(si) .product-detail-page .product-overview-cta-copy,
 html:lang(si) .product-detail-page .product-detail-module-description {
-  font-family: var(--site-font);
+  font-family: 'Noto Sans Sinhala', Poppins, system-ui, sans-serif;
   font-size: var(--site-copy-size);
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1.8;
   letter-spacing: normal;
 }

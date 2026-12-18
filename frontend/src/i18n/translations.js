@@ -467,7 +467,7 @@ export const translations = {
     teamCultureDescription: "ඉංජිනේරු විශිෂ්ටත්වය සහ සේවාදායක විශ්වාසය මත සහයෝගී, වර්ධන කේන්ද්‍රගත සංස්කෘතියක් අපි ගොඩනඟමු.",
     teamCultureInnovation: "නවෝත්පාදනයට ප්‍රමුඛතාව",
     teamCultureInnovationDescription: "අර්ථවත් ව්‍යාපාරික ගැටලු විසඳීමට නවීන තාක්ෂණය භාවිතා කරමු.",
-    teamCultureCollaboration: "සහයෝගී ආත්මය",
+    teamCultureCollaboration: "කණ්ඩායම් සහයෝගය",
     teamCultureCollaborationDescription: "ඉංජිනේරුවන්, නිර්මාණකරුවන් සහ ව්‍යාපාරික මනස් එකිනෙකාගෙන් ඉගෙන ගනිති.",
     teamCultureGrowth: "අඛණ්ඩ වර්ධනය",
     teamCultureGrowthDescription: "උපදේශනය සහ සැබෑ ව්‍යාපෘති හිමිකම වෘත්තීය වර්ධනයට උපකාරී වේ.",
