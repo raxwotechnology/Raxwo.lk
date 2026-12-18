@@ -1,20 +1,32 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { ArrowRight, Building2 } from 'lucide-react';
-import { clients } from '../data/clients';
+import useClients from '../hooks/useClients';
 import { getTranslation } from '../i18n/translations';
 import { navigate } from '../routes';
 import './ClientLogos.css';
 
-export function ClientCard({ client: { id, name, logoUrl } }) {
-  return <li className="client-logo-card" key={id}>
+function ClientLogo({ logoUrl }) {
+  const [failed, setFailed] = useState(false);
+  return logoUrl && !failed
+    ? <img src={logoUrl} alt="" loading="lazy" onError={() => setFailed(true)} />
+    : <Building2 size={24} strokeWidth={1.8} />;
+}
+
+export function ClientCard({ client: { name, logoUrl } }) {
+  return <li className="client-logo-card">
     <span className="client-logo-card-icon" aria-hidden="true">
-      {logoUrl ? <img src={logoUrl} alt="" /> : <Building2 size={24} strokeWidth={1.8} />}
+      <ClientLogo key={logoUrl} logoUrl={logoUrl} />
     </span>
     <span className="client-logo-card-name">{name}</span>
   </li>;
 }
 
 export default function ClientLogos({ lang = 'en', onViewAll = () => navigate('clients') }) {
+  const { clients } = useClients();
+
+  // Preserve main's behavior: omit this promotional section until clients exist.
+  if (!clients.length) return null;
+
   return (
     <section className="client-logos" aria-labelledby="client-logos-title">
       <div className="client-logos-intro">

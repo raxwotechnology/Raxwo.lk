@@ -1,59 +1,12 @@
-// Replace placeholder names and logoUrl values here when client assets are available.
-export const clients = [
-  { id: 'client-01', name: 'Client 1', logoUrl: null },
-  { id: 'client-02', name: 'Client 2', logoUrl: null },
-  { id: 'client-03', name: 'Client 3', logoUrl: null },
-  { id: 'client-04', name: 'Client 4', logoUrl: null },
-  { id: 'client-05', name: 'Client 5', logoUrl: null },
-  { id: 'client-06', name: 'Client 6', logoUrl: null },
-  { id: 'client-07', name: 'Client 7', logoUrl: null },
-  { id: 'client-08', name: 'Client 8', logoUrl: null },
-  { id: 'client-09', name: 'Client 9', logoUrl: null },
-  { id: 'client-10', name: 'Client 10', logoUrl: null },
-  { id: 'client-11', name: 'Client 11', logoUrl: null },
-  { id: 'client-12', name: 'Client 12', logoUrl: null },
-  { id: 'client-13', name: 'Client 13', logoUrl: null },
-  { id: 'client-14', name: 'Client 14', logoUrl: null },
-  { id: 'client-15', name: 'Client 15', logoUrl: null },
-  { id: 'client-16', name: 'Client 16', logoUrl: null },
-  { id: 'client-17', name: 'Client 17', logoUrl: null },
-  { id: 'client-18', name: 'Client 18', logoUrl: null },
-  { id: 'client-19', name: 'Client 19', logoUrl: null },
-  { id: 'client-20', name: 'Client 20', logoUrl: null },
-  { id: 'client-21', name: 'Client 21', logoUrl: null },
-  { id: 'client-22', name: 'Client 22', logoUrl: null },
-  { id: 'client-23', name: 'Client 23', logoUrl: null },
-  { id: 'client-24', name: 'Client 24', logoUrl: null },
-  { id: 'client-25', name: 'Client 25', logoUrl: null },
-  { id: 'client-26', name: 'Client 26', logoUrl: null },
-  { id: 'client-27', name: 'Client 27', logoUrl: null },
-  { id: 'client-28', name: 'Client 28', logoUrl: null },
-  { id: 'client-29', name: 'Client 29', logoUrl: null },
-  { id: 'client-30', name: 'Client 30', logoUrl: null },
-  { id: 'client-31', name: 'Client 31', logoUrl: null },
-  { id: 'client-32', name: 'Client 32', logoUrl: null },
-  { id: 'client-33', name: 'Client 33', logoUrl: null },
-  { id: 'client-34', name: 'Client 34', logoUrl: null },
-  { id: 'client-35', name: 'Client 35', logoUrl: null },
-  { id: 'client-36', name: 'Client 36', logoUrl: null },
-  { id: 'client-37', name: 'Client 37', logoUrl: null },
-  { id: 'client-38', name: 'Client 38', logoUrl: null },
-  { id: 'client-39', name: 'Client 39', logoUrl: null },
-  { id: 'client-40', name: 'Client 40', logoUrl: null },
-  { id: 'client-41', name: 'Client 41', logoUrl: null },
-  { id: 'client-42', name: 'Client 42', logoUrl: null },
-  { id: 'client-43', name: 'Client 43', logoUrl: null },
-  { id: 'client-44', name: 'Client 44', logoUrl: null },
-  { id: 'client-45', name: 'Client 45', logoUrl: null },
-  { id: 'client-46', name: 'Client 46', logoUrl: null },
-  { id: 'client-47', name: 'Client 47', logoUrl: null },
-  { id: 'client-48', name: 'Client 48', logoUrl: null },
-  { id: 'client-49', name: 'Client 49', logoUrl: null },
-  { id: 'client-50', name: 'Client 50', logoUrl: null },
-  { id: 'client-51', name: 'Client 51', logoUrl: null },
-  { id: 'client-52', name: 'Client 52', logoUrl: null },
-  { id: 'client-53', name: 'Client 53', logoUrl: null },
-  { id: 'client-54', name: 'Client 54', logoUrl: null },
-  { id: 'client-55', name: 'Client 55', logoUrl: null },
-  { id: 'client-56', name: 'Client 56', logoUrl: null },
-];
+// Normalize the API's legacy `logo` field at the boundary. UI consumers use logoUrl.
+export function normalizeClient({ logo, logoUrl, ...client }) {
+  return { ...client, logoUrl: logoUrl ?? logo ?? null };
+}
+
+export async function fetchClients(signal) {
+  const response = await fetch('/api/client-directory', { signal });
+  if (!response.ok) throw new Error('Could not load the client list.');
+  const { clients } = await response.json();
+  if (!Array.isArray(clients)) throw new Error('Invalid client list.');
+  return clients.map(normalizeClient);
+}

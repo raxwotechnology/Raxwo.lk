@@ -1,5 +1,8 @@
 export const translations = {
   en: {
+    clientsLoading: 'Loading clients…',
+    clientsLoadError: 'Unable to load clients. Please try again later.',
+    clientsEmpty: 'No clients to display yet.',
     viewAllClients: 'View All Clients',
     clientsHeroBadge: 'Our Clients',
     clientsHeroTitleFirst: 'Trusted by Businesses',
@@ -329,6 +332,9 @@ export const translations = {
   },
 
   si: {
+    clientsLoading: 'සේවාලාභීන් පූරණය වෙමින් පවතී…',
+    clientsLoadError: 'සේවාලාභීන් පූරණය කළ නොහැක. කරුණාකර පසුව නැවත උත්සාහ කරන්න.',
+    clientsEmpty: 'පෙන්වීමට සේවාලාභීන් තවම නොමැත.',
     viewAllClients: 'සියලුම සේවාලාභීන් බලන්න',
     clientsHeroBadge: 'අපගේ සේවාලාභීන්',
     clientsHeroTitleFirst: 'ශ්‍රී ලංකාව පුරා ව්‍යාපාරවල',

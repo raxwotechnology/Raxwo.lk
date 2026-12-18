@@ -67,3 +67,16 @@ export const seasonalCampaigns = {
 };
 
 export const activeSeasonalCampaign = seasonalCampaigns.christmas;
+
+export function getSeasonalCampaign(settings) {
+  if (!settings) return activeSeasonalCampaign;
+  const preset = Object.values(seasonalCampaigns).find(campaign => campaign.theme === settings.theme);
+  return { ...activeSeasonalCampaign, ...preset, ...settings };
+}
+
+export async function fetchSeasonalPromotion(signal) {
+  const response = await fetch('/api/seasonal-promotion', { signal });
+  if (!response.ok) throw new Error('Could not load the homepage offer settings.');
+  const { settings } = await response.json();
+  return settings;
+}

@@ -1,7 +1,7 @@
 import { Building2 } from 'lucide-react';
 import HeroBadge from '../components/HeroBadge';
 import { ClientCard } from '../components/ClientLogos';
-import { clients } from '../data/clients';
+import useClients from '../hooks/useClients';
 import { getTranslation } from '../i18n/translations';
 import './ProductsPage.css';
 import '../components/OurProducts.css';
@@ -10,6 +10,7 @@ import './ClientsPage.css';
 
 export default function ClientsPage({ lang = 'en' }) {
   const t = (key) => getTranslation(lang, key);
+  const { clients, status } = useClients();
 
   return <div className="clients-page">
     <section className="software-products-hero page-hero-dark" aria-labelledby="clients-hero-title">
@@ -29,9 +30,12 @@ export default function ClientsPage({ lang = 'en' }) {
         <span className="our-products-underline" aria-hidden="true" />
         <p>{t('clientsDirectoryDescription')}</p>
       </div>
-      <ul className="client-logos-grid">
-        {clients.slice(0, 50).map((client) => <ClientCard client={client} key={client.id} />)}
-      </ul>
+      {status === 'loading' ? <p className="clients-directory-status" role="status">{t('clientsLoading')}</p>
+        : status === 'error' ? <p className="clients-directory-status" role="alert">{t('clientsLoadError')}</p>
+          : clients.length === 0 ? <p className="clients-directory-status" role="status">{t('clientsEmpty')}</p>
+            : <ul className="client-logos-grid">
+              {clients.map((client) => <ClientCard client={client} key={client.id} />)}
+            </ul>}
     </section>
   </div>;
 }

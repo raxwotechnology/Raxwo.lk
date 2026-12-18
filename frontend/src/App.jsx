@@ -1,10 +1,11 @@
-import React, { useCallback, useState, useEffect } from 'react';
+import React, { useCallback, useState, useEffect, useMemo } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import OurProducts from './components/OurProducts';
 import ClientLogos from './components/ClientLogos';
 import WhyChooseRaxwo from './components/WhyChooseRaxwo';
 import HomeSections from './components/HomeSections';
+import { fetchSeasonalPromotion, getSeasonalCampaign } from './data/seasonalCampaigns';
 import SeasonalPromotion from './components/SeasonalPromotion';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
@@ -92,6 +93,8 @@ export default function App() {
 
   const [products, setProducts] = useState([]);
   const [footerProductIds, setFooterProductIds] = useState(null);
+  const [promotionSettings, setPromotionSettings] = useState(undefined);
+  const seasonalCampaign = useMemo(() => getSeasonalCampaign(promotionSettings), [promotionSettings]);
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [cartItem, setCartItem] = useState({
     product: {
@@ -256,6 +259,9 @@ export default function App() {
   useEffect(() => {
     const controller = new AbortController();
     fetchFooterProductIds(controller.signal).then(setFooterProductIds).catch(() => {});
+    fetchSeasonalPromotion(controller.signal)
+      .then(settings => { if (!controller.signal.aborted) setPromotionSettings(settings); })
+      .catch(() => { if (!controller.signal.aborted) setPromotionSettings(null); });
     return () => controller.abort();
   }, []);
 
@@ -574,7 +580,7 @@ export default function App() {
           {currentRoute === 'home' && (
             <>
               <Hero lang={lang} onQuote={() => setIsInquiryModalOpen(true)} />
-              <SeasonalPromotion lang={lang} />
+              {promotionSettings !== undefined && <SeasonalPromotion campaign={seasonalCampaign} lang={lang} />}
               <OurProducts lang={lang} />
               <HomeSections
                 catalog={products}
@@ -747,6 +753,7 @@ export default function App() {
               theme={theme}
               onSessionExpired={handleAdminSessionExpired}
               onFooterProductsSave={setFooterProductIds}
+              onSeasonalPromotionSave={setPromotionSettings}
               onProductChange={(id, product) => {
                 setProducts(products => {
                   if (!product) return products.filter(item => item.id !== id);
