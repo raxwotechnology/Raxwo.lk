@@ -1,5 +1,7 @@
 export const translations = {
   en: {
+    clientsCountryFilters: 'Filter clients by country',
+    clientsCountryEmpty: 'No clients listed for this country yet.',
     clientsLoading: 'Loading clients…',
     clientsLoadError: 'Unable to load clients. Please try again later.',
     clientsEmpty: 'No clients to display yet.',
@@ -332,6 +334,8 @@ export const translations = {
   },
 
   si: {
+    clientsCountryFilters: 'රට අනුව සේවාලාභීන් තෝරන්න',
+    clientsCountryEmpty: 'මෙම රට සඳහා සේවාලාභීන් තවම ලැයිස්තුගත කර නොමැත.',
     clientsLoading: 'සේවාලාභීන් පූරණය වෙමින් පවතී…',
     clientsLoadError: 'සේවාලාභීන් පූරණය කළ නොහැක. කරුණාකර පසුව නැවත උත්සාහ කරන්න.',
     clientsEmpty: 'පෙන්වීමට සේවාලාභීන් තවම නොමැත.',
