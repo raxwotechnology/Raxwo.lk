@@ -20,7 +20,7 @@ const productLogos = [
 
 export default function OurProducts({ className = '', lang = 'en' }) {
   return (
-    <section className={`our-products ${className}`.trim()} aria-labelledby="our-products-title">
+    <section id="our-products" className={`our-products ${className}`.trim()} aria-labelledby="our-products-title">
       <div className="our-products-intro">
         <span className="reference-label">{lang === 'si' ? 'අපගේ විසඳුම්' : 'Our Solutions'}</span>
         <h2 id="our-products-title">{lang === 'si' ? <>අපගේ <span>නිෂ්පාදන</span></> : <>Our <span>Products</span></>}</h2>

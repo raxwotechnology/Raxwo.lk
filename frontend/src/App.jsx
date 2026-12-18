@@ -5,6 +5,7 @@ import OurProducts from './components/OurProducts';
 import ClientLogos from './components/ClientLogos';
 import WhyChooseRaxwo from './components/WhyChooseRaxwo';
 import HomeSections from './components/HomeSections';
+import SeasonalPromotion from './components/SeasonalPromotion';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
 import { fetchFooterProductIds } from './data/footerProducts';
@@ -572,6 +573,7 @@ export default function App() {
           {currentRoute === 'home' && (
             <>
               <Hero lang={lang} onQuote={() => setIsInquiryModalOpen(true)} />
+              <SeasonalPromotion lang={lang} />
               <OurProducts lang={lang} />
               <HomeSections
                 catalog={products}
