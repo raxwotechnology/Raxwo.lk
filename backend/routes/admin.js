@@ -6,8 +6,9 @@ const Inquiry = require('../models/Inquiry');
 const Order = require('../models/Order');
 const User = require('../models/User');
 const { verifyToken, requireRole } = require('../middleware/auth');
-const { inMemoryOrders, inMemoryInquiries, saveStore, updatePortfolioLink, updateFooterProductIds } = require('../store');
+const { inMemoryOrders, inMemoryInquiries, saveStore, updatePortfolioLink, updateFooterProductIds, updateSeasonalPromotion } = require('../store');
 
+const { validateSeasonalPromotion } = require('../seasonalPromotion');
 const { buildEntry, isManagedId, listManagedEntries, publishEntry, changeEntry } = require('../catalogPublishing');
 
 function isDBConnected() {
@@ -19,6 +20,21 @@ router.use(verifyToken);
 router.use(requireRole(['super_admin', 'sales_admin']));
 
 const superAdminOnly = requireRole(['super_admin']);
+
+router.put('/seasonal-promotion', superAdminOnly, (req, res, next) => {
+  let settings;
+  try {
+    settings = validateSeasonalPromotion(req.body);
+  } catch (error) {
+    return res.status(400).json({ message: error.message });
+  }
+  try {
+    updateSeasonalPromotion(settings);
+    return res.json({ settings });
+  } catch (error) {
+    return next(error);
+  }
+});
 
 router.put('/footer-products', superAdminOnly, (req, res, next) => {
   const { productIds } = req.body ?? {};

@@ -79,7 +79,7 @@ function NewYearDecorations() {
           <g stroke="#20b2f5" strokeWidth="1.8"><path d="m258 78 0-48m0 48 35-30m-35 30 39 10m-39-10-24 34m24-34-35-2m35 2 15 38" /><circle cx="258" cy="78" r="6" /></g>
         </g>
       </svg>
-      <span className="seasonal-balloon balloon-gold" /><span className="seasonal-balloon balloon-blue" /><strong>2027</strong>
+      <span className="seasonal-balloon balloon-gold" /><span className="seasonal-balloon balloon-blue" />
     </div>
   );
 }
@@ -99,7 +99,7 @@ export default function SeasonalPromotion({ campaign = activeSeasonalCampaign, l
   const [isVisible, setIsVisible] = useState(() => isCampaignActive(campaign));
   const [isInView, setIsInView] = useState(true);
   const sectionRef = useRef(null);
-  const t = (key) => getTranslation(lang, key);
+  const t = (key, field = key) => campaign.copy?.[field] || getTranslation(lang, key);
 
   useEffect(() => {
     const updateCountdown = () => {
@@ -117,7 +117,7 @@ export default function SeasonalPromotion({ campaign = activeSeasonalCampaign, l
     const observer = new IntersectionObserver(([entry]) => setIsInView(entry.isIntersecting), { rootMargin: '120px 0px' });
     observer.observe(sectionRef.current);
     return () => observer.disconnect();
-  }, []);
+  }, [isVisible]);
 
   if (!isVisible) return null;
 
@@ -138,27 +138,30 @@ export default function SeasonalPromotion({ campaign = activeSeasonalCampaign, l
         <SeasonalDecorations theme={campaign.theme} animationEnabled={campaign.animationEnabled} />
         <div className="seasonal-promotion-grid">
           <div className="seasonal-promotion-copy">
-            <span className="seasonal-promotion-badge">{t(campaign.badgeKey)}</span>
-            <h2 id="seasonal-promotion-title"><span>{t(campaign.headingKey)}</span><span className="seasonal-promotion-accent">{t(campaign.accentHeadingKey)}</span></h2>
-            <p className="seasonal-promotion-description">{t(campaign.descriptionKey)}</p>
+            <span className="seasonal-promotion-badge">{t(campaign.badgeKey, 'badgeKey')}</span>
+            <h2 id="seasonal-promotion-title"><span>{t(campaign.headingKey, 'headingKey')}</span><span className="seasonal-promotion-accent">{t(campaign.accentHeadingKey, 'accentHeadingKey')}</span></h2>
+            <p className="seasonal-promotion-description">{t(campaign.descriptionKey, 'descriptionKey')}</p>
             <div className="seasonal-promotion-actions">
-              <a href="#our-products" className="seasonal-button seasonal-button-primary" onClick={handleExplore}>{t(campaign.primaryCtaKey)} <ArrowRight size={16} aria-hidden="true" /></a>
-              <a href={routePath('contact')} className="seasonal-button seasonal-button-secondary" onClick={handleContact}><Mail size={15} aria-hidden="true" /> {t(campaign.secondaryCtaKey)}</a>
+              <a href="#our-products" className="seasonal-button seasonal-button-primary" onClick={handleExplore}>{t(campaign.primaryCtaKey, 'primaryCtaKey')} <ArrowRight size={16} aria-hidden="true" /></a>
+              <a href={routePath('contact')} className="seasonal-button seasonal-button-secondary" onClick={handleContact}><Mail size={15} aria-hidden="true" /> {t(campaign.secondaryCtaKey, 'secondaryCtaKey')}</a>
             </div>
           </div>
           <div className="seasonal-promotion-offer">
-            <span className="seasonal-promotion-save-label">{t(campaign.discountLabelKey)}</span>
-            <div className="seasonal-promotion-discount"><strong>{campaign.discountPercentage}%</strong><span>OFF</span></div>
-            <p>{t(campaign.supportingTextKey)}</p>
-            <span className="seasonal-countdown-heading">{t(campaign.countdownHeadingKey)}</span>
-            <div className="seasonal-countdown" aria-label={`${t(campaign.countdownHeadingKey)}: ${remaining.days} days, ${remaining.hours} hours, ${remaining.minutes} minutes, ${remaining.seconds} seconds`}>
+            <span className="seasonal-promotion-save-label">{t(campaign.discountLabelKey, 'discountLabelKey')}</span>
+            <div className="seasonal-promotion-discount"><strong>{campaign.discountPercentage}%</strong><span>{campaign.copy?.discountSuffix || 'OFF'}</span></div>
+            <p>{t(campaign.supportingTextKey, 'supportingTextKey')}</p>
+            {campaign.showCountdown !== false && <>
+            <span className="seasonal-countdown-heading">{t(campaign.countdownHeadingKey, 'countdownHeadingKey')}</span>
+            <div className="seasonal-countdown" aria-label={`${t(campaign.countdownHeadingKey, 'countdownHeadingKey')}: ${remaining.days} days, ${remaining.hours} hours, ${remaining.minutes} minutes, ${remaining.seconds} seconds`}>
               <CountdownBox label={t('seasonalDays')} value={remaining.days} /><CountdownBox label={t('seasonalHours')} value={remaining.hours} /><CountdownBox label={t('seasonalMinutes')} value={remaining.minutes} /><CountdownBox label={t('seasonalSeconds')} value={remaining.seconds} />
             </div>
+            </>}
           </div>
         </div>
-        <p className="seasonal-promotion-footer">{t(campaign.footerKey)}{' '}<a href={routePath('terms-conditions')} onClick={(event) => { if (!isPlainClick(event)) return; event.preventDefault(); navigate('terms-conditions'); }}>{t('seasonalTerms')}</a></p>
+        <p className="seasonal-promotion-footer">{t(campaign.footerKey, 'footerKey')}{' '}<a href={routePath('terms-conditions')} onClick={(event) => { if (!isPlainClick(event)) return; event.preventDefault(); navigate('terms-conditions'); }}>{t('seasonalTerms')}</a></p>
       </div>
       {campaign.theme === 'christmas' && <ChristmasTree />}
+      {campaign.theme === 'new-year' && <strong className="seasonal-new-year-number" aria-hidden="true">2027</strong>}
     </section>
   );
 }

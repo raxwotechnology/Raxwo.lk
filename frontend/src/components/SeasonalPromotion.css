@@ -50,7 +50,12 @@
 .seasonal-balloon::after { position: absolute; top: 53px; left: 22px; width: 1px; height: 92px; background: rgba(255,255,255,.34); content: ''; transform: rotate(6deg); transform-origin: top; }
 .balloon-gold { right: 8%; bottom: 40px; background: radial-gradient(circle at 35% 30%, #fff0b1 0 5%, #f4d38c 20%, #b18a43 100%); animation: seasonal-balloon-float 5s ease-in-out infinite; }
 .balloon-blue { right: 14%; bottom: 72px; width: 37px; height: 48px; background: radial-gradient(circle at 35% 30%, #a3e6ff 0 5%, #20b2f5 23%, #15599a 100%); animation: seasonal-balloon-float 5.5s ease-in-out -.9s infinite; }
-.seasonal-new-year-art strong { position: absolute; right: 3%; bottom: -4px; color: rgba(244, 211, 140, .86); font-size: clamp(92px, 13vw, 160px); font-weight: 800; line-height: .8; letter-spacing: -.08em; text-shadow: 0 6px 25px rgba(244, 211, 140, .14); }
+.seasonal-new-year-number { position: relative; z-index: 2; display: block; width: max-content; margin: 0 clamp(16px, 2vw, 32px) 16px auto; color: #f4d38c; font-size: clamp(72px, 8vw, 104px); font-weight: 800; line-height: .9; letter-spacing: -.06em; text-shadow: 0 6px 25px rgba(244, 211, 140, .14); pointer-events: none; }
+
+@media (min-width: 1450px) {
+  .seasonal-promotion--new-year .seasonal-countdown { max-width: 350px; }
+  .seasonal-new-year-number { position: absolute; right: clamp(16px, 1.4vw, 32px); bottom: 14px; margin: 0; font-size: clamp(104px, 7.4vw, 140px); }
+}
 @keyframes seasonal-discount-pulse { 0%, 100% { opacity: .88; } 50% { opacity: 1; text-shadow: 0 0 32px rgba(244, 211, 140, .48); } }
 @keyframes seasonal-countdown-flip { from { opacity: .55; transform: rotateX(-13deg) translateY(-2px); } to { opacity: 1; transform: rotateX(0) translateY(0); } }
 @keyframes seasonal-light-glow { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
@@ -88,7 +93,7 @@
   .seasonal-countdown { max-width: none; }
   .seasonal-tree { width: 145px; right: 20px; bottom: 8px; }
   .seasonal-promotion-copy, .seasonal-promotion-offer { max-width: 640px; }
-  .seasonal-new-year-art strong { right: -1%; font-size: 112px; }
+  .seasonal-promotion--new-year .seasonal-promotion-inner { padding-bottom: 22px; }
 }
 @media (max-width: 520px) {
   .seasonal-promotion-inner { width: min(100% - 32px, 1160px); padding-top: 52px; }
@@ -104,7 +109,6 @@
   .seasonal-santa-flight { top: 5px; left: -290px; width: 280px; }
   .seasonal-fireworks { width: 70%; right: -8%; }
   .seasonal-tree { right: 16px; width: 132px; }
-  .seasonal-new-year-art strong { right: -7%; bottom: 1px; font-size: 88px; opacity: .72; }
   .seasonal-balloon { transform: scale(.75); transform-origin: bottom; }
 }
 @media (prefers-reduced-motion: reduce) {

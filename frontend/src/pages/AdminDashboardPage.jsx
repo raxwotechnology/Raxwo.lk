@@ -1,16 +1,17 @@
 import React, { useState, useEffect } from 'react';
 import { 
   Users, DollarSign, ShoppingCart, ShieldCheck, 
-  Search, Filter, CheckCircle2, FileText,
+  Search, Filter, CheckCircle2, FileText, Tag,
   ArrowUpRight, LogOut, RefreshCw,
   Package, Edit3, X, Lock, Check, Image as ImageIcon, Link2
 } from 'lucide-react';
+import AdminSeasonalPromotion from './AdminSeasonalPromotion';
 import AdminFooterProducts from './AdminFooterProducts';
 import AdminPublishTemplate from './AdminPublishTemplate';
 import AdminPortfolioLinks from './AdminPortfolioLinks';
 import { curatedPresets, defaultProductImages } from '../data/productImages';
 
-export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogout, onProductChange, onFooterProductsSave }) {
+export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogout, onProductChange, onFooterProductsSave, onSeasonalPromotionSave }) {
   const isDark = theme === 'dark';
   const isSuperAdmin = currentUser && currentUser.role === 'super_admin';
 
@@ -361,6 +362,7 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
           { id: 'portfolio', label: 'Portfolio Links', icon: Link2 },
           ...(isSuperAdmin ? [
             { id: 'footer-products', label: 'Footer Products', icon: Link2 },
+            { id: 'seasonal-promotion', label: 'Homepage Offer Banner', icon: Tag },
             { id: 'publish-portfolio', label: 'Add Portfolio', icon: ImageIcon },
             { id: 'publish-plan', label: 'Add Pricing Plan', icon: DollarSign },
             { id: 'publish-product', label: 'Add Software Product', icon: Package },
@@ -397,6 +399,10 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
       </div>
 
       {activeTab === 'portfolio' && <AdminPortfolioLinks getAuthHeaders={getAuthHeaders} />}
+
+      {isSuperAdmin && activeTab === 'seasonal-promotion' && (
+        <AdminSeasonalPromotion getAuthHeaders={getAuthHeaders} onSave={onSeasonalPromotionSave} />
+      )}
 
       {isSuperAdmin && activeTab === 'footer-products' && (
         <AdminFooterProducts products={adminProducts} getAuthHeaders={getAuthHeaders} onSave={onFooterProductsSave} />
