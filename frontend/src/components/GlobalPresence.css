@@ -60,6 +60,8 @@
   text-decoration: none;
 }
 
+.global-presence-office-phone + .global-presence-office-phone { margin-top: 6px; }
+
 .global-presence-office-directions {
   display: inline-flex;
   align-items: center;

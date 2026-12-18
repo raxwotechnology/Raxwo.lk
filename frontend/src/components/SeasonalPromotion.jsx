@@ -124,7 +124,7 @@ export default function SeasonalPromotion({ campaign = activeSeasonalCampaign, l
   const handleExplore = (event) => {
     if (!isPlainClick(event)) return;
     event.preventDefault();
-    document.getElementById('our-products')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    navigate('products');
   };
   const handleContact = (event) => {
     if (!isPlainClick(event)) return;
@@ -142,7 +142,7 @@ export default function SeasonalPromotion({ campaign = activeSeasonalCampaign, l
             <h2 id="seasonal-promotion-title"><span>{t(campaign.headingKey, 'headingKey')}</span><span className="seasonal-promotion-accent">{t(campaign.accentHeadingKey, 'accentHeadingKey')}</span></h2>
             <p className="seasonal-promotion-description">{t(campaign.descriptionKey, 'descriptionKey')}</p>
             <div className="seasonal-promotion-actions">
-              <a href="#our-products" className="seasonal-button seasonal-button-primary" onClick={handleExplore}>{t(campaign.primaryCtaKey, 'primaryCtaKey')} <ArrowRight size={16} aria-hidden="true" /></a>
+              <a href={routePath('products')} className="seasonal-button seasonal-button-primary" onClick={handleExplore}>{t(campaign.primaryCtaKey, 'primaryCtaKey')} <ArrowRight size={16} aria-hidden="true" /></a>
               <a href={routePath('contact')} className="seasonal-button seasonal-button-secondary" onClick={handleContact}><Mail size={15} aria-hidden="true" /> {t(campaign.secondaryCtaKey, 'secondaryCtaKey')}</a>
             </div>
           </div>

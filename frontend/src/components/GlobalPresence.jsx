@@ -25,6 +25,7 @@ export default function GlobalPresence({ lang = 'en' }) {
           <span className="global-presence-office-label">{isSi ? 'ප්‍රධාන කාර්යාලය' : 'Head Office'}</span>
           <h3>{isSi ? 'ශ්‍රී ලංකාව' : 'Sri Lanka'}</h3>
           <a className="global-presence-office-phone" href="tel:+94743573333">+94 74 357 3333</a>
+          <a className="global-presence-office-phone" href="tel:+94783573333">+94 78 357 3333</a>
           <a className="global-presence-office-directions" href="https://www.google.com/maps/place/?q=place_id:ChIJsYkM3zr_4joRR7-Gq67e8rc" target="_blank" rel="noopener noreferrer">
             {isSi ? 'ලිපිනය සහ මාර්ග උපදෙස්' : 'Address and Directions'} <ArrowRight size={15} aria-hidden="true" />
           </a>
