@@ -31,6 +31,8 @@ html { scroll-padding-top: 88px; }
 .site-nav-links .site-nav-tab { flex: none; white-space: nowrap; }
 .site-nav-links .site-nav-active { border-radius: 12px; }
 .site-nav-toggle { display: none; }
+.site-language-toggle,
+.site-signin { white-space: nowrap; }
 
 .site-language-menu {
   margin-top: 8px;
@@ -83,6 +85,14 @@ html { scroll-padding-top: 88px; }
     column-gap: 20px;
   }
   .site-nav-actions { justify-self: end; margin-left: 0; }
+}
+
+/* At laptop CSS widths, the two action groups need their own intrinsic widths. */
+@media (min-width: 1440px) and (max-width: 1599px) {
+  .site-nav {
+    grid-template-columns: max-content max-content max-content;
+    justify-content: space-between;
+  }
 }
 
 @media (max-width: 1439px) {
