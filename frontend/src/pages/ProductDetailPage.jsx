@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import ProductModulePreview from '../components/ProductModulePreview';
+import MoreDetailsButton from '../components/MoreDetailsButton';
 import { expandProductWalkthrough } from '../data/productWalkthrough';
 import { getLocalizedProduct, localizeProductModules } from '../data/productDetailTranslations';
 import { getTranslation } from '../i18n/translations';
 import { isPlainClick } from '../routes';
-import { ArrowDown, ArrowRight, Check, CheckCircle2, Monitor, PackageCheck, Smartphone, Star, Tablet, Wrench } from 'lucide-react';
+import { ArrowRight, Check, CheckCircle2, Monitor, PackageCheck, Smartphone, Star, Tablet, Wrench } from 'lucide-react';
 import './PageHero.css';
 import '../HeroTypography.css';
 import '../components/OurProducts.css';
@@ -28,19 +29,6 @@ function ModuleHeading({ title }) {
   return <>{primary}{accent && <> <span className="reference-accent inline">{accent}</span></>}</>;
 }
 
-function MoreDetailsButton({ label, walkthroughId }) {
-  return (
-    <button
-      type="button"
-      onClick={() => document.getElementById(walkthroughId)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-      className="inline-flex min-w-[250px] items-center justify-center gap-2 rounded-xl border border-[#DC2626] bg-[#DC2626] px-9 py-4 text-sm font-bold text-white shadow-sm transition-colors hover:border-[#B91C1C] hover:bg-[#B91C1C] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
-    >
-      <span>{label}</span>
-      <ArrowDown aria-hidden="true" className="h-4 w-4" />
-    </button>
-  );
-}
-
 export default function ProductDetailPage({ 
   product, 
   onBackToHome,
@@ -57,6 +45,7 @@ export default function ProductDetailPage({
   const [previewMode, setPreviewMode] = useState('pc');
   const t = (key) => getTranslation(lang, key);
   const walkthroughId = `product-walkthrough-${product?.id || 'default'}`;
+  const scrollToWalkthrough = () => document.getElementById(walkthroughId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
   const handleBack = () => {
     if (onBackToProducts) {
@@ -527,7 +516,7 @@ export default function ProductDetailPage({
       </div>
 
       <div className="product-more-details-cta flex justify-center mb-12 sm:mb-16">
-        <MoreDetailsButton label={t('productMoreDetails')} walkthroughId={walkthroughId} />
+        <MoreDetailsButton label={t('productMoreDetails')} onClick={scrollToWalkthrough} />
       </div>
 
       {/* 3. Section Divider with Header */}
@@ -646,7 +635,7 @@ export default function ProductDetailPage({
       </div>
 
       <div className="product-more-details-cta flex justify-center mt-8 sm:mt-10">
-        <MoreDetailsButton label={t('productMoreDetails')} walkthroughId={walkthroughId} />
+        <MoreDetailsButton label={t('productMoreDetails')} onClick={scrollToWalkthrough} />
       </div>
 
       {/* 5. Bottom Action CTA matching store palette */}

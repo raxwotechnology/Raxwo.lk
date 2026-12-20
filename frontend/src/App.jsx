@@ -649,6 +649,7 @@ export default function App() {
                 products={products}
                 product={selectedProduct}
                 onSelectProduct={setSelectedProduct}
+                onViewProduct={handleFooterProductSelect}
                 onSelectPlan={handleSelectPricingPlan}
                 onContactSales={() => handleRouteChange('contact')}
                 currencyRates={currencyRates}

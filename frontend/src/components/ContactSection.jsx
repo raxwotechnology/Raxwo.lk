@@ -40,7 +40,7 @@ export default function ContactSection({
     <section id="contact" className={`px-5 py-12 sm:px-10 lg:px-12 ${
       isDark ? 'bg-[var(--brand-purple)] text-slate-100' : 'bg-[#f5f7f9] text-brand-ink'
     }`}>
-      <div className="mx-auto grid max-w-[1320px] items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.1fr)] lg:gap-10">
+      <div className="mx-auto grid max-w-[1320px] items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.1fr)] lg:items-stretch lg:gap-10">
         <div>
           <h2 className="reference-title text-[var(--text-main)]">
             {translate("Let's", 'අපි', 'நாம்')}{' '}
@@ -66,7 +66,7 @@ export default function ContactSection({
           </div>
         </div>
 
-        <div className={`min-w-0 rounded-3xl border p-6 shadow-xl sm:p-8 ${surface}`}>
+        <div className={`min-w-0 rounded-3xl border p-6 shadow-xl sm:p-8 lg:flex lg:flex-col ${surface}`}>
           <h3 className="reference-title text-[var(--text-main)]">
             {translate('Send Us a', 'අපට', 'எங்களுக்கு ஒரு')}{' '}
             <span className="reference-accent inline">{translate('Message', 'පණිවිඩයක්', 'செய்தி')}</span>
@@ -82,7 +82,7 @@ export default function ContactSection({
               {inquiryResult?.inquiryId && <p className={`text-sm ${muted}`}>{inquiryResult.inquiryId}</p>}
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="grid gap-4 sm:grid-cols-2">
+            <form onSubmit={handleSubmit} className="grid gap-4 sm:grid-cols-2 lg:flex-1 lg:content-between">
               <label className="text-xs font-semibold tracking-wide uppercase">
                 {translate('Full Name', 'සම්පූර්ණ නම', 'முழுப் பெயர்')} *
                 <input className={field} name="name" autoComplete="name" placeholder="e.g. John Silva" required />
