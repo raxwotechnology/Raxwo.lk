@@ -1,28 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import LeadershipCard from '../components/LeadershipCard';
 import { Building2 } from 'lucide-react';
+import { preparePhoto } from '../data/preparePhoto';
 import { fetchClients, normalizeClient } from '../data/clients';
 
 const fieldClass = 'mt-1 block w-full rounded-lg border border-brand-border bg-white px-3 py-2 text-brand-ink';
-
-async function preparePhoto(file) {
-  if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 10 * 1024 * 1024) {
-    throw new Error('Choose a JPG, PNG, or WebP image up to 10 MB.');
-  }
-  const image = await createImageBitmap(file);
-  try {
-    const scale = Math.min(1, 192 / Math.max(image.width, image.height));
-    const canvas = document.createElement('canvas');
-    canvas.width = Math.max(1, Math.round(image.width * scale));
-    canvas.height = Math.max(1, Math.round(image.height * scale));
-    canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
-    const photo = canvas.toDataURL('image/webp', 0.82);
-    if (photo.length > 65_536) throw new Error('This photo is too large. Choose a smaller image.');
-    return photo;
-  } finally {
-    image.close();
-  }
-}
 
 export default function AdminClientDirectory({ getAuthHeaders, leadership = false }) {
   const directory = leadership ? 'leadership-directory' : 'client-directory';
