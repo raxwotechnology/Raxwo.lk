@@ -21,7 +21,7 @@ const { inMemoryInquiries, addInquiry, getProductOverrides, updateProductOverrid
 const { buildEntry, listEntries, publishEntry } = require('./catalogPublishing');
 
 const { getLeaders, publicLeader } = require('./leadershipDirectory');
-const { getClients, publicClient } = require('./clientDirectory');
+const { getClients, publicClient, parsePhoto } = require('./clientDirectory');
 
 const app = express();
 const PORT = process.env.PORT || 5050;
@@ -699,10 +699,17 @@ app.put('/api/products/:id', verifyToken, requireRole(['super_admin', 'sales_adm
     updates.priceLKR = priceLKR;
   }
   if (image !== undefined) {
-    if (typeof image !== 'string' || !image.trim() || image.length > 2048) {
+    if (typeof image !== 'string' || !image.trim()) {
       return res.status(400).json({ success: false, message: 'Enter a valid product image.' });
     }
-    updates.image = image.trim();
+    const source = image.trim();
+    try {
+      if (/^data:/i.test(source)) parsePhoto(source);
+      else if (source.length > 2048) throw new TypeError('Enter a valid product image.');
+    } catch (error) {
+      return res.status(400).json({ success: false, message: error.message });
+    }
+    updates.image = source;
   }
   if (!Object.keys(updates).length) return res.status(400).json({ success: false, message: 'Enter a price or image.' });
 

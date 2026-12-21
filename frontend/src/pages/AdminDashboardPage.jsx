@@ -10,6 +10,7 @@ import AdminSeasonalPromotion from './AdminSeasonalPromotion';
 import AdminFooterProducts from './AdminFooterProducts';
 import AdminPublishTemplate from './AdminPublishTemplate';
 import AdminPortfolioLinks from './AdminPortfolioLinks';
+import { preparePhoto } from '../data/preparePhoto';
 import { curatedPresets, defaultProductImages } from '../data/productImages';
 
 export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogout, onProductChange, onFooterProductsSave, onSeasonalPromotionSave }) {
@@ -31,6 +32,24 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
   const [editingPhotoProduct, setEditingPhotoProduct] = useState(null);
   const [photoInput, setPhotoInput] = useState('');
   const [savingPhoto, setSavingPhoto] = useState(false);
+  const [preparingPhoto, setPreparingPhoto] = useState(false);
+  const [photoError, setPhotoError] = useState('');
+
+  const choosePhoto = async (event) => {
+    const file = event.target.files[0];
+    event.target.value = '';
+    if (!file) return;
+
+    setPhotoError('');
+    setPreparingPhoto(true);
+    try {
+      setPhotoInput(await preparePhoto(file, 768));
+    } catch (error) {
+      setPhotoError(error instanceof Error && error.name === 'Error' ? error.message : 'This image could not be opened.');
+    } finally {
+      setPreparingPhoto(false);
+    }
+  };
 
   const getAuthHeaders = () => {
     const token = localStorage.getItem('raxwo_token') || '';
@@ -107,6 +126,7 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
   // Save Product Photo (Admin Access)
   const handleSavePhoto = async (e) => {
     e.preventDefault();
+    if (preparingPhoto || savingPhoto) return;
     const token = localStorage.getItem('raxwo_token');
     if (!token) {
       alert('Authentication required: Please sign in as an Administrator.');
@@ -114,7 +134,7 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
     }
     const newImage = photoInput.trim();
     if (!newImage) {
-      alert('Please enter or select a valid image URL.');
+      alert('Choose an image or enter an image URL.');
       return;
     }
     setSavingPhoto(true);
@@ -133,6 +153,7 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
       }
 
       setAdminProducts(prev => prev.map(p => p.id === editingPhotoProduct.id ? { ...p, image: newImage } : p));
+      onProductChange?.(editingPhotoProduct.id, data.data);
       setActionSuccess(`Photo for ${editingPhotoProduct.name} updated successfully!`);
       setTimeout(() => setActionSuccess(''), 3000);
       setEditingPhotoProduct(null);
@@ -345,6 +366,7 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
                   {/* Change Photo Pill Button */}
                   <button
                     onClick={() => {
+                      setPhotoError('');
                       setEditingPhotoProduct(prod);
                       setPhotoInput(prod.image || defaultProductImages[prod.id] || '');
                     }}
@@ -378,6 +400,7 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => {
+                        setPhotoError('');
                         setEditingPhotoProduct(prod);
                         setPhotoInput(prod.image || defaultProductImages[prod.id] || '');
                       }}
@@ -520,7 +543,7 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
       {/* Product Photo Edit Modal (Admin Control) */}
       {editingPhotoProduct && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fadeIn">
-          <div className={`w-full max-w-lg p-6 sm:p-7 rounded-3xl border shadow-2xl ${
+          <div className={`w-full max-w-lg max-h-[calc(100dvh-2rem)] overflow-y-auto p-6 sm:p-7 rounded-3xl border shadow-2xl ${
             isDark ? 'bg-[#0c101d] border-slate-700 text-white' : 'bg-white border-brand-border text-brand-ink'
           }`}>
             <div className="flex items-center justify-between pb-3 border-b border-slate-800 mb-5">
@@ -534,6 +557,7 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
                 </div>
               </div>
               <button 
+                disabled={preparingPhoto || savingPhoto}
                 onClick={() => setEditingPhotoProduct(null)}
                 className="p-1 rounded-lg text-slate-400 hover:text-white transition-colors cursor-pointer"
               >
@@ -561,7 +585,7 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
                   ) : (
                     <div className="w-full h-full flex flex-col items-center justify-center text-brand-muted text-xs">
                       <ImageIcon className="w-8 h-8 mb-1 text-brand-muted" />
-                      <span>Paste an image URL or choose preset below</span>
+                      <span>Upload an image, paste a URL, or choose a preset</span>
                     </div>
                   )}
                   <div className="absolute bottom-2.5 left-3 px-2 py-0.5 rounded bg-black/70 text-white text-[10px] font-mono">
@@ -570,6 +594,20 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
                 </div>
               </div>
 
+              <label className="block text-xs font-semibold">
+                Upload from device
+                <input
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  disabled={preparingPhoto || savingPhoto}
+                  onChange={choosePhoto}
+                  className="mt-1.5 block w-full rounded-xl border border-brand-border p-2 text-xs"
+                />
+              </label>
+              {preparingPhoto && <p role="status" className="text-xs">Preparing photo…</p>}
+              {photoInput.startsWith('data:image/') && <p className="text-xs">Device photo selected</p>}
+              {photoError && <p role="alert" className="text-xs text-red-600">{photoError}</p>}
+
               {/* Input URL */}
               <div>
                 <label className="block text-xs font-semibold mb-1.5">
@@ -577,8 +615,9 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
                 </label>
                 <input
                   type="text"
-                  value={photoInput}
-                  onChange={e => setPhotoInput(e.target.value)}
+                  value={photoInput.startsWith('data:image/') ? '' : photoInput}
+                  disabled={preparingPhoto || savingPhoto}
+                  onChange={e => { setPhotoError(''); setPhotoInput(e.target.value); }}
                   placeholder="https://images.unsplash.com/photo-..."
                   className={`w-full px-3.5 py-2.5 rounded-xl text-xs focus:outline-none transition-all ${
                     isDark 
@@ -598,7 +637,8 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
                     <button
                       key={idx}
                       type="button"
-                      onClick={() => setPhotoInput(preset.url)}
+                      disabled={preparingPhoto || savingPhoto}
+                      onClick={() => { setPhotoError(''); setPhotoInput(preset.url); }}
                       className={`px-2.5 py-1.5 rounded-lg text-[11px] font-medium text-left truncate transition-colors cursor-pointer border ${
                         photoInput === preset.url
                           ? 'bg-brand-link text-white border-[#0094ff] font-bold'
@@ -616,6 +656,7 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
               <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-800">
                 <button
                   type="button"
+                  disabled={preparingPhoto || savingPhoto}
                   onClick={() => setEditingPhotoProduct(null)}
                   className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition-colors cursor-pointer"
                 >
@@ -623,7 +664,7 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
                 </button>
                 <button
                   type="submit"
-                  disabled={savingPhoto}
+                  disabled={preparingPhoto || savingPhoto}
                   className="px-5 py-2.5 rounded-xl text-xs font-bold bg-brand-primary hover:bg-brand-link text-white shadow-md shadow-brand-primary/15 transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                 >
                   {savingPhoto ? (
