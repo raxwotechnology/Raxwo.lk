@@ -1,19 +1,5 @@
 .clients-page .software-products-hero h1 { margin: 0; }
 .clients-page .software-products-hero p { max-width: 780px; }
-.clients-directory .client-logos-grid { display: flex; flex-wrap: wrap; justify-content: center; margin-top: 48px; }
-.clients-directory .client-logo-card { flex: 0 0 calc((100% - 12px) / 2); }
 .clients-directory-status { margin: 48px 20px 0; color: #596174; text-align: center; }
 .clients-country-filters { max-width: 1200px; margin: 28px auto 0; padding-inline: 20px; }
 .clients-country-filters button:focus-visible { outline: 2px solid var(--brand-link); outline-offset: 3px; }
-
-@media (min-width: 1440px) {
-  .clients-directory .client-logo-card { flex-basis: calc((100% - 72px) / 7); }
-}
-
-@media (min-width: 1024px) and (max-width: 1439px) {
-  .clients-directory .client-logo-card { flex-basis: calc((100% - 60px) / 6); }
-}
-
-@media (min-width: 640px) and (max-width: 1023px) {
-  .clients-directory .client-logo-card { flex-basis: calc((100% - 36px) / 4); }
-}

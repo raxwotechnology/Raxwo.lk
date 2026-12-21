@@ -21,7 +21,7 @@ export function ClientCard({ client: { name, logoUrl } }) {
   </li>;
 }
 
-export default function ClientLogos({ lang = 'en', onViewAll = () => navigate('clients'), descriptionClassName = '', maxClients }) {
+export default function ClientLogos({ lang = 'en', onViewAll = () => navigate('clients'), descriptionClassName = '', maxClients, cardLayout = false }) {
   const { clients } = useClients();
   const displayedClients = maxClients == null ? clients : clients.slice(0, maxClients);
 
@@ -29,7 +29,7 @@ export default function ClientLogos({ lang = 'en', onViewAll = () => navigate('c
   if (!clients.length) return null;
 
   return (
-    <section className="client-logos" aria-labelledby="client-logos-title">
+    <section className={`client-logos${cardLayout ? ' client-logos--directory-layout' : ''}`} aria-labelledby="client-logos-title">
       <div className="client-logos-intro">
         <span className="reference-label">{lang === 'si' ? 'අප කෙරෙහි විශ්වාසය තබන' : 'Trusted By'}</span>
         <h2 id="client-logos-title">{lang === 'si' ? <>අපගේ <span>පාරිභෝගිකයන්</span></> : <>Our <span>Clients</span></>}</h2>

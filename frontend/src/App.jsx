@@ -658,7 +658,7 @@ export default function App() {
                 lang={lang}
               />
               <OurProducts lang={lang} />
-              <ClientLogos lang={lang} onViewAll={() => handleRouteChange('clients')} />
+              <ClientLogos lang={lang} onViewAll={() => handleRouteChange('clients')} maxClients={30} cardLayout />
             </>
           )}
 
@@ -886,6 +886,7 @@ export default function App() {
         onSubmitInquiry={handleSubmitInquiry}
         product={selectedProduct}
         isSubmitting={isSubmitting}
+        lang={lang}
       />
 
 
