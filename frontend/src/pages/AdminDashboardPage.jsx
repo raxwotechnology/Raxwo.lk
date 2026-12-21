@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { 
-  Users, DollarSign, ShoppingCart, ShieldCheck, 
-  Search, Filter, CheckCircle2, FileText, Tag,
-  ArrowUpRight, LogOut, RefreshCw,
+  Users, DollarSign, ShieldCheck,
+  CheckCircle2, Tag,
+  LogOut, RefreshCw,
   Package, Edit3, X, Lock, Check, Image as ImageIcon, Link2
 } from 'lucide-react';
 import AdminClientDirectory from './AdminClientDirectory';
@@ -16,9 +16,7 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
   const isDark = theme === 'dark';
   const isSuperAdmin = currentUser && currentUser.role === 'super_admin';
 
-  const [activeTab, setActiveTab] = useState('orders');
-  const [inquiries, setInquiries] = useState([]);
-  const [orders, setOrders] = useState([]);
+  const [activeTab, setActiveTab] = useState('pricing');
   const [adminProducts, setAdminProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -34,23 +32,6 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
   const [photoInput, setPhotoInput] = useState('');
   const [savingPhoto, setSavingPhoto] = useState(false);
 
-  // CRM Filters
-  const [leadStatusFilter, setLeadStatusFilter] = useState('all');
-  const [searchQuery, setSearchQuery] = useState('');
-
-  // Quotation form state
-  const [quoteForm, setQuoteForm] = useState({
-    inquiryId: '',
-    customerName: '',
-    customerEmail: '',
-    customerPhone: '',
-    solutionName: 'Mobixa Mobile Shop ERP',
-    priceLKR: 75000,
-    discountLKR: 5000,
-    notes: 'Includes full source code, RAMIS tax compliance module, and 12-month standard SLA.'
-  });
-  const [generatedQuote, setGeneratedQuote] = useState(null);
-
   const getAuthHeaders = () => {
     const token = localStorage.getItem('raxwo_token') || '';
     return {
@@ -64,32 +45,11 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
     setLoading(true);
     setError('');
     try {
-      const headers = getAuthHeaders();
-
-      const [resInquiries, resOrders, resProd] = await Promise.all([
-        fetch('/api/admin/inquiries', { headers }),
-        fetch('/api/admin/orders', { headers }),
-        fetch('/api/products')
-      ]);
-
-      if (!resInquiries.ok || !resOrders.ok) {
-        if (resInquiries.status === 401 || resOrders.status === 401) {
-          throw new Error('Your administrative session has expired. Please sign in again.');
-        }
-        throw new Error('Failed to load administrative records. Please verify login permissions.');
-      }
-
-      const [dataInquiries, dataOrders, dataProd] = await Promise.all([
-        resInquiries.json(),
-        resOrders.json(),
-        resProd.json()
-      ]);
-
-      setInquiries(dataInquiries.data || []);
-      setOrders(dataOrders.data || []);
-      if (dataProd.success && dataProd.data) {
-        setAdminProducts(dataProd.data);
-      }
+      const response = await fetch('/api/products');
+      if (!response.ok) throw new Error('Could not load the product catalog.');
+      const result = await response.json();
+      if (!Array.isArray(result.data)) throw new Error('Could not load the product catalog.');
+      setAdminProducts(result.data);
     } catch (err) {
       setError(err.message || 'Error connecting to admin endpoints');
     } finally {
@@ -100,102 +60,6 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
   useEffect(() => {
     fetchAdminData();
   }, []);
-
-  // Update Inquiry Status in CRM
-  const handleUpdateLeadStatus = async (inquiryId, newStatus) => {
-    try {
-      const token = localStorage.getItem('raxwo_token');
-      if (!token) {
-        alert('Administrative authentication required. Please sign in as an Administrator.');
-        return;
-      }
-      const res = await fetch(`/api/admin/inquiries/${inquiryId}`, {
-        method: 'PATCH',
-        headers: getAuthHeaders(),
-        body: JSON.stringify({ status: newStatus })
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        if (res.status === 401 || res.status === 403) {
-          throw new Error('Your administrative session has expired or is unauthorized. Please sign in again.');
-        }
-        throw new Error(data.message || 'Failed to update lead');
-      }
-
-      setInquiries(prev => prev.map(inq => (inq.id === inquiryId || inq._id === inquiryId) ? { ...inq, status: newStatus } : inq));
-      setActionSuccess(`Lead status updated to ${newStatus.toUpperCase()}`);
-      setTimeout(() => setActionSuccess(''), 2500);
-    } catch (err) {
-      alert(`Error updating lead: ${err.message}`);
-    }
-  };
-
-  // Generate Quotation
-  const handleGenerateQuote = async (e) => {
-    e.preventDefault();
-    try {
-      const token = localStorage.getItem('raxwo_token');
-      if (!token) {
-        alert('Administrative authentication required. Please sign in as an Administrator (admin@raxwo.lk) to generate quotations.');
-        return;
-      }
-      const res = await fetch('/api/admin/quotes', {
-        method: 'POST',
-        headers: getAuthHeaders(),
-        body: JSON.stringify({
-          inquiryId: quoteForm.inquiryId,
-          customerName: quoteForm.customerName,
-          customerEmail: quoteForm.customerEmail,
-          customerPhone: quoteForm.customerPhone,
-          items: [{ name: quoteForm.solutionName, priceLKR: quoteForm.priceLKR, quantity: 1 }],
-          discountLKR: quoteForm.discountLKR,
-          notes: quoteForm.notes
-        })
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        if (res.status === 401 || res.status === 403) {
-          throw new Error('Your administrative session has expired or is unauthorized. Please sign in again as Administrator.');
-        }
-        throw new Error(data.message || 'Failed to generate quotation.');
-      }
-
-      setGeneratedQuote(data.data);
-      setActionSuccess(`Quotation #${data.data.quoteId} generated successfully!`);
-      setTimeout(() => setActionSuccess(''), 3000);
-    } catch (err) {
-      alert(err.message);
-    }
-  };
-
-  // Verify Bank Transfer
-  const handleVerifyBankOrder = async (orderId) => {
-    try {
-      const token = localStorage.getItem('raxwo_token');
-      if (!token) {
-        alert('Administrative authentication required. Please sign in as an Administrator.');
-        return;
-      }
-      const res = await fetch(`/api/admin/orders/${orderId}/status`, {
-        method: 'PATCH',
-        headers: getAuthHeaders(),
-        body: JSON.stringify({ paymentStatus: 'completed', status: 'Active' })
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        if (res.status === 401 || res.status === 403) {
-          throw new Error('Your administrative session has expired or is unauthorized. Please sign in again.');
-        }
-        throw new Error(data.message || 'Failed to verify order');
-      }
-
-      setOrders(prev => prev.map(o => o.orderId === orderId ? { ...o, paymentStatus: 'completed', status: 'Active' } : o));
-      setActionSuccess(`Order #${orderId} verified and activated!`);
-      setTimeout(() => setActionSuccess(''), 2500);
-    } catch (err) {
-      alert(err.message);
-    }
-  };
 
   // Save Product Price (Super Admin Only)
   const handleSavePrice = async (e) => {
@@ -279,14 +143,6 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
     }
   };
 
-  const filteredInquiries = inquiries.filter(inq => {
-    const matchesStatus = leadStatusFilter === 'all' || inq.status === leadStatusFilter;
-    const matchesSearch = !searchQuery || 
-      (inq.name && inq.name.toLowerCase().includes(searchQuery.toLowerCase())) ||
-      (inq.phone && inq.phone.includes(searchQuery)) ||
-      (inq.preferredErp && inq.preferredErp.toLowerCase().includes(searchQuery.toLowerCase()));
-    return matchesStatus && matchesSearch;
-  });
 
   return (
     <div className="reference-section reference-tint reference-container min-h-screen">
@@ -356,9 +212,6 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
 
       <div role="group" aria-label="Admin sections" className="mt-6 flex flex-wrap gap-2 border-b border-brand-border pb-3">
         {[
-          { id: 'orders', label: 'Orders & Payments', icon: ShoppingCart, badge: orders.length },
-          { id: 'quotes', label: 'Quotation Builder', icon: FileText },
-          { id: 'crm', label: 'CRM Leads & Pipeline', icon: Users, badge: inquiries.length },
           { id: 'pricing', label: 'Product Pricing', icon: DollarSign, badge: adminProducts.length },
           { id: 'portfolio', label: 'Portfolio Links', icon: Link2 },
           ...(isSuperAdmin ? [
@@ -436,373 +289,7 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
         />
       )}
 
-      {/* MODULE 1: ORDERS & PAYMENTS */}
-      {activeTab === 'orders' && (
-        <div className="mt-8 space-y-6 animate-fadeIn">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <h2 className="text-xl sm:text-2xl font-bold">
-                <span className={isDark ? 'text-white' : 'text-brand-ink'}>Orders &amp; </span>
-                <span className="text-brand-accent">Payment Approvals</span>
-              </h2>
-              <p className={`text-xs mt-1 ${isDark ? 'text-slate-400' : 'text-brand-muted'}`}>
-                Verify client bank deposits, manage license deliveries, and activate ERP accounts.
-              </p>
-            </div>
-          </div>
-
-          <div className={`overflow-x-auto rounded-2xl border ${isDark ? 'border-slate-800 bg-[#0c101d]' : 'border-brand-border bg-white shadow-sm'}`}>
-            <table className="w-full text-left text-xs sm:text-sm">
-              <thead className={`border-b text-[11px] font-semibold uppercase ${isDark ? 'border-slate-800 bg-slate-900/80 text-slate-400' : 'border-brand-border bg-slate-100 text-brand-muted'}`}>
-                <tr>
-                  <th className="py-3 px-4">Order ID</th>
-                  <th className="py-3 px-4">Customer</th>
-                  <th className="py-3 px-4">Amount</th>
-                  <th className="py-3 px-4">Payment Method</th>
-                  <th className="py-3 px-4">License Key</th>
-                  <th className="py-3 px-4">Payment Status</th>
-                  <th className="py-3 px-4 text-right">Action</th>
-                </tr>
-              </thead>
-              <tbody className={`divide-y ${isDark ? 'divide-slate-800/60' : 'divide-slate-200'}`}>
-                {orders.length === 0 ? (
-                  <tr>
-                    <td colSpan="7" className="py-10 text-center text-brand-muted text-xs">
-                      No customer orders recorded yet.
-                    </td>
-                  </tr>
-                ) : (
-                  orders.map(order => (
-                    <tr key={order.orderId} className={`transition-colors ${isDark ? 'hover:bg-slate-900/40' : 'hover:bg-brand-tint'}`}>
-                      <td className="py-3.5 px-4 font-mono text-[11px] text-brand-accent font-bold">
-                        {order.orderId}
-                      </td>
-                      <td className="py-3.5 px-4 font-semibold">
-                        <span className={isDark ? 'text-white' : 'text-brand-ink'}>{order.customer?.name}</span>
-                        <span className="block text-[11px] text-slate-400 font-normal">{order.customer?.phone}</span>
-                      </td>
-                      <td className={`py-3.5 px-4 font-extrabold ${isDark ? 'text-white' : 'text-brand-ink'}`}>
-                        LKR {order.totalLKR?.toLocaleString()}
-                      </td>
-                      <td className="py-3.5 px-4 uppercase text-[11px] font-semibold text-slate-400">
-                        {order.paymentMethod}
-                      </td>
-                      <td className="py-3.5 px-4 font-mono text-[11px] text-amber-400">
-                        {order.licenseKey}
-                      </td>
-                      <td className="py-3.5 px-4">
-                        <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase ${
-                          order.paymentStatus === 'completed' || order.paymentStatus === 'verified'
-                            ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
-                            : 'bg-amber-500/10 text-amber-400 border border-amber-500/20'
-                        }`}>
-                          {order.paymentStatus}
-                        </span>
-                      </td>
-                      <td className="py-3.5 px-4 text-right">
-                        {order.paymentStatus === 'pending' ? (
-                          <button
-                            onClick={() => handleVerifyBankOrder(order.orderId)}
-                            className="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition-all cursor-pointer shadow-sm"
-                          >
-                            Verify &amp; Activate
-                          </button>
-                        ) : (
-                          <span className="text-xs text-emerald-400 font-medium inline-flex items-center gap-1">
-                            <CheckCircle2 className="w-3.5 h-3.5" />
-                            <span>Activated</span>
-                          </span>
-                        )}
-                      </td>
-                    </tr>
-                  ))
-                )}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      )}
-
-      {/* MODULE 2: QUOTATION BUILDER */}
-      {activeTab === 'quotes' && (
-        <div className="mt-8 max-w-3xl mx-auto space-y-6 animate-fadeIn">
-          <div className={`p-6 sm:p-8 rounded-3xl border ${isDark ? 'bg-[#0c101d] border-slate-800' : 'bg-white border-brand-border shadow-sm'}`}>
-            <div className="mb-6">
-              <h2 className="text-xl sm:text-2xl font-bold">
-                <span className={isDark ? 'text-white' : 'text-brand-ink'}>Commercial </span>
-                <span className="text-brand-accent">Quotation Builder</span>
-              </h2>
-              <p className={`text-xs mt-1 ${isDark ? 'text-slate-400' : 'text-brand-muted'}`}>
-                Generate official enterprise quotations for qualified leads with customized package pricing.
-              </p>
-            </div>
-
-            <form onSubmit={handleGenerateQuote} className="space-y-4">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className={`block text-xs font-semibold mb-1 ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>Customer / Company Name</label>
-                  <input
-                    type="text"
-                    required
-                    value={quoteForm.customerName}
-                    onChange={e => setQuoteForm({ ...quoteForm, customerName: e.target.value })}
-                    className={`w-full px-3.5 py-2.5 rounded-xl text-sm border focus:outline-none transition-all ${
-                      isDark ? 'bg-slate-900 border-slate-700 text-white focus:border-[#0094ff]' : 'bg-brand-tint border-slate-300 text-brand-ink focus:border-[#0094ff]'
-                    }`}
-                  />
-                </div>
-                <div>
-                  <label className={`block text-xs font-semibold mb-1 ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>Customer Phone</label>
-                  <input
-                    type="text"
-                    required
-                    value={quoteForm.customerPhone}
-                    onChange={e => setQuoteForm({ ...quoteForm, customerPhone: e.target.value })}
-                    className={`w-full px-3.5 py-2.5 rounded-xl text-sm border focus:outline-none transition-all ${
-                      isDark ? 'bg-slate-900 border-slate-700 text-white focus:border-[#0094ff]' : 'bg-brand-tint border-slate-300 text-brand-ink focus:border-[#0094ff]'
-                    }`}
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className={`block text-xs font-semibold mb-1 ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>ERP Solution / Package</label>
-                <input
-                  type="text"
-                  required
-                  value={quoteForm.solutionName}
-                  onChange={e => setQuoteForm({ ...quoteForm, solutionName: e.target.value })}
-                  className={`w-full px-3.5 py-2.5 rounded-xl text-sm border focus:outline-none transition-all ${
-                    isDark ? 'bg-slate-900 border-slate-700 text-white focus:border-[#0094ff]' : 'bg-brand-tint border-slate-300 text-brand-ink focus:border-[#0094ff]'
-                  }`}
-                />
-              </div>
-
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label className={`block text-xs font-semibold mb-1 ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>Base Price (LKR)</label>
-                  <input
-                    type="number"
-                    required
-                    value={quoteForm.priceLKR}
-                    onChange={e => setQuoteForm({ ...quoteForm, priceLKR: Number(e.target.value) })}
-                    className={`w-full px-3.5 py-2.5 rounded-xl text-sm border focus:outline-none transition-all ${
-                      isDark ? 'bg-slate-900 border-slate-700 text-white focus:border-[#0094ff]' : 'bg-brand-tint border-slate-300 text-brand-ink focus:border-[#0094ff]'
-                    }`}
-                  />
-                </div>
-                <div>
-                  <label className={`block text-xs font-semibold mb-1 ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>Discount (LKR)</label>
-                  <input
-                    type="number"
-                    value={quoteForm.discountLKR}
-                    onChange={e => setQuoteForm({ ...quoteForm, discountLKR: Number(e.target.value) })}
-                    className={`w-full px-3.5 py-2.5 rounded-xl text-sm border focus:outline-none transition-all ${
-                      isDark ? 'bg-slate-900 border-slate-700 text-white focus:border-[#0094ff]' : 'bg-brand-tint border-slate-300 text-brand-ink focus:border-[#0094ff]'
-                    }`}
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className={`block text-xs font-semibold mb-1 ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>Terms &amp; Scope</label>
-                <textarea
-                  rows="2"
-                  value={quoteForm.notes}
-                  onChange={e => setQuoteForm({ ...quoteForm, notes: e.target.value })}
-                  className={`w-full px-3.5 py-2.5 rounded-xl text-sm border focus:outline-none transition-all ${
-                    isDark ? 'bg-slate-900 border-slate-700 text-white focus:border-[#0094ff]' : 'bg-brand-tint border-slate-300 text-brand-ink focus:border-[#0094ff]'
-                  }`}
-                />
-              </div>
-
-              <div className={`p-4 rounded-2xl border flex items-center justify-between ${
-                isDark ? 'bg-slate-900/80 border-slate-800' : 'bg-slate-100 border-brand-border'
-              }`}>
-                <span className={`text-xs font-semibold ${isDark ? 'text-slate-400' : 'text-brand-muted'}`}>Net Quotation Total:</span>
-                <span className="text-xl font-black text-brand-accent">
-                  LKR {Math.max(0, quoteForm.priceLKR - quoteForm.discountLKR).toLocaleString()}
-                </span>
-              </div>
-
-              <button
-                type="submit"
-                className="w-full py-3.5 rounded-xl font-bold text-sm bg-brand-primary hover:bg-brand-link text-white transition-all shadow-lg shadow-brand-primary/15 cursor-pointer active:scale-[0.99]"
-              >
-                Generate Official Quotation
-              </button>
-            </form>
-          </div>
-
-          {/* Generated Quote Display */}
-          {generatedQuote && (
-            <div className={`p-6 rounded-3xl border animate-fadeIn ${
-              isDark ? 'bg-[#0c101d] border-[#0094ff]/40 text-white' : 'bg-white border-[#0094ff]/40 text-brand-ink shadow-md'
-            }`}>
-              <div className="flex items-center justify-between pb-3 border-b border-slate-800">
-                <span className="text-xs font-bold text-brand-accent">
-                  FORMAL QUOTATION: {generatedQuote.quoteId}
-                </span>
-                <span className="text-xs text-emerald-400 font-semibold inline-flex items-center gap-1">
-                  <CheckCircle2 className="w-3.5 h-3.5" />
-                  <span>Valid &amp; Active</span>
-                </span>
-              </div>
-              <div className={`mt-3 text-xs space-y-1.5 ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>
-                <p><strong>Customer:</strong> {generatedQuote.customerName} ({generatedQuote.customerPhone})</p>
-                <p><strong>Package:</strong> {generatedQuote.items[0]?.name} - LKR {generatedQuote.items[0]?.priceLKR.toLocaleString()}</p>
-                <p><strong>Net Total:</strong> <span className="font-extrabold text-brand-accent">LKR {generatedQuote.totalLKR.toLocaleString()}</span></p>
-                <p><strong>Terms:</strong> {generatedQuote.notes}</p>
-              </div>
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* MODULE 3: CRM LEADS & PIPELINE */}
-      {activeTab === 'crm' && (
-        <div className="mt-8 space-y-6 animate-fadeIn">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <h2 className="text-xl sm:text-2xl font-bold">
-                <span className={isDark ? 'text-white' : 'text-brand-ink'}>CRM Leads &amp; </span>
-                <span className="text-brand-accent">Sales Pipeline</span>
-              </h2>
-              <p className={`text-xs mt-1 ${isDark ? 'text-slate-400' : 'text-brand-muted'}`}>
-                Track incoming inquiries, assign customer statuses, and generate instant custom quotations.
-              </p>
-            </div>
-          </div>
-
-          {/* Filters Bar */}
-          <div className={`flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl border ${
-            isDark ? 'bg-slate-900/60 border-slate-800' : 'bg-white border-brand-border shadow-sm'
-          }`}>
-            <div className="flex items-center gap-2 flex-1 max-w-sm">
-              <Search className="w-4 h-4 text-slate-400" />
-              <input
-                type="text"
-                placeholder="Search leads by customer, phone, or ERP..."
-                value={searchQuery}
-                onChange={e => setSearchQuery(e.target.value)}
-                className={`w-full bg-transparent text-xs sm:text-sm focus:outline-none ${isDark ? 'text-white placeholder-slate-500' : 'text-brand-ink placeholder-slate-400'}`}
-              />
-            </div>
-
-            <div className="flex items-center gap-2">
-              <Filter className="w-4 h-4 text-slate-400" />
-              <select
-                value={leadStatusFilter}
-                onChange={e => setLeadStatusFilter(e.target.value)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-semibold border focus:outline-none ${
-                  isDark ? 'bg-slate-800 text-slate-200 border-slate-700' : 'bg-slate-100 text-slate-800 border-slate-300'
-                }`}
-              >
-                <option value="all">All Statuses ({inquiries.length})</option>
-                <option value="new">New</option>
-                <option value="contacted">Contacted</option>
-                <option value="demo_scheduled">Demo Scheduled</option>
-                <option value="quoted">Quoted</option>
-                <option value="won">Won / Closed</option>
-                <option value="lost">Lost</option>
-              </select>
-            </div>
-          </div>
-
-          {/* Leads Table */}
-          <div className={`overflow-x-auto rounded-2xl border ${isDark ? 'border-slate-800 bg-[#0c101d]' : 'border-brand-border bg-white shadow-sm'}`}>
-            <table className="w-full text-left text-xs sm:text-sm">
-              <thead className={`border-b text-[11px] font-semibold uppercase ${isDark ? 'border-slate-800 bg-slate-900/80 text-slate-400' : 'border-brand-border bg-slate-100 text-brand-muted'}`}>
-                <tr>
-                  <th className="py-3 px-4">Lead ID &amp; Date</th>
-                  <th className="py-3 px-4">Customer</th>
-                  <th className="py-3 px-4">Phone / Email</th>
-                  <th className="py-3 px-4">Requested ERP</th>
-                  <th className="py-3 px-4">Status &amp; Action</th>
-                  <th className="py-3 px-4 text-right">Quick Quote</th>
-                </tr>
-              </thead>
-              <tbody className={`divide-y ${isDark ? 'divide-slate-800/60' : 'divide-slate-200'}`}>
-                {filteredInquiries.length === 0 ? (
-                  <tr>
-                    <td colSpan="6" className="py-10 text-center text-brand-muted text-xs">
-                      No customer leads match the current filters.
-                    </td>
-                  </tr>
-                ) : (
-                  filteredInquiries.map(inq => (
-                    <tr key={inq.id || inq._id} className={`transition-colors ${isDark ? 'hover:bg-slate-900/40' : 'hover:bg-brand-tint'}`}>
-                      <td className="py-3.5 px-4 font-mono text-[11px] text-slate-400">
-                        <span className="text-brand-accent font-bold block">{inq.id}</span>
-                        <span>{new Date(inq.submittedAt).toLocaleDateString()}</span>
-                      </td>
-                      <td className="py-3.5 px-4 font-semibold">
-                        <span className={isDark ? 'text-white' : 'text-brand-ink'}>{inq.name}</span>
-                        <span className="block text-[11px] text-slate-400 font-normal">{inq.businessType}</span>
-                      </td>
-                      <td className="py-3.5 px-4 text-slate-300">
-                        <a href={`tel:${inq.phone}`} className="hover:text-brand-accent block font-medium">
-                          {inq.phone}
-                        </a>
-                        <span className="text-[11px] text-slate-400">{inq.email}</span>
-                      </td>
-                      <td className="py-3.5 px-4">
-                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-brand-link/10 text-brand-accent border border-brand-border">
-                          {inq.preferredErp}
-                        </span>
-                      </td>
-                      <td className="py-3.5 px-4">
-                        <select
-                          value={inq.status || 'new'}
-                          onChange={e => handleUpdateLeadStatus(inq.id || inq._id, e.target.value)}
-                          className={`px-2.5 py-1 rounded-lg text-xs font-semibold focus:outline-none border cursor-pointer ${
-                            inq.status === 'won' 
-                              ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40' 
-                              : inq.status === 'quoted'
-                                ? 'bg-brand-link/20 text-brand-accent border-[#0094ff]/40'
-                                : inq.status === 'demo_scheduled'
-                                  ? 'bg-amber-500/20 text-amber-400 border-amber-500/40'
-                                  : isDark ? 'bg-slate-800 text-slate-300 border-slate-700' : 'bg-slate-100 text-slate-800 border-slate-300'
-                          }`}
-                        >
-                          <option value="new">New</option>
-                          <option value="contacted">Contacted</option>
-                          <option value="demo_scheduled">Demo Scheduled</option>
-                          <option value="quoted">Quoted</option>
-                          <option value="won">Won / Closed</option>
-                          <option value="lost">Lost</option>
-                        </select>
-                      </td>
-                      <td className="py-3.5 px-4 text-right">
-                        <button
-                          onClick={() => {
-                            setQuoteForm({
-                              inquiryId: inq.id || inq._id,
-                              customerName: inq.name,
-                              customerEmail: inq.email !== 'N/A' ? inq.email : '',
-                              customerPhone: inq.phone,
-                              solutionName: inq.preferredErp || 'Mobixa Mobile Shop ERP',
-                              priceLKR: 85000,
-                              discountLKR: 5000,
-                              notes: `Customized deployment for ${inq.name} (${inq.businessType}). Source code and SLA included.`
-                            });
-                            setActiveTab('quotes');
-                          }}
-                          className="px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-link/10 text-brand-accent border border-[#0094ff]/30 hover:bg-brand-link hover:text-white transition-all cursor-pointer"
-                        >
-                          Quote
-                        </button>
-                      </td>
-                    </tr>
-                  ))
-                )}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      )}
-
-      {/* MODULE 4: PRODUCT PRICING MANAGEMENT (Super Admin Only to change prices) */}
+      {/* PRODUCT PRICING MANAGEMENT (Super Admin Only to change prices) */}
       {activeTab === 'pricing' && (
         <div className="mt-8 space-y-6 animate-fadeIn">
           <div className="flex flex-wrap items-center justify-between gap-4">
