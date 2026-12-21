@@ -10,6 +10,8 @@ import '../HeroTypography.css';
 import '../components/OurProducts.css';
 import usePublishedEntries from '../hooks/usePublishedEntries';
 import HeroBadge from '../components/HeroBadge';
+import heroShowcase from '../assets/portfolio-hero-showcase.webp';
+import heroShowcaseCompact from '../assets/portfolio-hero-showcase-768.webp';
 
 const defaultProjects = getPortfolioProjects();
 const statIcons = [Layers3, Users, Globe2, ShieldCheck];
@@ -76,9 +78,16 @@ export default function PortfolioPage({ onContact, onViewAllClients, projects = 
   const scrollToWork = () => document.getElementById('featured-projects')?.scrollIntoView({ behavior: 'smooth' });
 
   return <><div className="portfolio-page">
-    <section className="portfolio-hero"><div className="portfolio-container portfolio-hero-grid"><div className="portfolio-hero-copy"><HeroBadge icon={Layers3}>{lang === 'si' ? 'අපගේ ව්‍යාපෘති' : lang === 'ta' ? 'எங்கள் போர்ட்ஃபோலியோ' : 'Our Portfolio'}</HeroBadge><h1 className="hero-typography-title">{t('Digital Solutions')} <span className="hero-typography-accent">{t('Built for Growth')}</span></h1><p className="hero-typography-copy">{t('We design and build practical ERP, POS, and business systems that make everyday work clearer and more efficient.')}</p><p className="hero-typography-copy">{t('Explore selected projects across retail, distribution, and service businesses.')}</p><div className="portfolio-hero-actions"><button className="portfolio-button portfolio-button-primary" onClick={scrollToWork}>{t('View Our Work')} <ArrowDown size={17} /></button><button className="portfolio-button portfolio-button-hero-outline" onClick={onContact}>{t('Start a Project')}</button></div></div><div className="portfolio-hero-art"><img src="/portfolio/hero-showcase.png" alt={lang === 'si' ? 'ලැප්ටොප් සහ ජංගම උපාංගවල Raxwo ඩිජිටල් විසඳුම්' : 'Raxwo digital solutions shown on laptop and mobile devices'} fetchPriority="high" /></div></div></section>
+    <section className="portfolio-hero"><div className="portfolio-container portfolio-hero-grid"><div className="portfolio-hero-copy"><HeroBadge icon={Layers3}>{lang === 'si' ? 'අපගේ ව්‍යාපෘති' : lang === 'ta' ? 'எங்கள் போர்ட்ஃபோலியோ' : 'Our Portfolio'}</HeroBadge><h1 className="hero-typography-title">{t('Digital Solutions')} <span className="hero-typography-accent">{t('Built for Growth')}</span></h1><p className="hero-typography-copy">{t('We design and build practical ERP, POS, and business systems that make everyday work clearer and more efficient.')}</p><p className="hero-typography-copy">{t('Explore selected projects across retail, distribution, and service businesses.')}</p><div className="portfolio-hero-actions"><button className="portfolio-button portfolio-button-primary" onClick={scrollToWork}>{t('View Our Work')} <ArrowDown size={17} /></button><button className="portfolio-button portfolio-button-hero-outline" onClick={onContact}>{t('Start a Project')}</button></div></div><div className="portfolio-hero-art"><img
+      src={heroShowcase}
+      srcSet={`${heroShowcaseCompact} 768w, ${heroShowcase} 1536w`}
+      sizes="(max-width: 700px) min(390px, calc(100vw - 32px)), (max-width: 1050px) calc((100vw - 68px) / 2), 620px"
+      alt={lang === 'si' ? 'ලැප්ටොප් සහ ජංගම උපාංගවල Raxwo ඩිජිටල් විසඳුම්' : 'Raxwo digital solutions shown on laptop and mobile devices'}
+      loading="eager"
+      fetchPriority="high"
+    /></div></div></section>
 
-    <div className="portfolio-container"><section className="portfolio-stats" aria-label={t('Portfolio statistics')}>{portfolioStats.map((stat, index) => { const Icon = statIcons[index]; const plusValue = stat.value.endsWith('+'); return <div key={stat.label}><span className="portfolio-stat-icon"><Icon size={28} /></span><div><strong>{plusValue ? <>{stat.value.slice(0, -1)}<span className="portfolio-stat-plus">+</span></> : stat.value}</strong><span>{t(stat.label)}</span></div></div>; })}</section></div>
+    <div className="portfolio-container"><section className="portfolio-stats" aria-label={t('Portfolio statistics')}>{portfolioStats.map((stat, index) => { const Icon = statIcons[index]; const suffix = /[+%]$/.exec(stat.value)?.[0]; return <div key={stat.label}><span className="portfolio-stat-icon"><Icon size={28} /></span><div><strong>{suffix ? <>{stat.value.slice(0, -1)}<span className="portfolio-stat-plus">{suffix}</span></> : stat.value}</strong><span>{t(stat.label)}</span></div></div>; })}</section></div>
 
     <section className="portfolio-container portfolio-work" id="featured-projects"><div className="reference-heading"><span className="reference-label">{lang === 'si' ? t('OUR PORTFOLIO') : lang === 'ta' ? 'எங்கள் போர்ட்ஃபோலியோ' : 'Our Portfolio'}</span><h2 className="reference-title">{t('Featured')} <span className="reference-accent inline">{t('Projects')}</span></h2><span className="our-products-underline" aria-hidden="true" /><p className="home-copy">{t('Explore selected solutions built around real business workflows.')}</p></div><div className="portfolio-filters" role="group" aria-label={t('Project categories')}>{portfolioCategories.map((category) => <button key={category.id} className={categoryId === category.id ? 'active' : ''} aria-pressed={categoryId === category.id} onClick={() => setCategoryId(category.id)}>{t(category.name)}</button>)}</div>{filtered.length ? <div className="portfolio-grid">{filtered.map((project) => <ProjectCard key={project.id} project={project} onView={setSelectedProjectId} lang={lang} />)}</div> : <div className="portfolio-empty"><Layers3 size={32} /><h3>{t('No projects in this category yet')}</h3><p>{t('Projects added later will appear here automatically.')}</p></div>}</section>
 
@@ -86,5 +95,5 @@ export default function PortfolioPage({ onContact, onViewAllClients, projects = 
 
     <section className="portfolio-container portfolio-cta"><div><h2 className="reference-title">{t('Start Your')} <span className="reference-accent inline">{t('Next Project')}</span></h2><p>{t("Let's build a digital solution that creates real results for your business.")}</p></div><div><button className="portfolio-button portfolio-button-white" onClick={onContact}>{t('Get a Free Quote')} <ArrowRight size={17} /></button><button className="portfolio-button portfolio-button-hero-outline" onClick={onContact}>{t('Contact Us')}</button></div></section>
     <CaseStudyModal key={selectedProject?.id || 'closed'} project={selectedProject} onClose={closeCaseStudy} onContact={onContact} lang={lang} />
-  </div><ClientLogos lang={lang} onViewAll={onViewAllClients} /></>;
+  </div><ClientLogos lang={lang} onViewAll={onViewAllClients} maxClients={30} cardLayout /></>;
 }

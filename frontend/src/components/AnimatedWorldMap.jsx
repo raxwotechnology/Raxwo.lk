@@ -3,13 +3,19 @@ import { worldMapDots } from '../data/worldMapDots';
 import { connectionPath, getMapMarkers, mapViewBox } from '../data/worldMapGeometry';
 import './AnimatedWorldMap.css';
 
-const LandDots = memo(function LandDots() {
+const LandDots = memo(function LandDots({ immediate }) {
+  if (immediate) {
+    // A round cap on a zero-length subpath draws a dot centered at the original coordinates.
+    const path = worldMapDots.map(([x, y]) => `M${x} ${y}h0`).join('');
+    return <path className="awm-land" aria-hidden="true" d={path} style={{ fill: 'none' }} stroke="currentColor" strokeWidth="4.7" strokeLinecap="round" />;
+  }
+
   return <g className="awm-land" aria-hidden="true">{worldMapDots.map(([x, y], index) => (
     <circle key={index} cx={x} cy={y} r="2.35" className="awm-dot" style={{ '--dot-delay': `${(x / 1200 * 1.15 + y / 470 * .2).toFixed(3)}s` }} />
   ))}</g>;
 });
 
-export default function AnimatedWorldMap({ lang = 'en', className = '' }) {
+export default function AnimatedWorldMap({ lang = 'en', className = '', immediateLand = false }) {
   const rootRef = useRef(null);
   const svgRef = useRef(null);
   const id = useId().replace(/:/g, '');
@@ -55,7 +61,7 @@ export default function AnimatedWorldMap({ lang = 'en', className = '' }) {
       <defs>
         <clipPath id={`${id}-flag`}><circle cx="0" cy="-27" r="13" /></clipPath>
       </defs>
-      <LandDots />
+      <LandDots immediate={immediateLand} />
       <g className="awm-connections" aria-hidden="true">{markers.slice(1).map((country, index) => {
         const path = connectionPath(markers[0], country);
         return <g key={country.id} className={`awm-connection ${active === country.id || active === 'lk' ? 'awm-highlighted' : ''}`} style={{ '--route-delay': `${.65 + index * .1}s` }}>

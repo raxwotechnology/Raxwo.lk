@@ -1,7 +1,7 @@
 const { createHash, randomUUID } = require('node:crypto');
 const { getClientDirectory, updateClientDirectory } = require('./store');
 
-const defaults = Array.from({ length: 56 }, (_, index) => {
+const defaults = Array.from({ length: 60 }, (_, index) => {
   const number = String(index + 1).padStart(2, '0');
   return { id: `client-${number}`, name: `Client ${number}`, photo: null };
 });

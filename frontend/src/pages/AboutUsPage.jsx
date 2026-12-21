@@ -833,7 +833,7 @@ function ReferenceAboutUsPage({ onContactClick, lang = 'en' }) {
         </div>
       </section>}
 
-      <ClientLogos lang={lang} />
+      <ClientLogos lang={lang} maxClients={30} cardLayout />
       <GlobalPresence lang={lang} />
       <section className="about-cta" aria-labelledby="about-cta-title">
         <div className="about-container about-cta-inner">

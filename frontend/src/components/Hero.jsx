@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { ArrowRight } from 'lucide-react';
-import heroPosDevices from '../assets/hero-pos-devices.png';
+import heroPosDevices from '../assets/home-hero-pos-devices.webp';
+import heroPosDevicesCompact from '../assets/home-hero-pos-devices-768.webp';
 import { isPlainClick, navigate, routePath } from '../routes';
 
 export default function Hero({ lang = 'en', onQuote }) {
@@ -65,6 +66,8 @@ export default function Hero({ lang = 'en', onQuote }) {
           <img
             className="hero-illustration"
             src={heroPosDevices}
+            srcSet={`${heroPosDevicesCompact} 768w, ${heroPosDevices} 1448w`}
+            sizes="(max-width: 900px) min(650px, calc(100vw - max(40px, 10.8vw))), 610px"
             alt="POS terminal, receipt printer, barcode scanner, and business dashboards"
             width="1448"
             height="1086"
