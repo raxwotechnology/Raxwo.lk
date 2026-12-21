@@ -90,7 +90,13 @@ const testimonials = [
   { name: 'Max Durakathana', image: 'max.jpg', feedback: 'Praised the mobile shop ERP for its billing, IMEI tracking, and stock controls.' },
   { name: 'Zage (Pvt) Ltd', image: 'zage.jpg', feedback: 'Highlighted the salon system’s appointment, payment, loyalty, and staff features.' },
   { name: 'Phone Plaza (Pvt) Ltd', image: 'phone-plaza.jpg', feedback: 'Highlighted efficient wholesale and retail billing, stock tracking, and repair management.' },
-  { name: 'Kirula Mobile', image: '/feedback/kirula-mobile.png', service: 'Mobile shop ERP for billing, stock tracking, and day-to-day shop management.' },
+  {
+    name: 'GLX Industries',
+    image: '/feedback/21_glx_industries.webp',
+    feedback: 'Manufacturing ERP for bill of materials, production cycles, work orders and quality checks.',
+    feedbackSi: 'BOM, production cycles, work orders සහ quality checks කළමනාකරණය කරන නිෂ්පාදන මෙහෙයුම් පද්ධතියකි.',
+    rating: 5,
+  },
 ];
 
 const technologies = [
@@ -275,7 +281,7 @@ export default function HomeSections({ onProduct, onExploreProducts, onOpenSandb
         </div>
       </section>
 
-      <ClientLogos lang={lang} descriptionClassName="site-description" />
+      <ClientLogos lang={lang} descriptionClassName="site-description" maxClients={30} cardLayout />
 
       <section className="reference-section reference-white reference-process-section">
         <div className="reference-container">
@@ -324,7 +330,7 @@ export default function HomeSections({ onProduct, onExploreProducts, onOpenSandb
         </div>
       </section>
 
-      <GlobalPresence lang={lang} descriptionClassName="site-description" />
+      <GlobalPresence lang={lang} descriptionClassName="site-description" immediateLand />
 
       <section className="reference-section reference-tint home-feedback">
         <div className="reference-container">
@@ -338,13 +344,13 @@ export default function HomeSections({ onProduct, onExploreProducts, onOpenSandb
                 <div className="home-feedback-logo">
                   <img src={item.image.startsWith('/') ? item.image : `/homepage/${item.image}`} alt={`${item.name} logo`} loading="lazy" />
                 </div>
-                <p className="home-copy home-feedback-copy">{item.feedback ?? item.service}</p>
+                <p className="home-copy home-feedback-copy">{lang === 'si' ? (item.feedbackSi ?? item.feedback ?? item.service) : (item.feedback ?? item.service)}</p>
                 <h3>{item.name}</h3>
-                <div className="home-feedback-rating" role="img" aria-label="5 out of 5 stars">
+                {item.rating !== null && <div className="home-feedback-rating" role="img" aria-label="5 out of 5 stars">
                   {Array.from({ length: 5 }, (_, starIndex) => (
                     <Star key={starIndex} size={17} fill="currentColor" aria-hidden="true" />
                   ))}
-                </div>
+                </div>}
               </article>
             ))}
           </div>

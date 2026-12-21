@@ -7,7 +7,7 @@
   --section-copy: var(--text-muted);
 }
 
-.about-page button { font: inherit; }
+.about-page button:not(.client-logos-button) { font: inherit; }
 .about-page h1, .about-page h2, .about-page h3, .about-page p { margin: 0; }
 .about-container { width: min(1204px, calc(100% - 48px)); margin-inline: auto; }
 

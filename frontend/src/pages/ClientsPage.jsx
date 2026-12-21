@@ -28,7 +28,7 @@ export default function ClientsPage({ lang = 'en' }) {
       </div>
     </section>
 
-    <section className="client-logos clients-directory" aria-labelledby="clients-directory-title">
+    <section className="client-logos clients-directory client-logos--directory-layout" aria-labelledby="clients-directory-title">
       <div className="our-products-intro">
         <span className="reference-label">{t('clientsDirectoryBadge')}</span>
         <h2 id="clients-directory-title">{t('clientsDirectoryTitleFirst')} <span>{t('clientsDirectoryTitleSecond')}</span></h2>

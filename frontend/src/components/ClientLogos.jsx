@@ -21,14 +21,15 @@ export function ClientCard({ client: { name, logoUrl } }) {
   </li>;
 }
 
-export default function ClientLogos({ lang = 'en', onViewAll = () => navigate('clients'), descriptionClassName = '' }) {
+export default function ClientLogos({ lang = 'en', onViewAll = () => navigate('clients'), descriptionClassName = '', maxClients, cardLayout = false }) {
   const { clients } = useClients();
+  const displayedClients = maxClients == null ? clients : clients.slice(0, maxClients);
 
   // Preserve main's behavior: omit this promotional section until clients exist.
   if (!clients.length) return null;
 
   return (
-    <section className="client-logos" aria-labelledby="client-logos-title">
+    <section className={`client-logos${cardLayout ? ' client-logos--directory-layout' : ''}`} aria-labelledby="client-logos-title">
       <div className="client-logos-intro">
         <span className="reference-label">{lang === 'si' ? 'අප කෙරෙහි විශ්වාසය තබන' : 'Trusted By'}</span>
         <h2 id="client-logos-title">{lang === 'si' ? <>අපගේ <span>පාරිභෝගිකයන්</span></> : <>Our <span>Clients</span></>}</h2>
@@ -37,7 +38,7 @@ export default function ClientLogos({ lang = 'en', onViewAll = () => navigate('c
       </div>
 
       <ul className="client-logos-grid">
-        {clients.map((client) => <ClientCard client={client} key={client.id} />)}
+        {displayedClients.map((client) => <ClientCard client={client} key={client.id} />)}
       </ul>
       <div className="client-logos-action"><button type="button" className="client-logos-button" onClick={onViewAll}>{getTranslation(lang, 'viewAllClients')} <ArrowRight size={17} aria-hidden="true" /></button></div>
     </section>

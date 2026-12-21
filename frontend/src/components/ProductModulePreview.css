@@ -8,7 +8,7 @@
 }
 
 .device-preview--mobile {
-  max-width: 19rem;
+  max-width: 16.25rem;
 }
 
 .device-preview-body {
@@ -96,14 +96,14 @@
 }
 
 .device-preview--mobile .device-preview-body {
-  padding: 12px 5px 6px;
+  padding: 10px 4px 3px;
   border-radius: 29px;
 }
 
 .device-preview--mobile .device-preview-screen {
   border: 2px solid #05070a;
   border-radius: 22px;
-  aspect-ratio: 9 / 19;
+  aspect-ratio: 9 / 18.5;
 }
 
 .device-preview--mobile .device-preview-camera {
