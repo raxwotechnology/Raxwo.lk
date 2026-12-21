@@ -55,7 +55,7 @@ export default function CaseStudyModal({ project, onClose, onContact, lang = 'en
           <div className="case-two-columns">
             <section className="case-panel">
               <h3><span className="case-heading-icon"><Layers3 size={19} /></span>{t('Project Overview')}</h3>
-              <p>{study.overview}</p>
+              <p className="site-description">{study.overview}</p>
               {validWebsite(detailsUrl) && (
                 <p className="case-details">
                   <strong>{t('More Details')}</strong>
@@ -66,11 +66,11 @@ export default function CaseStudyModal({ project, onClose, onContact, lang = 'en
                 </p>
               )}
             </section>
-            <section className="case-panel case-result"><h3><span className="case-heading-icon"><Target size={19} /></span>{t('The Result')}</h3><p>{study.result}</p><div className="case-growth-bars" aria-hidden="true"><i /><i /><i /><i /><TrendingUp size={55} /></div></section>
+            <section className="case-panel case-result"><h3><span className="case-heading-icon"><Target size={19} /></span>{t('The Result')}</h3><p className="site-description">{study.result}</p><div className="case-growth-bars" aria-hidden="true"><i /><i /><i /><i /><TrendingUp size={55} /></div></section>
           </div>
           <div className="case-three-columns">
             <section><h3><span className="case-heading-icon"><Target size={19} /></span>{t('Client Requirements')}</h3><ul className="case-checks">{study.requirements.map((item) => <li key={item}><Check size={17} />{item}</li>)}</ul></section>
-            <section><h3><span className="case-heading-icon"><Settings2 size={19} /></span>{t('Our Solution')}</h3><p>{study.solution}</p></section>
+            <section><h3><span className="case-heading-icon"><Settings2 size={19} /></span>{t('Our Solution')}</h3><p className="site-description">{study.solution}</p></section>
             <section><h3><span className="case-heading-icon"><Code2 size={19} /></span>{t('Services Provided')}</h3><div className="portfolio-tags">{study.services.map((item) => <span key={item}>{item}</span>)}</div></section>
           </div>
           <div className="case-gallery-grid">

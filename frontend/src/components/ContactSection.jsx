@@ -46,7 +46,7 @@ export default function ContactSection({
             {translate("Let's", 'අපි', 'நாம்')}{' '}
             <span className="reference-accent inline">{translate('Talk', 'කතා කරමු', 'பேசலாம்')}</span>
           </h2>
-          <p className="home-copy mt-3 mb-6 text-[var(--text-muted)]">
+          <p className="site-description home-copy mt-3 mb-6 text-[var(--text-muted)]">
             {translate('Fill out the form and our team will respond within one business day.', 'Form එක පුරවන්න. අපේ Team එක වැඩ කරන දිනයක් ඇතුළත පිළිතුරු දෙනවා.', 'படிவத்தை நிரப்புங்கள். எங்கள் குழு ஒரு வேலை நாளுக்குள் பதிலளிக்கும்.')}
           </p>
           <div className="space-y-5">
@@ -72,7 +72,7 @@ export default function ContactSection({
             <span className="reference-accent inline">{translate('Message', 'පණිවිඩයක්', 'செய்தி')}</span>
             {translate('', ' එවන්න', ' அனுப்பவும்')}
           </h3>
-          <p className="home-copy mt-3 mb-6 text-[var(--text-muted)]">
+          <p className="site-description home-copy mt-3 mb-6 text-[var(--text-muted)]">
             {translate('Fill out the form and our engineering team will respond within 24 hours.', 'Form එක පුරවන්න. අපේ Engineering Team එක පැය 24ක් ඇතුළත පිළිතුරු දෙනවා.', 'படிவத்தை நிரப்புங்கள். எங்கள் பொறியியல் குழு 24 மணி நேரத்திற்குள் பதிலளிக்கும்.')}
           </p>
           {contactSuccess ? (

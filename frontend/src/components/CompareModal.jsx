@@ -41,7 +41,7 @@ export default function CompareModal({
               <span className={isDark ? 'text-white' : 'text-[#130b2b]'}>Compare</span>{' '}
               <span className="text-[var(--brand-blue)]">ERP Solutions</span>
             </h2>
-            <p className={`text-sm mt-0.5 ${isDark ? 'text-slate-400' : 'text-brand-muted'}`}>
+            <p className={`site-description text-sm mt-0.5 ${isDark ? 'text-slate-400' : 'text-brand-muted'}`}>
               Comparing {products.length} of 3 systems side-by-side to match your exact business requirements.
             </p>
           </div>

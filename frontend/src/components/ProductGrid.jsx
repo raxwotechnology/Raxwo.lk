@@ -106,7 +106,7 @@ export default function ProductGrid({
                 {/* 2. Card Content & Details */}
                 <div className={compact ? 'p-4' : 'p-6 pt-5'}>
                   {/* Tagline / Description */}
-                  <p className={`text-xs sm:text-sm leading-relaxed ${
+                  <p className={`site-description text-xs sm:text-sm leading-relaxed ${
                     isDark ? 'text-slate-300' : 'text-brand-muted'
                   }`}>
                     {tagline}

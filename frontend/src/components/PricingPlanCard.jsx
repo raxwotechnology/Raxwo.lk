@@ -41,7 +41,7 @@ export default function PricingPlanCard({
       </div>
 
       {/* Tagline */}
-      <p className={`mb-4 min-h-[40px] text-sm leading-5 ${
+      <p className={`site-description mb-4 min-h-[40px] text-sm leading-5 ${
         isPop
           ? isDark ? 'text-slate-300' : 'text-brand-muted font-medium'
           : isDark ? 'text-slate-400' : 'text-brand-muted'
