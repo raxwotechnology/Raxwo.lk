@@ -4,7 +4,7 @@ import AnimatedWorldMap from './AnimatedWorldMap';
 import './OurProducts.css';
 import './GlobalPresence.css';
 
-export default function GlobalPresence({ lang = 'en', descriptionClassName = '' }) {
+export default function GlobalPresence({ lang = 'en', descriptionClassName = '', immediateLand = false }) {
   const isSi = lang === 'si';
 
   return (
@@ -20,7 +20,7 @@ export default function GlobalPresence({ lang = 'en', descriptionClassName = '' 
           : 'From Sri Lanka to the world, we deliver innovative digital solutions that help businesses grow across borders.'}</p>
       </div>
       <div className="global-presence-map-container">
-        <AnimatedWorldMap className="global-presence-map" lang={lang} />
+        <AnimatedWorldMap className="global-presence-map" lang={lang} immediateLand={immediateLand} />
         <aside className="global-presence-office" aria-label={isSi ? 'ප්‍රධාන කාර්යාලය' : 'Head Office'}>
           <span className="global-presence-office-label">{isSi ? 'ප්‍රධාන කාර්යාලය' : 'Head Office'}</span>
           <h3>{isSi ? 'ශ්‍රී ලංකාව' : 'Sri Lanka'}</h3>

@@ -330,7 +330,7 @@ export default function HomeSections({ onProduct, onExploreProducts, onOpenSandb
         </div>
       </section>
 
-      <GlobalPresence lang={lang} descriptionClassName="site-description" />
+      <GlobalPresence lang={lang} descriptionClassName="site-description" immediateLand />
 
       <section className="reference-section reference-tint home-feedback">
         <div className="reference-container">
