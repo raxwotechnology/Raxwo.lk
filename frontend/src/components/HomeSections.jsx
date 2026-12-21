@@ -275,7 +275,7 @@ export default function HomeSections({ onProduct, onExploreProducts, onOpenSandb
         </div>
       </section>
 
-      <ClientLogos lang={lang} descriptionClassName="site-description" />
+      <ClientLogos lang={lang} descriptionClassName="site-description" maxClients={30} />
 
       <section className="reference-section reference-white reference-process-section">
         <div className="reference-container">

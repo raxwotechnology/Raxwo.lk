@@ -21,8 +21,9 @@ export function ClientCard({ client: { name, logoUrl } }) {
   </li>;
 }
 
-export default function ClientLogos({ lang = 'en', onViewAll = () => navigate('clients'), descriptionClassName = '' }) {
+export default function ClientLogos({ lang = 'en', onViewAll = () => navigate('clients'), descriptionClassName = '', maxClients }) {
   const { clients } = useClients();
+  const displayedClients = maxClients == null ? clients : clients.slice(0, maxClients);
 
   // Preserve main's behavior: omit this promotional section until clients exist.
   if (!clients.length) return null;
@@ -37,7 +38,7 @@ export default function ClientLogos({ lang = 'en', onViewAll = () => navigate('c
       </div>
 
       <ul className="client-logos-grid">
-        {clients.map((client) => <ClientCard client={client} key={client.id} />)}
+        {displayedClients.map((client) => <ClientCard client={client} key={client.id} />)}
       </ul>
       <div className="client-logos-action"><button type="button" className="client-logos-button" onClick={onViewAll}>{getTranslation(lang, 'viewAllClients')} <ArrowRight size={17} aria-hidden="true" /></button></div>
     </section>
