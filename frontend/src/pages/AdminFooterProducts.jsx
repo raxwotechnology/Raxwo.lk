@@ -1,3 +1,4 @@
+import AdminTable from '../components/AdminTable';
 import { useEffect, useState } from 'react';
 import { ArrowDown, ArrowUp } from 'lucide-react';
 import { defaultFooterProducts, defaultFooterProductIds, fetchFooterProductIds } from '../data/footerProducts';
@@ -79,18 +80,19 @@ export default function AdminFooterProducts({ products, getAuthHeaders, onSave }
         <form onSubmit={save} className="space-y-4">
           <fieldset disabled={saving} className="space-y-4">
             {ids.length > 0 ? (
-              <ol className="divide-y divide-brand-border rounded-xl border border-brand-border">
+              <AdminTable label="Footer product order" columns={['Position', 'Product', 'Actions']}>
                 {ids.map((id, index) => (
-                  <li key={id} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
-                    <span><span className="mr-2 text-brand-muted">{index + 1}.</span>{labels.get(id) || id}</span>
-                    <div className="flex items-center gap-3">
-                      <button type="button" aria-label={`Move ${labels.get(id) || id} up`} disabled={index === 0} onClick={() => move(index, -1)} className="rounded border border-brand-border p-2 disabled:opacity-40"><ArrowUp size={16} /></button>
-                      <button type="button" aria-label={`Move ${labels.get(id) || id} down`} disabled={index === ids.length - 1} onClick={() => move(index, 1)} className="rounded border border-brand-border p-2 disabled:opacity-40"><ArrowDown size={16} /></button>
-                      <button type="button" className="text-sm underline" onClick={() => change(ids.filter(item => item !== id))}>Hide</button>
-                    </div>
-                  </li>
+                  <tr key={id}>
+                    <td>{index + 1}</td>
+                    <th scope="row">{labels.get(id) || id}</th>
+                    <td><div className="admin-row-actions">
+                      <button type="button" aria-label={`Move ${labels.get(id) || id} up`} disabled={index === 0} onClick={() => move(index, -1)} className="admin-row-button"><ArrowUp size={16} /></button>
+                      <button type="button" aria-label={`Move ${labels.get(id) || id} down`} disabled={index === ids.length - 1} onClick={() => move(index, 1)} className="admin-row-button"><ArrowDown size={16} /></button>
+                      <button type="button" className="admin-row-button" onClick={() => change(ids.filter(item => item !== id))}>Hide</button>
+                    </div></td>
+                  </tr>
                 ))}
-              </ol>
+              </AdminTable>
             ) : <p>No individual products are shown.</p>}
             {hidden.length > 0 && (
               <label className="block text-sm font-semibold">

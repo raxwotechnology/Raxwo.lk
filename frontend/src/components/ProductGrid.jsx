@@ -151,11 +151,6 @@ export default function ProductGrid({
                 isDark ? 'border-slate-800/80 bg-slate-900/30' : 'border-slate-100 bg-brand-tint/50'
               }`}>
                 <div className="product-card-price shrink-0">
-                  <span className={`text-[10px] uppercase font-bold tracking-wider block ${
-                    isDark ? 'text-slate-400' : 'text-brand-muted'
-                  }`}>
-                    {t('productFullSourceCode')}
-                  </span>
                   <span className={`text-base font-semibold tabular-nums ${
                     isDark ? 'text-white' : 'text-brand-ink'
                   }`}>

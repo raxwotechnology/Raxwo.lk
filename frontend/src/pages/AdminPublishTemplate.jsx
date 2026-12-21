@@ -1,3 +1,4 @@
+import AdminTable, { AdminRowActions } from '../components/AdminTable';
 import { useEffect, useState } from 'react';
 import AdminCatalogPreview from '../components/AdminCatalogPreview';
 import { togglePlanFeature } from '../data/pricingPlans';
@@ -127,6 +128,7 @@ export default function AdminPublishTemplate({ kind, getAuthHeaders, onProductCh
   const template = templates[kind];
   const uploadFields = photoFields[kind];
   const [entries, setEntries] = useState(null);
+  const [search, setSearch] = useState('');
   const [loadError, setLoadError] = useState('');
   const [attempt, setAttempt] = useState(0);
   const [editing, setEditing] = useState(null);
@@ -265,10 +267,27 @@ export default function AdminPublishTemplate({ kind, getAuthHeaders, onProductCh
     }
   }
 
+  const entryContext = entry => kind === 'plan'
+    ? (entry.productId ? productNames.get(entry.productId) ?? entry.productId : 'All products')
+    : entry.category || portfolioCategories.find(category => category.id === entry.categoryId)?.name || '—';
+  const visibleEntries = entries?.filter(entry =>
+    `${entryName(entry)} ${entryContext(entry)}`.toLowerCase().includes(search.trim().toLowerCase()));
+  function openEditor(entry) {
+    selectEntry(entry);
+    document.getElementById('catalog-editor-heading')?.scrollIntoView({ block: 'start' });
+  }
+
   return (
     <section className="mt-8 max-w-7xl space-y-6 text-[var(--text-main)]">
       <section aria-labelledby="published-entries-heading">
-        <h2 id="published-entries-heading" className="text-2xl font-bold">Published {template.page} entries</h2>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 id="published-entries-heading" className="font-bold">{template.page}</h2>
+          <button type="button" className="reference-button mt-0!" disabled={busy || entries === null}
+            onClick={() => openEditor(null)}>{template.title}</button>
+        </div>
+        {entries?.length > 0 && <label className="mt-3 block max-w-sm font-semibold">Search {template.page.toLowerCase()}
+          <input type="search" className={fieldClass} value={search} onChange={event => setSearch(event.target.value)} />
+        </label>}
         {loadError ? (
           <p role="alert" className="mt-3">{loadError} <button type="button" className="underline" onClick={() => {
             setLoadError('');
@@ -279,42 +298,37 @@ export default function AdminPublishTemplate({ kind, getAuthHeaders, onProductCh
         ) : entries.length === 0 ? (
           <p className="mt-3">No entries have been published with this template.</p>
         ) : (
-          <ul className="mt-3 max-h-96 overflow-y-auto divide-y divide-brand-border rounded-xl border border-brand-border">
-            {entries.map(entry => (
-              <li key={entry.id} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
-                <div>
-                  <strong>{entryName(entry)}</strong>
-                  {kind === 'plan' && <p className="text-sm">{entry.productId ? productNames.get(entry.productId) ?? entry.productId : 'All products'}</p>}
-                </div>
-                {confirmDelete?.id === entry.id ? (
-                  <div className="flex flex-wrap items-center gap-3 text-sm">
-                    <span>Remove this entry from the public page?</span>
-                    <button type="button" className="font-semibold text-rose-600 underline" disabled={busy} onClick={() => remove(entry)}>Confirm delete</button>
-                    <button type="button" className="font-semibold underline" disabled={busy} onClick={() => setConfirmDelete(null)}>Cancel</button>
-                  </div>
-                ) : (
-                  <div className="flex gap-4 text-sm">
-                    <button type="button" className="font-semibold underline" disabled={busy} onClick={() => {
-                      selectEntry(entry);
-                      document.getElementById('catalog-editor-heading')?.scrollIntoView({ block: 'start' });
-                    }}>Edit</button>
-                    <button type="button" className="font-semibold text-rose-600 underline" disabled={busy} onClick={() => {
-                      setConfirmDelete(entry);
-                      setError('');
-                      setMessage('');
-                    }}>Delete</button>
-                  </div>
-                )}
-              </li>
+          visibleEntries.length === 0 ? <p className="mt-3">No matching entries.</p> :
+          <AdminTable label={`${template.page} entries`} columns={['Name', kind === 'plan' ? 'Product' : 'Category', 'Actions']}>
+            {visibleEntries.map(entry => (
+              <tr key={entry.id} aria-selected={editing?.id === entry.id}>
+                <th scope="row">{entryName(entry)}</th>
+                <td>{entryContext(entry)}</td>
+                <td>
+                  {confirmDelete?.id === entry.id ? (
+                    <div className="admin-row-actions">
+                      <span>Remove from the public page?</span>
+                      <button type="button" className="admin-row-button admin-row-danger" disabled={busy} onClick={() => remove(entry)}>Confirm delete</button>
+                      <button type="button" className="admin-row-button" disabled={busy} onClick={() => setConfirmDelete(null)}>Cancel</button>
+                    </div>
+                  ) : <AdminRowActions name={entryName(entry)} disabled={busy} onEdit={() => openEditor(entry)} onDelete={() => {
+                    setConfirmDelete(entry);
+                    setError('');
+                    setMessage('');
+                  }} />}
+                </td>
+              </tr>
             ))}
-          </ul>
+          </AdminTable>
         )}
       </section>
 
       {error && <p role="alert" className="text-rose-600">{error}</p>}
       {message && <p role="status">{message}</p>}
       <h2 id="catalog-editor-heading" className="scroll-mt-32 text-2xl font-bold">{editing ? `Edit ${entryName(editing)}` : template.title}</h2>
-      <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]">
+      <div className={`grid items-start gap-8 ${kind === 'plan'
+        ? 'lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,30rem)]'
+        : 'lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]'}`}>
         <form key={editing?.id ?? 'new'} className="min-w-0 space-y-6" onSubmit={save}
           onChange={event => {
             const fields = new FormData(event.currentTarget);

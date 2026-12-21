@@ -1,3 +1,4 @@
+import AdminTable, { AdminRowActions } from '../components/AdminTable';
 import { useEffect, useRef, useState } from 'react';
 import LeadershipCard from '../components/LeadershipCard';
 import { Building2 } from 'lucide-react';
@@ -192,20 +193,17 @@ export default function AdminClientDirectory({ getAuthHeaders, leadership = fals
             <input type="search" value={filter} onChange={event => setFilter(event.target.value)} className={fieldClass} />
           </label>
           {visible.length === 0 ? <p>{filter ? `No matching ${label}s.` : `No ${label}s to display.`}</p> : (
-            <ul className="divide-y divide-brand-border rounded-xl border border-brand-border">
+            <AdminTable label={title} columns={[productLogos ? 'Logo' : 'Photo', 'Name', ...(leadership ? ['Role'] : []), 'Actions']}>
               {visible.map(client => (
-                <li key={client.id} className="flex flex-wrap items-center justify-between gap-3 p-3">
-                  <div className="flex items-center gap-3">
-                    {client.logoUrl ? <img src={client.logoUrl} alt="" loading="lazy" className={productLogos ? "h-9 w-24 object-contain" : "h-8 w-8 object-contain"} /> : <Building2 size={20} aria-hidden="true" />}
-                    <span>{client.name}{leadership && <small className="block text-brand-muted">{client.role}</small>}</span>
-                  </div>
-                  <div className="flex gap-4 text-sm">
-                    <button type="button" disabled={saving} aria-label={`Edit ${client.name}`} className="underline" onClick={() => edit(client)}>Edit</button>
-                    <button type="button" disabled={saving} aria-label={`Delete ${client.name}`} className="text-rose-600 underline" onClick={() => remove(client)}>Delete</button>
-                  </div>
-                </li>
+                <tr key={client.id} aria-selected={editing?.id === client.id}>
+                  <td>{client.logoUrl ? <img src={client.logoUrl} alt="" loading="lazy"
+                    className={productLogos ? 'h-9 w-24 object-contain' : 'h-8 w-8 object-contain'} /> : <Building2 size={20} aria-hidden="true" />}</td>
+                  <th scope="row">{client.name}</th>
+                  {leadership && <td>{client.role}</td>}
+                  <td><AdminRowActions name={client.name} disabled={saving} onEdit={() => edit(client)} onDelete={() => remove(client)} /></td>
+                </tr>
               ))}
-            </ul>
+            </AdminTable>
           )}
         </>
       )}

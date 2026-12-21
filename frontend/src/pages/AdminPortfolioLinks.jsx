@@ -1,3 +1,4 @@
+import AdminTable from '../components/AdminTable';
 import { useEffect, useState } from 'react';
 
 const fields = [
@@ -68,24 +69,31 @@ export default function AdminPortfolioLinks({ getAuthHeaders }) {
         }}>Try again</button>
       )}
       {projects?.length === 0 && <p>Publish a project in Add Portfolio to manage its links here.</p>}
-      {projects?.map(project => (
-        <form key={project.id} className="rounded-[var(--site-corner)] border border-brand-border bg-[var(--card-bg)] p-4" onSubmit={event => saveLinks(event, project)}>
-          <h3 className="mb-3 font-semibold">{project.title}</h3>
-          <div className="flex flex-wrap items-end gap-3">
-            {fields.map(([name, label]) => (
-              <label key={name} className="min-w-0 flex-[1_1_18rem] text-sm font-semibold">
-                {label}
-                <input name={name} type="url" maxLength={2048} placeholder="https://example.com/"
-                  value={project[name]} onChange={event => updateProject(project.id, { [name]: event.target.value })}
-                  disabled={saving}
-                  className="mt-2 block w-full rounded-[var(--site-corner)] border border-brand-border bg-[var(--card-bg)] px-3 py-2.5 text-sm outline-offset-2 focus-visible:outline-2 focus-visible:outline-brand-link"
-                />
-              </label>
-            ))}
-            <button type="submit" className="reference-button mt-0! disabled:opacity-60" disabled={saving}>Save links</button>
-          </div>
-        </form>
-      ))}
+      {projects?.length > 0 && (
+        <AdminTable label="Portfolio project links" columns={['Project', ...fields.map(([, label]) => label), 'Actions']}>
+          {projects.map(project => {
+            const formId = `portfolio-links-${project.id}`;
+            return (
+              <tr key={project.id}>
+                <th scope="row">{project.title}</th>
+                {fields.map(([name, label]) => (
+                  <td key={name}>
+                    <input name={name} type="url" form={formId} aria-label={`${project.title} ${label}`}
+                      maxLength={2048} placeholder="https://example.com/" value={project[name]}
+                      onChange={event => updateProject(project.id, { [name]: event.target.value })}
+                      disabled={saving} className="min-w-40 w-full rounded-lg border border-brand-border bg-[var(--card-bg)] px-3 py-2" />
+                  </td>
+                ))}
+                <td>
+                  <form id={formId} onSubmit={event => saveLinks(event, project)}>
+                    <button type="submit" className="admin-row-button" disabled={saving}>Save links</button>
+                  </form>
+                </td>
+              </tr>
+            );
+          })}
+        </AdminTable>
+      )}
     </section>
   );
 }

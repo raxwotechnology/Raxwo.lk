@@ -208,16 +208,18 @@ export default function Navbar({
                     </button>
                   )}
 
-                  <button
-                    onClick={() => {
-                      setUserDropdown(false);
-                      if (onRouteChange) onRouteChange('my-orders');
-                    }}
-                    className="w-full text-left px-3 py-2 rounded-xl text-sm font-medium flex items-center gap-2 hover:bg-slate-800/60 transition-colors cursor-pointer"
-                  >
-                    <Package className="w-4 h-4 text-blue-400" />
-                    <span>{t('myOrders')}</span>
-                  </button>
+                  {!isAdmin && (
+                    <button
+                      onClick={() => {
+                        setUserDropdown(false);
+                        if (onRouteChange) onRouteChange('my-orders');
+                      }}
+                      className="w-full text-left px-3 py-2 rounded-xl text-sm font-medium flex items-center gap-2 hover:bg-slate-800/60 transition-colors cursor-pointer"
+                    >
+                      <Package className="w-4 h-4 text-blue-400" />
+                      <span>{t('myOrders')}</span>
+                    </button>
+                  )}
 
                   <button
                     onClick={() => {

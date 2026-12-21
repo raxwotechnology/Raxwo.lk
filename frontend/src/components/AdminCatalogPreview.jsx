@@ -82,16 +82,16 @@ export default function AdminCatalogPreview({ kind, draft, theme, plans = [], pr
   }
 
   return (
-    <section className="mx-auto w-full max-w-md lg:sticky lg:top-24" aria-labelledby="catalog-preview-heading">
+    <section className={`mx-auto w-full min-w-0 lg:sticky lg:top-24 ${kind === 'plan' ? 'max-w-[30rem]' : 'max-w-md'}`} aria-labelledby="catalog-preview-heading">
       <h3 id="catalog-preview-heading" className="mb-4 text-lg font-bold">Public card preview</h3>
       <div inert>{card}</div>
       {kind === 'plan' && comparison.length > 0 && (
         <div className="mt-5">
           <h4 className="mb-2 text-sm font-semibold">Comparison preview · {product?.name ?? 'All products'}</h4>
           <p className="mb-2 text-xs">Feature changes update the highlighted plan. Each other plan shows its saved features.</p>
-          <div className="max-h-72 overflow-auto rounded-xl border border-brand-border bg-[var(--card-bg)]" tabIndex={0} aria-label="Plan comparison preview" role="region">
+          <div className="max-h-[22rem] overflow-auto rounded-xl border border-brand-border bg-[var(--card-bg)]" tabIndex={0} aria-label="Plan comparison preview" role="region">
             <table className="w-full text-xs">
-              <thead><tr>
+              <thead className="sticky top-0 z-10 bg-[var(--card-bg)]"><tr>
                 <th scope="col" className="p-2 text-left">Feature</th>
                 {previewPlans.map(plan => <th scope="col" key={plan.id} className={plan.id === 'draft' ? 'bg-brand-soft p-2' : 'p-2'}>
                   {plan.displayName}

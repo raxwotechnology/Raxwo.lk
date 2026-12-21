@@ -1,3 +1,4 @@
+import AdminTable, { AdminRowActions } from '../components/AdminTable';
 import { useState } from 'react';
 import ProductDetailPage from './ProductDetailPage';
 import { getDefaultProductModules, getProductAdvantages } from '../data/productDetailDefaults';
@@ -203,20 +204,26 @@ function DetailEditor({ product, getAuthHeaders, onProductChange, theme }) {
           {section === 'walkthrough' && (
             <div className="space-y-4">
               <div className="flex flex-wrap items-end gap-3">
-                {modules.length > 0 && <label className="min-w-0 flex-1 text-sm font-semibold">Module
-                  <select className={inputClass} value={moduleIndex} onChange={event => setModuleIndex(Number(event.target.value))}>
-                    {modules.map((item, index) => <option key={index} value={index}>{index + 1}. {item.title || 'Untitled module'}</option>)}
-                  </select>
-                </label>}
                 <button type="button" className="reference-button mt-0!" disabled={modules.length >= 24} onClick={() => {
                   change('modules', [...modules, { title: 'New module', moduleNumber: `MODULE ${String(modules.length + 1).padStart(2, '0')}`, bullets: [] }]);
                   setModuleIndex(modules.length);
                 }}>Add module</button>
-                {module && <button type="button" className="py-2 text-sm font-semibold text-rose-600 underline" onClick={() => {
-                  change('modules', modules.filter((_, index) => index !== moduleIndex));
-                  setModuleIndex(Math.max(0, moduleIndex - 1));
-                }}>Delete selected module</button>}
               </div>
+              {modules.length > 0 && (
+                <AdminTable label="Product modules" columns={['Module', 'Title', 'Actions']}>
+                  {modules.map((item, index) => (
+                    <tr key={index} aria-selected={index === moduleIndex}>
+                      <td>{item.moduleNumber || index + 1}</td>
+                      <th scope="row">{item.title || 'Untitled module'}</th>
+                      <td><AdminRowActions name={item.title || `module ${index + 1}`} onEdit={() => setModuleIndex(index)}
+                        onDelete={() => {
+                          change('modules', modules.filter((_, position) => position !== index));
+                          setModuleIndex(current => current > index ? current - 1 : Math.min(current, Math.max(0, modules.length - 2)));
+                        }} /></td>
+                    </tr>
+                  ))}
+                </AdminTable>
+              )}
               {module && <>
                 <div className="flex flex-wrap gap-4 text-sm">
                   <button type="button" className="underline disabled:opacity-50" disabled={moduleIndex === 0} onClick={() => moveModule(-1)}>Move module up</button>
