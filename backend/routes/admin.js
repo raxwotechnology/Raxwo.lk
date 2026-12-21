@@ -8,6 +8,7 @@ const User = require('../models/User');
 const { verifyToken, requireRole } = require('../middleware/auth');
 const { inMemoryOrders, inMemoryInquiries, saveStore, updatePortfolioLink, updateFooterProductIds, updateSeasonalPromotion } = require('../store');
 
+const { saveHomepageProductLogo, removeHomepageProductLogo } = require('../homepageProductLogos');
 const { saveLeader, removeLeader } = require('../leadershipDirectory');
 const { saveClient, removeClient } = require('../clientDirectory');
 const { validateSeasonalPromotion } = require('../seasonalPromotion');
@@ -23,10 +24,10 @@ router.use(requireRole(['super_admin', 'sales_admin']));
 
 const superAdminOnly = requireRole(['super_admin']);
 
-function saveDirectoryEntry(req, res, next, save) {
+async function saveDirectoryEntry(req, res, next, save) {
   try {
-    const client = save(req.params.id, req.body);
-    if (!client) return res.status(404).json({ message: 'Client not found.' });
+    const client = await save(req.params.id, req.body);
+    if (!client) return res.status(404).json({ message: 'Entry not found.' });
     return res.status(req.params.id ? 200 : 201).json({ client });
   } catch (error) {
     if (error instanceof TypeError) return res.status(400).json({ message: error.message });
@@ -37,12 +38,13 @@ function saveDirectoryEntry(req, res, next, save) {
 for (const [path, save, remove] of [
   ['client-directory', saveClient, removeClient],
   ['leadership-directory', saveLeader, removeLeader],
+  ['homepage-product-logos', saveHomepageProductLogo, removeHomepageProductLogo],
 ]) {
   router.post(`/${path}`, superAdminOnly, (req, res, next) => saveDirectoryEntry(req, res, next, save));
   router.put(`/${path}/:id`, superAdminOnly, (req, res, next) => saveDirectoryEntry(req, res, next, save));
-  router.delete(`/${path}/:id`, superAdminOnly, (req, res, next) => {
+  router.delete(`/${path}/:id`, superAdminOnly, async (req, res, next) => {
     try {
-      if (!remove(req.params.id)) return res.status(404).json({ message: 'Entry not found.' });
+      if (!await remove(req.params.id)) return res.status(404).json({ message: 'Entry not found.' });
       return res.sendStatus(204);
     } catch (error) {
       return next(error);

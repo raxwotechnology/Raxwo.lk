@@ -1,24 +1,19 @@
-import React from 'react';
+import { useEffect, useState } from 'react';
+import defaults from '../data/productLogos.json';
+import { fetchClients } from '../data/clients';
 import './OurProducts.css';
 
-const productLogos = [
-  { name: 'Asipbook', src: '/product-logos/asipbook.png' },
-  { name: 'Autora', src: '/product-logos/autora.png' },
-  { name: 'Civora', src: '/product-logos/civora.png' },
-  { name: 'Educo', src: '/product-logos/educo.png' },
-  { name: 'Exxplan', src: '/product-logos/exxplan.png' },
-  { name: 'Gymora', src: '/product-logos/gymora.png' },
-  { name: 'Hotera', src: '/product-logos/hotera.png' },
-  { name: 'Invora', src: '/product-logos/invora.png' },
-  { name: 'Medico', src: '/product-logos/medico.png' },
-  { name: 'Mobixa', src: '/product-logos/mobixa.png' },
-  { name: 'Movora', src: '/product-logos/movora.png' },
-  { name: 'Restora', src: '/product-logos/restora.png' },
-  { name: 'Salvora', src: '/product-logos/salvora.png' },
-  { name: 'Toolix', src: '/product-logos/toolix.png' },
-];
-
 export default function OurProducts({ className = '', descriptionClassName = '', lang = 'en' }) {
+  const [productLogos, setProductLogos] = useState(defaults);
+  useEffect(() => {
+    const controller = new AbortController();
+    fetchClients(controller.signal, 'homepage-product-logos').then(entries => {
+      if (!controller.signal.aborted) setProductLogos(entries);
+    }).catch(() => {});
+    return () => controller.abort();
+  }, []);
+  if (!productLogos.length) return null;
+
   return (
     <section id="our-products" className={`our-products ${className}`.trim()} aria-labelledby="our-products-title">
       <div className="our-products-intro">
@@ -31,8 +26,8 @@ export default function OurProducts({ className = '', descriptionClassName = '',
         <div className="our-products-track">
           {[false, true].map((duplicate) => (
             <div className="our-products-group" key={String(duplicate)} aria-hidden={duplicate ? 'true' : undefined}>
-              {productLogos.map(({ name, src }) => (
-                <img key={name} src={src} alt={duplicate ? '' : name} width="240" height="90" />
+              {productLogos.map(({ id, name, logoUrl, logo }) => (
+                <img key={id} src={logoUrl ?? logo} alt={duplicate ? '' : name} width="240" height="90" />
               ))}
             </div>
           ))}

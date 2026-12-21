@@ -1,0 +1,72 @@
+[
+  {
+    "id": "asipbook",
+    "name": "Asipbook",
+    "logo": "/product-logos/asipbook.png"
+  },
+  {
+    "id": "autora",
+    "name": "Autora",
+    "logo": "/product-logos/autora.png"
+  },
+  {
+    "id": "civora",
+    "name": "Civora",
+    "logo": "/product-logos/civora.png"
+  },
+  {
+    "id": "educo",
+    "name": "Educo",
+    "logo": "/product-logos/educo.png"
+  },
+  {
+    "id": "exxplan",
+    "name": "Exxplan",
+    "logo": "/product-logos/exxplan.png"
+  },
+  {
+    "id": "gymora",
+    "name": "Gymora",
+    "logo": "/product-logos/gymora.png"
+  },
+  {
+    "id": "hotera",
+    "name": "Hotera",
+    "logo": "/product-logos/hotera.png"
+  },
+  {
+    "id": "invora",
+    "name": "Invora",
+    "logo": "/product-logos/invora.png"
+  },
+  {
+    "id": "medico",
+    "name": "Medico",
+    "logo": "/product-logos/medico.png"
+  },
+  {
+    "id": "mobixa",
+    "name": "Mobixa",
+    "logo": "/product-logos/mobixa.png"
+  },
+  {
+    "id": "movora",
+    "name": "Movora",
+    "logo": "/product-logos/movora.png"
+  },
+  {
+    "id": "restora",
+    "name": "Restora",
+    "logo": "/product-logos/restora.png"
+  },
+  {
+    "id": "salvora",
+    "name": "Salvora",
+    "logo": "/product-logos/salvora.png"
+  },
+  {
+    "id": "toolix",
+    "name": "Toolix",
+    "logo": "/product-logos/toolix.png"
+  }
+]

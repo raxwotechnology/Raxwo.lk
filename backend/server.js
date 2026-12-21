@@ -20,7 +20,9 @@ const { inMemoryInquiries, addInquiry, updateProductOverride, getPortfolioLinks,
 
 const { buildEntry, listEntries, listFallbackProducts, publishEntry } = require('./catalogPublishing');
 
+const { validateProductDetailPage } = require('./productDetailPage');
 const { erpProducts, defaultProductImages } = require('./productDefaults');
+const { getHomepageProductLogos, publicHomepageProductLogo } = require('./homepageProductLogos');
 const { getLeaders, publicLeader } = require('./leadershipDirectory');
 const { getClients, publicClient, parsePhoto } = require('./clientDirectory');
 
@@ -35,6 +37,7 @@ app.use(helmet({ contentSecurityPolicy: false, crossOriginEmbedderPolicy: false 
 app.use(cors());
 app.use('/api/admin/portfolio-projects', express.json({ limit: '768kb' }));
 app.use('/api/admin/software-products', express.json({ limit: '160kb' }));
+app.put('/api/products/:id', verifyToken, express.json({ limit: '6mb' }));
 app.use(express.json());
 
 // Mount Modular Enterprise Routers
@@ -47,15 +50,24 @@ app.use('/api/company', require('./routes/company'));
 for (const [path, list, present] of [
   ['client-directory', getClients, publicClient],
   ['leadership-directory', getLeaders, publicLeader],
+  ['homepage-product-logos', getHomepageProductLogos, publicHomepageProductLogo],
 ]) {
-  app.get(`/api/${path}`, (req, res) => {
-    res.set('Cache-Control', 'no-store').json({ clients: list().map(present) });
+  app.get(`/api/${path}`, async (req, res, next) => {
+    try {
+      res.set('Cache-Control', 'no-store').json({ clients: (await list()).map(present) });
+    } catch (error) {
+      next(error);
+    }
   });
-  app.get(`/api/${path}/:id/photo`, (req, res) => {
-    const photo = list().find(entry => entry.id === req.params.id)?.photo;
-    res.set('Cache-Control', 'no-cache');
-    if (!photo) return res.sendStatus(404);
-    return res.type(photo.type).send(Buffer.from(photo.base64, 'base64'));
+  app.get(`/api/${path}/:id/photo`, async (req, res, next) => {
+    try {
+      const photo = (await list()).find(entry => entry.id === req.params.id)?.photo;
+      res.set('Cache-Control', 'no-cache');
+      if (!photo) return res.sendStatus(404);
+      return res.type(photo.type).send(Buffer.from(photo.base64, 'base64'));
+    } catch (error) {
+      return next(error);
+    }
   });
 }
 
@@ -254,7 +266,7 @@ app.get('/api/products', async (req, res) => {
 
 app.put('/api/products/:id', verifyToken, requireRole(['super_admin', 'sales_admin']), async (req, res, next) => {
   const { id } = req.params;
-  const { priceLKR, image } = req.body ?? {};
+  const { priceLKR, image, detailPage } = req.body ?? {};
   const updates = {};
   if (priceLKR !== undefined) {
     if (req.user.role !== 'super_admin') {
@@ -278,7 +290,17 @@ app.put('/api/products/:id', verifyToken, requireRole(['super_admin', 'sales_adm
     }
     updates.image = source;
   }
-  if (!Object.keys(updates).length) return res.status(400).json({ success: false, message: 'Enter a price or image.' });
+  if (detailPage !== undefined) {
+    if (req.user.role !== 'super_admin') {
+      return res.status(403).json({ success: false, message: 'Only Super Administrators can change product details.' });
+    }
+    try {
+      updates.detailPage = validateProductDetailPage(detailPage);
+    } catch (error) {
+      return res.status(400).json({ success: false, message: error.message });
+    }
+  }
+  if (!Object.keys(updates).length) return res.status(400).json({ success: false, message: 'Enter a price, image, or product detail.' });
 
   try {
     let product;

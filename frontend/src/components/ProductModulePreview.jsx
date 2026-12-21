@@ -8,11 +8,12 @@ const previewDevices = {
   mobile: { label: 'Mobile', Icon: Smartphone },
 };
 
-export default function ProductModulePreview({ productName, module, mode, lang }) {
+export default function ProductModulePreview({ productName, module, mode, lang, copy = {} }) {
   const isMobile = mode === 'mobile';
   const { label: deviceLabel, Icon: DeviceIcon } = previewDevices[mode] ?? previewDevices.pc;
   const isTouch = mode === 'tablet' || isMobile;
-  const t = (key) => getTranslation(lang, key);
+  const t = key => copy[key] || getTranslation(lang, key);
+  const image = module.images?.[mode];
   const previewLabel = t('productSampleWorkflow');
   const actionLabel = t('productWhatYouDo');
   const resultLabel = t('productWhatYouGet');
@@ -36,7 +37,7 @@ export default function ProductModulePreview({ productName, module, mode, lang }
             </span>
           </div>
 
-          <div className="flex">
+          {image ? <img src={image} alt={module.imageAlt || module.title} className="block w-full object-contain" /> : <div className="flex">
             {!isTouch && (
               <div aria-hidden="true" className="hidden shrink-0 flex-col items-center gap-3 border-r border-slate-700 bg-[#1b2235] p-2.5 sm:flex">
                 <LayoutGrid className="box-content h-4 w-4 rounded-md bg-sky-400/15 p-1.5 text-sky-300" />
@@ -88,7 +89,7 @@ export default function ProductModulePreview({ productName, module, mode, lang }
                 </div>
               )}
             </div>
-          </div>
+          </div>}
         </div>
 
         {!isTouch && <div aria-hidden="true" className="device-preview-lower-edge" />}

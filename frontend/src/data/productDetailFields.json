@@ -1,0 +1,35 @@
+{
+  "overview": [
+    ["productLicense", "License badge"],
+    ["productVerifiedDeployments", "Rating caption"],
+    ["productNoMonthlyFees", "First highlight"],
+    ["productVatReady", "Second highlight"],
+    ["productInvestment", "Price heading"],
+    ["productCodeIncluded", "Price note"],
+    ["productChoosePackage", "Package button"],
+    ["productRequestCustomization", "Customization button"]
+  ],
+  "advantages": [
+    ["productAdvantages", "Section badge"],
+    ["productWhyChoose", "Heading"],
+    ["advantagesAccent", "Highlighted heading"]
+  ],
+  "walkthrough": [
+    ["productMoreDetails", "More Details button"],
+    ["productWalkthroughBadge", "Section badge"],
+    ["productWalkthroughTitle", "Heading prefix"],
+    ["productWalkthroughTitleAccent", "Highlighted heading"],
+    ["productWalkthroughDescription", "Introduction"],
+    ["productSampleWorkflow", "Workflow caption"],
+    ["productWhatYouDo", "Workflow action label"],
+    ["productWhatYouGet", "Workflow result label"]
+  ],
+  "cta": [
+    ["productCtaBadge", "Section badge"],
+    ["productCtaTitle", "Heading prefix"],
+    ["productCtaTitleAccent", "Highlighted heading"],
+    ["productCtaDescription", "Description"],
+    ["productChooseYourPackage", "Package button"],
+    ["productRequestCustomChanges", "Customization button"]
+  ]
+}

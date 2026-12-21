@@ -8,6 +8,7 @@ import {
 import AdminClientDirectory from './AdminClientDirectory';
 import AdminSeasonalPromotion from './AdminSeasonalPromotion';
 import AdminFooterProducts from './AdminFooterProducts';
+import AdminProductDetails from './AdminProductDetails';
 import AdminPublishTemplate from './AdminPublishTemplate';
 import AdminPortfolioLinks from './AdminPortfolioLinks';
 import { preparePhoto } from '../data/preparePhoto';
@@ -237,12 +238,14 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
           { id: 'portfolio', label: 'Portfolio Links', icon: Link2 },
           ...(isSuperAdmin ? [
             { id: 'footer-products', label: 'Footer Products', icon: Link2 },
+            { id: 'homepage-product-logos', label: 'Homepage Product Logos', icon: ImageIcon },
             { id: 'seasonal-promotion', label: 'Homepage Offer Banner', icon: Tag },
             { id: 'client-directory', label: 'Our Clients', icon: Users },
             { id: 'leadership-directory', label: 'Leadership Team', icon: Users },
             { id: 'publish-portfolio', label: 'Add Portfolio', icon: ImageIcon },
             { id: 'publish-plan', label: 'Add Pricing Plan', icon: DollarSign },
             { id: 'publish-product', label: 'Add Software Product', icon: Package },
+            { id: 'product-details', label: 'Product Detail Pages', icon: Package },
           ] : [])
         ].map(tab => {
           const Icon = tab.icon;
@@ -277,6 +280,10 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
 
       {activeTab === 'portfolio' && <AdminPortfolioLinks getAuthHeaders={getAuthHeaders} />}
 
+      {isSuperAdmin && activeTab === 'homepage-product-logos' && (
+        <AdminClientDirectory productLogos getAuthHeaders={getAuthHeaders} />
+      )}
+
       {isSuperAdmin && activeTab === 'leadership-directory' && (
         <AdminClientDirectory leadership getAuthHeaders={getAuthHeaders} />
       )}
@@ -291,6 +298,14 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
 
       {isSuperAdmin && activeTab === 'footer-products' && (
         <AdminFooterProducts products={adminProducts} getAuthHeaders={getAuthHeaders} onSave={onFooterProductsSave} />
+      )}
+
+      {isSuperAdmin && activeTab === 'product-details' && (
+        <AdminProductDetails products={adminProducts} theme={theme} getAuthHeaders={getAuthHeaders}
+          onProductChange={(id, product) => {
+            setAdminProducts(current => current.map(item => item.id === id ? product : item));
+            onProductChange(id, product);
+          }} />
       )}
 
       {isSuperAdmin && activeTab.startsWith('publish-') && (
