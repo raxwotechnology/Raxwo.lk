@@ -1,6 +1,16 @@
-const { randomUUID } = require('node:crypto');
+const { randomUUID, createHash } = require('node:crypto');
 const mongoose = require('mongoose');
 const Product = require('./models/Product');
+const { erpProducts } = require('./productDefaults');
+const { parsePhoto } = require('./clientDirectory');
+const defaultPortfolio = require('../frontend/src/data/portfolioProjects.json');
+const defaultPortfolioById = new Map(defaultPortfolio.map(project => [project.id, project]));
+const defaultProductIds = new Set(erpProducts.map(product => product.id));
+const defaultPlans = require('../frontend/src/data/defaultPricingPlans.json').en;
+const defaultsByKind = {
+  portfolio: defaultPortfolioById,
+  plan: new Map(defaultPlans.map(plan => [plan.id, plan])),
+};
 const { readPublishedEntries, addPublishedEntry, changePublishedEntry, getProductOverrides, getPortfolioLinks, clearPortfolioLink } = require('./store');
 
 const PublishedEntry = mongoose.model('PublishedEntry', new mongoose.Schema({
@@ -31,6 +41,14 @@ function link(value, label, { required = false, local = false } = {}) {
   throw new TypeError(`Enter a valid HTTP or HTTPS URL for ${label}.`);
 }
 
+function catalogImage(value, label, required = false) {
+  if (typeof value === 'string' && /^data:/i.test(value)) {
+    parsePhoto(value);
+    return value;
+  }
+  return link(value, label, { local: true, required });
+}
+
 function price(value, label, allowDecimals = false) {
   const amount = Number(value);
   if (!['string', 'number'].includes(typeof value) || !String(value).trim() ||
@@ -39,25 +57,24 @@ function price(value, label, allowDecimals = false) {
   return amount;
 }
 
-function product(body, id) {
+function product(body, id, editingId) {
   const required = { required: true };
   return {
-    id: `product-${id}`,
+    id: editingId ?? `product-${id}`,
     name: text(body.name, 'a product name', required),
     subtitle: text(body.subtitle, 'a subtitle', required),
     category: text(body.category, 'a category', required),
     badge: text(body.badge, 'a badge'),
     tagline: text(body.tagline, 'a card description', { required: true, max: 500 }),
     fullDescription: text(body.fullDescription, 'a detailed description', { required: true, max: 4000 }),
-    image: link(body.image, 'the product image', { required: true, local: true }),
-    demoUrl: link(body.demoUrl, 'the live demo'),
+    image: catalogImage(body.image, 'the product image', !editingId),
+    demoUrl: /^#[a-z0-9_-]+$/i.test(body.demoUrl) ? body.demoUrl : link(body.demoUrl, 'the live demo'),
     features: lines(body.features, 'at least one feature', true),
     audience: lines(body.audience, 'target audiences'),
     techStack: lines(body.techStack, 'the technology stack', true),
     priceLKR: price(body.priceLKR, 'LKR price'),
     priceUSD: price(body.priceUSD, 'USD price', true),
-    rating: 0,
-    reviewsCount: 0,
+    ...(!editingId && { rating: 0, reviewsCount: 0 }),
   };
 }
 
@@ -66,11 +83,16 @@ function portfolio(body, id) {
   const title = text(body.title, 'a project title', required);
   const categoryId = body.categoryId;
   if (!portfolioCategories.has(categoryId)) throw new TypeError('Choose a portfolio category.');
-  const coverImage = link(body.coverImage, 'the cover image', { required: true, local: true });
+  const coverImage = catalogImage(body.coverImage, 'the cover image', true);
   const features = lines(body.features, 'at least one feature', true);
   const quote = text(body.quote, 'a testimonial', { max: 1500 });
-  const gallery = lines(body.gallery, 'gallery URLs')
-    .map(value => ({ src: link(value, 'a gallery image', { local: true }), alt: title }));
+  const uploads = body.galleryUploads ?? [];
+  if (!Array.isArray(uploads) || uploads.length > 8) throw new TypeError('Upload up to eight gallery photos.');
+  const imageSources = [
+    ...lines(body.gallery, 'gallery URLs').map(value => link(value, 'a gallery image', { local: true })),
+    ...uploads.map(value => catalogImage(value, 'a gallery photo', true)),
+  ];
+  const gallery = [...new Set(imageSources)].filter(src => src !== coverImage).map(src => ({ src, alt: title }));
   const coverImageAlt = text(body.coverImageAlt, 'cover image alt text') || title;
   const overview = text(body.overview, 'a project overview', { required: true, max: 4000 });
   return {
@@ -80,12 +102,12 @@ function portfolio(body, id) {
     company: {
       name: text(body.companyName, 'a client company name', required),
       location: text(body.location, 'a location', required),
-      logo: link(body.companyLogo, 'the company logo', { local: true }),
+      logo: catalogImage(body.companyLogo, 'the company logo'),
     },
     testimonial: quote ? {
       quote, clientName: text(body.clientName, 'a testimonial author', required),
       designation: text(body.designation, 'the author’s position'),
-      avatar: link(body.avatar, 'the author photo', { local: true }),
+      avatar: catalogImage(body.avatar, 'the author photo'),
       rating: /^[1-5]$/.test(String(body.rating)) ? Number(body.rating) : 5,
     } : null,
     websiteUrl: link(body.websiteUrl, 'the client website'),
@@ -106,12 +128,20 @@ function portfolio(body, id) {
 
 function plan(body, id) {
   const displayName = text(body.displayName, 'a plan name', { required: true });
-  if (!['fixed', 'quote'].includes(body.priceType)) throw new TypeError('Choose a price type.');
+  const productId = text(body.productId, 'a product ID', { max: 128 });
+  if (productId && !/^[a-z0-9][a-z0-9_-]*$/i.test(productId)) throw new TypeError('Choose a valid product.');
+  const offset = Number(body.priceOffsetLKR);
+  if (body.priceType === 'offset' && (!String(body.priceOffsetLKR ?? '').trim() || !Number.isInteger(offset) || offset < 0 || offset > 1_000_000_000)) {
+    throw new TypeError('Enter a valid amount to add to the product price.');
+  }
+  if (!['fixed', 'offset', 'quote'].includes(body.priceType)) throw new TypeError('Choose a price type.');
   return {
     id: `plan-${id}`, name: displayName.toUpperCase(), displayName,
     emoji: text(body.emoji, 'an icon', { max: 12 }) || '📦',
     tagline: text(body.tagline, 'a short description', { required: true, max: 500 }),
-    priceLKR: body.priceType === 'quote' ? null : price(body.priceLKR, 'LKR price'),
+    productId,
+    priceLKR: body.priceType === 'fixed' ? price(body.priceLKR, 'LKR price') : null,
+    priceOffsetLKR: body.priceType === 'offset' ? offset : null,
     features: lines(body.features, 'at least one feature', true),
     support: text(body.support, 'support details'),
     popular: body.popular === true,
@@ -125,34 +155,54 @@ const prefixes = { portfolio: 'project', plan: 'plan', product: 'product' };
 const uuidPattern = '[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}';
 
 function isManagedId(kind, id) {
+  if (kind === 'product') return /^[a-z0-9][a-z0-9_-]{0,127}$/i.test(id);
+  if (defaultsByKind[kind]?.has(id)) return true;
   return new RegExp(`^${prefixes[kind]}-${uuidPattern}$`).test(id);
 }
 
 function buildEntry(kind, body, id) {
   if (!Object.hasOwn(templates, kind)) throw new TypeError('Unknown publishing template.');
-  return templates[kind](body || {}, id ? id.slice(prefixes[kind].length + 1) : randomUUID());
+  const original = defaultsByKind[kind]?.get(id);
+  const entry = templates[kind](body || {}, id && !original ? id.slice(prefixes[kind].length + 1) : randomUUID(), id);
+  if (!original) return entry;
+  return { ...entry, id: original.id, ...(original.slug && { slug: original.slug }) };
 }
 
 async function listEntries(kind) {
+  let entries = readPublishedEntries(kind);
   if (mongoose.connection.readyState === 1) {
     const documents = await PublishedEntry.find({ kind }).sort({ createdAt: 1, _id: 1 }).lean();
-    return documents.map(document => document.entry);
+    entries = documents.map(document => document.entry);
   }
-  return readPublishedEntries(kind);
+  if (!defaultsByKind[kind]) return entries;
+  const merged = new Map(defaultsByKind[kind]);
+  for (const entry of entries) merged.set(entry.id, entry);
+  const active = [...merged.values()].filter(entry => entry.isPublished !== false);
+  if (kind !== 'portfolio') return active;
+  const links = getPortfolioLinks();
+  return active.map(entry => {
+    const saved = links[entry.id];
+    const overrides = typeof saved === 'string' ? { detailsUrl: saved } : saved;
+    return { ...entry, ...overrides };
+  });
+}
+
+function listFallbackProducts() {
+  const products = new Map(erpProducts.map(product => [product.id, product]));
+  for (const entry of readPublishedEntries('product')) products.set(entry.id, entry);
+  const overrides = getProductOverrides();
+  return [...products.values()]
+    .filter(product => product.isPublished !== false)
+    .map(product => ({ ...product, ...overrides[product.id] }));
 }
 
 async function listManagedEntries(kind) {
   if (kind === 'product') {
-    if (mongoose.connection.readyState === 1) {
-      return Product.find({ id: { $regex: `^product-${uuidPattern}$` } }).sort({ createdAt: 1 }).lean();
-    }
-    const overrides = getProductOverrides();
-    return readPublishedEntries(kind).map(entry => ({ ...entry, ...overrides[entry.id] }));
+    return mongoose.connection.readyState === 1
+      ? Product.find({ isPublished: { $ne: false } }).sort({ createdAt: 1, _id: 1 }).lean()
+      : listFallbackProducts();
   }
-  const entries = await listEntries(kind);
-  if (kind !== 'portfolio') return entries;
-  const links = getPortfolioLinks();
-  return entries.map(entry => ({ ...entry, detailsUrl: links[entry.id] ?? entry.detailsUrl }));
+  return listEntries(kind);
 }
 
 async function publishEntry(kind, entry) {
@@ -162,18 +212,66 @@ async function publishEntry(kind, entry) {
   return true;
 }
 
+async function changeProduct(id, replacement) {
+  if (mongoose.connection.readyState === 1) {
+    const updates = replacement ?? { isPublished: false };
+    const product = await Product.findOneAndUpdate(
+      { id, isPublished: { $ne: false } }, { $set: updates }, { new: true, runValidators: true },
+    ).lean();
+    if (!product) return 'missing';
+    if (replacement) Object.assign(replacement, product);
+    return 'saved';
+  }
+
+  const previous = listFallbackProducts().find(product => product.id === id);
+  if (!previous) return 'missing';
+  if (replacement) Object.assign(replacement, { ...previous, ...replacement });
+  if (defaultProductIds.has(id)) {
+    return changePublishedEntry('product', id, replacement ?? { id, isPublished: false }, true);
+  }
+  return changePublishedEntry('product', id, replacement);
+}
+
 async function changeEntry(kind, id, replacement) {
+  if (kind === 'product') return changeProduct(id, replacement);
+  const builtIn = defaultsByKind[kind]?.has(id);
+  if (kind === 'portfolio' && replacement) {
+    const previous = (await listEntries(kind)).find(entry => entry.id === id);
+    if (!previous) return 'missing';
+    const { gallery, ...study } = replacement.caseStudy;
+    const previousGallery = previous.caseStudy.gallery;
+    Object.assign(replacement, {
+      ...previous,
+      ...replacement,
+      caseStudy: {
+        ...previous.caseStudy,
+        ...study,
+        impact: previous.caseStudy.impact,
+        keyFeatures: builtIn ? previous.caseStudy.keyFeatures : study.keyFeatures,
+        gallery: gallery.map((image, index) => index === 0 ? image : previousGallery.find(item => item.src === image.src) ?? image),
+      },
+    });
+  }
+
+  if (builtIn) {
+    if (kind === 'plan' && !(await listEntries(kind)).some(plan => plan.id === id)) return 'missing';
+    const entry = replacement ?? { id, isPublished: false };
+    if (mongoose.connection.readyState !== 1) return changePublishedEntry(kind, id, entry, true);
+    const key = createHash('sha256').update(`${kind}-default:${id}`).digest('hex').slice(0, 24);
+    await PublishedEntry.updateOne({ _id: key, kind }, { $set: { entry } }, { upsert: true });
+    if (kind === 'portfolio') clearPortfolioLink(id);
+    return 'saved';
+  }
+
   if (mongoose.connection.readyState !== 1) return changePublishedEntry(kind, id, replacement);
 
-  const model = kind === 'product' ? Product : PublishedEntry;
-  const query = kind === 'product' ? { id } : { kind, 'entry.id': id };
-  const updates = kind === 'product' ? replacement : { entry: replacement };
+  const query = { kind, 'entry.id': id };
   const result = replacement
-    ? await model.updateOne(query, { $set: updates }, { runValidators: true })
-    : await model.deleteOne(query);
+    ? await PublishedEntry.updateOne(query, { $set: { entry: replacement } }, { runValidators: true })
+    : await PublishedEntry.deleteOne(query);
   if (!(replacement ? result.matchedCount : result.deletedCount)) return 'missing';
   if (kind === 'portfolio') clearPortfolioLink(id);
   return 'saved';
 }
 
-module.exports = { buildEntry, isManagedId, listEntries, listManagedEntries, publishEntry, changeEntry };
+module.exports = { buildEntry, isManagedId, listEntries, listManagedEntries, listFallbackProducts, publishEntry, changeEntry };

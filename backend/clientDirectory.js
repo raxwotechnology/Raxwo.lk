@@ -49,4 +49,4 @@ function removeClient(id) {
   return true;
 }
 
-module.exports = { getClients, publicClient, saveClient, removeClient };
+module.exports = { getClients, publicClient, saveClient, removeClient, parsePhoto };

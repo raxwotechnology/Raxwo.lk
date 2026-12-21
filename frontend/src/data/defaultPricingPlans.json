@@ -1,0 +1,350 @@
+{
+  "en": [
+    {
+      "id": "starter",
+      "name": "STARTER",
+      "displayName": "Starter",
+      "emoji": "🌱",
+      "tagline": "For one location",
+      "priceLKR": null,
+      "priceOffsetLKR": 0,
+      "features": [
+        "Core business modules",
+        "Full source code",
+        "Lifetime license",
+        "User documentation",
+        "Standard thermal POS printing"
+      ],
+      "cardFeatures": [
+        "Core business modules",
+        "Full source code",
+        "Lifetime license",
+        "User documentation",
+        "Standard thermal POS printing"
+      ]
+    },
+    {
+      "id": "growth",
+      "name": "GROWTH",
+      "displayName": "Growth",
+      "emoji": "🚀",
+      "tagline": "For growing businesses",
+      "popular": true,
+      "support": "90 days dedicated support",
+      "priceLKR": null,
+      "priceOffsetLKR": 45000,
+      "features": [
+        "Core business modules",
+        "Full source code",
+        "Lifetime license",
+        "User documentation",
+        "Standard thermal POS printing",
+        "Add-on modules",
+        "Technical documentation",
+        "Multi-branch & warehouse sync",
+        "Cloud deployment setup"
+      ],
+      "cardFeatures": [
+        "Everything in Starter",
+        "Add-on modules",
+        "Technical documentation",
+        "Multi-branch & warehouse sync",
+        "Cloud deployment setup",
+        "90 days dedicated support"
+      ]
+    },
+    {
+      "id": "pro",
+      "name": "PRO",
+      "displayName": "Pro",
+      "emoji": "💎",
+      "tagline": "For larger teams",
+      "support": "180 days priority support",
+      "priceLKR": null,
+      "priceOffsetLKR": 75000,
+      "features": [
+        "Core business modules",
+        "Full source code",
+        "Lifetime license",
+        "User documentation",
+        "Standard thermal POS printing",
+        "Add-on modules",
+        "Technical documentation",
+        "Multi-branch & warehouse sync",
+        "Cloud deployment setup",
+        "Advanced accounting & analytics",
+        "Custom module configuration",
+        "Staff training workshops"
+      ],
+      "cardFeatures": [
+        "Everything in Growth",
+        "Advanced accounting & analytics",
+        "Custom module configuration",
+        "Staff training workshops",
+        "180 days priority support"
+      ]
+    },
+    {
+      "id": "enterprise",
+      "name": "ENTERPRISE",
+      "displayName": "Enterprise",
+      "emoji": "🏢",
+      "tagline": "For complex deployments",
+      "support": "Agreed in quote",
+      "priceLKR": null,
+      "priceOffsetLKR": null,
+      "features": [
+        "Core business modules",
+        "Full source code",
+        "Lifetime license",
+        "User documentation",
+        "Standard thermal POS printing",
+        "Add-on modules",
+        "Technical documentation",
+        "Multi-branch & warehouse sync",
+        "Cloud deployment setup",
+        "Advanced accounting & analytics",
+        "Custom module configuration",
+        "Staff training workshops",
+        "Tailored rollout plan"
+      ],
+      "cardFeatures": [
+        "Pro features",
+        "Tailored rollout plan",
+        "Agreed in quote"
+      ]
+    }
+  ],
+  "si": [
+    {
+      "id": "starter",
+      "name": "STARTER",
+      "displayName": "Starter",
+      "emoji": "🌱",
+      "tagline": "එක් ශාඛාවකට",
+      "priceLKR": null,
+      "priceOffsetLKR": 0,
+      "features": [
+        "මූලික Business Modules",
+        "සම්පූර්ණ Source Code",
+        "ජීවිත කාලයටම බලපත්‍රය",
+        "User Guides",
+        "Thermal POS මුද්‍රණ සහාය"
+      ],
+      "cardFeatures": [
+        "මූලික Business Modules",
+        "සම්පූර්ණ Source Code",
+        "ජීවිත කාලයටම බලපත්‍රය",
+        "User Guides",
+        "Thermal POS මුද්‍රණ සහාය"
+      ]
+    },
+    {
+      "id": "growth",
+      "name": "GROWTH",
+      "displayName": "Growth",
+      "emoji": "🚀",
+      "tagline": "වර්ධනය වන ව්‍යාපාර සඳහා",
+      "popular": true,
+      "support": "දින 90ක විශේෂිත සහාය",
+      "priceLKR": null,
+      "priceOffsetLKR": 45000,
+      "features": [
+        "මූලික Business Modules",
+        "සම්පූර්ණ Source Code",
+        "ජීවිත කාලයටම බලපත්‍රය",
+        "User Guides",
+        "Thermal POS මුද්‍රණ සහාය",
+        "අතිරේක Modules",
+        "Technical Documentation",
+        "බහු ශාඛා සහ ගබඩා Sync",
+        "Cloud Deployment සැකසුම"
+      ],
+      "cardFeatures": [
+        "Starter පැකේජයේ සියල්ල",
+        "අතිරේක Modules",
+        "Technical Documentation",
+        "බහු ශාඛා සහ ගබඩා Sync",
+        "Cloud Deployment සැකසුම",
+        "දින 90ක විශේෂිත සහාය"
+      ]
+    },
+    {
+      "id": "pro",
+      "name": "PRO",
+      "displayName": "Pro",
+      "emoji": "💎",
+      "tagline": "විශාල කණ්ඩායම් සඳහා",
+      "support": "දින 180ක ප්‍රමුඛතා සහාය",
+      "priceLKR": null,
+      "priceOffsetLKR": 75000,
+      "features": [
+        "මූලික Business Modules",
+        "සම්පූර්ණ Source Code",
+        "ජීවිත කාලයටම බලපත්‍රය",
+        "User Guides",
+        "Thermal POS මුද්‍රණ සහාය",
+        "අතිරේක Modules",
+        "Technical Documentation",
+        "බහු ශාඛා සහ ගබඩා Sync",
+        "Cloud Deployment සැකසුම",
+        "උසස් ගිණුම්කරණය සහ Analytics",
+        "Custom Module සැකසුම්",
+        "කාර්ය මණ්ඩල පුහුණු වැඩමුළු"
+      ],
+      "cardFeatures": [
+        "Growth පැකේජයේ සියල්ල",
+        "උසස් ගිණුම්කරණය සහ Analytics",
+        "Custom Module සැකසුම්",
+        "කාර්ය මණ්ඩල පුහුණු වැඩමුළු",
+        "දින 180ක ප්‍රමුඛතා සහාය"
+      ]
+    },
+    {
+      "id": "enterprise",
+      "name": "ENTERPRISE",
+      "displayName": "Enterprise",
+      "emoji": "🏢",
+      "tagline": "සංකීර්ණ Deployments සඳහා",
+      "support": "Quote එක අනුව",
+      "priceLKR": null,
+      "priceOffsetLKR": null,
+      "features": [
+        "මූලික Business Modules",
+        "සම්පූර්ණ Source Code",
+        "ජීවිත කාලයටම බලපත්‍රය",
+        "User Guides",
+        "Thermal POS මුද්‍රණ සහාය",
+        "අතිරේක Modules",
+        "Technical Documentation",
+        "බහු ශාඛා සහ ගබඩා Sync",
+        "Cloud Deployment සැකසුම",
+        "උසස් ගිණුම්කරණය සහ Analytics",
+        "Custom Module සැකසුම්",
+        "කාර්ය මණ්ඩල පුහුණු වැඩමුළු",
+        "ඔබට ගැළපෙන Rollout Plan"
+      ],
+      "cardFeatures": [
+        "Pro පැකේජයේ Features",
+        "ඔබට ගැළපෙන Rollout Plan",
+        "Quote එක අනුව"
+      ]
+    }
+  ],
+  "ta": [
+    {
+      "id": "starter",
+      "name": "STARTER",
+      "displayName": "Starter",
+      "emoji": "🌱",
+      "tagline": "ஒரு இடத்திற்கு",
+      "priceLKR": null,
+      "priceOffsetLKR": 0,
+      "features": [
+        "அடிப்படை வணிக தொகுதிகள்",
+        "முழு மூலக் குறியீடு",
+        "வாழ்நாள் உரிமம்",
+        "பயனர் ஆவணங்கள்",
+        "தெர்மல் POS ரசீது அச்சிடுதல்"
+      ],
+      "cardFeatures": [
+        "அடிப்படை வணிக தொகுதிகள்",
+        "முழு மூலக் குறியீடு",
+        "வாழ்நாள் உரிமம்",
+        "பயனர் ஆவணங்கள்",
+        "தெர்மல் POS ரசீது அச்சிடுதல்"
+      ]
+    },
+    {
+      "id": "growth",
+      "name": "GROWTH",
+      "displayName": "Growth",
+      "emoji": "🚀",
+      "tagline": "வளரும் வணிகங்களுக்கு",
+      "popular": true,
+      "support": "90 நாட்கள் பிரத்யேக ஆதரவு",
+      "priceLKR": null,
+      "priceOffsetLKR": 45000,
+      "features": [
+        "அடிப்படை வணிக தொகுதிகள்",
+        "முழு மூலக் குறியீடு",
+        "வாழ்நாள் உரிமம்",
+        "பயனர் ஆவணங்கள்",
+        "தெர்மல் POS ரசீது அச்சிடுதல்",
+        "கூடுதல் தொகுதிகள்",
+        "தொழில்நுட்ப ஆவணங்கள்",
+        "பல கிளை மற்றும் கிடங்கு ஒத்திசைவு",
+        "கிளவுட் சர்வர் அமைப்பு"
+      ],
+      "cardFeatures": [
+        "Starter திட்டத்தின் அனைத்தும்",
+        "கூடுதல் தொகுதிகள்",
+        "தொழில்நுட்ப ஆவணங்கள்",
+        "பல கிளை மற்றும் கிடங்கு ஒத்திசைவு",
+        "கிளவுட் சர்வர் அமைப்பு",
+        "90 நாட்கள் பிரத்யேக ஆதரவு"
+      ]
+    },
+    {
+      "id": "pro",
+      "name": "PRO",
+      "displayName": "Pro",
+      "emoji": "💎",
+      "tagline": "பெரிய அணிகளுக்கு",
+      "support": "180 நாட்கள் முன்னுரிமை ஆதரவு",
+      "priceLKR": null,
+      "priceOffsetLKR": 75000,
+      "features": [
+        "அடிப்படை வணிக தொகுதிகள்",
+        "முழு மூலக் குறியீடு",
+        "வாழ்நாள் உரிமம்",
+        "பயனர் ஆவணங்கள்",
+        "தெர்மல் POS ரசீது அச்சிடுதல்",
+        "கூடுதல் தொகுதிகள்",
+        "தொழில்நுட்ப ஆவணங்கள்",
+        "பல கிளை மற்றும் கிடங்கு ஒத்திசைவு",
+        "கிளவுட் சர்வர் அமைப்பு",
+        "மேம்பட்ட கணக்கியல் மற்றும் பகுப்பாய்வு",
+        "தனிப்பயன் தொகுதி உள்ளமைவு",
+        "ஊழியர் பயிற்சி பட்டறைகள்"
+      ],
+      "cardFeatures": [
+        "Growth திட்டத்தின் அனைத்தும்",
+        "மேம்பட்ட கணக்கியல் மற்றும் பகுப்பாய்வு",
+        "தனிப்பயன் தொகுதி உள்ளமைவு",
+        "ஊழியர் பயிற்சி பட்டறைகள்",
+        "180 நாட்கள் முன்னுரிமை ஆதரவு"
+      ]
+    },
+    {
+      "id": "enterprise",
+      "name": "ENTERPRISE",
+      "displayName": "Enterprise",
+      "emoji": "🏢",
+      "tagline": "சிக்கலான செயல்படுத்தல்களுக்கு",
+      "support": "விலை மதிப்பீட்டின்படி",
+      "priceLKR": null,
+      "priceOffsetLKR": null,
+      "features": [
+        "அடிப்படை வணிக தொகுதிகள்",
+        "முழு மூலக் குறியீடு",
+        "வாழ்நாள் உரிமம்",
+        "பயனர் ஆவணங்கள்",
+        "தெர்மல் POS ரசீது அச்சிடுதல்",
+        "கூடுதல் தொகுதிகள்",
+        "தொழில்நுட்ப ஆவணங்கள்",
+        "பல கிளை மற்றும் கிடங்கு ஒத்திசைவு",
+        "கிளவுட் சர்வர் அமைப்பு",
+        "மேம்பட்ட கணக்கியல் மற்றும் பகுப்பாய்வு",
+        "தனிப்பயன் தொகுதி உள்ளமைவு",
+        "ஊழியர் பயிற்சி பட்டறைகள்",
+        "தனிப்பயன் செயல்படுத்தல் திட்டம்"
+      ],
+      "cardFeatures": [
+        "Pro திட்ட அம்சங்கள்",
+        "தனிப்பயன் செயல்படுத்தல் திட்டம்",
+        "விலை மதிப்பீட்டின்படி"
+      ]
+    }
+  ]
+}

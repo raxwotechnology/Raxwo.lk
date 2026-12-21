@@ -38,7 +38,7 @@ export default function CaseStudyModal({ project, onClose, onContact, lang = 'en
 
   if (!project || !study) return null;
   const selected = gallery[galleryIndex];
-  const detailsUrl = project.detailsUrl ?? project.websiteUrl;
+  const detailsUrl = project.detailsUrl;
   const changeImage = (step) => setGalleryIndex((index) => (index + step + gallery.length) % gallery.length);
 
   return createPortal(

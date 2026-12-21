@@ -5,6 +5,8 @@ import './ProductsPage.css';
 import '../HeroTypography.css';
 import '../components/OurProducts.css';
 import usePublishedEntries from '../hooks/usePublishedEntries';
+import defaults from '../data/defaultPricingPlans.json';
+import { comparePlanFeatures, plansForProduct } from '../data/pricingPlans';
 import PricingPlanCard from '../components/PricingPlanCard';
 import HeroBadge from '../components/HeroBadge';
 import MoreDetailsButton from '../components/MoreDetailsButton';
@@ -23,7 +25,7 @@ export default function PricingPage({
   theme = 'dark',
   lang = 'en'
 }) {
-  const publishedPlans = usePublishedEntries('/api/pricing-plans');
+  const publishedPlans = usePublishedEntries('/api/pricing-plans', defaults.en);
   const [category, setCategory] = useState('');
   const [minPrice, setMinPrice] = useState('');
   const [maxPrice, setMaxPrice] = useState('');
@@ -59,72 +61,15 @@ export default function PricingPage({
     setPriceCurrency(nextCurrency);
   };
 
-  const comparisons = [
-    { label: translate('Core business modules', 'මූලික Business Modules', 'அடிப்படை வணிக தொகுதிகள்'), tier: 0 },
-    { label: translate('Full source code', 'සම්පූර්ණ Source Code', 'முழு மூலக் குறியீடு'), tier: 0 },
-    { label: translate('Lifetime license', 'ජීවිත කාලයටම බලපත්‍රය', 'வாழ்நாள் உரிமம்'), tier: 0 },
-    { label: translate('User documentation', 'User Guides', 'பயனர் ஆவணங்கள்'), tier: 0 },
-    { label: translate('Standard thermal POS printing', 'Thermal POS මුද්‍රණ සහාය', 'தெர்மல் POS ரசீது அச்சிடுதல்'), tier: 0 },
-    { label: translate('Add-on modules', 'අතිරේක Modules', 'கூடுதல் தொகுதிகள்'), tier: 1 },
-    { label: translate('Technical documentation', 'Technical Documentation', 'தொழில்நுட்ப ஆவணங்கள்'), tier: 1 },
-    { label: translate('Multi-branch & warehouse sync', 'බහු ශාඛා සහ ගබඩා Sync', 'பல கிளை மற்றும் கிடங்கு ஒத்திசைவு'), tier: 1 },
-    { label: translate('Cloud deployment setup', 'Cloud Deployment සැකසුම', 'கிளவுட் சர்வர் அமைப்பு'), tier: 1 },
-    { label: translate('Advanced accounting & analytics', 'උසස් ගිණුම්කරණය සහ Analytics', 'மேம்பட்ட கணக்கியல் மற்றும் பகுப்பாய்வு'), tier: 2 },
-    { label: translate('Custom module configuration', 'Custom Module සැකසුම්', 'தனிப்பயன் தொகுதி உள்ளமைவு'), tier: 2 },
-    { label: translate('Staff training workshops', 'කාර්ය මණ්ඩල පුහුණු වැඩමුළු', 'ஊழியர் பயிற்சி பட்டறைகள்'), tier: 2 },
-    { label: translate('Tailored rollout plan', 'ඔබට ගැළපෙන Rollout Plan', 'தனிப்பயன் செயல்படுத்தல் திட்டம்'), tier: 3 },
-  ];
-  const defaultPlans = [
-    {
-      id: 'starter', name: 'STARTER', displayName: 'Starter', emoji: '🌱',
-      tagline: translate('For one location', 'එක් ශාඛාවකට', 'ஒரு இடத்திற்கு'),
-      priceLKR: basePrice,
-    },
-    {
-      id: 'growth', name: 'GROWTH', displayName: 'Growth', emoji: '🚀',
-      tagline: translate('For growing businesses', 'වර්ධනය වන ව්‍යාපාර සඳහා', 'வளரும் வணிகங்களுக்கு'),
-      priceLKR: basePrice + 45_000,
-      popular: true,
-      support: translate('90 days dedicated support', 'දින 90ක විශේෂිත සහාය', '90 நாட்கள் பிரத்யேக ஆதரவு'),
-    },
-    {
-      id: 'pro', name: 'PRO', displayName: 'Pro', emoji: '💎',
-      tagline: translate('For larger teams', 'විශාල කණ්ඩායම් සඳහා', 'பெரிய அணிகளுக்கு'),
-      priceLKR: basePrice + 75_000,
-      support: translate('180 days priority support', 'දින 180ක ප්‍රමුඛතා සහාය', '180 நாட்கள் முன்னுரிமை ஆதரவு'),
-    },
-    {
-      id: 'enterprise', name: 'ENTERPRISE', displayName: 'Enterprise', emoji: '🏢',
-      tagline: translate('For complex deployments', 'සංකීර්ණ Deployments සඳහා', 'சிக்கலான செயல்படுத்தல்களுக்கு'),
-      priceLKR: null,
-      support: translate('Agreed in quote', 'Quote එක අනුව', 'விலை மதிப்பீட்டின்படி'),
-    },
-  ].map((plan, tier, allPlans) => ({
-    ...plan,
-    tier,
-    features: [
-      ...(tier === 3 ? [translate('Pro features', 'Pro පැකේජයේ Features', 'Pro திட்ட அம்சங்கள்')] : tier > 0 ? [translate(
-        `Everything in ${allPlans[tier - 1].displayName}`,
-        `${allPlans[tier - 1].displayName} පැකේජයේ සියල්ල`,
-        `${allPlans[tier - 1].displayName} திட்டத்தின் அனைத்தும்`,
-      )] : []),
-      ...comparisons.filter((row) => row.tier === tier).map((row) => row.label),
-      ...(plan.support ? [plan.support] : []),
-    ],
-  }));
-
-  const plans = [
-    ...defaultPlans,
-    ...publishedPlans.map(plan => ({
+  const plans = plansForProduct(publishedPlans, selectedProduct?.id).map(entry => {
+    const plan = entry.published ? entry : (defaults[lang] ?? defaults.en).find(item => item.id === entry.id) ?? entry;
+    return {
       ...plan,
-      features: plan.support ? [...new Set([...plan.features, plan.support])] : plan.features,
-    })),
-  ];
-  const customFeatures = [...new Set(publishedPlans.flatMap(plan => plan.features))];
-  const comparisonRows = [...comparisons, ...customFeatures
-    .filter(label => !comparisons.some(row => row.label === label))
-    .map(label => ({ label, tier: Infinity }))];
-  const hasPlanPrice = plan => plan.published ? Boolean(selectedProduct) : hasPrice;
+      priceLKR: plan.priceOffsetLKR != null ? basePrice + plan.priceOffsetLKR : plan.priceLKR,
+    };
+  });
+  const comparisonRows = comparePlanFeatures(plans);
+  const hasPlanPrice = plan => Boolean(selectedProduct) && (plan.priceOffsetLKR == null || hasPrice);
 
   const customPrice = translate('Custom quote', 'Custom Quote', 'தனிப்பயன் விலை மதிப்பீடு');
   const unavailablePrice = translate('Price unavailable', 'මිල ලබා ගත නොහැක', 'விலை கிடைக்கவில்லை');
@@ -257,15 +202,17 @@ export default function PricingPage({
       </div>
 
       <div className="mx-auto max-w-6xl text-right">
-        <a href="#compare-plans" className="text-sm font-semibold text-[var(--brand-link)] underline-offset-4 hover:underline">
+        {plans.length > 0 && <a href="#compare-plans" className="text-sm font-semibold text-[var(--brand-link)] underline-offset-4 hover:underline">
           {compareTitle}
-        </a>
+        </a>}
       </div>
 
       {/* Pricing Cards Grid */}
       {visiblePlans.length === 0 && (
         <p role="status" className="mx-auto mt-12 max-w-xl text-center text-[var(--text-muted)]">
-          {invalidRange
+          {!plans.length
+            ? translate('No pricing plans are available for this product.', 'මෙම නිෂ්පාදනය සඳහා මිල සැලසුම් නොමැත.', 'இந்த தயாரிப்புக்கு விலைத் திட்டங்கள் இல்லை.')
+            : invalidRange
             ? translate('Enter a valid price range. The minimum must be at least zero and no higher than the maximum.',
               'වලංගු මිල පරාසයක් ඇතුළත් කරන්න. අවම මිල බිංදුවට අඩු හෝ උපරිම මිලට වැඩි විය නොහැක.',
               'சரியான விலை வரம்பை உள்ளிடவும். குறைந்தபட்ச விலை பூஜ்ஜியத்திற்குக் குறைவாகவோ அதிகபட்ச விலையை விட அதிகமாகவோ இருக்கக்கூடாது.')
@@ -278,18 +225,18 @@ export default function PricingPage({
         {visiblePlans.map(plan => (
           <PricingPlanCard
             key={plan.id}
-            plan={plan}
+            plan={{ ...plan, features: plan.cardFeatures ?? (plan.support ? [...new Set([...plan.features, plan.support])] : plan.features) }}
             isDark={isDark}
             priceLabel={planPrice(plan)}
             canSelect={hasPlanPrice(plan)}
-            onSelectPlan={plan => onSelectPlan(plan, selectedProduct)}
+            onSelectPlan={() => onSelectPlan(plan, selectedProduct)}
             onContactSales={onContactSales}
             translate={translate}
           />
         ))}
       </div>
 
-      <section id="compare-plans" aria-labelledby="compare-plans-title" className="mx-auto mt-16 max-w-6xl scroll-mt-6">
+      {plans.length > 0 && <section id="compare-plans" aria-labelledby="compare-plans-title" className="mx-auto mt-16 max-w-6xl scroll-mt-6">
         <div className="our-products-intro text-[#14243c] mb-6">
           <span className="reference-label">{translate('Plan Comparison', 'සැලසුම් සංසන්දනය', 'திட்ட ஒப்பீடு')}</span>
           <h2 id="compare-plans-title" tabIndex={-1}>
@@ -329,8 +276,8 @@ export default function PricingPage({
               {comparisonRows.map((row) => (
                 <tr key={row.label}>
                   <th scope="row" className="p-4 text-left font-medium">{row.label}</th>
-                  {plans.map((plan) => {
-                    const included = plan.published ? plan.features.includes(row.label) : plan.tier >= row.tier;
+                  {plans.map((plan, index) => {
+                    const included = row.included[index];
                     const Icon = included ? Check : Minus;
                     return (
                       <td key={plan.id} className="px-3 py-4 text-center">
@@ -348,7 +295,7 @@ export default function PricingPage({
             </tbody>
           </table>
         </div>
-      </section>
+      </section>}
 
       {selectedProduct && (
         <div className="mt-7 flex justify-center">

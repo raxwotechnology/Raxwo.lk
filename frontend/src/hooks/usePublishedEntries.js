@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
-export default function usePublishedEntries(endpoint) {
-  const [entries, setEntries] = useState([]);
+export default function usePublishedEntries(endpoint, initialEntries = []) {
+  const [entries, setEntries] = useState(initialEntries);
   useEffect(() => {
     const controller = new AbortController();
     fetch(endpoint, { signal: controller.signal })

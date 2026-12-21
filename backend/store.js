@@ -76,6 +76,7 @@ let storeData = {
   footerProductIds: null,
   seasonalPromotion: null,
   clientDirectory: null,
+  leadershipDirectory: null,
   portfolioLinks: {}
 };
 
@@ -91,6 +92,7 @@ function loadStore() {
         storeData.inquiries = Array.isArray(parsed.inquiries) ? parsed.inquiries : [...DEFAULT_INQUIRIES];
         storeData.productOverrides = (parsed.productOverrides && typeof parsed.productOverrides === 'object') ? parsed.productOverrides : {};
         storeData.publishedEntries = parsed.publishedEntries ?? {};
+        storeData.leadershipDirectory = Array.isArray(parsed.leadershipDirectory) ? parsed.leadershipDirectory : null;
         storeData.clientDirectory = Array.isArray(parsed.clientDirectory) ? parsed.clientDirectory : null;
         storeData.seasonalPromotion = parsed.seasonalPromotion ?? null;
         storeData.footerProductIds = Array.isArray(parsed.footerProductIds) ? parsed.footerProductIds : null;
@@ -137,17 +139,19 @@ module.exports = {
     storeData.publishedEntries = publishedEntries;
     return true;
   },
-  changePublishedEntry(kind, id, replacement) {
+  changePublishedEntry(kind, id, replacement, upsert = false) {
     if (!localStorePath) return 'unavailable';
     const entries = storeData.publishedEntries[kind] || [];
-    if (!entries.some(entry => entry.id === id)) return 'missing';
+    const exists = entries.some(entry => entry.id === id);
+    if (!exists && !upsert) return 'missing';
 
-    const publishedEntries = {
-      ...storeData.publishedEntries,
-      [kind]: replacement
+    let nextEntries = entries.filter(entry => entry.id !== id);
+    if (replacement) {
+      nextEntries = exists
         ? entries.map(entry => entry.id === id ? replacement : entry)
-        : entries.filter(entry => entry.id !== id),
-    };
+        : [...entries, replacement];
+    }
+    const publishedEntries = { ...storeData.publishedEntries, [kind]: nextEntries };
     const productOverrides = { ...storeData.productOverrides };
     const portfolioLinks = { ...storeData.portfolioLinks };
     if (kind === 'product') delete productOverrides[id];
@@ -207,6 +211,13 @@ module.exports = {
   getProductOverrides() {
     return storeData.productOverrides || {};
   },
+  getLeadershipDirectory() {
+    return storeData.leadershipDirectory;
+  },
+  updateLeadershipDirectory(leadershipDirectory) {
+    writeStore({ ...storeData, leadershipDirectory });
+    storeData.leadershipDirectory = leadershipDirectory;
+  },
   getClientDirectory() {
     return storeData.clientDirectory;
   },
@@ -238,8 +249,8 @@ module.exports = {
     writeStore({ ...storeData, portfolioLinks });
     storeData.portfolioLinks = portfolioLinks;
   },
-  updatePortfolioLink(projectId, url) {
-    const portfolioLinks = { ...storeData.portfolioLinks, [projectId]: url };
+  updatePortfolioLink(projectId, links) {
+    const portfolioLinks = { ...storeData.portfolioLinks, [projectId]: links };
     writeStore({ ...storeData, portfolioLinks });
     storeData.portfolioLinks = portfolioLinks;
   },

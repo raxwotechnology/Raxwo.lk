@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import AdminCatalogPreview from '../components/AdminCatalogPreview';
+import { togglePlanFeature } from '../data/pricingPlans';
+import { preparePhoto } from '../data/preparePhoto';
 import { portfolioCategories } from '../data/portfolio';
 
 const templates = {
@@ -34,7 +36,8 @@ const templates = {
       ['Pricing card', [
         ['displayName', 'Plan name', 'text', true], ['emoji', 'Icon or emoji'],
         ['tagline', 'Short description', 'textarea', true],
-        ['priceType', 'Price type', 'select', true, [['fixed', 'Fixed one-time price'], ['quote', 'Custom quote']]],
+        ['priceType', 'Price type', 'select', true, [['fixed', 'Fixed one-time price'], ['offset', 'Based on product price'], ['quote', 'Custom quote']]],
+        ['priceOffsetLKR', 'Amount added to product price (LKR)', 'number', true],
         ['priceLKR', 'Price (LKR)', 'number', true], ['features', 'Included features', 'lines', true],
         ['support', 'Support details'], ['popular', 'Show Most Popular badge', 'checkbox'],
       ]],
@@ -52,15 +55,22 @@ const templates = {
       ]],
       ['Product details', [
         ['fullDescription', 'Detailed description', 'textarea', true], ['audience', 'Who it is for', 'lines'],
-        ['demoUrl', 'Live demo URL', 'url'],
+        ['demoUrl', 'Live demo URL or page anchor'],
       ]],
     ],
   },
 };
 
+const photoFields = {
+  portfolio: { coverImage: 'cover photo', companyLogo: 'company logo', avatar: 'author photo', gallery: 'gallery photo' },
+  product: { image: 'product photo' },
+};
+const isDevicePhoto = value => value?.startsWith('data:image/');
+const gallerySources = entry => entry?.caseStudy?.gallery?.slice(1).map(image => image.src) ?? [];
+
 const fieldClass = 'mt-1 block w-full rounded-xl border border-brand-border bg-white px-3 py-2 text-brand-ink focus-visible:outline-brand-link';
 
-function TemplateField({ field, value, onPriceTypeChange }) {
+function TemplateField({ field, value, onPriceTypeChange, onTextChange }) {
   const [name, label, type = 'text', required = false, options = [], defaultValue = ''] = field;
   if (type === 'checkbox') {
     return <label className="flex items-center gap-2 self-center text-sm font-semibold"><input name={name} type="checkbox" defaultChecked={value === true} />{label}</label>;
@@ -76,9 +86,11 @@ function TemplateField({ field, value, onPriceTypeChange }) {
           {options.map(([value, caption]) => <option key={value} value={value}>{caption}</option>)}
         </select>
       ) : multiline ? (
-        <textarea {...props} defaultValue={value ?? ''} rows={3} maxLength={4000} placeholder={type === 'lines' ? 'One per line' : undefined} />
+        <textarea {...props} {...(onTextChange
+          ? { value: value ?? '', onChange: event => onTextChange(event.target.value) }
+          : { defaultValue: value ?? '' })} rows={3} maxLength={4000} placeholder={type === 'lines' ? 'One per line' : undefined} />
       ) : (
-        <input {...props} defaultValue={value ?? ''} type={type} min={type === 'number' ? (name === 'priceUSD' ? '0.01' : '1') : undefined}
+        <input {...props} defaultValue={value ?? ''} type={type} min={type === 'number' ? (name === 'priceUSD' ? '0.01' : name === 'priceOffsetLKR' ? '0' : '1') : undefined}
           step={type === 'number' ? (name === 'priceUSD' ? '0.01' : '1') : undefined} />
       )}
     </label>
@@ -89,8 +101,10 @@ const entryName = entry => entry.title || entry.displayName || entry.name;
 
 function formValues(entry, kind) {
   if (!entry) return {};
-  const values = { ...entry, features: entry.features.join('\n') };
-  if (kind === 'plan') return { ...values, priceType: entry.priceLKR === null ? 'quote' : 'fixed' };
+  const values = { ...entry, features: (entry.features ?? []).join('\n') };
+  if (kind === 'plan') return { ...values, productId: entry.productId ?? '',
+    priceType: entry.priceOffsetLKR != null ? 'offset' : entry.priceLKR === null ? 'quote' : 'fixed',
+  };
   if (kind === 'product') return {
     ...values, audience: entry.audience?.join('\n'), techStack: entry.techStack?.join('\n'),
   };
@@ -105,12 +119,13 @@ function formValues(entry, kind) {
     solution: entry.caseStudy.solution,
     requirements: entry.caseStudy.requirements.join('\n'),
     services: entry.caseStudy.services.join('\n'),
-    gallery: entry.caseStudy.gallery.slice(1).map(image => image.src).join('\n'),
+    gallery: gallerySources(entry).filter(src => !isDevicePhoto(src)).join('\n'),
   };
 }
 
-export default function AdminPublishTemplate({ kind, getAuthHeaders, onProductChange, theme }) {
+export default function AdminPublishTemplate({ kind, getAuthHeaders, onProductChange, theme, products = [] }) {
   const template = templates[kind];
+  const uploadFields = photoFields[kind];
   const [entries, setEntries] = useState(null);
   const [loadError, setLoadError] = useState('');
   const [attempt, setAttempt] = useState(0);
@@ -121,7 +136,20 @@ export default function AdminPublishTemplate({ kind, getAuthHeaders, onProductCh
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
   const [draft, setDraft] = useState({});
+  const [photos, setPhotos] = useState({});
+  const [galleryUploads, setGalleryUploads] = useState([]);
+  const [preparing, setPreparing] = useState(false);
+  const [photoError, setPhotoError] = useState('');
+  const busy = saving || preparing;
   const values = formValues(editing, kind);
+  const productNames = new Map(products.map(product => [product.id, product.name]));
+  const selectedProduct = products.find(product => product.id === (draft.productId ?? values.productId));
+  const previewDraft = { ...values, ...draft, ...photos, priceType, galleryUploads };
+  if (uploadFields) {
+    for (const name of Object.keys(uploadFields)) {
+      if (isDevicePhoto(values[name]) && !photos[name] && !(name in draft)) previewDraft[name] = '';
+    }
+  }
 
   useEffect(() => {
     const controller = new AbortController();
@@ -143,18 +171,46 @@ export default function AdminPublishTemplate({ kind, getAuthHeaders, onProductCh
 
   function selectEntry(entry) {
     setEditing(entry);
+    const fields = formValues(entry, kind);
+    setPhotos(uploadFields ? Object.fromEntries(
+      Object.keys(uploadFields).filter(name => name !== 'gallery' && isDevicePhoto(fields[name])).map(name => [name, fields[name]])
+    ) : {});
+    setGalleryUploads(kind === 'portfolio' ? gallerySources(entry).filter(isDevicePhoto) : []);
+    setPhotoError('');
     setDraft({});
-    setPriceType(entry?.priceLKR === null ? 'quote' : 'fixed');
+    setPriceType(fields.priceType ?? 'fixed');
     setConfirmDelete(null);
     setError('');
     setMessage('');
   }
 
+  async function uploadPhoto(event, name) {
+    const file = event.target.files[0];
+    event.target.value = '';
+    if (!file || busy) return;
+    setPhotoError('');
+    setPreparing(true);
+    try {
+      const image = await preparePhoto(file, ['coverImage', 'gallery', 'image'].includes(name) ? 768 : 192);
+      if (name === 'gallery') {
+        setGalleryUploads(current => current.includes(image) ? current : [...current, image]);
+      } else {
+        setPhotos(current => ({ ...current, [name]: image }));
+      }
+    } catch (error) {
+      setPhotoError(error instanceof Error && error.name === 'Error' ? error.message : 'This image could not be opened.');
+    } finally {
+      setPreparing(false);
+    }
+  }
+
   async function save(event) {
     event.preventDefault();
-    if (saving) return;
+    if (busy) return;
     const form = event.currentTarget;
     const data = Object.fromEntries(new FormData(form));
+    if (uploadFields) Object.assign(data, photos);
+    if (kind === 'portfolio') data.galleryUploads = galleryUploads;
     if (kind === 'plan') data.popular = data.popular === 'on';
     setSaving(true);
     setError('');
@@ -174,6 +230,9 @@ export default function AdminPublishTemplate({ kind, getAuthHeaders, onProductCh
         : `${entryName(result.data)} is now published on the public ${template.page} page.`);
       form.reset();
       setDraft({});
+      setPhotos({});
+      setGalleryUploads([]);
+      setPhotoError('');
       setEditing(null);
       setPriceType('fixed');
     } catch (error) {
@@ -184,7 +243,7 @@ export default function AdminPublishTemplate({ kind, getAuthHeaders, onProductCh
   }
 
   async function remove(entry) {
-    if (saving) return;
+    if (busy) return;
     setSaving(true);
     setMessage('');
     setError('');
@@ -220,20 +279,26 @@ export default function AdminPublishTemplate({ kind, getAuthHeaders, onProductCh
         ) : entries.length === 0 ? (
           <p className="mt-3">No entries have been published with this template.</p>
         ) : (
-          <ul className="mt-3 divide-y divide-brand-border rounded-xl border border-brand-border">
+          <ul className="mt-3 max-h-96 overflow-y-auto divide-y divide-brand-border rounded-xl border border-brand-border">
             {entries.map(entry => (
               <li key={entry.id} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
-                <strong>{entryName(entry)}</strong>
+                <div>
+                  <strong>{entryName(entry)}</strong>
+                  {kind === 'plan' && <p className="text-sm">{entry.productId ? productNames.get(entry.productId) ?? entry.productId : 'All products'}</p>}
+                </div>
                 {confirmDelete?.id === entry.id ? (
                   <div className="flex flex-wrap items-center gap-3 text-sm">
                     <span>Remove this entry from the public page?</span>
-                    <button type="button" className="font-semibold text-rose-600 underline" disabled={saving} onClick={() => remove(entry)}>Confirm delete</button>
-                    <button type="button" className="font-semibold underline" disabled={saving} onClick={() => setConfirmDelete(null)}>Cancel</button>
+                    <button type="button" className="font-semibold text-rose-600 underline" disabled={busy} onClick={() => remove(entry)}>Confirm delete</button>
+                    <button type="button" className="font-semibold underline" disabled={busy} onClick={() => setConfirmDelete(null)}>Cancel</button>
                   </div>
                 ) : (
                   <div className="flex gap-4 text-sm">
-                    <button type="button" className="font-semibold underline" disabled={saving} onClick={() => selectEntry(entry)}>Edit</button>
-                    <button type="button" className="font-semibold text-rose-600 underline" disabled={saving} onClick={() => {
+                    <button type="button" className="font-semibold underline" disabled={busy} onClick={() => {
+                      selectEntry(entry);
+                      document.getElementById('catalog-editor-heading')?.scrollIntoView({ block: 'start' });
+                    }}>Edit</button>
+                    <button type="button" className="font-semibold text-rose-600 underline" disabled={busy} onClick={() => {
                       setConfirmDelete(entry);
                       setError('');
                       setMessage('');
@@ -248,30 +313,97 @@ export default function AdminPublishTemplate({ kind, getAuthHeaders, onProductCh
 
       {error && <p role="alert" className="text-rose-600">{error}</p>}
       {message && <p role="status">{message}</p>}
-      <h2 className="text-2xl font-bold">{editing ? `Edit ${entryName(editing)}` : template.title}</h2>
+      <h2 id="catalog-editor-heading" className="scroll-mt-32 text-2xl font-bold">{editing ? `Edit ${entryName(editing)}` : template.title}</h2>
       <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]">
         <form key={editing?.id ?? 'new'} className="min-w-0 space-y-6" onSubmit={save}
           onChange={event => {
             const fields = new FormData(event.currentTarget);
+            const name = event.target.name;
+            if (photos[name]) {
+              setPhotos(current => {
+                const next = { ...current };
+                delete next[name];
+                return next;
+              });
+            }
             setDraft({ ...Object.fromEntries(fields), popular: fields.has('popular') });
           }}
         >
           {template.groups.map(([title, fields]) => (
-            <fieldset key={title} disabled={saving || entries === null} className="grid gap-4 rounded-2xl border border-brand-border bg-[var(--card-bg)] p-5 sm:grid-cols-2">
+            <fieldset key={title} disabled={busy || entries === null} className="grid gap-4 rounded-2xl border border-brand-border bg-[var(--card-bg)] p-5 sm:grid-cols-2">
               <legend className="px-2 font-semibold">{title}</legend>
-              {fields.filter(([name]) => name !== 'priceLKR' || priceType !== 'quote').map(field => (
-                <TemplateField key={field[0]} field={field} value={values[field[0]]} onPriceTypeChange={event => setPriceType(event.target.value)} />
-              ))}
+              {kind === 'plan' && (
+                <label className="block text-sm font-semibold sm:col-span-2">
+                  Product
+                  <select name="productId" defaultValue={values.productId ?? ''} className={fieldClass}>
+                    <option value="">All products</option>
+                    {values.productId && !productNames.has(values.productId) && <option value={values.productId}>{values.productId}</option>}
+                    {[...productNames].map(([id, name]) => <option key={id} value={id}>{name}</option>)}
+                  </select>
+                </label>
+              )}
+              {fields.filter(([name]) =>
+                (name !== 'priceLKR' || priceType === 'fixed') && (name !== 'priceOffsetLKR' || priceType === 'offset')
+              ).map(field => {
+                const [name, label, type] = field;
+                const photoLabel = uploadFields?.[name];
+                const input = <TemplateField field={photos[name] || (editing && name === 'image') ? [name, label, type, false] : field}
+                  value={kind === 'plan' && name === 'features' ? previewDraft.features
+                    : photoLabel && isDevicePhoto(values[name]) ? '' : values[name]}
+                  onTextChange={kind === 'plan' && name === 'features'
+                    ? features => setDraft(prev => ({ ...prev, features })) : undefined}
+                  onPriceTypeChange={event => setPriceType(event.target.value)} />;
+                if (!photoLabel) return <div key={name} className="contents">{input}</div>;
+                return (
+                  <div key={name} className={name === 'gallery' ? 'sm:col-span-2' : ''}>
+                    {input}
+                    <label className="mt-2 block text-sm font-semibold">
+                      Upload {photoLabel} from device
+                      <input type="file" accept="image/jpeg,image/png,image/webp" className={fieldClass}
+                        disabled={name === 'gallery' && galleryUploads.length >= 8}
+                        onChange={event => uploadPhoto(event, name)} />
+                    </label>
+                    {photos[name] && <button type="button" className="mt-1 text-sm underline" onClick={() => {
+                      setPhotos(current => {
+                        const next = { ...current };
+                        delete next[name];
+                        return next;
+                      });
+                    }}>Remove uploaded {photoLabel}</button>}
+                    {name === 'gallery' && galleryUploads.length > 0 && (
+                      <ul className="mt-2 flex flex-wrap gap-3">
+                        {galleryUploads.map((src, index) => (
+                          <li key={src} className="flex flex-col gap-1">
+                            <img src={src} alt={`Uploaded gallery photo ${index + 1}`} className="h-16 w-24 rounded object-cover" />
+                            <button type="button" className="text-sm underline" onClick={() => setGalleryUploads(current => current.filter(item => item !== src))}>Remove photo {index + 1}</button>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                );
+              })}
             </fieldset>
           ))}
+          {preparing && <p role="status">Preparing photo…</p>}
+          {photoError && <p role="alert" className="text-rose-600">{photoError}</p>}
           <div className="flex flex-wrap items-center gap-4">
-            <button type="submit" disabled={saving || entries === null} className="reference-button disabled:opacity-60">
+            <button type="submit" disabled={busy || entries === null} className="reference-button disabled:opacity-60">
               {saving ? 'Working…' : editing ? 'Save changes' : 'Publish'}
             </button>
-            {editing && <button type="button" disabled={saving} className="text-sm font-semibold underline" onClick={() => selectEntry(null)}>Cancel edit</button>}
+            {editing && <button type="button" disabled={busy} className="text-sm font-semibold underline" onClick={() => selectEntry(null)}>Cancel edit</button>}
           </div>
         </form>
-        <AdminCatalogPreview kind={kind} draft={{ ...values, ...draft, priceType }} theme={theme} />
+        <AdminCatalogPreview kind={kind} draft={previewDraft} theme={theme}
+          plans={kind === 'plan' ? entries?.filter(entry => entry.id !== editing?.id) : undefined}
+          product={selectedProduct}
+          baselineFeatures={kind === 'plan' ? editing?.features : undefined}
+          onToggleFeature={kind === 'plan' && !busy && entries !== null ? label => {
+            setDraft(prev => ({
+              ...prev,
+              features: togglePlanFeature(prev.features ?? values.features ?? '', label),
+            }));
+          } : undefined} />
       </div>
     </section>
   );

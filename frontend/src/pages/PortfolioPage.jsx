@@ -1,9 +1,9 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { ArrowDown, ArrowLeft, ArrowRight, ExternalLink, Globe2, Layers3, MapPin, Quote, ShieldCheck, Users } from 'lucide-react';
 import CaseStudyModal from '../components/CaseStudyModal';
 import ClientLogos from '../components/ClientLogos';
 import ClientAvatar from '../components/ClientAvatar';
-import { fetchPortfolioLinks, getPortfolioProjects, getPortfolioTestimonials, portfolioCategories, portfolioStats } from '../data/portfolio';
+import { getPortfolioProjects, getPortfolioTestimonials, portfolioCategories, portfolioStats } from '../data/portfolio';
 import { localizePortfolioProject, portfolioText } from '../i18n/portfolio';
 import './PortfolioPage.css';
 import '../HeroTypography.css';
@@ -33,15 +33,13 @@ export function ProjectCard({ project, onView, lang = 'en' }) {
       <div className="portfolio-image-title"><h3>{project.title}</h3><p>{project.subtitle}</p></div>
     </div>
     <div className="portfolio-card-inner">
-      <div className="portfolio-company"><CompanyMark company={project.company} lang={lang} /><div><strong>{project.company.name}</strong><span><MapPin size={14} />{project.company.location}</span></div></div>
+      <div className="portfolio-company"><CompanyMark key={project.company.logo} company={project.company} lang={lang} /><div><strong>{project.company.name}</strong><span><MapPin size={14} />{project.company.location}</span></div></div>
       <div className="portfolio-tags">{project.features.map((feature) => <span key={feature}>{feature}</span>)}</div>
-      {project.testimonial && <div className="portfolio-card-review"><Quote size={20} className="portfolio-quote" /><p>“{project.testimonial.quote}”</p><div className="portfolio-review-person"><ClientAvatar src={project.testimonial.avatar} name={project.testimonial.clientName} /><div><strong>{project.testimonial.clientName}</strong><small>{project.testimonial.designation}</small></div><span className="portfolio-stars" aria-label={lang === 'si' ? `තරු ${project.testimonial.rating || 5}න් 5ක්` : `${project.testimonial.rating || 5} out of 5 stars`}>{'★'.repeat(project.testimonial.rating || 5)}</span></div></div>}
+      {project.testimonial && <div className="portfolio-card-review"><Quote size={20} className="portfolio-quote" /><p>“{project.testimonial.quote}”</p><div className="portfolio-review-person"><ClientAvatar key={project.testimonial.avatar} src={project.testimonial.avatar} name={project.testimonial.clientName} /><div><strong>{project.testimonial.clientName}</strong><small>{project.testimonial.designation}</small></div><span className="portfolio-stars" aria-label={lang === 'si' ? `තරු ${project.testimonial.rating || 5}න් 5ක්` : `${project.testimonial.rating || 5} out of 5 stars`}>{'★'.repeat(project.testimonial.rating || 5)}</span></div></div>}
       <div className="portfolio-card-actions">
         <button type="button" onClick={() => onView(project.id)}>{t('View Case Study')} <ArrowRight size={16} /></button>
-        {websiteUrl ? (
+        {websiteUrl && (
           <a className="portfolio-website-button" href={websiteUrl} target="_blank" rel="noopener noreferrer"><Globe2 size={14} aria-hidden="true" />{t('View Website')}<ExternalLink size={14} aria-hidden="true" /></a>
-        ) : (
-          <button className="portfolio-website-button" type="button" aria-disabled="true"><Globe2 size={14} aria-hidden="true" />{t('View Website')}<ExternalLink size={14} aria-hidden="true" /></button>
         )}
       </div>
     </div>
@@ -50,25 +48,13 @@ export function ProjectCard({ project, onView, lang = 'en' }) {
 
 export default function PortfolioPage({ onContact, onViewAllClients, projects = defaultProjects, lang = 'en' }) {
   const t = (text) => portfolioText(lang, text);
-  const [portfolioLinks, setPortfolioLinks] = useState({});
-  useEffect(() => {
-    const controller = new AbortController();
-    fetchPortfolioLinks(controller.signal)
-      .then(setPortfolioLinks)
-      .catch(() => {}); // Keep the catalog links available if the API is offline.
-    return () => controller.abort();
-  }, []);
   const [categoryId, setCategoryId] = useState('all');
   const [selectedProjectId, setSelectedProjectId] = useState(null);
   const closeCaseStudy = useCallback(() => setSelectedProjectId(null), []);
   const [feedbackIndex, setFeedbackIndex] = useState(0);
-  const published = usePublishedEntries('/api/portfolio-projects');
-  const localizedProjects = [...projects, ...published].map((project) => localizePortfolioProject(project, lang));
-  const project = localizedProjects.find((item) => item.id === selectedProjectId);
-  const selectedProject = project ? {
-    ...project,
-    detailsUrl: portfolioLinks?.[project.id] ?? project.detailsUrl,
-  } : null;
+  const published = usePublishedEntries('/api/portfolio-projects', projects);
+  const localizedProjects = published.map((project) => localizePortfolioProject(project, lang));
+  const selectedProject = localizedProjects.find(item => item.id === selectedProjectId) ?? null;
   const testimonials = getPortfolioTestimonials(localizedProjects);
   const filtered = categoryId === 'all' ? localizedProjects : localizedProjects.filter((project) => project.categoryId === categoryId);
   const activeFeedback = testimonials.length ? testimonials[feedbackIndex % testimonials.length] : null;

@@ -1,49 +1,54 @@
 import { useEffect, useState } from 'react';
-import { fetchPortfolioLinks, getPortfolioProjects } from '../data/portfolio';
 
-import usePublishedEntries from '../hooks/usePublishedEntries';
-
-const defaultProjects = getPortfolioProjects();
+const fields = [
+  ['websiteUrl', 'View Website URL'],
+  ['detailsUrl', 'More Details URL'],
+];
 
 export default function AdminPortfolioLinks({ getAuthHeaders }) {
-  const published = usePublishedEntries('/api/portfolio-projects');
-  const projects = [...defaultProjects, ...published];
-  const [links, setLinks] = useState(null);
+  const [projects, setProjects] = useState(null);
   const [status, setStatus] = useState(null);
   const [saving, setSaving] = useState(false);
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     const controller = new AbortController();
-    fetchPortfolioLinks(controller.signal)
-      .then(data => {
-        if (!controller.signal.aborted) setLinks(data);
-      })
-      .catch(() => {
-        if (!controller.signal.aborted) setStatus({ error: 'Could not load the portfolio links.' });
-      });
+    const token = localStorage.getItem('raxwo_token') || '';
+    fetch('/api/admin/portfolio-links', {
+      headers: { Authorization: `Bearer ${token}` },
+      signal: controller.signal,
+    }).then(async response => {
+      if (!response.ok) throw new Error('Could not load the portfolio projects.');
+      const result = await response.json();
+      if (!controller.signal.aborted) setProjects(result.data);
+    }).catch(error => {
+      if (!controller.signal.aborted) setStatus({ error: error.message });
+    });
     return () => controller.abort();
   }, [attempt]);
 
-  async function saveLink(event, project) {
+  function updateProject(id, fields) {
+    setProjects(current => current.map(project => project.id === id ? { ...project, ...fields } : project));
+  }
+
+  async function saveLinks(event, project) {
     event.preventDefault();
     if (saving) return;
-
+    const urls = Object.fromEntries(new FormData(event.currentTarget));
     setSaving(true);
     setStatus(null);
-    const url = new FormData(event.currentTarget).get('url');
     try {
       const response = await fetch(`/api/admin/portfolio-links/${encodeURIComponent(project.id)}`, {
         method: 'PUT',
         headers: getAuthHeaders(),
-        body: JSON.stringify({ url }),
+        body: JSON.stringify(urls),
       });
       const result = await response.json();
-      if (!response.ok) throw new Error(result.message || 'Could not save the link.');
-      setLinks(previous => ({ ...previous, [project.id]: result.data.url }));
-      setStatus({ message: `${project.title} link saved.` });
+      if (!response.ok) throw new Error(result.message || 'Could not save the links.');
+      updateProject(project.id, result.data);
+      setStatus({ message: `${project.title} links saved.` });
     } catch (error) {
-      setStatus({ error: error.message || 'Could not save the link.' });
+      setStatus({ error: error.message || 'Could not save the links.' });
     } finally {
       setSaving(false);
     }
@@ -52,35 +57,33 @@ export default function AdminPortfolioLinks({ getAuthHeaders }) {
   return (
     <section className="mt-8 space-y-4">
       <h2 className="reference-title">Portfolio Links</h2>
-      <p className="home-copy">Edit the More Details link for each case study. Leave the field blank to hide its link.</p>
+      <p className="home-copy">Set the website link on each project card and the More Details link in its case study. Leave a field blank to hide its link.</p>
       {status?.error && <p role="alert" className="text-sm text-rose-600">{status.error}</p>}
       {status?.message && <p role="status" className="text-sm">{status.message}</p>}
-      {links === null && !status && <p role="status">Loading portfolio links…</p>}
-      {links === null && status?.error && (
+      {projects === null && !status && <p role="status">Loading portfolio projects…</p>}
+      {projects === null && status?.error && (
         <button type="button" className="reference-button mt-0!" onClick={() => {
           setStatus(null);
           setAttempt(previous => previous + 1);
         }}>Try again</button>
       )}
-      {links !== null && projects.map(project => (
-        <form key={project.id} className="flex flex-wrap items-end gap-3 rounded-[var(--site-corner)] border border-brand-border bg-[var(--card-bg)] p-4" onSubmit={event => saveLink(event, project)}>
-          <label className="min-w-0 flex-[1_1_18rem] text-sm font-semibold">
-            {project.title} More Details URL
-            <input
-              name="url"
-              type="url"
-              maxLength={2048}
-              placeholder="https://raxwo.net/"
-              value={links[project.id] ?? project.detailsUrl ?? ''}
-              onChange={event => {
-                const url = event.target.value;
-                setLinks(previous => ({ ...previous, [project.id]: url }));
-              }}
-              disabled={saving}
-              className="mt-2 block w-full rounded-[var(--site-corner)] border border-brand-border bg-[var(--card-bg)] px-3 py-2.5 text-sm outline-offset-2 focus-visible:outline-2 focus-visible:outline-brand-link"
-            />
-          </label>
-          <button type="submit" className="reference-button mt-0! disabled:opacity-60" disabled={saving}>Save link</button>
+      {projects?.length === 0 && <p>Publish a project in Add Portfolio to manage its links here.</p>}
+      {projects?.map(project => (
+        <form key={project.id} className="rounded-[var(--site-corner)] border border-brand-border bg-[var(--card-bg)] p-4" onSubmit={event => saveLinks(event, project)}>
+          <h3 className="mb-3 font-semibold">{project.title}</h3>
+          <div className="flex flex-wrap items-end gap-3">
+            {fields.map(([name, label]) => (
+              <label key={name} className="min-w-0 flex-[1_1_18rem] text-sm font-semibold">
+                {label}
+                <input name={name} type="url" maxLength={2048} placeholder="https://example.com/"
+                  value={project[name]} onChange={event => updateProject(project.id, { [name]: event.target.value })}
+                  disabled={saving}
+                  className="mt-2 block w-full rounded-[var(--site-corner)] border border-brand-border bg-[var(--card-bg)] px-3 py-2.5 text-sm outline-offset-2 focus-visible:outline-2 focus-visible:outline-brand-link"
+                />
+              </label>
+            ))}
+            <button type="submit" className="reference-button mt-0! disabled:opacity-60" disabled={saving}>Save links</button>
+          </div>
         </form>
       ))}
     </section>

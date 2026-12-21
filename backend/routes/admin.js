@@ -8,6 +8,7 @@ const User = require('../models/User');
 const { verifyToken, requireRole } = require('../middleware/auth');
 const { inMemoryOrders, inMemoryInquiries, saveStore, updatePortfolioLink, updateFooterProductIds, updateSeasonalPromotion } = require('../store');
 
+const { saveLeader, removeLeader } = require('../leadershipDirectory');
 const { saveClient, removeClient } = require('../clientDirectory');
 const { validateSeasonalPromotion } = require('../seasonalPromotion');
 const { buildEntry, isManagedId, listManagedEntries, publishEntry, changeEntry } = require('../catalogPublishing');
@@ -22,9 +23,9 @@ router.use(requireRole(['super_admin', 'sales_admin']));
 
 const superAdminOnly = requireRole(['super_admin']);
 
-function saveDirectoryClient(req, res, next) {
+function saveDirectoryEntry(req, res, next, save) {
   try {
-    const client = saveClient(req.params.id, req.body);
+    const client = save(req.params.id, req.body);
     if (!client) return res.status(404).json({ message: 'Client not found.' });
     return res.status(req.params.id ? 200 : 201).json({ client });
   } catch (error) {
@@ -33,16 +34,21 @@ function saveDirectoryClient(req, res, next) {
   }
 }
 
-router.post('/client-directory', superAdminOnly, saveDirectoryClient);
-router.put('/client-directory/:id', superAdminOnly, saveDirectoryClient);
-router.delete('/client-directory/:id', superAdminOnly, (req, res, next) => {
-  try {
-    if (!removeClient(req.params.id)) return res.status(404).json({ message: 'Client not found.' });
-    return res.sendStatus(204);
-  } catch (error) {
-    return next(error);
-  }
-});
+for (const [path, save, remove] of [
+  ['client-directory', saveClient, removeClient],
+  ['leadership-directory', saveLeader, removeLeader],
+]) {
+  router.post(`/${path}`, superAdminOnly, (req, res, next) => saveDirectoryEntry(req, res, next, save));
+  router.put(`/${path}/:id`, superAdminOnly, (req, res, next) => saveDirectoryEntry(req, res, next, save));
+  router.delete(`/${path}/:id`, superAdminOnly, (req, res, next) => {
+    try {
+      if (!remove(req.params.id)) return res.status(404).json({ message: 'Entry not found.' });
+      return res.sendStatus(204);
+    } catch (error) {
+      return next(error);
+    }
+  });
+}
 
 router.put('/seasonal-promotion', superAdminOnly, (req, res, next) => {
   let settings;
@@ -114,30 +120,46 @@ async function saveEntry(req, res, next, kind) {
   }
 }
 
-router.put('/portfolio-links/:projectId', (req, res, next) => {
-  const { projectId } = req.params;
-  const value = req.body?.url;
-  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(projectId) || projectId.length > 100 ||
-      typeof value !== 'string' || value.length > 2048) {
-    return res.status(400).json({ success: false, message: 'Invalid project or link.' });
+router.get('/portfolio-links', async (req, res, next) => {
+  try {
+    const projects = await listManagedEntries('portfolio');
+    return res.set('Cache-Control', 'no-store').json({
+      data: projects.map(({ id, title, websiteUrl, detailsUrl }) => ({
+        id, title, websiteUrl: websiteUrl ?? '', detailsUrl: detailsUrl ?? '',
+      })),
+    });
+  } catch (error) {
+    return next(error);
   }
+});
 
-  let url = value.trim();
-  if (url) {
-    try {
-      const parsed = new URL(url);
-      if (!['http:', 'https:'].includes(parsed.protocol) || parsed.username || parsed.password) throw new Error();
-      url = parsed.href;
-    } catch {
-      return res.status(400).json({ success: false, message: 'Enter a full link beginning with https:// or http://.' });
-    }
+function validatePortfolioUrl(value) {
+  if (typeof value !== 'string' || value.length > 2048) throw new TypeError('Enter a valid portfolio URL.');
+  if (!value.trim()) return '';
+  const url = new URL(value.trim());
+  if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password) throw new TypeError('Invalid URL.');
+  return url.href;
+}
+
+router.put('/portfolio-links/:projectId', async (req, res, next) => {
+  const { projectId } = req.params;
+  const legacy = typeof req.body?.url === 'string';
+  let updates;
+  try {
+    const detailsUrl = validatePortfolioUrl(legacy ? req.body.url : req.body?.detailsUrl);
+    updates = legacy ? { detailsUrl } : { detailsUrl, websiteUrl: validatePortfolioUrl(req.body?.websiteUrl) };
+  } catch {
+    return res.status(400).json({ success: false, message: 'Enter links beginning with https:// or http://, or leave the fields blank.' });
   }
 
   try {
-    updatePortfolioLink(projectId, url);
-    res.json({ success: true, data: { url } });
-  } catch (err) {
-    next(err);
+    const project = (await listManagedEntries('portfolio')).find(entry => entry.id === projectId);
+    if (!project) return res.status(404).json({ success: false, message: 'Portfolio project not found.' });
+    const links = { websiteUrl: project.websiteUrl ?? '', ...updates };
+    updatePortfolioLink(projectId, links);
+    return res.json({ success: true, data: { ...links, ...(legacy && { url: links.detailsUrl }) } });
+  } catch (error) {
+    return next(error);
   }
 });
 

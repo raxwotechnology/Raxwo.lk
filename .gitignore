@@ -31,3 +31,8 @@ backend/data/store.atlas.local.json
 # OS
 .DS_Store
 Thumbs.db
+
+.local-mongodb/
+
+# Local MongoDB runtime and data
+/.local-mongodb/

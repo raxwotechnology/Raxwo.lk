@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
 import { ArrowRight, Mail } from 'lucide-react';
 import { getTranslation } from '../i18n/translations';
 import { activeSeasonalCampaign } from '../data/seasonalCampaigns';
@@ -28,7 +28,7 @@ const confetti = [
 ];
 
 function getRemainingTime(endDate) {
-  const milliseconds = Math.max(0, new Date(endDate).getTime() - Date.now());
+  const milliseconds = Math.max(0, Date.parse(endDate) - Date.now()) || 0;
   const totalSeconds = Math.floor(milliseconds / 1000);
   return {
     total: milliseconds,
@@ -94,11 +94,13 @@ function CountdownBox({ label, value }) {
   return <div className="seasonal-countdown-box"><span key={value} className="seasonal-countdown-value">{formatNumber(value)}</span><span className="seasonal-countdown-label">{label}</span></div>;
 }
 
-export default function SeasonalPromotion({ campaign = activeSeasonalCampaign, lang = 'en' }) {
+export default function SeasonalPromotion({ campaign = activeSeasonalCampaign, lang = 'en', preview = false }) {
   const [remaining, setRemaining] = useState(() => getRemainingTime(campaign.endDate));
   const [isVisible, setIsVisible] = useState(() => isCampaignActive(campaign));
   const [isInView, setIsInView] = useState(true);
   const sectionRef = useRef(null);
+  const titleId = useId();
+  const shouldRender = preview || isVisible;
   const t = (key, field = key) => campaign.copy?.[field] || getTranslation(lang, key);
 
   useEffect(() => {
@@ -117,9 +119,9 @@ export default function SeasonalPromotion({ campaign = activeSeasonalCampaign, l
     const observer = new IntersectionObserver(([entry]) => setIsInView(entry.isIntersecting), { rootMargin: '120px 0px' });
     observer.observe(sectionRef.current);
     return () => observer.disconnect();
-  }, [isVisible]);
+  }, [shouldRender]);
 
-  if (!isVisible) return null;
+  if (!shouldRender) return null;
 
   const handleExplore = (event) => {
     if (!isPlainClick(event)) return;
@@ -133,17 +135,17 @@ export default function SeasonalPromotion({ campaign = activeSeasonalCampaign, l
   };
 
   return (
-    <section ref={sectionRef} className={`seasonal-promotion seasonal-promotion--${campaign.theme} ${isInView ? '' : 'is-paused'} ${campaign.animationEnabled ? '' : 'is-static'}`} aria-labelledby="seasonal-promotion-title">
+    <section ref={sectionRef} className={`seasonal-promotion seasonal-promotion--${campaign.theme} ${isInView ? '' : 'is-paused'} ${campaign.animationEnabled ? '' : 'is-static'}`} aria-labelledby={titleId}>
       <div className="seasonal-promotion-inner">
         <SeasonalDecorations theme={campaign.theme} animationEnabled={campaign.animationEnabled} />
         <div className="seasonal-promotion-grid">
           <div className="seasonal-promotion-copy">
             <span className="seasonal-promotion-badge">{t(campaign.badgeKey, 'badgeKey')}</span>
-            <h2 id="seasonal-promotion-title"><span>{t(campaign.headingKey, 'headingKey')}</span><span className="seasonal-promotion-accent">{t(campaign.accentHeadingKey, 'accentHeadingKey')}</span></h2>
+            <h2 id={titleId}><span>{t(campaign.headingKey, 'headingKey')}</span><span className="seasonal-promotion-accent">{t(campaign.accentHeadingKey, 'accentHeadingKey')}</span></h2>
             <p className="seasonal-promotion-description">{t(campaign.descriptionKey, 'descriptionKey')}</p>
             <div className="seasonal-promotion-actions">
-              <a href={routePath('products')} className="seasonal-button seasonal-button-primary" onClick={handleExplore}>{t(campaign.primaryCtaKey, 'primaryCtaKey')} <ArrowRight size={16} aria-hidden="true" /></a>
-              <a href={routePath('contact')} className="seasonal-button seasonal-button-secondary" onClick={handleContact}><Mail size={15} aria-hidden="true" /> {t(campaign.secondaryCtaKey, 'secondaryCtaKey')}</a>
+              <a href={preview ? undefined : routePath('products')} className="seasonal-button seasonal-button-primary" onClick={preview ? undefined : handleExplore}>{t(campaign.primaryCtaKey, 'primaryCtaKey')} <ArrowRight size={16} aria-hidden="true" /></a>
+              <a href={preview ? undefined : routePath('contact')} className="seasonal-button seasonal-button-secondary" onClick={preview ? undefined : handleContact}><Mail size={15} aria-hidden="true" /> {t(campaign.secondaryCtaKey, 'secondaryCtaKey')}</a>
             </div>
           </div>
           <div className="seasonal-promotion-offer">
@@ -158,7 +160,7 @@ export default function SeasonalPromotion({ campaign = activeSeasonalCampaign, l
             </>}
           </div>
         </div>
-        <p className="seasonal-promotion-footer">{t(campaign.footerKey, 'footerKey')}{' '}<a href={routePath('terms-conditions')} onClick={(event) => { if (!isPlainClick(event)) return; event.preventDefault(); navigate('terms-conditions'); }}>{t('seasonalTerms')}</a></p>
+        <p className="seasonal-promotion-footer">{t(campaign.footerKey, 'footerKey')}{' '}<a href={preview ? undefined : routePath('terms-conditions')} onClick={preview ? undefined : (event) => { if (!isPlainClick(event)) return; event.preventDefault(); navigate('terms-conditions'); }}>{t('seasonalTerms')}</a></p>
       </div>
       {campaign.theme === 'christmas' && <ChristmasTree />}
       {campaign.theme === 'new-year' && <strong className="seasonal-new-year-number" aria-hidden="true">2027</strong>}

@@ -2,6 +2,7 @@ const mongoose = require('mongoose');
 
 const productSchema = new mongoose.Schema({
   id: { type: String, required: true, unique: true },
+  isPublished: { type: Boolean, default: true },
   name: { type: String, required: true },
   subtitle: { type: String },
   category: { type: String, required: true },

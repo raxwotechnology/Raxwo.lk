@@ -6,7 +6,6 @@
   "scripts": {
     "start": "node server.js",
     "start:local": "NODE_ENV=development HOST=127.0.0.1 PORT=5050 RAXWO_LOCAL_STORE_PATH=backend/data/store.local.json MONGODB_URI=mongodb://127.0.0.1:27017/raxwo_local node --watch server.js",
-    "start:local:atlas": "NODE_ENV=development HOST=127.0.0.1 PORT=5052 RAXWO_LOCAL_STORE_PATH=backend/data/store.atlas.local.json RAXWO_SKIP_DB_BOOTSTRAP=1 node --env-file=.env.atlas.local --watch server.js",
     "backend": "node backend/server.js",
     "frontend": "npm run dev --prefix frontend",
     "dev": "concurrently -n \"BACKEND,FRONTEND\" -c \"blue,cyan\" \"npm run backend\" \"npm run frontend\"",
