@@ -1,4 +1,6 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import LeadershipCard from '../components/LeadershipCard';
+import { fetchClients } from '../data/clients';
 import './AboutUsPage.css';
 import './PageHero.css';
 import '../HeroTypography.css';
@@ -694,6 +696,14 @@ const aboutMilestones = [
 ];
 
 function ReferenceAboutUsPage({ onContactClick, lang = 'en' }) {
+  const [leaders, setLeaders] = useState([]);
+  useEffect(() => {
+    const controller = new AbortController();
+    fetchClients(controller.signal, 'leadership-directory').then(entries => {
+      if (!controller.signal.aborted) setLeaders(entries);
+    }).catch(() => {});
+    return () => controller.abort();
+  }, []);
   const isSi = lang === 'si';
   const isTa = lang === 'ta';
   const values = isSi ? [
@@ -806,7 +816,7 @@ function ReferenceAboutUsPage({ onContactClick, lang = 'en' }) {
       </section>
 
       <OurProducts className="about-our-products" lang={lang} />
-      <section className="about-leaders" aria-labelledby="about-leaders-title">
+      {leaders.length > 0 && <section className="about-leaders" aria-labelledby="about-leaders-title">
         <div className="about-container">
           <div className="about-leaders-layout">
             <div className="about-leaders-intro">
@@ -818,29 +828,10 @@ function ReferenceAboutUsPage({ onContactClick, lang = 'en' }) {
               <p>{isSi ? 'Raxwo Pvt Ltd හි විශිෂ්ට මෘදුකාංගයක් ආරම්භ වන්නේ විශිෂ්ට කණ්ඩායමකින් බව අපි විශ්වාස කරමු. අපගේ සාර්ථකත්වය දක්ෂ වෘත්තීයවේදීන්ගේ විවිධ කණ්ඩායමක බලයෙන් ගොඩනැගේ.' : 'At Raxwo Pvt Ltd, we believe that great software starts with a great team. Our success is powered by a diverse group of skilled professionals.'}</p>
             </div>
 
-            <article className="about-card about-leader-card">
-              <div className="about-leader-photo" role="img" aria-label="Leader image placeholder" />
-              <p className="about-leader-summary">{isSi ? 'නවෝත්පාදන මෘදුකාංග සහ ව්‍යාපාරික විසඳුම් සමඟ Raxwo Pvt Ltd ගෝලීය වර්ධනය කරා මෙහෙයවයි.' : 'Leading Raxwo Pvt Ltd toward global growth with innovative software and business solutions'}</p>
-              <h3>Rashin Sheheran</h3>
-              <p className="about-leader-role">{isSi ? 'නිර්මාතෘ සහ ප්‍රධාන විධායක නිලධාරී' : 'Founder & CEO'}</p>
-            </article>
-
-            <article className="about-card about-leader-card">
-              <div className="about-leader-photo" role="img" aria-label="Leader image placeholder" />
-              <p className="about-leader-summary">{isSi ? 'මෘදුකාංග සංවර්ධන කණ්ඩායම් මෙහෙයවීමේ විශේෂඥයෙකු ලෙස උසස් තත්ත්වයේ ඩිජිටල් විසඳුම් නියමිත වේලාවට ලබා දීම සහතික කරයි.' : 'Expert in leading software development teams, ensuring high-quality and timely delivery of digital solutions.'}</p>
-              <h3>K R D Fernando</h3>
-              <p className="about-leader-role">{isSi ? 'ව්‍යාපෘති කළමනාකරු' : 'Project Manager'}</p>
-            </article>
-
-            <article className="about-card about-leader-card">
-              <div className="about-leader-photo" role="img" aria-label="Leader image placeholder" />
-              <p className="about-leader-summary">{isSi ? 'සමාගම් අනුකූලතාව කළමනාකරණය කරමින් Raxwo ශ්‍රී ලංකාවේ පූර්ණ ලියාපදිංචි මෘදුකාංග සමාගමක් ලෙස ක්‍රියාත්මක වන බව සහතික කරයි.' : 'Handles corporate compliance, ensuring Raxwo operates as a fully registered software company in Sri Lanka.'}</p>
-              <h3>SimpleBook (Pvt) Ltd</h3>
-              <p className="about-leader-role">{isSi ? 'සමාගම් ලේකම්' : 'Company Secretary'}</p>
-            </article>
+            {leaders.map(member => <LeadershipCard key={member.id} member={member} lang={lang} />)}
           </div>
         </div>
-      </section>
+      </section>}
 
       <ClientLogos lang={lang} />
       <GlobalPresence lang={lang} />

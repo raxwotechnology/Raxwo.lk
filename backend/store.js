@@ -76,6 +76,7 @@ let storeData = {
   footerProductIds: null,
   seasonalPromotion: null,
   clientDirectory: null,
+  leadershipDirectory: null,
   portfolioLinks: {}
 };
 
@@ -91,6 +92,7 @@ function loadStore() {
         storeData.inquiries = Array.isArray(parsed.inquiries) ? parsed.inquiries : [...DEFAULT_INQUIRIES];
         storeData.productOverrides = (parsed.productOverrides && typeof parsed.productOverrides === 'object') ? parsed.productOverrides : {};
         storeData.publishedEntries = parsed.publishedEntries ?? {};
+        storeData.leadershipDirectory = Array.isArray(parsed.leadershipDirectory) ? parsed.leadershipDirectory : null;
         storeData.clientDirectory = Array.isArray(parsed.clientDirectory) ? parsed.clientDirectory : null;
         storeData.seasonalPromotion = parsed.seasonalPromotion ?? null;
         storeData.footerProductIds = Array.isArray(parsed.footerProductIds) ? parsed.footerProductIds : null;
@@ -206,6 +208,13 @@ module.exports = {
   },
   getProductOverrides() {
     return storeData.productOverrides || {};
+  },
+  getLeadershipDirectory() {
+    return storeData.leadershipDirectory;
+  },
+  updateLeadershipDirectory(leadershipDirectory) {
+    writeStore({ ...storeData, leadershipDirectory });
+    storeData.leadershipDirectory = leadershipDirectory;
   },
   getClientDirectory() {
     return storeData.clientDirectory;

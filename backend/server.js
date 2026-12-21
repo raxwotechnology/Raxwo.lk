@@ -20,6 +20,7 @@ const { inMemoryInquiries, addInquiry, getProductOverrides, updateProductOverrid
 
 const { buildEntry, listEntries, publishEntry } = require('./catalogPublishing');
 
+const { getLeaders, publicLeader } = require('./leadershipDirectory');
 const { getClients, publicClient } = require('./clientDirectory');
 
 const app = express();
@@ -40,16 +41,20 @@ app.use('/api/orders', ordersRouter);
 app.use('/api/integrations/management-orders', require('./routes/managementOrders'));
 app.use('/api/company', require('./routes/company'));
 
-app.get('/api/client-directory', (req, res) => {
-  res.set('Cache-Control', 'no-store').json({ clients: getClients().map(publicClient) });
-});
-
-app.get('/api/client-directory/:id/photo', (req, res) => {
-  const photo = getClients().find(client => client.id === req.params.id)?.photo;
-  res.set('Cache-Control', 'no-cache');
-  if (!photo) return res.sendStatus(404);
-  return res.type(photo.type).send(Buffer.from(photo.base64, 'base64'));
-});
+for (const [path, list, present] of [
+  ['client-directory', getClients, publicClient],
+  ['leadership-directory', getLeaders, publicLeader],
+]) {
+  app.get(`/api/${path}`, (req, res) => {
+    res.set('Cache-Control', 'no-store').json({ clients: list().map(present) });
+  });
+  app.get(`/api/${path}/:id/photo`, (req, res) => {
+    const photo = list().find(entry => entry.id === req.params.id)?.photo;
+    res.set('Cache-Control', 'no-cache');
+    if (!photo) return res.sendStatus(404);
+    return res.type(photo.type).send(Buffer.from(photo.base64, 'base64'));
+  });
+}
 
 app.get('/api/seasonal-promotion', (req, res) => {
   res.set('Cache-Control', 'no-store').json({ settings: getSeasonalPromotion() });

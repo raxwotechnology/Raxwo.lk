@@ -365,6 +365,7 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
             { id: 'footer-products', label: 'Footer Products', icon: Link2 },
             { id: 'seasonal-promotion', label: 'Homepage Offer Banner', icon: Tag },
             { id: 'client-directory', label: 'Our Clients', icon: Users },
+            { id: 'leadership-directory', label: 'Leadership Team', icon: Users },
             { id: 'publish-portfolio', label: 'Add Portfolio', icon: ImageIcon },
             { id: 'publish-plan', label: 'Add Pricing Plan', icon: DollarSign },
             { id: 'publish-product', label: 'Add Software Product', icon: Package },
@@ -401,6 +402,10 @@ export default function AdminDashboardPage({ theme = 'dark', currentUser, onLogo
       </div>
 
       {activeTab === 'portfolio' && <AdminPortfolioLinks getAuthHeaders={getAuthHeaders} />}
+
+      {isSuperAdmin && activeTab === 'leadership-directory' && (
+        <AdminClientDirectory leadership getAuthHeaders={getAuthHeaders} />
+      )}
 
       {isSuperAdmin && activeTab === 'client-directory' && (
         <AdminClientDirectory getAuthHeaders={getAuthHeaders} />

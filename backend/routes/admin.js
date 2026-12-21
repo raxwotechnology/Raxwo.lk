@@ -8,6 +8,7 @@ const User = require('../models/User');
 const { verifyToken, requireRole } = require('../middleware/auth');
 const { inMemoryOrders, inMemoryInquiries, saveStore, updatePortfolioLink, updateFooterProductIds, updateSeasonalPromotion } = require('../store');
 
+const { saveLeader, removeLeader } = require('../leadershipDirectory');
 const { saveClient, removeClient } = require('../clientDirectory');
 const { validateSeasonalPromotion } = require('../seasonalPromotion');
 const { buildEntry, isManagedId, listManagedEntries, publishEntry, changeEntry } = require('../catalogPublishing');
@@ -22,9 +23,9 @@ router.use(requireRole(['super_admin', 'sales_admin']));
 
 const superAdminOnly = requireRole(['super_admin']);
 
-function saveDirectoryClient(req, res, next) {
+function saveDirectoryEntry(req, res, next, save) {
   try {
-    const client = saveClient(req.params.id, req.body);
+    const client = save(req.params.id, req.body);
     if (!client) return res.status(404).json({ message: 'Client not found.' });
     return res.status(req.params.id ? 200 : 201).json({ client });
   } catch (error) {
@@ -33,16 +34,21 @@ function saveDirectoryClient(req, res, next) {
   }
 }
 
-router.post('/client-directory', superAdminOnly, saveDirectoryClient);
-router.put('/client-directory/:id', superAdminOnly, saveDirectoryClient);
-router.delete('/client-directory/:id', superAdminOnly, (req, res, next) => {
-  try {
-    if (!removeClient(req.params.id)) return res.status(404).json({ message: 'Client not found.' });
-    return res.sendStatus(204);
-  } catch (error) {
-    return next(error);
-  }
-});
+for (const [path, save, remove] of [
+  ['client-directory', saveClient, removeClient],
+  ['leadership-directory', saveLeader, removeLeader],
+]) {
+  router.post(`/${path}`, superAdminOnly, (req, res, next) => saveDirectoryEntry(req, res, next, save));
+  router.put(`/${path}/:id`, superAdminOnly, (req, res, next) => saveDirectoryEntry(req, res, next, save));
+  router.delete(`/${path}/:id`, superAdminOnly, (req, res, next) => {
+    try {
+      if (!remove(req.params.id)) return res.status(404).json({ message: 'Entry not found.' });
+      return res.sendStatus(204);
+    } catch (error) {
+      return next(error);
+    }
+  });
+}
 
 router.put('/seasonal-promotion', superAdminOnly, (req, res, next) => {
   let settings;
