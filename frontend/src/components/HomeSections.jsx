@@ -275,7 +275,7 @@ export default function HomeSections({ onProduct, onExploreProducts, onOpenSandb
         </div>
       </section>
 
-      <ClientLogos lang={lang} />
+      <ClientLogos lang={lang} descriptionClassName="site-description" />
 
       <section className="reference-section reference-white reference-process-section">
         <div className="reference-container">
@@ -300,7 +300,7 @@ export default function HomeSections({ onProduct, onExploreProducts, onOpenSandb
           <header className="raxwo-tech-stack__header reference-heading">
             <span className="reference-label">{copy('Our Technology Stack', 'අපගේ තාක්ෂණයන්')}</span>
             <h2 id="raxwo-tech-title" className="reference-title">{lang === 'si' ? <>අපි භාවිත කරන <span className="sinhala-heading-latin">Technologies</span></> : 'Technologies We Use to'} <span className="reference-accent">{lang === 'si' ? <>ව්‍යාපාරයට ගැළපෙන <span className="sinhala-heading-latin">Solutions</span></> : 'Power Scalable Solutions'}</span></h2>
-            <p className="home-copy">The right tools. Built around your business.</p>
+            <p className="site-description home-copy">The right tools. Built around your business.</p>
           </header>
           <div className="raxwo-tech-stack__grid">
             {technologies.map(({ name, category, logo, logoUrl, isNew, local }) => (
@@ -324,7 +324,7 @@ export default function HomeSections({ onProduct, onExploreProducts, onOpenSandb
         </div>
       </section>
 
-      <GlobalPresence lang={lang} />
+      <GlobalPresence lang={lang} descriptionClassName="site-description" />
 
       <section className="reference-section reference-tint home-feedback">
         <div className="reference-container">

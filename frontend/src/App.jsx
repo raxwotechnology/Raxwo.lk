@@ -46,6 +46,7 @@ import { isServiceRoute, navigate, redirectLegacyHash, routeFromPath, startsBelo
 import { CheckCircle2, X } from 'lucide-react';
 import AIChatWidget from './components/AIChatWidget';
 import './Sinhala.css';
+import './DescriptionTypography.css';
 
 export default function App() {
   const theme = 'light';
@@ -581,7 +582,7 @@ export default function App() {
             <>
               <Hero lang={lang} onQuote={() => setIsInquiryModalOpen(true)} />
               {promotionSettings !== undefined && <SeasonalPromotion campaign={seasonalCampaign} lang={lang} />}
-              <OurProducts lang={lang} />
+              <OurProducts lang={lang} descriptionClassName="site-description" />
               <HomeSections
                 catalog={products}
                 onProduct={handleSelectProduct}
@@ -649,6 +650,7 @@ export default function App() {
                 products={products}
                 product={selectedProduct}
                 onSelectProduct={setSelectedProduct}
+                onViewProduct={handleFooterProductSelect}
                 onSelectPlan={handleSelectPricingPlan}
                 onContactSales={() => handleRouteChange('contact')}
                 currencyRates={currencyRates}

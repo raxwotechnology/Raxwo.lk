@@ -1,0 +1,49 @@
+/* Match the approved Home service description. Only equivalent explanatory copy
+   is selected; colors, spacing, and component dimensions remain local. */
+.site-description,
+:is(.home-page, .site-main) :is(
+  .site-description,
+  .hero-description,
+  .hero-typography-copy,
+  .people-hero-copy,
+  .our-products-intro > p,
+  .client-logos-intro > p,
+  .why-choose-card > p,
+  .type-light-copy,
+  .type-dark-hero-copy,
+  .page-hero-copy,
+  .service-faq-answer p,
+  .product-walkthrough-description,
+  .product-overview-cta-copy,
+  .product-detail-module-description,
+  .people-section-heading > p,
+  .people-group-header p,
+  .people-value-card p,
+  .career-benefit p,
+  .people-cta p,
+  .people-detail-card p,
+  .people-modal-bio,
+  .portfolio-feedback-heading > p,
+  .portfolio-cta > div:first-child > p,
+  .about-intro-copy > p,
+  .about-section-heading > p,
+  .about-value-card p,
+  .about-timeline-card p,
+  .about-purpose-heading > p,
+  .about-purpose-card p,
+  .about-leaders-intro > p,
+  .about-leader-summary,
+  .about-cta-inner > p,
+  .contact-method-card > p,
+  .contact-form-intro,
+  .contact-why-item > div > p,
+  .contact-reviews-intro p,
+  .contact-faq-title ~ p
+) {
+  font-family: var(--site-font) !important;
+  font-size: var(--site-copy-size) !important;
+  font-weight: 500 !important;
+  line-height: 1.8 !important;
+  letter-spacing: normal !important;
+  font-style: normal !important;
+}

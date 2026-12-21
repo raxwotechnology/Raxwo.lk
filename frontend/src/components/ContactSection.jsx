@@ -40,13 +40,13 @@ export default function ContactSection({
     <section id="contact" className={`px-5 py-12 sm:px-10 lg:px-12 ${
       isDark ? 'bg-[var(--brand-purple)] text-slate-100' : 'bg-[#f5f7f9] text-brand-ink'
     }`}>
-      <div className="mx-auto grid max-w-[1320px] items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.1fr)] lg:gap-10">
+      <div className="mx-auto grid max-w-[1320px] items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.1fr)] lg:items-stretch lg:gap-10">
         <div>
           <h2 className="reference-title text-[var(--text-main)]">
             {translate("Let's", 'අපි', 'நாம்')}{' '}
             <span className="reference-accent inline">{translate('Talk', 'කතා කරමු', 'பேசலாம்')}</span>
           </h2>
-          <p className="home-copy mt-3 mb-6 text-[var(--text-muted)]">
+          <p className="site-description home-copy mt-3 mb-6 text-[var(--text-muted)]">
             {translate('Fill out the form and our team will respond within one business day.', 'Form එක පුරවන්න. අපේ Team එක වැඩ කරන දිනයක් ඇතුළත පිළිතුරු දෙනවා.', 'படிவத்தை நிரப்புங்கள். எங்கள் குழு ஒரு வேலை நாளுக்குள் பதிலளிக்கும்.')}
           </p>
           <div className="space-y-5">
@@ -66,13 +66,13 @@ export default function ContactSection({
           </div>
         </div>
 
-        <div className={`min-w-0 rounded-3xl border p-6 shadow-xl sm:p-8 ${surface}`}>
+        <div className={`min-w-0 rounded-3xl border p-6 shadow-xl sm:p-8 lg:flex lg:flex-col ${surface}`}>
           <h3 className="reference-title text-[var(--text-main)]">
             {translate('Send Us a', 'අපට', 'எங்களுக்கு ஒரு')}{' '}
             <span className="reference-accent inline">{translate('Message', 'පණිවිඩයක්', 'செய்தி')}</span>
             {translate('', ' එවන්න', ' அனுப்பவும்')}
           </h3>
-          <p className="home-copy mt-3 mb-6 text-[var(--text-muted)]">
+          <p className="site-description home-copy mt-3 mb-6 text-[var(--text-muted)]">
             {translate('Fill out the form and our engineering team will respond within 24 hours.', 'Form එක පුරවන්න. අපේ Engineering Team එක පැය 24ක් ඇතුළත පිළිතුරු දෙනවා.', 'படிவத்தை நிரப்புங்கள். எங்கள் பொறியியல் குழு 24 மணி நேரத்திற்குள் பதிலளிக்கும்.')}
           </p>
           {contactSuccess ? (
@@ -82,7 +82,7 @@ export default function ContactSection({
               {inquiryResult?.inquiryId && <p className={`text-sm ${muted}`}>{inquiryResult.inquiryId}</p>}
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="grid gap-4 sm:grid-cols-2">
+            <form onSubmit={handleSubmit} className="grid gap-4 sm:grid-cols-2 lg:flex-1 lg:content-between">
               <label className="text-xs font-semibold tracking-wide uppercase">
                 {translate('Full Name', 'සම්පූර්ණ නම', 'முழுப் பெயர்')} *
                 <input className={field} name="name" autoComplete="name" placeholder="e.g. John Silva" required />

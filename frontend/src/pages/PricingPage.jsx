@@ -7,6 +7,8 @@ import '../components/OurProducts.css';
 import usePublishedEntries from '../hooks/usePublishedEntries';
 import PricingPlanCard from '../components/PricingPlanCard';
 import HeroBadge from '../components/HeroBadge';
+import MoreDetailsButton from '../components/MoreDetailsButton';
+import { getTranslation } from '../i18n/translations';
 
 const fallbackUsdRate = 0.0033;
 
@@ -14,6 +16,7 @@ export default function PricingPage({
   products,
   product,
   onSelectProduct,
+  onViewProduct,
   onSelectPlan,
   onContactSales,
   currencyRates,
@@ -171,7 +174,7 @@ export default function PricingPage({
         </div>
       </section>
 
-      <div className={`w-full pt-8 pb-28 px-6 sm:px-10 lg:px-16 xl:px-20 ${isDark ? '' : 'bg-brand-soft'}`}>
+      <div className={`w-full pt-8 px-6 sm:px-10 lg:px-16 xl:px-20 ${selectedProduct ? 'pb-7' : 'pb-28'} ${isDark ? '' : 'bg-brand-soft'}`}>
         <div className="max-w-6xl mx-auto mb-8">
           <div className="mt-6 grid gap-4 text-left sm:grid-cols-2 lg:grid-cols-[repeat(4,minmax(0,1fr))_minmax(7rem,0.65fr)]">
           <label className="min-w-0 text-[15px] font-semibold">
@@ -346,6 +349,15 @@ export default function PricingPage({
           </table>
         </div>
       </section>
+
+      {selectedProduct && (
+        <div className="mt-7 flex justify-center">
+          <MoreDetailsButton
+            label={getTranslation(lang, 'productMoreDetails')}
+            onClick={() => onViewProduct(selectedProduct.id)}
+          />
+        </div>
+      )}
 
     </div>
     </>

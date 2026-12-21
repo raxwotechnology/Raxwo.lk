@@ -918,7 +918,7 @@ export default function ContactUsPage({
                   </button>
 
                   {isOpen && (
-                    <div className={`px-5 sm:px-6 pb-6 pt-1 text-sm leading-relaxed border-t ${
+                    <div className={`site-description px-5 sm:px-6 pb-6 pt-1 text-sm leading-relaxed border-t ${
                       isDark ? 'text-slate-300 border-slate-800/80' : 'text-brand-muted border-slate-100'
                     }`}>
                       {faq.a}
