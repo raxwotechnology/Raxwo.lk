@@ -17,6 +17,7 @@ yarn-error.log*
 .env.local
 .env.*.local
 backend/data/store.local.json
+backend/data/store.atlas.local.json
 
 # IDE
 .vscode/

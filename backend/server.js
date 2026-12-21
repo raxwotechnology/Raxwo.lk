@@ -550,14 +550,18 @@ let userInquiries = [];
 
 // MongoDB Connection & Seeding
 async function connectDB() {
+  const skipBootstrap = process.env.RAXWO_SKIP_DB_BOOTSTRAP === '1';
   try {
     await mongoose.connect(MONGODB_URI, {
-      serverSelectionTimeoutMS: 6000
+      serverSelectionTimeoutMS: 6000,
+      ...(skipBootstrap ? { autoCreate: false, autoIndex: false } : {}),
     });
     isMongoConnected = true;
     console.log(`[MongoDB] Connected successfully (${MONGODB_URI.split('@').pop()})`);
-    await seedProductsIfEmpty();
-    await provisionAdmin();
+    if (!skipBootstrap) {
+      await seedProductsIfEmpty();
+      await provisionAdmin();
+    }
   } catch (err) {
     isMongoConnected = false;
     console.warn(`[MongoDB] Notice: Could not connect to MongoDB (${err.message}). Using in-memory fallback store.`);
