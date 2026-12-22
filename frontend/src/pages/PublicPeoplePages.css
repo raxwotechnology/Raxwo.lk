@@ -250,8 +250,8 @@
 .career-benefit h3 { margin: 0; color: #fff; font-size: 15px; font-weight: 600; }
 .career-benefit p { margin: 7px 0 0; color: rgba(255,255,255,.67); font-size: 12px; line-height: 1.6; }
 
-.career-toolbar { display: flex; gap: 12px; margin-bottom: 28px; }
-.career-toolbar .people-select { flex: 0 0 220px; }
+.people-careers-page .career-toolbar { display: flex; gap: 12px; margin-bottom: 28px; }
+.people-careers-page .career-toolbar .people-select { flex: 0 0 220px; }
 .career-list { display: grid; gap: 15px; }
 .people-job-card { display: flex; align-items: center; gap: 16px; padding: 20px; }
 .people-job-icon { display: grid; flex: 0 0 45px; width: 45px; height: 45px; place-items: center; border-radius: 12px; background: var(--brand-soft); color: var(--people-blue); }
@@ -318,6 +318,17 @@ textarea.people-form-input { resize: vertical; }
   .people-team-grid.specialists,
   .people-team-grid.all-members { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .people-value-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .people-careers-page .people-hero { padding-inline: 20px; }
+  .people-careers-page .people-section { padding-inline: 20px; }
+  .people-careers-page .career-toolbar { flex-direction: column; gap: 14px; }
+  .people-careers-page .career-toolbar .people-search-wrap { flex: 0 0 auto; min-width: 0; width: 100%; height: 44px; }
+  .people-careers-page .career-toolbar .people-search,
+  .people-careers-page .career-toolbar .people-select { height: 44px; }
+  .people-careers-page .career-toolbar .people-select { flex: 0 0 auto; width: 100%; }
+  .people-careers-page .people-job-card { align-items: flex-start; flex-wrap: wrap; }
+  .people-careers-page .people-job-actions { width: 100%; padding-left: 61px; padding-right: 76px; }
+  .people-careers-page .people-job-meta > span { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+  .people-careers-page .people-job-meta svg { flex-shrink: 0; }
 }
 
 @media (max-width: 760px) {
@@ -330,8 +341,6 @@ textarea.people-form-input { resize: vertical; }
   .people-team-grid.all-members { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .people-cta { align-items: flex-start; flex-direction: column; padding: 25px; }
   .career-benefits { grid-template-columns: 1fr; }
-  .career-toolbar { flex-direction: column; }
-  .career-toolbar .people-select { flex-basis: auto; }
   .people-job-card { align-items: flex-start; flex-wrap: wrap; }
   .people-job-actions { width: 100%; padding-left: 61px; }
   .people-detail-grid { grid-template-columns: 1fr; }
@@ -339,6 +348,9 @@ textarea.people-form-input { resize: vertical; }
 }
 
 @media (max-width: 520px) {
+  .people-careers-page .people-section { padding-inline: 18px; }
+  .people-careers-page .people-job-actions { padding-left: 0; }
+  .people-careers-page .people-job-actions > a { max-width: 100%; white-space: normal; text-align: center; }
   .people-stats { gap: 7px; margin-inline: 12px; }
   .people-stat { padding: 14px 5px; }
   .people-stat span { font-size: 9px; }
