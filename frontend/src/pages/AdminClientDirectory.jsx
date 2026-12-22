@@ -1,3 +1,4 @@
+import AdminHeadingText from '../components/AdminHeadingText';
 import AdminTable, { AdminRowActions } from '../components/AdminTable';
 import { useEffect, useRef, useState } from 'react';
 import LeadershipCard from '../components/LeadershipCard';
@@ -120,8 +121,8 @@ export default function AdminClientDirectory({ getAuthHeaders, leadership = fals
   const visible = clients?.filter(client => client.name.toLowerCase().includes(filter.trim().toLowerCase()));
 
   return (
-    <section className="mt-8 max-w-4xl space-y-5">
-      <h2 className="text-2xl font-bold">{title}</h2>
+    <section className="mt-8 max-w-5xl space-y-5">
+      <h2 className="text-2xl font-bold"><AdminHeadingText>{title}</AdminHeadingText></h2>
       {error && <p role="alert" className="text-rose-600">{error}</p>}
       {message && <p role="status">{message}</p>}
       {clients === null ? (
@@ -171,7 +172,7 @@ export default function AdminClientDirectory({ getAuthHeaders, leadership = fals
           </form>
           {productLogos && (previewPhoto || editing?.logoUrl) && (
             <section aria-label="Homepage logo preview">
-              <h3 className="mb-3 font-semibold">Logo preview</h3>
+              <h3 className="mb-3 font-semibold"><AdminHeadingText>Logo preview</AdminHeadingText></h3>
               <div className="our-products-group">
                 <img src={previewPhoto || editing.logoUrl} alt={(draft.name ?? editing?.name) || 'Product logo'} width="240" height="90" />
               </div>
@@ -179,7 +180,7 @@ export default function AdminClientDirectory({ getAuthHeaders, leadership = fals
           )}
           {leadership && (
             <section aria-label="Leadership card preview">
-              <h3 className="mb-3 font-semibold">Public card preview</h3>
+              <h3 className="mb-3 font-semibold"><AdminHeadingText>Public card preview</AdminHeadingText></h3>
               <LeadershipCard member={{
                 name: (draft.name ?? editing?.name) || 'Member name',
                 role: (draft.role ?? editing?.role) || 'Role',

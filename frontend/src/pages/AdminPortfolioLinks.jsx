@@ -1,3 +1,4 @@
+import AdminHeadingText from '../components/AdminHeadingText';
 import AdminTable from '../components/AdminTable';
 import { useEffect, useState } from 'react';
 
@@ -57,7 +58,7 @@ export default function AdminPortfolioLinks({ getAuthHeaders }) {
 
   return (
     <section className="mt-8 space-y-4">
-      <h2 className="reference-title">Portfolio Links</h2>
+      <h2 className="reference-title"><AdminHeadingText>Portfolio Links</AdminHeadingText></h2>
       <p className="home-copy">Set the website link on each project card and the More Details link in its case study. Leave a field blank to hide its link.</p>
       {status?.error && <p role="alert" className="text-sm text-rose-600">{status.error}</p>}
       {status?.message && <p role="status" className="text-sm">{status.message}</p>}

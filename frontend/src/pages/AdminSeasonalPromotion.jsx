@@ -1,3 +1,4 @@
+import AdminHeadingText from '../components/AdminHeadingText';
 import { useEffect, useState } from 'react';
 import { fetchSeasonalPromotion, getSeasonalCampaign } from '../data/seasonalCampaigns';
 import SeasonalPromotion from '../components/SeasonalPromotion';
@@ -98,7 +99,7 @@ export default function AdminSeasonalPromotion({ getAuthHeaders, onSave }) {
 
   return (
     <section className="mt-8 space-y-4">
-      <h2 className="text-2xl font-bold">Homepage Offer Banner</h2>
+      <h2 className="text-2xl font-bold"><AdminHeadingText>Homepage Offer Banner</AdminHeadingText></h2>
       {error && <p role="alert" className="text-rose-600">{error}</p>}
       {settings === undefined ? (
         error ? <button type="button" className="underline" onClick={() => { setError(''); setAttempt(value => value + 1); }}>Try again</button>
@@ -106,13 +107,13 @@ export default function AdminSeasonalPromotion({ getAuthHeaders, onSave }) {
       ) : (
         <>
           <div className="space-y-2">
-            <h3 className="text-lg font-semibold">Live banner preview</h3>
+            <h3 className="text-lg font-semibold"><AdminHeadingText>Live banner preview</AdminHeadingText></h3>
             <p className="text-sm">See your changes before saving, even when the banner is hidden or outside its schedule.</p>
             <div className="overflow-hidden rounded-xl border border-brand-border">
               <SeasonalPromotion campaign={preview} preview />
             </div>
           </div>
-          <form className="max-w-3xl space-y-5" onSubmit={save} onChange={event => {
+          <form className="max-w-5xl space-y-5" onSubmit={save} onChange={event => {
             setDraft(readBannerForm(event.currentTarget));
             setSaved(false);
           }}>

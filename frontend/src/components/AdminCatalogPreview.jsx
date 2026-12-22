@@ -1,3 +1,4 @@
+import AdminHeadingText from './AdminHeadingText';
 import { ProjectCard } from '../pages/PortfolioPage';
 import PricingPlanCard from './PricingPlanCard';
 import { comparePlanFeatures, plansForProduct } from '../data/pricingPlans';
@@ -82,15 +83,15 @@ export default function AdminCatalogPreview({ kind, draft, theme, plans = [], pr
   }
 
   return (
-    <section className={`mx-auto w-full min-w-0 lg:sticky lg:top-24 ${kind === 'plan' ? 'max-w-[30rem]' : 'max-w-md'}`} aria-labelledby="catalog-preview-heading">
-      <h3 id="catalog-preview-heading" className="mb-4 text-lg font-bold">Public card preview</h3>
+    <section className={`mx-auto w-full min-w-0 lg:sticky lg:top-24 ${kind === 'plan' ? 'max-w-[34rem]' : 'max-w-md'}`} aria-labelledby="catalog-preview-heading">
+      <h3 id="catalog-preview-heading" className="mb-4 text-lg font-bold"><AdminHeadingText>Public card preview</AdminHeadingText></h3>
       <div inert>{card}</div>
       {kind === 'plan' && comparison.length > 0 && (
         <div className="mt-5">
-          <h4 className="mb-2 text-sm font-semibold">Comparison preview · {product?.name ?? 'All products'}</h4>
+          <h4 className="mb-2 text-sm font-semibold"><AdminHeadingText>{`Comparison preview · ${product?.name ?? 'All products'}`}</AdminHeadingText></h4>
           <p className="mb-2 text-xs">Feature changes update the highlighted plan. Each other plan shows its saved features.</p>
-          <div className="max-h-[22rem] overflow-auto rounded-xl border border-brand-border bg-[var(--card-bg)]" tabIndex={0} aria-label="Plan comparison preview" role="region">
-            <table className="w-full text-xs">
+          <div className="max-h-96 overflow-auto sm:max-h-[28rem] rounded-xl border border-brand-border bg-[var(--card-bg)]" tabIndex={0} aria-label="Plan comparison preview" role="region">
+            <table className="w-full text-xs sm:text-sm">
               <thead className="sticky top-0 z-10 bg-[var(--card-bg)]"><tr>
                 <th scope="col" className="p-2 text-left">Feature</th>
                 {previewPlans.map(plan => <th scope="col" key={plan.id} className={plan.id === 'draft' ? 'bg-brand-soft p-2' : 'p-2'}>
@@ -124,7 +125,7 @@ export default function AdminCatalogPreview({ kind, draft, theme, plans = [], pr
       )}
       {gallery.length > 0 && (
         <div className="mt-4">
-          <h4 className="mb-2 text-sm font-semibold">Gallery preview</h4>
+          <h4 className="mb-2 text-sm font-semibold"><AdminHeadingText>Gallery preview</AdminHeadingText></h4>
           <div className="grid grid-cols-3 gap-2">
             {gallery.map((src, index) => <img key={src} src={src} alt={`Gallery photo ${index + 1}`} className="aspect-video w-full rounded object-cover" />)}
           </div>

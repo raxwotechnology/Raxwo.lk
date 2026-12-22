@@ -12,7 +12,9 @@ const userSchema = new mongoose.Schema({
     default: 'buyer' 
   },
   company: { type: String },
-  active: { type: Boolean, default: true }
+  active: { type: Boolean, default: true },
+  adminSessionVersion: { type: Number, default: 0, select: false },
+  bootstrapEmail: { type: String, select: false }
 }, {
   timestamps: true
 });

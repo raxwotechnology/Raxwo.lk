@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Briefcase, Check, FolderOpen, Globe, House, Info, Layers, LogOut, Menu, MessageSquare, Package, ShieldCheck, Tag, Users, X } from 'lucide-react';
+import { Briefcase, Check, FolderOpen, Globe, House, Info, Layers, LogOut, Menu, MessageSquare, Package, Settings, ShieldCheck, Tag, Users, X } from 'lucide-react';
+import AdminAccountSettings from './AdminAccountSettings';
 import { getTranslation } from '../i18n/translations';
 import { isPlainClick, isServiceRoute, routePath, startsBelowHeader } from '../routes';
 import './Navbar.css';
@@ -9,17 +10,19 @@ const portalSignInUrl = 'https://manage.raxwo.net/';
 export default function Navbar({ 
   currentCurrency, 
   onCurrencyChange, 
-  currentLang, 
+  currentLang: preferredLang,
   onLangChange,
   onOpenInquiry,
   theme = 'dark',
   currentRoute = 'home',
   onRouteChange,
   currentUser,
-  onLogout
+  onLogout,
+  onAdminCredentialsSaved
 }) {
   const [langDropdown, setLangDropdown] = useState(false);
   const [userDropdown, setUserDropdown] = useState(false);
+  const [accountSettingsOpen, setAccountSettingsOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const languageSelectorRef = useRef(null);
@@ -52,6 +55,8 @@ export default function Navbar({
   const isDark = theme === 'dark';
   const hasDarkHeader = isScrolled || currentRoute === 'product-detail' || startsBelowHeader(currentRoute);
   const isAdmin = currentUser && (currentUser.role === 'super_admin' || currentUser.role === 'sales_admin');
+  const isAdminDashboard = currentRoute === 'admin';
+  const currentLang = isAdminDashboard ? 'en' : preferredLang;
   const t = (k) => getTranslation(currentLang, k);
 
   const navLinks = isAdmin ? [
@@ -70,7 +75,7 @@ export default function Navbar({
 
   const languages = [
     { code: 'en', label: 'English' },
-    { code: 'si', label: 'සිංහල' }
+    ...(!isAdminDashboard ? [{ code: 'si', label: 'සිංහල' }] : []),
   ];
 
   const handleLinkClick = (event, link) => {
@@ -120,7 +125,7 @@ export default function Navbar({
           />
         </a>
 
-        <div id="site-mobile-navigation" className={`site-nav-links ${mobileMenuOpen ? 'site-nav-links-open' : ''}`}>
+        <div id="site-mobile-navigation" className={`site-nav-links ${isAdmin ? 'site-nav-links-admin' : ''} ${mobileMenuOpen ? 'site-nav-links-open' : ''}`}>
           {navigationTabs}
         </div>
 
@@ -152,7 +157,7 @@ export default function Navbar({
                     type="button"
                     aria-pressed={currentLang === l.code}
                     onClick={() => {
-                      onLangChange(l.code);
+                      if (!isAdminDashboard) onLangChange(l.code);
                       setLangDropdown(false);
                     }}
                     className={`site-language-option ${currentLang === l.code ? 'site-language-option-selected' : ''}`}
@@ -208,6 +213,13 @@ export default function Navbar({
                     </button>
                   )}
 
+                  {isAdmin && (
+                    <button type="button" className="w-full rounded-xl px-3 py-2 text-left text-sm font-medium flex items-center gap-2 hover:bg-brand-link/20"
+                      onClick={() => { setUserDropdown(false); setAccountSettingsOpen(true); }}>
+                      <Settings className="h-4 w-4 text-brand-link" aria-hidden="true" /> Change email or password
+                    </button>
+                  )}
+
                   {!isAdmin && (
                     <button
                       onClick={() => {
@@ -256,6 +268,10 @@ export default function Navbar({
         </button>
 
       </nav>
+      {isAdmin && accountSettingsOpen && (
+        <AdminAccountSettings email={currentUser.email} onClose={() => setAccountSettingsOpen(false)}
+          onSaved={() => { setAccountSettingsOpen(false); onAdminCredentialsSaved(); }} />
+      )}
     </header>
   );
 }
