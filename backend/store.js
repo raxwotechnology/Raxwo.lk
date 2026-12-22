@@ -179,6 +179,16 @@ module.exports = {
     const normalized = (email || '').toLowerCase().trim();
     return storeData.users.find(u => (u.email || '').toLowerCase().trim() === normalized);
   },
+  updateLocalAdminCredentials(user, updates) {
+    const index = storeData.users.indexOf(user);
+    if (index === -1) return 'conflict';
+    if (storeData.users.some(item => item !== user && item.email?.toLowerCase().trim() === updates.email)) return 'duplicate';
+    const users = [...storeData.users];
+    users[index] = { ...user, ...updates };
+    writeStore({ ...storeData, users });
+    storeData.users = users;
+    return 'saved';
+  },
   addOrder(order) {
     const orders = [order, ...storeData.orders];
     writeStore({ ...storeData, orders });

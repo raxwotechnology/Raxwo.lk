@@ -28,6 +28,8 @@ html { scroll-padding-top: 88px; }
   backdrop-filter: blur(16px);
 }
 
+.site-nav-links-admin { border-color: var(--brand-hero-blue); }
+
 .site-nav-links .site-nav-tab { flex: none; white-space: nowrap; }
 .site-nav-links .site-nav-active { border-radius: 12px; }
 .site-nav-toggle { display: none; }

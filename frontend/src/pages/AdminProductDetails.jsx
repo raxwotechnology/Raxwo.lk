@@ -1,3 +1,4 @@
+import AdminHeadingText from '../components/AdminHeadingText';
 import AdminTable, { AdminRowActions } from '../components/AdminTable';
 import { useState } from 'react';
 import ProductDetailPage from './ProductDetailPage';
@@ -20,7 +21,7 @@ function Field({ label, value, onChange, multiline, type = 'text', step, min, ma
   return (
     <label className="block text-sm font-semibold">
       {label}
-      {multiline ? <textarea {...props} rows={3} maxLength={2000} /> :
+      {multiline ? <textarea {...props} rows={5} maxLength={2000} /> :
         <input {...props} type={type} step={step} min={min} max={max} maxLength={2000} />}
     </label>
   );
@@ -47,7 +48,7 @@ function PhotoField({ label, value, onChange, onUpload }) {
 function RowsEditor({ title, rows, labels, onChange }) {
   return (
     <div className="space-y-3">
-      <h4 className="font-semibold">{title}</h4>
+      <h4 className="font-semibold"><AdminHeadingText>{title}</AdminHeadingText></h4>
       {rows.map((row, index) => (
         <div className="grid gap-2 rounded-lg border border-brand-border p-3" key={index}>
           {labels.map((label, column) => (
@@ -259,7 +260,7 @@ function DetailEditor({ product, getAuthHeaders, onProductChange, theme }) {
       </form>
       <section id="product-detail-preview" aria-label="Product detail preview" className="mt-5 scroll-mt-28">
         <a href="#product-detail-editor" className="mb-2 inline-block text-sm font-semibold underline">Back to editor</a>
-        <h3 className="mb-2 text-lg font-semibold">Live preview · {sections[section]}</h3>
+        <h3 className="mb-2 text-lg font-semibold"><AdminHeadingText>{`Live preview · ${sections[section]}`}</AdminHeadingText></h3>
         {hidden && <p className="mb-2 text-sm">This section is hidden on the public page.</p>}
         <div className="overflow-hidden rounded-xl border border-brand-border">
           <ProductDetailPage product={previewProduct} theme={theme} previewSection={section}
@@ -275,7 +276,7 @@ function WorkflowEditor({ module, onChange }) {
   const change = (index, value) => onChange(example.map((item, position) => position === index ? value : item));
   return (
     <div className="space-y-3">
-      <h4 className="font-semibold">Sample workflow</h4>
+      <h4 className="font-semibold"><AdminHeadingText>Sample workflow</AdminHeadingText></h4>
       <Field label="Workflow title" value={example[0]} onChange={value => change(0, value)} />
       <RowsEditor title="Workflow fields" rows={example[1]} labels={['Field name', 'Sample value']} onChange={rows => change(1, rows)} />
       <Field label="What you do" value={example[2]} onChange={value => change(2, value)} />
@@ -287,16 +288,27 @@ function WorkflowEditor({ module, onChange }) {
 
 export default function AdminProductDetails({ products, theme, getAuthHeaders, onProductChange }) {
   const [productId, setProductId] = useState('');
+  const [search, setSearch] = useState('');
   const catalog = [...new Map(products.map(product => [product.id, product])).values()];
   const product = catalog.find(item => item.id === productId) ?? catalog[0];
+  const query = search.trim().toLowerCase();
+  const matches = catalog.filter(item =>
+    [item.name, item.subtitle, item.category].some(value => value?.toLowerCase().includes(query)));
+  const currentMatches = matches.some(item => item.id === product?.id);
 
   return (
     <section className="mt-8 space-y-4">
-      <h2 className="text-2xl font-bold">Product Detail Pages</h2>
+      <h2 className="text-2xl font-bold"><AdminHeadingText>Product Detail Pages</AdminHeadingText></h2>
       {product ? <>
+        <label className="block max-w-sm text-sm font-semibold">Search products
+          <input type="search" className={inputClass} value={search} placeholder="Search by name or category"
+            onChange={event => setSearch(event.target.value)} />
+        </label>
+        {query && <p role="status" className="text-sm">{matches.length === 0 ? 'No matching products.' : `${matches.length} matching ${matches.length === 1 ? 'product' : 'products'}`}</p>}
         <label className="block max-w-sm text-sm font-semibold">Product
           <select className={inputClass} value={product.id} onChange={event => setProductId(event.target.value)}>
-            {catalog.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
+            {!currentMatches && <option value={product.id}>{product.name} (currently editing)</option>}
+            {matches.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
           </select>
         </label>
         <DetailEditor key={product.id} product={product} theme={theme} getAuthHeaders={getAuthHeaders} onProductChange={onProductChange} />

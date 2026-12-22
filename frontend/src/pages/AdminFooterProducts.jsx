@@ -1,3 +1,4 @@
+import AdminHeadingText from '../components/AdminHeadingText';
 import AdminTable from '../components/AdminTable';
 import { useEffect, useState } from 'react';
 import { ArrowDown, ArrowUp } from 'lucide-react';
@@ -67,7 +68,7 @@ export default function AdminFooterProducts({ products, getAuthHeaders, onSave }
 
   return (
     <section className="mt-8 max-w-3xl space-y-4">
-      <h2 className="text-2xl font-bold">Footer Products</h2>
+      <h2 className="text-2xl font-bold"><AdminHeadingText>Footer Products</AdminHeadingText></h2>
       <p className="text-sm">Products at the top appear first in the footer. All Software Products stays at the top.</p>
       {loading && <p role="status">Loading footer products…</p>}
       {error && <p role="alert" className="text-rose-600">{error}</p>}

@@ -1,3 +1,4 @@
+import AdminHeadingText from '../components/AdminHeadingText';
 import AdminTable, { AdminRowActions } from '../components/AdminTable';
 import { useEffect, useState } from 'react';
 import AdminCatalogPreview from '../components/AdminCatalogPreview';
@@ -89,7 +90,7 @@ function TemplateField({ field, value, onPriceTypeChange, onTextChange }) {
       ) : multiline ? (
         <textarea {...props} {...(onTextChange
           ? { value: value ?? '', onChange: event => onTextChange(event.target.value) }
-          : { defaultValue: value ?? '' })} rows={3} maxLength={4000} placeholder={type === 'lines' ? 'One per line' : undefined} />
+          : { defaultValue: value ?? '' })} rows={5} maxLength={4000} placeholder={type === 'lines' ? 'One per line' : undefined} />
       ) : (
         <input {...props} defaultValue={value ?? ''} type={type} min={type === 'number' ? (name === 'priceUSD' ? '0.01' : name === 'priceOffsetLKR' ? '0' : '1') : undefined}
           step={type === 'number' ? (name === 'priceUSD' ? '0.01' : '1') : undefined} />
@@ -281,7 +282,7 @@ export default function AdminPublishTemplate({ kind, getAuthHeaders, onProductCh
     <section className="mt-8 max-w-7xl space-y-6 text-[var(--text-main)]">
       <section aria-labelledby="published-entries-heading">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 id="published-entries-heading" className="font-bold">{template.page}</h2>
+          <h2 id="published-entries-heading" className="font-bold"><AdminHeadingText>{template.page}</AdminHeadingText></h2>
           <button type="button" className="reference-button mt-0!" disabled={busy || entries === null}
             onClick={() => openEditor(null)}>{template.title}</button>
         </div>
@@ -325,9 +326,9 @@ export default function AdminPublishTemplate({ kind, getAuthHeaders, onProductCh
 
       {error && <p role="alert" className="text-rose-600">{error}</p>}
       {message && <p role="status">{message}</p>}
-      <h2 id="catalog-editor-heading" className="scroll-mt-32 text-2xl font-bold">{editing ? `Edit ${entryName(editing)}` : template.title}</h2>
+      <h2 id="catalog-editor-heading" className="scroll-mt-32 text-2xl font-bold"><AdminHeadingText>{editing ? `Edit ${entryName(editing)}` : template.title}</AdminHeadingText></h2>
       <div className={`grid items-start gap-8 ${kind === 'plan'
-        ? 'lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,30rem)]'
+        ? 'lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,34rem)]'
         : 'lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]'}`}>
         <form key={editing?.id ?? 'new'} className="min-w-0 space-y-6" onSubmit={save}
           onChange={event => {

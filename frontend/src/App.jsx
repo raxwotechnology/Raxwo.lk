@@ -572,6 +572,10 @@ export default function App() {
           cartCount={cartItem ? 1 : 0}
           currentUser={currentUser}
           onLogout={handleLogout}
+          onAdminCredentialsSaved={() => {
+            handleAdminSessionExpired();
+            triggerToast('Account updated. Sign in with your updated credentials.');
+          }}
         />
 
         {/* Dynamic Route Content */}

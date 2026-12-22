@@ -6,8 +6,8 @@ const bcrypt = require('bcryptjs');
 const mongoose = require('mongoose');
 const rateLimit = require('express-rate-limit');
 const User = require('../models/User');
-const { verifyToken, JWT_SECRET, isAdminRole } = require('../middleware/auth');
-const { inMemoryUsers, addUser, findUserByEmail, saveStore } = require('../store');
+const { verifyToken, requireRole, JWT_SECRET, isAdminRole } = require('../middleware/auth');
+const { inMemoryUsers, addUser, findUserByEmail, updateLocalAdminCredentials, saveStore } = require('../store');
 
 // Brute-force protection on login (generous limit for development/testing)
 const authLimiter = rateLimit({
@@ -45,8 +45,8 @@ async function provisionAdmin() {
     return;
   }
   try {
-    if (!await User.exists({ email })) {
-      await User.create({ name: 'Raxwo Administrator', email, password, role: 'super_admin' });
+    if (!await User.exists({ $or: [{ email }, { bootstrapEmail: email }] })) {
+      await User.create({ name: 'Raxwo Administrator', email, password, role: 'super_admin', bootstrapEmail: email });
     }
   } catch (err) {
     console.warn('[Auth] Could not provision the configured administrator:', err.message);
@@ -72,7 +72,7 @@ router.post('/register', async (req, res) => {
     // 1. If MongoDB is connected, attempt MongoDB registration
     if (isDBConnected()) {
       try {
-        const existing = await User.findOne({ email: normalizedEmail }).maxTimeMS(2000);
+        const existing = await User.findOne({ email: normalizedEmail }).select('+adminSessionVersion').maxTimeMS(2000);
         if (existing) {
           return res.status(409).json({ success: false, message: 'An account with this email already exists.' });
         }
@@ -181,12 +181,12 @@ router.post('/login', authLimiter, async (req, res) => {
     // 1. If MongoDB is connected, attempt DB lookup
     if (isDBConnected()) {
       try {
-        const user = await User.findOne({ email: normalizedEmail }).maxTimeMS(2000);
+        const user = await User.findOne({ email: normalizedEmail }).select('+adminSessionVersion').maxTimeMS(2000);
         if (user) {
           const isMatch = await user.comparePassword(password);
           if (isMatch && canUsePassword(user, password)) {
             const token = jwt.sign(
-              { id: user._id.toString(), role: user.role, email: user.email, name: user.name, adminSession: isAdminRole(user.role) },
+              { id: user._id.toString(), role: user.role, email: user.email, name: user.name, adminSession: isAdminRole(user.role), accountSource: 'mongo', adminSessionVersion: user.adminSessionVersion ?? 0 },
               JWT_SECRET,
               { expiresIn: isAdminRole(user.role) ? '8h' : '7d' }
             );
@@ -224,7 +224,7 @@ router.post('/login', authLimiter, async (req, res) => {
     }
 
     const token = jwt.sign(
-      { id: memUser.id || memUser._id, role: memUser.role, email: memUser.email, name: memUser.name, adminSession: isAdminRole(memUser.role) },
+      { id: memUser.id || memUser._id, role: memUser.role, email: memUser.email, name: memUser.name, adminSession: isAdminRole(memUser.role), accountSource: 'local', adminSessionVersion: memUser.adminSessionVersion ?? 0 },
       JWT_SECRET,
       { expiresIn: isAdminRole(memUser.role) ? '8h' : '7d' }
     );
@@ -244,6 +244,67 @@ router.post('/login', authLimiter, async (req, res) => {
   } catch (err) {
     console.error('[Auth Login Error]:', err);
     res.status(500).json({ success: false, message: 'Login failed due to server error.' });
+  }
+});
+
+router.patch('/admin-credentials', verifyToken, requireRole(['super_admin', 'sales_admin']), authLimiter, async (req, res) => {
+  const { email, currentPassword, newPassword } = req.body ?? {};
+  const reject = (status, message) => res.status(status).json({ success: false, message });
+  if (typeof currentPassword !== 'string' || !currentPassword || Buffer.byteLength(currentPassword) > 1024) {
+    return reject(400, 'Enter your current password.');
+  }
+  const nextEmail = typeof email === 'string' ? email.trim().toLowerCase() : '';
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(nextEmail) || nextEmail.length > 254) {
+    return reject(400, 'Enter a valid email address.');
+  }
+  if (newPassword !== undefined && (typeof newPassword !== 'string' || newPassword.length < 16 ||
+      Buffer.byteLength(newPassword) > 72 || !newPassword.trim() || !canUsePassword(req.user, newPassword))) {
+    return reject(400, 'Use a new password of at least 16 characters and at most 72 UTF-8 bytes.');
+  }
+
+  try {
+    const mongo = req.user.accountSource === 'mongo';
+    const account = mongo
+      ? await User.findById(req.user.id).select('+adminSessionVersion +bootstrapEmail').lean().maxTimeMS(2000)
+      : inMemoryUsers.find(user => user.id === req.user.id || user._id === req.user.id);
+    if (!account || account.active === false || account.role !== req.user.role || account.email !== req.user.email ||
+        (account.adminSessionVersion ?? 0) !== (req.user.adminSessionVersion ?? 0)) {
+      return reject(401, 'Sign in again to change your credentials.');
+    }
+    if (!await bcrypt.compare(currentPassword, account.password)) return reject(400, 'Current password is incorrect.');
+    if (newPassword !== undefined && await bcrypt.compare(newPassword, account.password)) {
+      return reject(400, 'Choose a different password.');
+    }
+    if (nextEmail === account.email && newPassword === undefined) return reject(400, 'Enter a new email address or password.');
+
+    const localMatch = findUserByEmail(nextEmail);
+    if (localMatch && localMatch !== account && nextEmail !== account.email) return reject(409, 'That email address is already in use.');
+    if (!mongo && nextEmail !== account.email && isDBConnected() && await User.exists({ email: nextEmail })) {
+      return reject(409, 'That email address is already in use.');
+    }
+    const updates = {
+      email: nextEmail,
+      adminSessionVersion: (account.adminSessionVersion ?? 0) + 1,
+      ...(newPassword !== undefined && { password: await bcrypt.hash(newPassword, 10) }),
+    };
+    if (mongo) {
+      const bootstrapEmail = process.env.RAXWO_ADMIN_EMAIL?.trim().toLowerCase();
+      if (bootstrapEmail === account.email && !account.bootstrapEmail) updates.bootstrapEmail = bootstrapEmail;
+      const changed = await User.updateOne({
+        _id: account._id, email: account.email, password: account.password, role: account.role, active: { $ne: false },
+        adminSessionVersion: account.adminSessionVersion ?? { $exists: false },
+      }, { $set: updates });
+      if (!changed.matchedCount) return reject(409, 'Your account changed. Sign in again and retry.');
+    } else {
+      const status = updateLocalAdminCredentials(account, updates);
+      if (status === 'duplicate') return reject(409, 'That email address is already in use.');
+      if (status !== 'saved') return reject(409, 'Your account changed. Sign in again and retry.');
+    }
+
+    return res.json({ success: true, message: 'Account updated. Sign in with your updated credentials.' });
+  } catch (error) {
+    if (error.code === 11000) return reject(409, 'That email address is already in use.');
+    return reject(500, 'Could not update your credentials.');
   }
 });
 
