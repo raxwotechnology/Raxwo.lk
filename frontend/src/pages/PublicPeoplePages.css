@@ -98,11 +98,16 @@
   border-radius: var(--site-corner);
   background: var(--people-navy);
   color: #fff;
+}
+
+.people-eyebrow:not(.reference-label) {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: .08em;
   line-height: 1.8;
 }
+
+.people-section-heading .people-eyebrow.reference-label { margin-bottom: 0; }
 
 .people-stats {
   display: grid;
@@ -416,7 +421,7 @@ html:lang(si) .public-people-page :is(.people-section-heading h2, .people-cta h2
   color: var(--people-blue);
 }
 
-html:lang(si) .public-people-page .people-eyebrow {
+html:lang(si) .public-people-page .people-eyebrow:not(.reference-label) {
   font-family: var(--site-font);
   font-size: var(--site-label-size);
   font-weight: 600;

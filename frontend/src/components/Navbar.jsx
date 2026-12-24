@@ -91,15 +91,16 @@ export default function Navbar({
     const { Icon } = link;
     const active = (currentRoute === link.route && (!link.href || currentLang === 'si')) ||
       (link.route === 'services' && isServiceRoute(currentRoute)) ||
-      (link.route === 'products' && currentRoute === 'product-detail');
+      (link.route === 'products' && currentRoute === 'product-detail') ||
+      (link.route === 'careers' && ['career-detail', 'career-apply'].includes(currentRoute));
     return (
       <a
         key={link.href || link.route}
         href={link.href || routePath(link.route)}
         onClick={link.href ? () => setMobileMenuOpen(false) : (event) => handleLinkClick(event, link)}
-        aria-current={(currentLang === 'si' && active) || (currentRoute === link.route && !link.href) || (link.route === 'products' && currentRoute === 'product-detail') ? 'page' : undefined}
-        className={`site-nav-tab ${active ? 'site-nav-active' : ''} flex min-w-0 items-center gap-2 rounded-xl px-2.5 py-2.5 text-[13px] sm:text-sm leading-snug font-semibold transition-colors hover:bg-white/15 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white focus-visible:ring-2 focus-visible:ring-[#0094ff] ${
-          active ? 'bg-white/15 text-white' : 'text-white/80'
+        aria-current={active ? 'page' : undefined}
+        className={`site-nav-tab ${active ? 'site-nav-active' : ''} flex min-w-0 items-center gap-2 rounded-xl px-2.5 py-2.5 text-[13px] sm:text-sm leading-snug font-semibold transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white focus-visible:ring-2 focus-visible:ring-[#0094ff] ${
+          active ? 'bg-white/15' : 'text-white/80'
         }`}
       >
         <Icon aria-hidden="true" className="h-4 w-4 shrink-0" />
