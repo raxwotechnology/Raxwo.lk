@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import {
   Bell, Cookie, CreditCard, Database, FileText, Globe2, Package,
   Pencil, Phone, RotateCcw, Scale, ShieldCheck, Target, Truck, Users,
@@ -49,18 +49,6 @@ function LegalBlocks({ blocks }) {
 export default function LegalPageLayout({ content, lang = 'en' }) {
   const t = (key) => getTranslation(lang, key);
   const HeroIcon = sectionIcons[content.heroIcon];
-
-  useEffect(() => {
-    const previousTitle = document.title;
-    const description = document.querySelector('meta[name="description"]');
-    const previousDescription = description?.content;
-    document.title = `${content.title} | Raxwo.lk`;
-    if (description) description.content = content.description;
-    return () => {
-      document.title = previousTitle;
-      if (description) description.content = previousDescription;
-    };
-  }, [content.title, content.description]);
 
   return (
     <div className="legal-page">

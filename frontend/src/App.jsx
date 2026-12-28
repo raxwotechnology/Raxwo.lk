@@ -33,6 +33,7 @@ import MyOrdersPage from './pages/MyOrdersPage';
 import ContactUsPage from './pages/ContactUsPage';
 import AboutUsPage from './pages/AboutUsPage';
 import { PrivacyPolicyPage, TermsAndConditionsPage } from './pages/LegalPages';
+import { legalDocuments } from './data/legalDocuments';
 import SignInPage from './pages/SignInPage';
 import OurTeamPage from './pages/OurTeamPage';
 import CareersPage from './pages/CareersPage';
@@ -41,12 +42,19 @@ import ApplyPage from './pages/ApplyPage';
 import PortfolioPage from './pages/PortfolioPage';
 import ClientsPage from './pages/ClientsPage';
 import ServicesPage from './pages/ServicesPage';
-import { isServiceRoute, navigate, redirectLegacyHash, routeFromPath, startsBelowHeader } from './routes';
+import { isPlainClick, isPublicEntryId, isServiceRoute, jobIdFromPath, navigate, navigatePath, productPath, redirectLegacyHash, routeFromPath, routePath, startsBelowHeader } from './routes';
+import { pageSeo } from './seo.mjs';
+import Seo from './components/Seo';
 
 import { CheckCircle2, X } from 'lucide-react';
 import AIChatWidget from './components/AIChatWidget';
 import './Sinhala.css';
 import './DescriptionTypography.css';
+
+function readPageLocation() {
+  const { pathname, search } = window.location;
+  return { pathname, search };
+}
 
 export default function App() {
   const theme = 'light';
@@ -62,10 +70,13 @@ export default function App() {
   });
 
   // One pathname-based source of truth for page navigation.
-  const [currentRoute, setCurrentRoute] = useState(() => {
+  const [{ pathname, search }, setPageLocation] = useState(() => {
     redirectLegacyHash();
-    return routeFromPath();
+    return readPageLocation();
   });
+  const currentRoute = routeFromPath(pathname);
+  const productId = new URLSearchParams(search).get('product');
+  const jobId = jobIdFromPath(pathname);
 
   const [stats, setStats] = useState({
     salesToday: 148500,
@@ -93,6 +104,9 @@ export default function App() {
   });
 
   const [products, setProducts] = useState([]);
+  const [catalogStatus, setCatalogStatus] = useState('loading');
+  const detailProduct = currentRoute === 'product-detail' && isPublicEntryId(productId)
+    ? products.find(product => product.id === productId) : undefined;
   const [footerProductIds, setFooterProductIds] = useState(null);
   const [promotionSettings, setPromotionSettings] = useState(undefined);
   const seasonalCampaign = useMemo(() => getSeasonalCampaign(promotionSettings), [promotionSettings]);
@@ -168,7 +182,8 @@ export default function App() {
         return;
       }
       setIsAuthModalOpen(false);
-      setCurrentRoute(route);
+      const location = readPageLocation();
+      setPageLocation(previous => previous.pathname === location.pathname && previous.search === location.search ? previous : location);
       if (window.location.hash) {
         const anchorId = window.location.hash.slice(1);
         requestAnimationFrame(() => {
@@ -278,18 +293,18 @@ export default function App() {
       })
       .catch(() => {});
 
+    const catalogRequest = new AbortController();
     // Products from MongoDB Atlas
-    fetch('/api/products')
+    fetch('/api/products', { signal: catalogRequest.signal })
       .then(res => res.json())
       .then(data => {
-        if (data.success && data.data) {
-          setProducts(data.data);
-          if (data.data.length > 0 && !selectedProduct) {
-            setSelectedProduct(data.data[0]);
-          }
-        }
+        if (catalogRequest.signal.aborted) return;
+        if (!data.success || !Array.isArray(data.data)) throw new Error('Could not load the product catalog.');
+        setProducts(data.data);
+        setSelectedProduct(previous => previous ?? data.data[0] ?? null);
+        setCatalogStatus('ready');
       })
-      .catch(() => {});
+      .catch(() => { if (!catalogRequest.signal.aborted) setCatalogStatus('error'); });
 
     // Live exchange rates
     fetch('/api/currencies')
@@ -300,6 +315,8 @@ export default function App() {
         }
       })
       .catch(() => {});
+
+    return () => catalogRequest.abort();
   }, []);
 
   // Fetch orders when user changes or on mount
@@ -346,7 +363,7 @@ export default function App() {
     setCurrentUser(null);
     if (currentRoute === 'admin' || currentRoute === 'admin-signin') {
       window.history.replaceState(null, '', '/');
-      setCurrentRoute('home');
+      setPageLocation(readPageLocation());
     }
     triggerToast('Signed out successfully.');
   };
@@ -429,13 +446,13 @@ export default function App() {
   // Page Navigation Handlers
   const handleSelectProduct = (product) => {
     setSelectedProduct(product);
-    handleRouteChange('product-detail');
+    navigatePath(productPath(product.id));
   };
 
   const handleFooterProductSelect = (productId) => {
     const product = products.find(item => item.id === productId);
     if (product) setSelectedProduct(product);
-    navigate('product-detail', { search: `?product=${encodeURIComponent(productId)}` });
+    navigatePath(productPath(productId));
   };
 
   const handleChoosePackage = (product) => {
@@ -554,9 +571,20 @@ export default function App() {
   };
 
   const isDark = theme === 'dark';
+  const pendingProduct = currentRoute === 'product-detail' && isPublicEntryId(productId) && catalogStatus === 'loading';
+  const seo = pageSeo(currentRoute, { product: detailProduct, pending: pendingProduct });
+  const localizedLegal = lang === 'si' && (currentRoute === 'privacy-policy' ? legalDocuments.privacy.si
+    : currentRoute === 'terms-conditions' ? legalDocuments.terms.si : null);
+  const missingProduct = currentRoute === 'product-detail' && !detailProduct && !pendingProduct;
+  const missingPage = currentRoute === 'not-found';
+  const recoveryRoute = missingProduct ? 'products' : 'home';
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-[var(--bg-page)] font-sans text-[var(--text-main)] selection:bg-brand-accent selection:text-brand-ink">
+      {currentRoute !== 'career-detail' && <Seo
+        page={localizedLegal ? { ...seo, title: `${localizedLegal.title} | Raxwo`, description: localizedLegal.description } : seo}
+        pendingPath={pendingProduct ? productPath(productId) : undefined}
+      />}
       <div className="relative z-10 flex flex-col min-h-screen">
         
         {/* Responsive Navbar */}
@@ -632,9 +660,9 @@ export default function App() {
           )}
 
           {/* 3. PRODUCT DETAIL */}
-          {currentRoute === 'product-detail' && (
+          {currentRoute === 'product-detail' && detailProduct && (
             <ProductDetailPage
-              product={products.find(product => product.id === new URLSearchParams(window.location.search).get('product')) || selectedProduct || products[0]}
+              product={detailProduct}
               onBackToHome={() => handleRouteChange('home')}
               onBackToProducts={() => handleRouteChange('products')}
               onChoosePackage={handleChoosePackage}
@@ -645,6 +673,20 @@ export default function App() {
               theme={theme}
               lang={lang}
             />
+          )}
+          {pendingProduct && <p className="mx-auto max-w-7xl px-4 py-16" role="status">{lang === 'si' ? 'නිෂ්පාදනය පූරණය වෙමින්…' : 'Loading product…'}</p>}
+          {(missingProduct || missingPage) && (
+            <section className="mx-auto max-w-7xl px-4 py-16">
+              <h1 className="reference-title">{missingProduct
+                ? (lang === 'si' ? 'නිෂ්පාදනය ලබා ගත නොහැක' : 'Product unavailable')
+                : (lang === 'si' ? 'පිටුව හමු නොවීය' : 'Page not found')}</h1>
+              <a href={routePath(recoveryRoute)} className="reference-button mt-6" onClick={event => {
+                if (!isPlainClick(event)) return;
+                event.preventDefault();
+                handleRouteChange(recoveryRoute);
+              }}>{missingProduct ? (lang === 'si' ? 'මෘදුකාංග නිෂ්පාදන' : 'Browse software products')
+                : (lang === 'si' ? 'මුල් පිටුව' : 'Return to home')}</a>
+            </section>
           )}
 
           {/* 4. PRICING PACKAGES */}
@@ -791,9 +833,9 @@ export default function App() {
 
           {currentRoute === 'careers' && <CareersPage lang={lang} />}
 
-          {currentRoute === 'career-detail' && <JobDetailPage jobId={window.location.pathname.split('/')[2]} lang={lang} onNavigate={handleRouteChange} />}
+          {currentRoute === 'career-detail' && <JobDetailPage key={jobId} jobId={jobId} lang={lang} onNavigate={handleRouteChange} />}
 
-          {currentRoute === 'career-apply' && <ApplyPage jobId={window.location.pathname.split('/')[2]} lang={lang} />}
+          {currentRoute === 'career-apply' && <ApplyPage jobId={jobId} lang={lang} />}
 
           {currentRoute === 'portfolio' && <PortfolioPage onContact={() => handleRouteChange('contact')} onViewAllClients={() => handleRouteChange('clients')} lang={lang} />}
 
@@ -823,7 +865,7 @@ export default function App() {
 
         {/* Global Footer (Hidden when logged in as admin to keep backoffice isolated) */}
         {currentRoute !== 'admin' && (
-          <Footer theme={theme} onRouteChange={handleRouteChange} onProductSelect={handleFooterProductSelect} products={products} footerProductIds={footerProductIds} lang={lang} />
+          <Footer theme={theme} onRouteChange={handleRouteChange} onProductSelect={handleFooterProductSelect} products={products} catalogLoaded={catalogStatus === 'ready'} footerProductIds={footerProductIds} lang={lang} />
         )}
 
       </div>

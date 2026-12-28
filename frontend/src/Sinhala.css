@@ -181,7 +181,7 @@ html:lang(si) :is(
   .about-cta h2,
   .contact-page .contact-section-title,
   .contact-page .contact-faq-title,
-  .our-products-intro h2,
+  .our-products-intro :is(h1, h2),
   .client-logos-intro h2
 ) {
   font-size: var(--sinhala-section-heading-size);

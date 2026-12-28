@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { ArrowRight, Building2 } from 'lucide-react';
 import useClients from '../hooks/useClients';
 import { getTranslation } from '../i18n/translations';
-import { navigate } from '../routes';
+import { isPlainClick, navigate, routePath } from '../routes';
 import './ClientLogos.css';
 
 function ClientLogo({ logoUrl }) {
@@ -40,7 +40,11 @@ export default function ClientLogos({ lang = 'en', onViewAll = () => navigate('c
       <ul className="client-logos-grid">
         {displayedClients.map((client) => <ClientCard client={client} key={client.id} />)}
       </ul>
-      <div className="client-logos-action"><button type="button" className="client-logos-button" onClick={onViewAll}>{getTranslation(lang, 'viewAllClients')} <ArrowRight size={17} aria-hidden="true" /></button></div>
+      <div className="client-logos-action"><a href={routePath('clients')} className="client-logos-button" onClick={event => {
+        if (!isPlainClick(event)) return;
+        event.preventDefault();
+        onViewAll();
+      }}>{getTranslation(lang, 'viewAllClients')} <ArrowRight size={17} aria-hidden="true" /></a></div>
     </section>
   );
 }

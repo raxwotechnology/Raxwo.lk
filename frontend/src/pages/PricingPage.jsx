@@ -11,6 +11,7 @@ import PricingPlanCard from '../components/PricingPlanCard';
 import HeroBadge from '../components/HeroBadge';
 import MoreDetailsButton from '../components/MoreDetailsButton';
 import { getTranslation } from '../i18n/translations';
+import { productPath } from '../routes';
 
 const fallbackUsdRate = 0.0033;
 
@@ -300,6 +301,7 @@ export default function PricingPage({
       {selectedProduct && (
         <div className="mt-7 flex justify-center">
           <MoreDetailsButton
+            href={productPath(selectedProduct.id)}
             label={getTranslation(lang, 'productMoreDetails')}
             onClick={() => onViewProduct(selectedProduct.id)}
           />

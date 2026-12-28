@@ -65,6 +65,7 @@ function mapJob(job) {
     applicationDeadline: job.deadline || null,
     salaryRange: job.salaryRange || null,
     status: job.status || 'open',
+    publicStatus: job.status,
   };
 }
 

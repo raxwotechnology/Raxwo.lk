@@ -3,6 +3,7 @@ import { ArrowRight, Check, Layers, Zap } from 'lucide-react';
 import { defaultProductImages } from '../data/productImages';
 import { getLocalizedProduct } from '../data/productDetailTranslations';
 import { getTranslation } from '../i18n/translations';
+import { isPlainClick, productPath } from '../routes';
 
 export default function ProductGrid({
   products, onSelectProduct, onOpenSandbox, onOpenCompare, theme, lang,
@@ -172,14 +173,19 @@ export default function ProductGrid({
                     <span>{t('liveDemo')}</span>
                   </button>
 
-                  {/* View Details Button */}
-                  <button
-                    onClick={() => onSelectProduct(product)}
+                  <a
+                    href={productPath(product.id)}
+                    aria-label={`${t('viewDetails')}: ${product.name}`}
+                    onClick={(event) => {
+                      if (!isPlainClick(event)) return;
+                      event.preventDefault();
+                      onSelectProduct(product);
+                    }}
                     className="product-card-action px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap flex items-center gap-1.5 cursor-pointer transition-all bg-brand-primary hover:bg-brand-link text-white shadow-md shadow-blue-500/25 hover:shadow-lg hover:scale-[1.02]"
                   >
                     <span>{t('viewDetails')}</span>
                     <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
-                  </button>
+                  </a>
                 </div>
               </div>
 

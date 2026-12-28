@@ -44,15 +44,31 @@ export const routePaths = {
 const pathRoutes = Object.fromEntries(Object.entries(routePaths).map(([route, path]) => [path, route]));
 pathRoutes['/products'] = 'products'; // Existing pathname bookmarks.
 pathRoutes['/support'] = 'contact';
+pathRoutes['/index.html'] = 'home';
 
 export function routeFromPath(pathname = window.location.pathname) {
   if (/^\/careers\/[^/]+\/apply\/?$/.test(pathname)) return 'career-apply';
   if (/^\/careers\/[^/]+\/?$/.test(pathname)) return 'career-detail';
-  return pathRoutes[pathname.replace(/\/$/, '') || '/'] || 'home';
+  return pathRoutes[pathname.replace(/\/$/, '') || '/'] || 'not-found';
 }
 
 export function routePath(route) {
   return routePaths[route] || '/';
+}
+
+export const isPublicEntryId = (id) => typeof id === 'string' && /^[a-z0-9][a-z0-9_-]{0,127}$/i.test(id);
+
+export const productPath = (id) => `${routePath('product-detail')}?product=${encodeURIComponent(id)}`;
+
+export const jobPath = (id) => `${routePath('careers')}/${encodeURIComponent(id)}`;
+
+export function jobIdFromPath(pathname) {
+  try {
+    const id = decodeURIComponent(pathname.split('/')[2] ?? '');
+    return isPublicEntryId(id) ? id : '';
+  } catch {
+    return '';
+  }
 }
 
 export function redirectLegacyHash() {
@@ -61,7 +77,12 @@ export function redirectLegacyHash() {
     return;
   }
   if (window.location.pathname !== '/') return;
-  const hash = decodeURIComponent(window.location.hash.slice(1)).replace(/^\//, '');
+  let hash;
+  try {
+    hash = decodeURIComponent(window.location.hash.slice(1)).replace(/^\//, '');
+  } catch {
+    return;
+  }
   const route = hash === 'support' ? 'contact' : hash;
   if (route && routePaths[route] && route !== 'home') {
     window.history.replaceState(null, '', `${routePath(route)}${window.location.search}`);

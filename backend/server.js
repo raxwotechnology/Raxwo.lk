@@ -25,12 +25,14 @@ const { erpProducts, defaultProductImages } = require('./productDefaults');
 const { getHomepageProductLogos, publicHomepageProductLogo } = require('./homepageProductLogos');
 const { getLeaders, publicLeader } = require('./leadershipDirectory');
 const { getPublicClients, publicClient, parsePhoto } = require('./clientDirectory');
+const { mountSearchRoutes } = require('./searchRoutes');
 
 const app = express();
 const PORT = process.env.PORT || 5050;
 const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/raxwo';
 
 let isMongoConnected = false;
+const publicProductFilter = { isPublished: { $ne: false } };
 
 app.set('trust proxy', 1);
 app.use(helmet({ contentSecurityPolicy: false, crossOriginEmbedderPolicy: false }));
@@ -218,7 +220,7 @@ app.get('/api/products', async (req, res) => {
 
   if (isMongoConnected) {
     try {
-      const query = { isPublished: { $ne: false } };
+      const query = { ...publicProductFilter };
       if (category && category !== 'All') {
         query.category = { $regex: new RegExp(`^${category}$`, 'i') };
       }
@@ -436,10 +438,16 @@ const candidateDistPaths = [
   path.resolve(__dirname, './public')
 ];
 
-const distPath = candidateDistPaths.find(p => fs.existsSync(p));
+const distPath = candidateDistPaths.find(p => fs.existsSync(path.join(p, 'index.html')));
 
 if (distPath) {
   console.log(`[Raxwo] Serving static frontend files from: ${distPath}`);
+  const servePage = mountSearchRoutes(app, distPath, async (id) => {
+    if (!isMongoConnected) return listFallbackProducts().filter(product => id === undefined || product.id === id);
+    const filter = id === undefined ? publicProductFilter : { ...publicProductFilter, id };
+    return Product.find(filter, 'id name subtitle tagline fullDescription priceLKR detailPage.overview detailPage.visibility.overview')
+      .maxTimeMS(1500).lean();
+  });
   app.use(express.static(distPath));
 
   // SPA fallback for client-side routing (React / Vite)
@@ -451,11 +459,7 @@ if (distPath) {
     if (req.path.startsWith('/assets/') || path.extname(req.path)) {
       return res.status(404).type('text/plain').send('404 Not Found');
     }
-    res.sendFile(path.join(distPath, 'index.html'), (err) => {
-      if (err && !res.headersSent) {
-        next(err);
-      }
-    });
+    return servePage(req, res, next);
   });
 } else {
   console.warn('[Raxwo] Notice: No static frontend dist folder found. Serving API status fallback.');

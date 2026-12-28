@@ -105,6 +105,7 @@ export default function ProductDetailPage({
     <div className={`product-detail-page w-full ${preview ? 'px-3 py-4' : 'pb-32 px-4 sm:px-8 lg:px-16 xl:px-20'} transition-colors duration-300 ${
       isDark ? 'bg-[#070a16] text-white' : 'bg-[#f8fafc] text-brand-ink'
     }`}>
+      {!preview && !visible('overview') && <h1 className="sr-only">{p.name}</h1>}
 
       {visible('overview') && <>
         {/* 1. Breadcrumb Navigation */}

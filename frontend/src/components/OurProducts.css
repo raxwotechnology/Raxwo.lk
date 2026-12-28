@@ -11,14 +11,14 @@
   text-align: center;
 }
 
-.our-products-intro h2 {
+.our-products-intro :is(h1, h2) {
   margin: 0;
   font-size: clamp(30px, 3vw, 36px);
   font-weight: 700;
   line-height: 1.2;
 }
 
-.our-products-intro h2 span { color: var(--brand-blue, #38b6ff); }
+.our-products-intro :is(h1, h2) span { color: var(--brand-blue, #38b6ff); }
 
 .our-products-underline {
   display: block;

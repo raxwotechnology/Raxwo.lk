@@ -2,13 +2,14 @@ import React from 'react';
 import { defaultFooterProducts, defaultFooterProductIds } from '../data/footerProducts';
 import { Lock } from 'lucide-react';
 import { getTranslation } from '../i18n/translations';
-import { isPlainClick, navigate, routePath } from '../routes';
+import { isPlainClick, navigate, productPath, routePath } from '../routes';
 
-export default function Footer({ theme = 'dark', onRouteChange, onProductSelect, products = [], footerProductIds, lang = 'en' }) {
+export default function Footer({ onRouteChange, onProductSelect, products = [], catalogLoaded, footerProductIds, lang = 'en' }) {
   const t = (k) => getTranslation(lang, k);
   const featuredProducts = new Map(defaultFooterProducts.map(product => [product.id, product]));
   const catalog = new Map(products.map(product => [product.id, product]));
   const footerProducts = (footerProductIds ?? defaultFooterProductIds)
+    .filter(id => !catalogLoaded || catalog.has(id))
     .map(id => featuredProducts.get(id) || catalog.get(id))
     .filter(Boolean);
   const quickLinks = [
@@ -253,7 +254,7 @@ export default function Footer({ theme = 'dark', onRouteChange, onProductSelect,
               </li>
               {footerProducts.map(({ id, label, name, icon }) => (
                 <li key={id}>
-                  <a href={`${routePath('product-detail')}?product=${encodeURIComponent(id)}`}
+                  <a href={productPath(id)}
                     onClick={(event) => {
                       if (!isPlainClick(event)) return;
                       event.preventDefault();

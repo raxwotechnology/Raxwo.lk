@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { ArrowRight, Check, CheckCircle2, Minus, Plus } from 'lucide-react';
 import devices from '../assets/hero-pos-devices.png';
 import { servicePages } from '../data/servicePages';
@@ -181,14 +181,6 @@ export default function ServicesPage({ route, lang, onNavigate }) {
   const service = servicePages.find((page) => page.route === route);
   const isSinhala = lang === 'si';
   const copy = (en, si) => isSinhala ? si : en;
-  const title = service?.label ?? 'All Services';
-
-  useEffect(() => {
-    const previousTitle = document.title;
-    document.title = `${title} | Raxwo.lk`;
-    return () => { document.title = previousTitle; };
-  }, [title]);
-
   const heading = service
     ? copy(service.heading, service.headingSi)
     : copy(['Build, Design &', 'Grow With Raxwo'], ['ඔබේ ව්‍යාපාරය', 'Raxwo සමඟ වර්ධනය කරන්න']);
@@ -206,7 +198,7 @@ export default function ServicesPage({ route, lang, onNavigate }) {
       <section className={`service-hero ${service ? 'service-detail-intro ' : ''}mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16 ${service ? 'grid items-center gap-8 md:grid-cols-2 lg:gap-14' : 'text-center'}`}>
         <div className="our-products-intro text-[#14243c]">
           <span className="reference-label">{copy('Our Services', 'අපගේ සේවා')}</span>
-          <h2>{heading[0]} <span>{heading[1]}</span></h2>
+          <h1>{heading[0]} <span>{heading[1]}</span></h1>
           <span className="our-products-underline" aria-hidden="true" />
           <p>{description}</p>
           <ServiceLink route="contact" onNavigate={onNavigate} className="reference-button mt-6 gap-2">
