@@ -10,7 +10,7 @@ const { inMemoryOrders, inMemoryInquiries, saveStore, updatePortfolioLink, updat
 
 const { saveHomepageProductLogo, removeHomepageProductLogo } = require('../homepageProductLogos');
 const { saveLeader, removeLeader } = require('../leadershipDirectory');
-const { saveClient, removeClient } = require('../clientDirectory');
+const { getClients, publicClient, saveClient, updateClientAction, removeClient } = require('../clientDirectory');
 const { validateSeasonalPromotion } = require('../seasonalPromotion');
 const { buildEntry, isManagedId, listManagedEntries, publishEntry, changeEntry } = require('../catalogPublishing');
 
@@ -23,6 +23,25 @@ router.use(verifyToken);
 router.use(requireRole(['super_admin', 'sales_admin']));
 
 const superAdminOnly = requireRole(['super_admin']);
+
+router.get('/client-directory', superAdminOnly, (req, res, next) => {
+  try {
+    return res.set('Cache-Control', 'no-store').json({ clients: getClients().map(client => ({ ...publicClient(client), hidden: client.hidden === true })) });
+  } catch (error) {
+    return next(error);
+  }
+});
+
+router.patch('/client-directory/:id/action', superAdminOnly, (req, res, next) => {
+  try {
+    const client = updateClientAction(req.params.id, req.body?.action);
+    if (!client) return res.status(404).json({ message: 'Entry not found.' });
+    return res.json({ client });
+  } catch (error) {
+    if (error instanceof TypeError) return res.status(400).json({ message: error.message });
+    return next(error);
+  }
+});
 
 async function saveDirectoryEntry(req, res, next, save) {
   try {

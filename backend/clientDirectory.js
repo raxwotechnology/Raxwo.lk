@@ -10,6 +10,10 @@ function getClients() {
   return getClientDirectory() ?? defaults;
 }
 
+function getPublicClients() {
+  return getClients().filter(client => client.hidden !== true);
+}
+
 function publicClient({ id, name, photo }) {
   return { id, name, logo: photo ? `/api/client-directory/${encodeURIComponent(id)}/photo?v=${photo.version || '1'}` : null };
 }
@@ -36,9 +40,27 @@ function saveClient(id, body) {
   const name = typeof body?.name === 'string' ? body.name.trim() : '';
   if (!name || name.length > 120) throw new TypeError('Enter a client name of up to 120 characters.');
   const photo = body.photo === undefined ? existing?.photo ?? null : parsePhoto(body.photo);
-  const client = { id: id || randomUUID(), name, photo };
+  const client = { id: id || randomUUID(), name, photo, hidden: existing?.hidden === true };
   updateClientDirectory(existing ? entries.map(entry => entry.id === id ? client : entry) : [...entries, client]);
   return publicClient(client);
+}
+
+function updateClientAction(id, action) {
+  const entries = getClients();
+  const index = entries.findIndex(client => client.id === id);
+  if (index < 0) return null;
+  if (action === 'hide' || action === 'show') {
+    const updated = entries.map(client => client.id === id ? { ...client, hidden: action === 'hide' } : client);
+    updateClientDirectory(updated);
+    return publicClient(updated[index]);
+  }
+  if (action !== 'up' && action !== 'down') throw new TypeError('Choose a valid client action.');
+  const nextIndex = index + (action === 'up' ? -1 : 1);
+  if (nextIndex < 0 || nextIndex >= entries.length) return publicClient(entries[index]);
+  const updated = [...entries];
+  [updated[index], updated[nextIndex]] = [updated[nextIndex], updated[index]];
+  updateClientDirectory(updated);
+  return publicClient(updated[nextIndex]);
 }
 
 function removeClient(id) {
@@ -49,4 +71,4 @@ function removeClient(id) {
   return true;
 }
 
-module.exports = { getClients, publicClient, saveClient, removeClient, parsePhoto };
+module.exports = { getClients, getPublicClients, publicClient, saveClient, updateClientAction, removeClient, parsePhoto };

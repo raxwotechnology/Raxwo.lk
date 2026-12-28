@@ -2,7 +2,7 @@ import AdminHeadingText from '../components/AdminHeadingText';
 import AdminTable, { AdminRowActions } from '../components/AdminTable';
 import { useEffect, useRef, useState } from 'react';
 import LeadershipCard from '../components/LeadershipCard';
-import { Building2 } from 'lucide-react';
+import { ArrowDown, ArrowUp, Building2 } from 'lucide-react';
 import { preparePhoto } from '../data/preparePhoto';
 import { fetchClients, normalizeClient } from '../data/clients';
 import '../components/OurProducts.css';
@@ -37,7 +37,14 @@ export default function AdminClientDirectory({ getAuthHeaders, leadership = fals
 
   useEffect(() => {
     const controller = new AbortController();
-    fetchClients(controller.signal, directory).then(entries => {
+    (directory === 'client-directory'
+      ? fetch(`/api/admin/${directory}`, { signal: controller.signal, headers: getAuthHeaders() }).then(async response => {
+        if (!response.ok) throw new Error('Could not load the client list.');
+        const { clients: entries } = await response.json();
+        if (!Array.isArray(entries)) throw new Error('Invalid client list.');
+        return entries.map(normalizeClient);
+      })
+      : fetchClients(controller.signal, directory)).then(entries => {
       if (!controller.signal.aborted) setClients(entries);
     }).catch(error => {
       if (!controller.signal.aborted) setError(error.message);
@@ -113,6 +120,30 @@ export default function AdminClientDirectory({ getAuthHeaders, leadership = fals
       setMessage('Entry deleted.');
     } catch (error) {
       setError(error.message);
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function clientAction(client, action) {
+    if (saving) return;
+    setSaving(true);
+    setError('');
+    setMessage('');
+    try {
+      const response = await fetch(`/api/admin/client-directory/${encodeURIComponent(client.id)}/action`, {
+        method: 'PATCH', headers: { ...getAuthHeaders(), 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.message || 'Could not update the client list.');
+      const listResponse = await fetch('/api/admin/client-directory', { headers: getAuthHeaders() });
+      if (!listResponse.ok) throw new Error('The action succeeded, but the client list could not be refreshed.');
+      const { clients: entries } = await listResponse.json();
+      setClients(entries.map(normalizeClient));
+      setMessage(action === 'hide' ? 'Client hidden from the public directory.' : action === 'show' ? 'Client shown in the public directory.' : 'Client order updated.');
+    } catch (actionError) {
+      setError(actionError.message);
     } finally {
       setSaving(false);
     }
@@ -201,7 +232,12 @@ export default function AdminClientDirectory({ getAuthHeaders, leadership = fals
                     className={productLogos ? 'h-9 w-24 object-contain' : 'h-8 w-8 object-contain'} /> : <Building2 size={20} aria-hidden="true" />}</td>
                   <th scope="row">{client.name}</th>
                   {leadership && <td>{client.role}</td>}
-                  <td><AdminRowActions name={client.name} disabled={saving} onEdit={() => edit(client)} onDelete={() => remove(client)} /></td>
+                  <td>{!leadership && !productLogos ? <div className="flex flex-wrap items-center gap-2">
+                    <button type="button" aria-label={`Move ${client.name} up`} title="Move up" disabled={saving || clients.indexOf(client) === 0} onClick={() => clientAction(client, 'up')} className="admin-row-button"><ArrowUp size={16} aria-hidden="true" /></button>
+                    <button type="button" aria-label={`Move ${client.name} down`} title="Move down" disabled={saving || clients.indexOf(client) === clients.length - 1} onClick={() => clientAction(client, 'down')} className="admin-row-button"><ArrowDown size={16} aria-hidden="true" /></button>
+                    <button type="button" disabled={saving} onClick={() => clientAction(client, client.hidden ? 'show' : 'hide')} className="admin-row-button">{client.hidden ? 'Show' : 'Hide'}</button>
+                    <AdminRowActions name={client.name} disabled={saving} onEdit={() => edit(client)} onDelete={() => remove(client)} />
+                  </div> : <AdminRowActions name={client.name} disabled={saving} onEdit={() => edit(client)} onDelete={() => remove(client)} />}</td>
                 </tr>
               ))}
             </AdminTable>

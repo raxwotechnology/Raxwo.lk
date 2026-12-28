@@ -24,7 +24,7 @@ const { validateProductDetailPage } = require('./productDetailPage');
 const { erpProducts, defaultProductImages } = require('./productDefaults');
 const { getHomepageProductLogos, publicHomepageProductLogo } = require('./homepageProductLogos');
 const { getLeaders, publicLeader } = require('./leadershipDirectory');
-const { getClients, publicClient, parsePhoto } = require('./clientDirectory');
+const { getPublicClients, publicClient, parsePhoto } = require('./clientDirectory');
 
 const app = express();
 const PORT = process.env.PORT || 5050;
@@ -48,7 +48,7 @@ app.use('/api/integrations/management-orders', require('./routes/managementOrder
 app.use('/api/company', require('./routes/company'));
 
 for (const [path, list, present] of [
-  ['client-directory', getClients, publicClient],
+  ['client-directory', getPublicClients, publicClient],
   ['leadership-directory', getLeaders, publicLeader],
   ['homepage-product-logos', getHomepageProductLogos, publicHomepageProductLogo],
 ]) {
