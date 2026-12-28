@@ -66,6 +66,7 @@ for (const [path, list, present] of [
       const photo = (await list()).find(entry => entry.id === req.params.id)?.photo;
       res.set('Cache-Control', 'no-cache');
       if (!photo) return res.sendStatus(404);
+      if (photo.url) return res.redirect(302, photo.url);
       return res.type(photo.type).send(Buffer.from(photo.base64, 'base64'));
     } catch (error) {
       return next(error);

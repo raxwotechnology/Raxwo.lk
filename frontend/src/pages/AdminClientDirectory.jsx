@@ -160,8 +160,8 @@ export default function AdminClientDirectory({ getAuthHeaders, leadership = fals
       setError(`Select all 60 logo files from the supplied folder. Missing ${missing.length} files.`);
       return;
     }
-    const targets = clientPhotoOrder.slice(3).map((fileName, index) => ({
-      clientId: `client-${String(index + 4).padStart(2, '0')}`,
+    const targets = clientPhotoOrder.map((fileName, index) => ({
+      clientId: `client-${String(index + 1).padStart(2, '0')}`,
       file: filesByName.get(fileName),
     }));
     if (!targets.every(({ clientId }) => clients.some(client => client.id === clientId))) {
@@ -188,7 +188,7 @@ export default function AdminClientDirectory({ getAuthHeaders, leadership = fals
         setClients(entries => entries.map(entry => entry.id === clientId ? savedClient : entry));
         uploaded += 1;
       }
-      setMessage(`Uploaded logos for ${uploaded} clients. The existing logos for Clients 01–03 were kept.`);
+      setMessage(`Uploaded logos for all ${uploaded} clients in the supplied order.`);
       setPhotoFiles([]);
     } catch (uploadError) {
       setError(`${uploadError.message} ${uploaded} logos were uploaded before the error.`);
@@ -272,13 +272,13 @@ export default function AdminClientDirectory({ getAuthHeaders, leadership = fals
           </div>
           {!leadership && !productLogos && <section className="rounded-xl border border-brand-border p-4" aria-labelledby="bulk-client-photos-title">
             <h3 id="bulk-client-photos-title" className="font-semibold">Upload client logos in order</h3>
-            <p className="mt-1 text-sm text-brand-muted">Select all 60 supplied PNG files. Clients 01–03 are already matched and will be left unchanged; the other 57 will be uploaded in the supplied folder order.</p>
+            <p className="mt-1 text-sm text-brand-muted">Select all 60 supplied PNG files. Each file will be assigned to its matching client number and uploaded in the supplied folder order.</p>
             <label className="mt-3 block text-sm font-semibold">Client logo files
               <input type="file" multiple accept="image/png" disabled={saving} onChange={event => setPhotoFiles(Array.from(event.target.files || []))} className={fieldClass} />
             </label>
             <div className="mt-3 flex flex-wrap items-center gap-3">
               <button type="button" disabled={saving || photoFiles.length !== clientPhotoOrder.length} onClick={uploadClientPhotos} className="reference-button">
-                {saving ? 'Uploading…' : `Upload 57 client logos${photoFiles.length ? ` (${photoFiles.length} files selected)` : ''}`}
+                {saving ? 'Uploading…' : `Upload 60 client logos${photoFiles.length ? ` (${photoFiles.length} files selected)` : ''}`}
               </button>
               {photoProgress && <p role="status" aria-live="polite">{photoProgress}</p>}
             </div>
