@@ -5,6 +5,7 @@ import LeadershipCard from '../components/LeadershipCard';
 import { ArrowDown, ArrowUp, Building2 } from 'lucide-react';
 import { preparePhoto } from '../data/preparePhoto';
 import { fetchClients, normalizeClient } from '../data/clients';
+import { clientPhotoOrder } from '../data/clientPhotoOrder';
 import '../components/OurProducts.css';
 
 const fieldClass = 'mt-1 block w-full rounded-lg border border-brand-border bg-white px-3 py-2 text-brand-ink';
@@ -22,6 +23,8 @@ export default function AdminClientDirectory({ getAuthHeaders, leadership = fals
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
+  const [photoFiles, setPhotoFiles] = useState([]);
+  const [photoProgress, setPhotoProgress] = useState('');
   const [attempt, setAttempt] = useState(0);
   const editor = useRef(null);
 
@@ -149,6 +152,52 @@ export default function AdminClientDirectory({ getAuthHeaders, leadership = fals
     }
   }
 
+  async function uploadClientPhotos() {
+    if (saving || directory !== 'client-directory') return;
+    const filesByName = new Map(photoFiles.map(file => [file.name, file]));
+    const missing = clientPhotoOrder.filter(fileName => !filesByName.has(fileName));
+    if (missing.length) {
+      setError(`Select all 60 logo files from the supplied folder. Missing ${missing.length} files.`);
+      return;
+    }
+    const targets = clientPhotoOrder.slice(3).map((fileName, index) => ({
+      clientId: `client-${String(index + 4).padStart(2, '0')}`,
+      file: filesByName.get(fileName),
+    }));
+    if (!targets.every(({ clientId }) => clients.some(client => client.id === clientId))) {
+      setError('The live client directory does not match the 60-file logo set. No photos were uploaded.');
+      return;
+    }
+    setSaving(true);
+    setError('');
+    setMessage('');
+    let uploaded = 0;
+    try {
+      for (const { clientId, file } of targets) {
+        const client = clients.find(entry => entry.id === clientId);
+        setPhotoProgress(`Uploading ${uploaded + 1} of ${targets.length}: ${client.name}`);
+        const photo = await preparePhoto(file);
+        const response = await fetch(`/api/admin/client-directory/${encodeURIComponent(clientId)}`, {
+          method: 'PUT',
+          headers: getAuthHeaders(),
+          body: JSON.stringify({ name: client.name, photo }),
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.message || `Could not upload the logo for ${client.name}.`);
+        const savedClient = normalizeClient(result.client);
+        setClients(entries => entries.map(entry => entry.id === clientId ? savedClient : entry));
+        uploaded += 1;
+      }
+      setMessage(`Uploaded logos for ${uploaded} clients. The existing logos for Clients 01–03 were kept.`);
+      setPhotoFiles([]);
+    } catch (uploadError) {
+      setError(`${uploadError.message} ${uploaded} logos were uploaded before the error.`);
+    } finally {
+      setPhotoProgress('');
+      setSaving(false);
+    }
+  }
+
   const visible = clients?.filter(client => client.name.toLowerCase().includes(filter.trim().toLowerCase()));
 
   return (
@@ -221,6 +270,19 @@ export default function AdminClientDirectory({ getAuthHeaders, leadership = fals
             </section>
           )}
           </div>
+          {!leadership && !productLogos && <section className="rounded-xl border border-brand-border p-4" aria-labelledby="bulk-client-photos-title">
+            <h3 id="bulk-client-photos-title" className="font-semibold">Upload client logos in order</h3>
+            <p className="mt-1 text-sm text-brand-muted">Select all 60 supplied PNG files. Clients 01–03 are already matched and will be left unchanged; the other 57 will be uploaded in the supplied folder order.</p>
+            <label className="mt-3 block text-sm font-semibold">Client logo files
+              <input type="file" multiple accept="image/png" disabled={saving} onChange={event => setPhotoFiles(Array.from(event.target.files || []))} className={fieldClass} />
+            </label>
+            <div className="mt-3 flex flex-wrap items-center gap-3">
+              <button type="button" disabled={saving || photoFiles.length !== clientPhotoOrder.length} onClick={uploadClientPhotos} className="reference-button">
+                {saving ? 'Uploading…' : `Upload 57 client logos${photoFiles.length ? ` (${photoFiles.length} files selected)` : ''}`}
+              </button>
+              {photoProgress && <p role="status" aria-live="polite">{photoProgress}</p>}
+            </div>
+          </section>}
           <label className="block text-sm font-semibold">{productLogos ? 'Search product logos' : leadership ? 'Search members' : 'Search clients'}
             <input type="search" value={filter} onChange={event => setFilter(event.target.value)} className={fieldClass} />
           </label>
