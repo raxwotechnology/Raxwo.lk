@@ -379,7 +379,7 @@ export const translations = {
 
     // Seasonal promotion
     seasonalBadgeChristmas: "නත්තල් සහ අලුත් අවුරුදු විශේෂ දීමනාව",
-    seasonalHeadingChristmas: "සමය සමරන්න.",
+    seasonalHeadingChristmas: "උත්සව සමය සමරන්න.",
     seasonalAccentChristmas: "ඔබේ ව්‍යාපාරය වැඩි දියුණු කරන්න.",
     seasonalDescriptionChristmas: "අපගේ ERP සහ ව්‍යාපාරික මෘදුකාංග විසඳුම් සඳහා විශේෂ උත්සව සමයේ ඉතිරිකිරීම් ලබා ගන්න.",
     seasonalBadgeNewYear: "2027 අලුත් අවුරුදු විශේෂ දීමනා",
