@@ -11,6 +11,7 @@ import ClientLogos from '../components/ClientLogos';
 import { 
   ShieldCheck, 
   Users, 
+  Building2,
   Sparkles, 
   CheckCircle2, 
   ArrowRight,
@@ -726,7 +727,7 @@ function ReferenceAboutUsPage({ onContactClick, lang = 'en' }) {
     <div className="about-page">
       <section className="about-hero page-hero-dark" aria-labelledby="about-page-title">
         <div className="about-container about-hero-inner">
-          <HeroBadge>{isSi ? 'අපගේ සමාගම' : isTa ? 'எங்கள் நிறுவனம்' : 'About Our Company'}</HeroBadge>
+          <HeroBadge icon={Building2}>{isSi ? 'අපගේ සමාගම' : isTa ? 'எங்கள் நிறுவனம்' : 'About Our Company'}</HeroBadge>
           <h1 id="about-page-title" className="hero-typography-title">{isSi ? 'අපි' : 'Who We'} <span className="hero-typography-accent">{isSi ? 'කවුද?' : 'Are'}</span></h1>
           <nav className="about-breadcrumb" aria-label="Breadcrumb">
             <a href="/"><Globe2 aria-hidden="true" />{isSi ? 'මුල් පිටුව' : 'Home'}</a>
