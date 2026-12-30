@@ -3,6 +3,7 @@ const mongoose = require('mongoose');
 const Product = require('./models/Product');
 const { erpProducts } = require('./productDefaults');
 const { parsePhoto } = require('./clientDirectory');
+const { uploadDataImages } = require('./cloudinaryStorage');
 const defaultPortfolio = require('../frontend/src/data/portfolioProjects.json');
 const defaultPortfolioById = new Map(defaultPortfolio.map(project => [project.id, project]));
 const defaultProductIds = new Set(erpProducts.map(product => product.id));
@@ -11,7 +12,8 @@ const defaultsByKind = {
   portfolio: defaultPortfolioById,
   plan: new Map(defaultPlans.map(plan => [plan.id, plan])),
 };
-const { readPublishedEntries, addPublishedEntry, changePublishedEntry, getProductOverrides, getPortfolioLinks, clearPortfolioLink } = require('./store');
+const { readPublishedEntries, addPublishedEntry, changePublishedEntry, getProductOverrides } = require('./store');
+const { getPortfolioLinks, clearPortfolioLink } = require('./siteSettings');
 
 const PublishedEntry = mongoose.model('PublishedEntry', new mongoose.Schema({
   kind: { type: String, required: true, index: true },
@@ -168,9 +170,20 @@ function buildEntry(kind, body, id) {
   return { ...entry, id: original.id, ...(original.slug && { slug: original.slug }) };
 }
 
+async function prepareEntryImages(kind, entry) {
+  return uploadDataImages(entry, `raxwo/${kind === 'portfolio' ? 'portfolio' : kind === 'product' ? 'products' : 'pricing'}`);
+}
+
 async function listEntries(kind) {
   let entries = readPublishedEntries(kind);
   if (mongoose.connection.readyState === 1) {
+    const existingIds = new Set((await PublishedEntry.find({ kind }, { 'entry.id': 1 }).lean()).map(document => document.entry?.id));
+    const missing = entries.filter(entry => !existingIds.has(entry.id));
+    if (missing.length) {
+      await Promise.all(missing.map(entry => PublishedEntry.updateOne(
+        { kind, 'entry.id': entry.id }, { $setOnInsert: { entry } }, { upsert: true },
+      )));
+    }
     const documents = await PublishedEntry.find({ kind }).sort({ createdAt: 1, _id: 1 }).lean();
     entries = documents.map(document => document.entry);
   }
@@ -179,7 +192,7 @@ async function listEntries(kind) {
   for (const entry of entries) merged.set(entry.id, entry);
   const active = [...merged.values()].filter(entry => entry.isPublished !== false);
   if (kind !== 'portfolio') return active;
-  const links = getPortfolioLinks();
+  const links = await getPortfolioLinks();
   return active.map(entry => {
     const saved = links[entry.id];
     const overrides = typeof saved === 'string' ? { detailsUrl: saved } : saved;
@@ -198,9 +211,12 @@ function listFallbackProducts() {
 
 async function listManagedEntries(kind) {
   if (kind === 'product') {
-    return mongoose.connection.readyState === 1
-      ? Product.find({ isPublished: { $ne: false } }).sort({ createdAt: 1, _id: 1 }).lean()
-      : listFallbackProducts();
+    if (mongoose.connection.readyState !== 1) return listFallbackProducts();
+    const legacy = readPublishedEntries('product');
+    for (const entry of legacy) {
+      await Product.updateOne({ id: entry.id }, { $setOnInsert: entry }, { upsert: true });
+    }
+    return Product.find({ isPublished: { $ne: false } }).sort({ createdAt: 1, _id: 1 }).lean();
   }
   return listEntries(kind);
 }
@@ -259,7 +275,7 @@ async function changeEntry(kind, id, replacement) {
     if (mongoose.connection.readyState !== 1) return changePublishedEntry(kind, id, entry, true);
     const key = createHash('sha256').update(`${kind}-default:${id}`).digest('hex').slice(0, 24);
     await PublishedEntry.updateOne({ _id: key, kind }, { $set: { entry } }, { upsert: true });
-    if (kind === 'portfolio') clearPortfolioLink(id);
+    if (kind === 'portfolio') await clearPortfolioLink(id);
     return 'saved';
   }
 
@@ -270,8 +286,8 @@ async function changeEntry(kind, id, replacement) {
     ? await PublishedEntry.updateOne(query, { $set: { entry: replacement } }, { runValidators: true })
     : await PublishedEntry.deleteOne(query);
   if (!(replacement ? result.matchedCount : result.deletedCount)) return 'missing';
-  if (kind === 'portfolio') clearPortfolioLink(id);
+  if (kind === 'portfolio') await clearPortfolioLink(id);
   return 'saved';
 }
 
-module.exports = { buildEntry, isManagedId, listEntries, listManagedEntries, listFallbackProducts, publishEntry, changeEntry };
+module.exports = { buildEntry, prepareEntryImages, isManagedId, listEntries, listManagedEntries, listFallbackProducts, publishEntry, changeEntry };
