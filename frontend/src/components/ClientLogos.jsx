@@ -33,7 +33,6 @@ export default function ClientLogos({ lang = 'en', onViewAll = () => navigate('c
       <div className="client-logos-intro">
         <span className="reference-label">{lang === 'si' ? 'අප කෙරෙහි විශ්වාසය තබන' : 'Trusted By'}</span>
         <h2 id="client-logos-title">{lang === 'si' ? <>අපගේ <span>පාරිභෝගිකයන්</span></> : <>Our <span>Clients</span></>}</h2>
-        <span className="client-logos-underline" aria-hidden="true" />
         <p className={descriptionClassName}>{lang === 'si' ? 'Raxwo සමඟ වර්ධනය වන ව්‍යාපාරවල විශ්වාසය දිනා ඇත.' : 'Trusted by businesses growing with Raxwo.'}</p>
       </div>
 

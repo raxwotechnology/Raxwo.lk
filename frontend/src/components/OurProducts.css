@@ -20,15 +20,6 @@
 
 .our-products-intro :is(h1, h2) span { color: var(--brand-blue, #38b6ff); }
 
-.our-products-underline {
-  display: block;
-  width: 48px;
-  height: 4px;
-  margin: 14px auto 0;
-  border-radius: 999px;
-  background: var(--brand-blue, #38b6ff);
-}
-
 .our-products-intro p {
   margin: 16px 0 0;
   color: #596174;

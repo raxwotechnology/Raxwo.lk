@@ -768,7 +768,6 @@ export default function ContactUsPage({
             <h2 className={`contact-section-title text-2xl sm:text-3xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-brand-ink'}`}>
               {lang === 'si' ? <><span className="sinhala-heading-latin">Raxwo</span> <span className="contact-section-accent">අමතන්නේ ඇයි?</span></> : lang === 'ta' ? 'Raxwo-வை ஏன் தொடர்பு கொள்ள வேண்டும்?' : <>Why Contact <span className="contact-section-accent">Raxwo?</span></>}
             </h2>
-            {lang === 'si' && <span className="our-products-underline" aria-hidden="true" />}
           </div>
 
           <div className="contact-why-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -882,7 +881,6 @@ export default function ContactUsPage({
                 {lang === 'si' ? 'ප්‍රශ්න සහ පිළිතුරු' : lang === 'ta' ? 'கேள்விகள் மற்றும் பதில்கள்' : 'Questions & Answers'}
               </span>
             </h2>
-            {lang === 'si' && <span className="our-products-underline" aria-hidden="true" />}
             <p className={`text-sm mt-3 max-w-xl mx-auto leading-relaxed ${isDark ? 'text-slate-300' : 'text-brand-muted'}`}>
               {lang === 'si' ? 'අපගේ මෘදුකාංග, බලපත්‍ර සහ දෘඩාංග පිළිබඳ පොදු ප්‍රශ්න.' : lang === 'ta' ? 'மென்பொருள், உரிமங்கள் மற்றும் வன்பொருள் பற்றிய பொதுவான கேள்விகள்.' : 'Common questions about our software deployments, licenses, and hardware.'}
             </p>

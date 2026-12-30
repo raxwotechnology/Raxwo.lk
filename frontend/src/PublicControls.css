@@ -1,3 +1,19 @@
+/* Public search/filter fields share the approved Pricing input typography.
+   Keep this independent of interaction states so typing, focus and autofill agree. */
+:is(.home-page, .site-main) .public-input-typography {
+  font-family: var(--site-font);
+  font-size: var(--site-copy-size);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: normal;
+  font-style: normal;
+}
+
+:is(.home-page, .site-main) .public-input-typography::placeholder {
+  font: inherit;
+  letter-spacing: inherit;
+}
+
 /* Explicit action styles only: badges, category filters and navigation are excluded. */
 :is(
   .public-dark-action,

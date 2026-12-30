@@ -471,11 +471,15 @@ video.reference-media {
   border-radius: var(--site-corner);
   background: var(--brand-purple);
   color: white;
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.reference-button,
+html:lang(si) .seasonal-promotion .seasonal-button {
   font-size: 15px;
   font-weight: 700;
   line-height: 1.8;
-  cursor: pointer;
-  transition: background-color 200ms ease, color 200ms ease;
 }
 
 .reference-button:hover,

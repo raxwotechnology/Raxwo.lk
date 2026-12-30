@@ -14,7 +14,6 @@ export default function GlobalPresence({ lang = 'en', descriptionClassName = '',
         <h2 id="global-presence-title">
           {isSi ? 'අපගේ සේවාවන් ' : 'Where Our '}<span>{isSi ? 'ලොව පුරා' : 'Work Lands'}</span>
         </h2>
-        <span className="our-products-underline" aria-hidden="true" />
         <p className={descriptionClassName}>{isSi
           ? 'ශ්‍රී ලංකාවේ සිට ලොව පුරා ව්‍යාපාරවල වර්ධනය සඳහා නව්‍ය ඩිජිටල් විසඳුම් අපි ලබා දෙන්නෙමු.'
           : 'From Sri Lanka to the world, we deliver innovative digital solutions that help businesses grow across borders.'}</p>

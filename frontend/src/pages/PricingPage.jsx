@@ -246,7 +246,6 @@ export default function PricingPage({
                 ? <>திட்டங்களை <span>ஒப்பிடுக</span></>
                 : <>Compare <span>Plans</span></>}
           </h2>
-          <span className="our-products-underline" aria-hidden="true" />
           <p>{translate(
             'Compare features and find the right plan for your business.',
             'විශේෂාංග සසඳා ඔබේ ව්‍යාපාරයට ගැළපෙන සැලසුම සොයාගන්න.',

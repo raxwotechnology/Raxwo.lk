@@ -3,6 +3,7 @@ import { ArrowRight, Eye, Flag, Handshake, Star } from 'lucide-react';
 import ProductGrid from './ProductGrid';
 import ClientLogos from './ClientLogos';
 import GlobalPresence from './GlobalPresence';
+import { getTranslation } from '../i18n/translations';
 import { isPlainClick, navigate, routePath } from '../routes';
 import './TechnologiesSection.css';
 import './HomeFeedback.css';
@@ -306,7 +307,7 @@ export default function HomeSections({ onProduct, onExploreProducts, onOpenSandb
           <header className="raxwo-tech-stack__header reference-heading">
             <span className="reference-label">{copy('Our Technology Stack', 'අපගේ තාක්ෂණයන්')}</span>
             <h2 id="raxwo-tech-title" className="reference-title">{lang === 'si' ? <>අපි භාවිත කරන <span className="sinhala-heading-latin">Technologies</span></> : 'Technologies We Use to'} <span className="reference-accent">{lang === 'si' ? <>ව්‍යාපාරයට ගැළපෙන <span className="sinhala-heading-latin">Solutions</span></> : 'Power Scalable Solutions'}</span></h2>
-            <p className="site-description home-copy">The right tools. Built around your business.</p>
+            <p className="site-description home-copy">{getTranslation(lang, 'technologyDescription')}</p>
           </header>
           <div className="raxwo-tech-stack__grid">
             {technologies.map(({ name, category, logo, logoUrl, isNew, local }) => (

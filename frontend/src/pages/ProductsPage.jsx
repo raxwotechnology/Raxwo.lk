@@ -132,7 +132,7 @@ export default function ProductsPage({
             placeholder={lang === 'si' ? 'Product නම, Features හෝ Industry එක අනුව සොයන්න...' : lang === 'ta' ? 'பெயர் அல்லது அம்சங்கள் மூலம் தேடுங்கள்...' : 'Search systems by name, features, or industry...'}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className={`w-full pl-11 pr-28 py-3.5 rounded-2xl text-sm focus:outline-none transition-all ${
+            className={`public-input-typography h-[calc(3rem+2px)] w-full pl-11 pr-28 py-3.5 rounded-2xl text-sm focus:outline-none transition-all ${
               isDark 
                 ? 'bg-[#0e1428] border border-slate-700/80 text-white placeholder-slate-400 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-500/20 shadow-inner' 
                 : 'bg-white border border-slate-300 text-brand-ink placeholder-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-brand-link/10 shadow-sm'

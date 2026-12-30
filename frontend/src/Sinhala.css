@@ -192,6 +192,7 @@ html:lang(si) #about-raxwo h2.reference-title {
 }
 
 /* Match the approved Home company introduction in other Home section headings. */
+html:lang(si) .seasonal-promotion h2,
 html:lang(si) main.home-page :is(
   .our-products-intro > h2,
   .client-logos-intro > h2,
@@ -206,6 +207,15 @@ html:lang(si) main.home-page :is(
   line-height: 1.3;
   letter-spacing: normal;
   color: var(--brand-panel);
+}
+
+html:lang(si) .seasonal-promotion h2 {
+  color: #fff;
+}
+
+html:lang(si) .seasonal-promotion h2 > span {
+  font: inherit;
+  letter-spacing: inherit;
 }
 
 html:lang(si) main.home-page :is(

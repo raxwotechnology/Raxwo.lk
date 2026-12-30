@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import LeadershipCard from '../components/LeadershipCard';
 import { fetchClients } from '../data/clients';
 import './AboutUsPage.css';
+import './PortfolioPage.css';
 import './PageHero.css';
 import '../HeroTypography.css';
 import HeroBadge from '../components/HeroBadge';
@@ -31,7 +32,7 @@ import {
   Globe2,
   UserRound
 } from 'lucide-react';
-import { navigatePath } from '../routes';
+import { isPlainClick, navigate, routePath } from '../routes';
 
 function LegacyAboutUsPage({
   theme = 'dark',
@@ -841,8 +842,8 @@ function ReferenceAboutUsPage({ onContactClick, lang = 'en' }) {
           <h2 id="about-cta-title">{isSi ? 'අප සමඟ වැඩ කිරීමට' : 'Ready to'} <span>{isSi ? 'සූදානම්ද?' : 'Work With Us?'}</span></h2>
           <p>{isSi ? 'ඔබට මුල සිට නව පද්ධතියක් අවශ්‍ය වුවත්, පවතින වේදිකාව නවීකරණය කිරීමට අවශ්‍ය වුවත්, අපි කතා කරමු.' : "Whether you need a new system built from scratch or want to modernize your existing platform, let's talk."}</p>
           <div className="about-cta-actions">
-            <button className="about-cta-primary" type="button" onClick={onContactClick}>{isSi ? 'ව්‍යාපෘතියක් අරඹන්න' : 'Start a Project'} <ArrowRight aria-hidden="true" /></button>
-            <button className="about-cta-secondary" type="button" onClick={() => navigatePath('/careers')}>{isSi ? 'අපගේ කණ්ඩායමට එක්වන්න' : 'Join Our Team'}</button>
+            <a className="portfolio-button portfolio-button-primary public-dark-action w-64 max-w-full shrink-0 whitespace-nowrap" href={routePath('contact')} onClick={event => { if (!isPlainClick(event)) return; event.preventDefault(); navigate('contact'); }}>{isSi ? 'ව්‍යාපෘතියක් අරඹන්න' : 'Start a Project'} <ArrowRight size={17} aria-hidden="true" /></a>
+            <a className="portfolio-button portfolio-button-hero-outline public-dark-action w-64 max-w-full shrink-0 whitespace-nowrap" href={routePath('careers')} onClick={event => { if (!isPlainClick(event)) return; event.preventDefault(); navigate('careers'); }}>{isSi ? 'අපගේ කණ්ඩායමට එක්වන්න' : 'Join Our Team'}</a>
           </div>
         </div>
       </section>

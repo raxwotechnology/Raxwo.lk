@@ -502,7 +502,7 @@ html:lang(si) .public-people-page :is(.people-stat span, .people-group-header p,
   letter-spacing: normal;
 }
 
-html:lang(si) .public-people-page :is(.people-search, .people-select, .people-form-input, .people-form-field label, .people-file-label, .people-view-toggle button, .people-pill, .people-clear-button, .people-primary-button, .people-secondary-button, .people-outline-button, .people-modal-close) {
+html:lang(si) .public-people-page :is(.people-select, .people-form-input, .people-form-field label, .people-file-label, .people-view-toggle button, .people-pill, .people-clear-button, .people-primary-button, .people-secondary-button, .people-outline-button, .people-modal-close) {
   font-family: var(--site-font);
   font-size: var(--site-label-size);
   font-weight: 600;
@@ -564,8 +564,6 @@ html:lang(si) .public-people-page :is(.people-search, .people-select, .people-fo
 .people-team-page .people-cta h2 span,
 .people-job-detail-page .people-detail-heading :is(h2, h3) span { color: var(--people-blue); }
 
-.people-team-page .people-section-heading .our-products-underline,
-.people-job-apply-page .people-section-heading .our-products-underline { margin-inline: auto; }
 .people-team-page .people-cta h2 { color: #fff; }
 .people-team-page .people-cta h2.reference-title {
   font-family: var(--site-font);
@@ -592,10 +590,6 @@ html:lang(si) .public-people-page :is(.people-search, .people-select, .people-fo
   line-height: 1.8;
 }
 
-.people-job-detail-page .people-detail-heading .our-products-underline {
-  margin-left: 0;
-  margin-right: 0;
-}
 .people-job-detail-page .people-detail-heading .people-eyebrow { margin-bottom: 12px; }
 .people-job-detail-page .people-detail-heading h2,
 .people-job-detail-page .people-detail-heading h3 {

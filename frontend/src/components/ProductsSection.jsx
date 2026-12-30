@@ -95,7 +95,7 @@ export default function ProductsSection({
             placeholder="Search ERP (e.g. Pharmacy, POS, Restaurant, Garment)..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className={`w-full pl-10 pr-4 py-2.5 rounded-full text-sm focus:outline-none transition-colors shadow-inner ${
+            className={`public-input-typography h-[calc(2.5rem+2px)] w-full pl-10 pr-4 py-2.5 rounded-full text-sm focus:outline-none transition-colors shadow-inner ${
               isDark 
                 ? 'bg-slate-900/90 border border-slate-700/80 text-white placeholder-slate-400 focus:border-cyan-400' 
                 : 'bg-white border border-slate-300 text-slate-800 placeholder-slate-400 focus:border-blue-500 shadow-sm'

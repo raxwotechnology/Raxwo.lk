@@ -142,7 +142,7 @@ export default function SeasonalPromotion({ campaign = activeSeasonalCampaign, l
           <div className="seasonal-promotion-copy">
             <span className="seasonal-promotion-badge">{t(campaign.badgeKey, 'badgeKey')}</span>
             <h2 id={titleId}><span>{t(campaign.headingKey, 'headingKey')}</span><span className="seasonal-promotion-accent">{t(campaign.accentHeadingKey, 'accentHeadingKey')}</span></h2>
-            <p className="seasonal-promotion-description">{t(campaign.descriptionKey, 'descriptionKey')}</p>
+            <p className={`seasonal-promotion-description${lang === 'si' ? ' site-description' : ''}`}>{t(campaign.descriptionKey, 'descriptionKey')}</p>
             <div className="seasonal-promotion-actions">
               <a href={preview ? undefined : routePath('products')} className="seasonal-button seasonal-button-primary" onClick={preview ? undefined : handleExplore}>{t(campaign.primaryCtaKey, 'primaryCtaKey')} <ArrowRight size={16} aria-hidden="true" /></a>
               <a href={preview ? undefined : routePath('contact')} className="seasonal-button seasonal-button-secondary" onClick={preview ? undefined : handleContact}><Mail size={15} aria-hidden="true" /> {t(campaign.secondaryCtaKey, 'secondaryCtaKey')}</a>
@@ -151,7 +151,7 @@ export default function SeasonalPromotion({ campaign = activeSeasonalCampaign, l
           <div className="seasonal-promotion-offer">
             <span className="seasonal-promotion-save-label">{t(campaign.discountLabelKey, 'discountLabelKey')}</span>
             <div className="seasonal-promotion-discount"><strong>{campaign.discountPercentage}%</strong><span>{campaign.copy?.discountSuffix || 'OFF'}</span></div>
-            <p>{t(campaign.supportingTextKey, 'supportingTextKey')}</p>
+            <p className={lang === 'si' ? 'site-description' : undefined}>{t(campaign.supportingTextKey, 'supportingTextKey')}</p>
             {campaign.showCountdown !== false && <>
             <span className="seasonal-countdown-heading">{t(campaign.countdownHeadingKey, 'countdownHeadingKey')}</span>
             <div className="seasonal-countdown" aria-label={`${t(campaign.countdownHeadingKey, 'countdownHeadingKey')}: ${remaining.days} days, ${remaining.hours} hours, ${remaining.minutes} minutes, ${remaining.seconds} seconds`}>

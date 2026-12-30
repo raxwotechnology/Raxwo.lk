@@ -1,5 +1,6 @@
 export const translations = {
   en: {
+    technologyDescription: 'The right tools. Built around your business.',
     clientsCountryFilters: 'Filter clients by country',
     clientsCountryEmpty: 'No clients listed for this country yet.',
     clientsLoading: 'Loading clients…',
@@ -335,6 +336,7 @@ export const translations = {
   },
 
   si: {
+    technologyDescription: 'ඔබේ ව්‍යාපාරයට ගැළපෙන නිවැරදි තාක්ෂණික මෙවලම්.',
     clientsCountryFilters: 'රට අනුව සේවාලාභීන් තෝරන්න',
     clientsCountryEmpty: 'මෙම රට සඳහා සේවාලාභීන් තවම ලැයිස්තුගත කර නොමැත.',
     clientsLoading: 'සේවාලාභීන් පූරණය වෙමින් පවතී…',

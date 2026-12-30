@@ -32,7 +32,6 @@ export default function ClientsPage({ lang = 'en' }) {
       <div className="our-products-intro">
         <span className="reference-label">{t('clientsDirectoryBadge')}</span>
         <h2 id="clients-directory-title">{t('clientsDirectoryTitleFirst')} <span>{t('clientsDirectoryTitleSecond')}</span></h2>
-        <span className="our-products-underline" aria-hidden="true" />
         <p>{t('clientsDirectoryDescription')}</p>
       </div>
       <div className="clients-country-filters flex flex-wrap items-center justify-center gap-2" role="group" aria-label={t('clientsCountryFilters')}>

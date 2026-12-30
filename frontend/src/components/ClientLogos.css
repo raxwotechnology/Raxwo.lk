@@ -9,7 +9,6 @@
 .client-logos-intro { padding-inline: 20px; text-align: center; }
 .client-logos-intro h2 { margin: 0; font-size: clamp(30px, 3vw, 36px); font-weight: 700; line-height: 1.2; }
 .client-logos-intro h2 span { color: var(--brand-blue, #38b6ff); }
-.client-logos-underline { display: block; width: 48px; height: 4px; margin: 14px auto 0; border-radius: 999px; background: var(--brand-blue, #38b6ff); }
 .client-logos .client-logos-intro p { margin: 16px 0 0; color: #596174; font-size: 16px; line-height: 1.5; }
 
 .client-logos-grid {

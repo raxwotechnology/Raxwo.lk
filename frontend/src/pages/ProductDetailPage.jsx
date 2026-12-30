@@ -266,7 +266,6 @@ export default function ProductDetailPage({
           <h2>
             {t('productWalkthroughTitle')} {p.name} <span>{t('productWalkthroughTitleAccent')}</span>
           </h2>
-          <span className="our-products-underline" aria-hidden="true" />
           <p className="product-walkthrough-description max-w-xl mx-auto">
             {t('productWalkthroughDescription')}
           </p>
@@ -395,7 +394,6 @@ export default function ProductDetailPage({
             <h2>
               {t('productCtaTitle')} {p.name} <span>{t('productCtaTitleAccent')}</span>
             </h2>
-            <span className="our-products-underline" aria-hidden="true" />
             <p className="product-overview-cta-copy max-w-xl mx-auto">
               {t('productCtaDescription')}
             </p>

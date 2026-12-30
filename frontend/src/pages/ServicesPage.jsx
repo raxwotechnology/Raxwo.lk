@@ -94,7 +94,6 @@ function ServiceSectionHeading({ id, badge, badgeSi, title, titleSi, description
     <div className="our-products-intro text-[#14243c]">
       <span className="reference-label">{isSinhala ? badgeSi : badge}</span>
       <h2 id={id}>{heading[0]} <span>{heading[1]}</span></h2>
-      <span className="our-products-underline" aria-hidden="true" />
       <p>{isSinhala ? descriptionSi : description}</p>
     </div>
   );
@@ -199,7 +198,6 @@ export default function ServicesPage({ route, lang, onNavigate }) {
         <div className="our-products-intro text-[#14243c]">
           <span className="reference-label">{copy('Our Services', 'අපගේ සේවා')}</span>
           <h1>{heading[0]} <span>{heading[1]}</span></h1>
-          <span className="our-products-underline" aria-hidden="true" />
           <p>{description}</p>
           <ServiceLink route="contact" onNavigate={onNavigate} className="reference-button mt-6 gap-2">
             {copy('Talk With Us', 'අප සමඟ කතා කරන්න')}
