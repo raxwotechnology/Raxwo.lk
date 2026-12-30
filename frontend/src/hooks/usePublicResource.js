@@ -2,26 +2,35 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { PUBLIC_DATA_STALE_TIME } from '../services/publicCompanyApi';
 
 export default function usePublicResource(loader) {
-  const loadedAt = useRef(0);
-  const [state, setState] = useState({ data: null, status: 'loading', error: null });
-  const load = useCallback(async (initial = false) => {
-    if (initial) setState({ data: null, status: 'loading', error: null });
+  const requestRef = useRef(null);
+  const [state, setState] = useState({ loader: null, data: null, status: 'loading', error: null });
+  const load = useCallback(async () => {
+    if (requestRef.current) return;
+    const controller = new AbortController();
+    requestRef.current = controller;
     try {
-      const data = await loader();
-      loadedAt.current = Date.now();
-      setState({ data, status: 'ready', error: null });
+      const data = await loader({ signal: controller.signal });
+      setState({ loader, data, status: 'ready', error: null });
     } catch (error) {
-      setState(previous => ({ data: initial ? null : previous.data, status: initial || !previous.data ? 'error' : 'ready', error }));
+      if (error?.name !== 'AbortError') setState({ loader, data: null, status: 'error', error });
+    } finally {
+      if (requestRef.current === controller) requestRef.current = null;
     }
   }, [loader]);
   useEffect(() => {
-    load(true);
-    const refreshIfStale = () => {
-      if (document.visibilityState === 'visible' && Date.now() - loadedAt.current >= PUBLIC_DATA_STALE_TIME) load();
+    const initialLoad = window.setTimeout(load, 0);
+    const refresh = () => { if (document.visibilityState === 'visible') load(); };
+    const interval = window.setInterval(refresh, PUBLIC_DATA_STALE_TIME);
+    window.addEventListener('focus', refresh);
+    document.addEventListener('visibilitychange', refresh);
+    return () => {
+      window.clearTimeout(initialLoad);
+      window.clearInterval(interval);
+      window.removeEventListener('focus', refresh);
+      document.removeEventListener('visibilitychange', refresh);
+      requestRef.current?.abort();
+      requestRef.current = null;
     };
-    window.addEventListener('focus', refreshIfStale);
-    document.addEventListener('visibilitychange', refreshIfStale);
-    return () => { window.removeEventListener('focus', refreshIfStale); document.removeEventListener('visibilitychange', refreshIfStale); };
   }, [load]);
-  return state;
+  return state.loader === loader ? state : { data: null, status: 'loading', error: null };
 }

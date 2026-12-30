@@ -49,6 +49,7 @@ function TeamCard({ member, level, onSelect, t }) {
 }
 
 function TeamModal({ member, onClose, t }) {
+  const [imageFailed, setImageFailed] = useState(false);
   if (!member) return null;
   const level = classifyEmployee(member);
   return (
@@ -56,10 +57,10 @@ function TeamModal({ member, onClose, t }) {
       <div className="people-modal" role="dialog" aria-modal="true" aria-labelledby="team-profile-title" onClick={event => event.stopPropagation()}>
         <div className="people-modal-header">
           <button type="button" className="people-modal-close" aria-label={t('close')} onClick={onClose}><X size={17} /></button>
-          <div className="people-modal-profile"><div className="people-avatar">{(member.name || 'T').charAt(0).toUpperCase()}</div><div style={{ minWidth: 0 }}><h3 id="team-profile-title">{member.name}</h3><p className="people-designation">{member.designation}</p><p className="people-department" style={{ color: 'rgba(255,255,255,.7)' }}>{member.department}</p></div></div>
+          <div className="people-modal-profile"><div className="people-avatar">{member.profilePhoto && !imageFailed ? <img src={member.profilePhoto} alt={member.name || 'Team Member'} onError={() => setImageFailed(true)} /> : (member.name || 'T').charAt(0).toUpperCase()}</div><div style={{ minWidth: 0 }}><h3 id="team-profile-title">{member.name}</h3><p className="people-designation">{member.designation}</p><p className="people-department" style={{ color: 'rgba(255,255,255,.7)' }}>{member.department}</p></div></div>
         </div>
         <div className="people-modal-body">
-          {[[t('teamDepartment'), member.department], [t('teamEmploymentType'), member.employmentType || t('teamFullTime')], [t('teamRoleLevel'), t(levelLabels[level].badge)], [t('teamStatus'), t('teamActiveMember')]].map(([label, value]) => <div className="people-modal-row" key={label}><span>{label}</span><span>{value}</span></div>)}
+          {[[t('teamDepartment'), member.department], [t('teamEmploymentType'), member.employmentType], [t('teamRoleLevel'), member.roleLevel || t(levelLabels[level].badge)], [t('teamStatus'), member.activeMemberStatus]].filter(([, value]) => value !== undefined && value !== null && value !== '').map(([label, value]) => <div className="people-modal-row" key={label}><span>{label}</span><span>{typeof value === 'boolean' ? (value ? t('teamActiveMember') : t('teamInactiveMember')) : value}</span></div>)}
           {member.bio && <p className="people-modal-bio">{member.bio}</p>}
           <button type="button" className="people-primary-button" style={{ width: '100%', marginTop: 20 }} onClick={onClose}>{t('close')}</button>
         </div>
@@ -109,7 +110,7 @@ export default function OurTeamPage({ lang = 'en' }) {
       </div></section>
 
       <section className="people-culture people-dot-pattern"><div className="people-container"><div className="people-section-heading"><span className="people-eyebrow reference-label">{t('teamCultureBadge')}</span><h2>{t('teamCultureTitleBefore')} <span>{t('teamCultureTitleAccent')}</span></h2><span className="our-products-underline" aria-hidden="true" /><p>{t('teamCultureDescription')}</p></div><div className="people-value-grid">{cultureItems.map(({ emoji, title, description }) => <div className="people-value-card" key={title}><div className="people-value-icon" aria-hidden="true">{emoji}</div><h3>{t(title)}</h3><p>{t(description)}</p></div>)}</div><div className="people-cta"><div><span className="hero-typography-badge" style={{ marginBottom: 0 }}>{t('teamCtaBadge')}</span><h2 className="reference-title"><TwoToneHeading text={t('teamCtaTitle')} /></h2><p>{t('teamCtaDescription')}</p></div><div className="people-cta-actions"><a className="people-primary-button" href="/careers" onClick={event => { event.preventDefault(); go('/careers'); }}>{t('teamExploreCareers')} <ArrowRight size={16} /></a><a className="people-secondary-button" href="/contact" onClick={event => { event.preventDefault(); go('/contact'); }}>{t('teamContactUs')}</a></div></div></div></section>
-      <TeamModal member={selectedMember} onClose={() => setSelectedMember(null)} t={t} />
+      <TeamModal key={selectedMember?.id || 'closed'} member={selectedMember} onClose={() => setSelectedMember(null)} t={t} />
     </div>
   );
 }
