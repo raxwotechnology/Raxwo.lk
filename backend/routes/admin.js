@@ -24,17 +24,18 @@ router.use(requireRole(['super_admin', 'sales_admin']));
 
 const superAdminOnly = requireRole(['super_admin']);
 
-router.get('/client-directory', superAdminOnly, (req, res, next) => {
+router.get('/client-directory', superAdminOnly, async (req, res, next) => {
   try {
-    return res.set('Cache-Control', 'no-store').json({ clients: getClients().map(client => ({ ...publicClient(client), hidden: client.hidden === true })) });
+    const clients = await getClients();
+    return res.set('Cache-Control', 'no-store').json({ clients: clients.map(client => ({ ...publicClient(client), hidden: client.hidden === true })) });
   } catch (error) {
     return next(error);
   }
 });
 
-router.patch('/client-directory/:id/action', superAdminOnly, (req, res, next) => {
+router.patch('/client-directory/:id/action', superAdminOnly, async (req, res, next) => {
   try {
-    const client = updateClientAction(req.params.id, req.body?.action);
+    const client = await updateClientAction(req.params.id, req.body?.action);
     if (!client) return res.status(404).json({ message: 'Entry not found.' });
     return res.json({ client });
   } catch (error) {
@@ -61,7 +62,7 @@ for (const [path, save, remove] of [
 ]) {
   router.post(`/${path}`, superAdminOnly, (req, res, next) => saveDirectoryEntry(req, res, next, save));
   router.put(`/${path}/:id`, superAdminOnly, (req, res, next) => saveDirectoryEntry(req, res, next, save));
-  router.delete(`/${path}/:id`, superAdminOnly, async (req, res, next) => {
+router.delete(`/${path}/:id`, superAdminOnly, async (req, res, next) => {
     try {
       if (!await remove(req.params.id)) return res.status(404).json({ message: 'Entry not found.' });
       return res.sendStatus(204);

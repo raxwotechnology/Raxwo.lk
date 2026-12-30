@@ -1,4 +1,6 @@
 const { createHash, randomUUID } = require('node:crypto');
+const mongoose = require('mongoose');
+const ClientDirectoryEntry = require('./models/ClientDirectoryEntry');
 const { getClientDirectory, updateClientDirectory } = require('./store');
 
 const defaults = Array.from({ length: 60 }, (_, index) => {
@@ -6,12 +8,51 @@ const defaults = Array.from({ length: 60 }, (_, index) => {
   return { id: `client-${number}`, name: `Client ${number}`, photo: null };
 });
 
-function getClients() {
-  return getClientDirectory() ?? defaults;
+function mongoReady() {
+  return mongoose.connection.readyState === 1;
 }
 
-function getPublicClients() {
-  return getClients().filter(client => client.hidden !== true);
+function cleanMongoClient(client) {
+  const { _id, __v, sortOrder, createdAt, updatedAt, ...entry } = client;
+  return entry;
+}
+
+async function getClients() {
+  if (!mongoReady()) return getClientDirectory() ?? defaults;
+  let entries = await ClientDirectoryEntry.find().sort({ sortOrder: 1, createdAt: 1 }).lean();
+  if (!entries.length) {
+    const initial = getClientDirectory() ?? defaults;
+    try {
+      await ClientDirectoryEntry.insertMany(initial.map((client, sortOrder) => ({ ...client, sortOrder })), { ordered: false });
+    } catch (error) {
+      if (!error.writeErrors && error.code !== 11000) throw error;
+    }
+    entries = await ClientDirectoryEntry.find().sort({ sortOrder: 1, createdAt: 1 }).lean();
+  }
+  return entries.map(cleanMongoClient);
+}
+
+async function saveClients(entries) {
+  if (!mongoReady()) {
+    updateClientDirectory(entries);
+    return;
+  }
+  if (entries.length) {
+    await ClientDirectoryEntry.bulkWrite(entries.map((client, sortOrder) => ({
+      updateOne: {
+        filter: { id: client.id },
+        update: { $set: { name: client.name, photo: client.photo ?? null, hidden: client.hidden === true, sortOrder } },
+        upsert: true,
+      },
+    })));
+    await ClientDirectoryEntry.deleteMany({ id: { $nin: entries.map(client => client.id) } });
+  } else {
+    await ClientDirectoryEntry.deleteMany({});
+  }
+}
+
+async function getPublicClients() {
+  return (await getClients()).filter(client => client.hidden !== true);
 }
 
 function publicClient({ id, name, photo }) {
@@ -19,11 +60,23 @@ function publicClient({ id, name, photo }) {
 }
 
 async function uploadPhotoToCloudinary(photo, clientId) {
-  const cloudName = process.env.CLOUDINARY_CLOUD_NAME;
-  const apiKey = process.env.CLOUDINARY_API_KEY;
-  const apiSecret = process.env.CLOUDINARY_API_SECRET;
+  let cloudName = process.env.CLOUDINARY_CLOUD_NAME;
+  let apiKey = process.env.CLOUDINARY_API_KEY;
+  let apiSecret = process.env.CLOUDINARY_API_SECRET;
+  if (process.env.CLOUDINARY_URL) {
+    try {
+      const cloudinaryUrl = new URL(process.env.CLOUDINARY_URL);
+      if (cloudinaryUrl.protocol === 'cloudinary:') {
+        cloudName = cloudinaryUrl.hostname;
+        apiKey = decodeURIComponent(cloudinaryUrl.username);
+        apiSecret = decodeURIComponent(cloudinaryUrl.password);
+      }
+    } catch {
+      throw new Error('CLOUDINARY_URL is not a valid Cloudinary connection URL.');
+    }
+  }
   if (!cloudName || !apiKey || !apiSecret) {
-    throw new Error('Cloudinary is not configured. Set CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, and CLOUDINARY_API_SECRET on the server.');
+    throw new Error('Cloudinary is not configured. Set CLOUDINARY_URL or all three CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, and CLOUDINARY_API_SECRET values on the server.');
   }
   const timestamp = Math.floor(Date.now() / 1000);
   const folder = 'raxwo/client-logos';
@@ -66,7 +119,7 @@ function parsePhoto(photo) {
 }
 
 async function saveClient(id, body) {
-  const entries = getClients();
+  const entries = await getClients();
   const existing = id && entries.find(client => client.id === id);
   if (id && !existing) return null;
   const name = typeof body?.name === 'string' ? body.name.trim() : '';
@@ -80,17 +133,17 @@ async function saveClient(id, body) {
     photo = await uploadPhotoToCloudinary(uploadPayload, clientId);
   }
   const client = { id: clientId, name, photo, hidden: existing?.hidden === true };
-  updateClientDirectory(existing ? entries.map(entry => entry.id === id ? client : entry) : [...entries, client]);
+  await saveClients(existing ? entries.map(entry => entry.id === id ? client : entry) : [...entries, client]);
   return publicClient(client);
 }
 
-function updateClientAction(id, action) {
-  const entries = getClients();
+async function updateClientAction(id, action) {
+  const entries = await getClients();
   const index = entries.findIndex(client => client.id === id);
   if (index < 0) return null;
   if (action === 'hide' || action === 'show') {
     const updated = entries.map(client => client.id === id ? { ...client, hidden: action === 'hide' } : client);
-    updateClientDirectory(updated);
+    await saveClients(updated);
     return publicClient(updated[index]);
   }
   if (action !== 'up' && action !== 'down') throw new TypeError('Choose a valid client action.');
@@ -98,15 +151,15 @@ function updateClientAction(id, action) {
   if (nextIndex < 0 || nextIndex >= entries.length) return publicClient(entries[index]);
   const updated = [...entries];
   [updated[index], updated[nextIndex]] = [updated[nextIndex], updated[index]];
-  updateClientDirectory(updated);
+  await saveClients(updated);
   return publicClient(updated[nextIndex]);
 }
 
-function removeClient(id) {
-  const entries = getClients();
+async function removeClient(id) {
+  const entries = await getClients();
   const next = entries.filter(client => client.id !== id);
   if (next.length === entries.length) return false;
-  updateClientDirectory(next);
+  await saveClients(next);
   return true;
 }
 
