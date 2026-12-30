@@ -164,7 +164,7 @@ export default function PricingSection({ currency = 'LKR', currencyRates, onOpen
 
             <button
               onClick={() => onOpenInquiry({ name: plan.name, price: plan.priceLKR })}
-              className={`w-full py-3.5 rounded-2xl font-semibold text-sm transition-all duration-200 ${
+              className={`public-dark-action w-full py-3.5 rounded-2xl font-semibold text-sm transition-all duration-200 ${
                 plan.popular
                   ? 'bg-brand-primary hover:bg-brand-link text-white shadow-md hover:scale-[1.02] cursor-pointer'
                   : isDark 

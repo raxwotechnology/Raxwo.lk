@@ -211,7 +211,7 @@ export default function MyOrdersPage({
                         {/* View Details */}
                         <button
                           onClick={() => setSelectedOrderModal(order)}
-                          className="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white border border-slate-700 transition-all cursor-pointer"
+                          className="public-dark-action px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white border border-slate-700 transition-all cursor-pointer"
                         >
                           Details
                         </button>
@@ -257,7 +257,7 @@ export default function MyOrdersPage({
                 <span>{selectedOrderModal.licenseKey || 'RAXWO-PRO-2026-X892'}</span>
                 <button
                   onClick={() => handleCopyLicense(selectedOrderModal.licenseKey || 'RAXWO-PRO-2026-X892')}
-                  className="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-sans flex items-center gap-1 cursor-pointer"
+                  className="public-dark-action px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-sans flex items-center gap-1 cursor-pointer"
                 >
                   <Copy className="w-3 h-3" />
                   <span>{copiedKey ? 'Copied!' : 'Copy'}</span>
@@ -308,7 +308,7 @@ export default function MyOrdersPage({
                 setSelectedOrderModal(null);
                 if (onOpenInvoice) onOpenInvoice(ord);
               }}
-              className="w-full py-2.5 rounded-xl font-bold text-xs bg-brand-primary hover:bg-brand-link text-white transition-all shadow-lg shadow-brand-primary/30 flex items-center justify-center gap-2 cursor-pointer"
+              className="public-dark-action w-full py-2.5 rounded-xl font-bold text-xs bg-brand-primary hover:bg-brand-link text-white transition-all shadow-lg shadow-brand-primary/30 flex items-center justify-center gap-2 cursor-pointer"
             >
               <Printer className="w-4 h-4" />
               <span>View & Print Tax Invoice</span>

@@ -227,7 +227,7 @@ export default function SignInPage({
             onClick={onBackToHome}
             className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer border ${
               isDark 
-                ? 'bg-slate-900/80 border-slate-800 text-slate-300 hover:text-white hover:bg-slate-800' 
+                ? 'public-dark-action bg-slate-900/80 border-slate-800 text-slate-300 hover:text-white hover:bg-slate-800'
                 : 'bg-white border-brand-border text-slate-700 hover:text-brand-ink hover:bg-brand-tint shadow-sm'
             }`}
           >
@@ -402,7 +402,7 @@ export default function SignInPage({
           <button
             type="submit"
             disabled={loading}
-            className="w-full !mt-6 py-3.5 sm:py-4 px-6 rounded-xl font-bold text-sm sm:text-base text-white bg-[#0a0827] hover:bg-[#151241] active:scale-[0.99] transition-all shadow-lg flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+            className="public-dark-action w-full !mt-6 py-3.5 sm:py-4 px-6 rounded-xl font-bold text-sm sm:text-base text-white bg-[#0a0827] hover:bg-[#151241] active:scale-[0.99] transition-all shadow-lg flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
           >
             {loading ? (
               <span className="inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />

@@ -114,7 +114,7 @@ export default function PricingPlanCard({
           disabled={!canSelect}
           onClick={() => onSelectPlan?.(plan)}
           className={`w-full rounded-full border py-2.5 text-sm font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
-            isPop ? 'border-blue-700 bg-brand-primary text-white hover:bg-brand-link' : 'border-brand-border bg-white text-brand-link hover:bg-brand-soft'
+            isPop ? 'public-dark-action border-blue-700 bg-brand-primary text-white hover:bg-brand-link' : 'border-brand-border bg-white text-brand-link hover:bg-brand-soft'
           }`}
         >
           {translate(`Choose ${plan.displayName}`, `${plan.displayName} තෝරන්න`, `${plan.displayName} தேர்வு`)}

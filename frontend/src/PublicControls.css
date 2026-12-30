@@ -1,0 +1,62 @@
+/* Explicit action styles only: badges, category filters and navigation are excluded. */
+:is(
+  .public-dark-action,
+  .reference-button,
+  .client-logos-button,
+  .portfolio-website-button,
+  .people-secondary-button,
+  .contact-page:not(.contact-theme-dark) .contact-action-primary
+) {
+  --public-action-hover: #20b2f5;
+  transition-property: background-color, border-color, color, box-shadow, transform, filter;
+  transition-duration: 180ms;
+  transition-timing-function: ease;
+}
+
+:is(
+  .public-dark-action,
+  .reference-button,
+  .client-logos-button,
+  .portfolio-website-button,
+  .people-secondary-button,
+  .contact-page:not(.contact-theme-dark) .contact-action-primary
+):not(:disabled, [aria-disabled="true"]):hover {
+  background: var(--public-action-hover);
+  border-color: var(--public-action-hover);
+  color: var(--brand-purple);
+  filter: none;
+}
+
+:is(
+  .public-dark-action,
+  .reference-button,
+  .client-logos-button,
+  .portfolio-website-button,
+  .people-secondary-button,
+  .contact-page:not(.contact-theme-dark) .contact-action-primary
+):not(:disabled, [aria-disabled="true"]):hover svg {
+  color: inherit;
+}
+
+:is(
+  .public-dark-action,
+  .reference-button,
+  .client-logos-button,
+  .portfolio-website-button,
+  .people-secondary-button,
+  .contact-page:not(.contact-theme-dark) .contact-action-primary
+):focus-visible {
+  outline: 2px solid var(--public-action-hover);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(
+    .public-dark-action,
+    .reference-button,
+    .client-logos-button,
+    .portfolio-website-button,
+    .people-secondary-button,
+    .contact-page:not(.contact-theme-dark) .contact-action-primary
+  ) { transition: none; }
+}

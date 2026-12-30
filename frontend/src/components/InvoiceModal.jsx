@@ -23,7 +23,7 @@ export default function InvoiceModal({ isOpen, onClose, order, theme = 'dark' })
           <div className="flex items-center gap-2">
             <button
               onClick={handlePrint}
-              className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 transition-all flex items-center gap-1.5 cursor-pointer shadow"
+              className="public-dark-action px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 transition-all flex items-center gap-1.5 cursor-pointer shadow"
             >
               <Printer className="w-3.5 h-3.5" />
               <span>Print / Save PDF</span>

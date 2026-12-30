@@ -12,6 +12,7 @@ import HeroBadge from '../components/HeroBadge';
 import MoreDetailsButton from '../components/MoreDetailsButton';
 import { getTranslation } from '../i18n/translations';
 import { productPath } from '../routes';
+import { getPublicFilterFieldClasses } from '../styles/publicFilterStyles';
 
 const fallbackUsdRate = 0.0033;
 
@@ -36,9 +37,7 @@ export default function PricingPage({
   const categories = [...new Set(products.map((item) => item.category).filter(Boolean))].sort();
   const availableProducts = category ? products.filter((item) => item.category === category) : products;
   const selectedProduct = availableProducts.find((item) => item.id === product?.id) || availableProducts[0];
-  const filterField = `mt-2 block w-full rounded-xl border px-4 py-3 text-[15px] font-medium focus-visible:outline-2 focus-visible:outline-brand-link ${
-    isDark ? 'border-slate-700 bg-slate-900 text-white' : 'border-brand-border bg-white text-brand-ink'
-  }`;
+  const filterField = `mt-2 ${getPublicFilterFieldClasses(isDark)}`;
   const basePrice = Number(selectedProduct?.priceLKR);
   const hasPrice = selectedProduct?.priceLKR != null && Number.isFinite(basePrice) && basePrice > 0;
 

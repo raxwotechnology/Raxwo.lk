@@ -256,7 +256,9 @@
 .career-benefit p { margin: 7px 0 0; color: rgba(255,255,255,.67); font-size: 12px; line-height: 1.6; }
 
 .people-careers-page .career-toolbar { display: flex; gap: 12px; margin-bottom: 28px; }
-.people-careers-page .career-toolbar .people-select { flex: 0 0 220px; }
+.people-careers-page .career-toolbar .career-department { flex: 0 0 220px; }
+.people-careers-page .career-search { padding-left: 42px; }
+.people-careers-page .career-toolbar .people-search-wrap svg { left: 16px; color: var(--brand-panel); pointer-events: none; }
 .career-list { display: grid; gap: 15px; }
 .people-job-card { display: flex; align-items: center; gap: 16px; padding: 20px; }
 .people-job-icon { display: grid; flex: 0 0 45px; width: 45px; height: 45px; place-items: center; border-radius: 12px; background: var(--brand-soft); color: var(--people-blue); }
@@ -326,10 +328,8 @@ textarea.people-form-input { resize: vertical; }
   .people-careers-page .people-hero { padding-inline: 20px; }
   .people-careers-page .people-section { padding-inline: 20px; }
   .people-careers-page .career-toolbar { flex-direction: column; gap: 14px; }
-  .people-careers-page .career-toolbar .people-search-wrap { flex: 0 0 auto; min-width: 0; width: 100%; height: 44px; }
-  .people-careers-page .career-toolbar .people-search,
-  .people-careers-page .career-toolbar .people-select { height: 44px; }
-  .people-careers-page .career-toolbar .people-select { flex: 0 0 auto; width: 100%; }
+  .people-careers-page .career-toolbar .people-search-wrap { flex: 0 0 auto; min-width: 0; width: 100%; }
+  .people-careers-page .career-toolbar .career-department { flex: 0 0 auto; width: 100%; }
   .people-careers-page .people-job-card { align-items: flex-start; flex-wrap: wrap; }
   .people-careers-page .people-job-actions { width: 100%; padding-left: 61px; padding-right: 76px; }
   .people-careers-page .people-job-meta > span { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }

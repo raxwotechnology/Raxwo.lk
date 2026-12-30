@@ -195,7 +195,7 @@ export default function CompareModal({
                         onClose();
                         if (onSelectProduct) onSelectProduct(p);
                       }}
-                      className="w-full py-2 px-3 rounded-xl font-semibold text-xs bg-brand-primary hover:bg-brand-link text-white transition-all flex items-center justify-center gap-1 shadow-md shadow-brand-primary/25 cursor-pointer"
+                      className="public-dark-action w-full py-2 px-3 rounded-xl font-semibold text-xs bg-brand-primary hover:bg-brand-link text-white transition-all flex items-center justify-center gap-1 shadow-md shadow-brand-primary/25 cursor-pointer"
                     >
                       <span>Select Solution</span>
                       <ArrowRight className="w-3.5 h-3.5" />

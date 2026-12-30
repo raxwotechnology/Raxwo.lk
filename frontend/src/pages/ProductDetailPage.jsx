@@ -195,7 +195,7 @@ export default function ProductDetailPage({
               <div className="space-y-2.5 mt-6">
                 <button
                   onClick={() => onChoosePackage?.(localizedProduct)}
-                  className="w-full py-3.5 px-6 rounded-xl font-bold text-sm text-white bg-brand-primary hover:bg-brand-link shadow-lg shadow-brand-primary/30 transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2"
+                  className="public-dark-action w-full py-3.5 px-6 rounded-xl font-bold text-sm text-white bg-brand-primary hover:bg-brand-link shadow-lg shadow-brand-primary/30 transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2"
                 >
                   <span>{t('productChoosePackage')}</span>
                   <ArrowRight className="w-4 h-4" />
@@ -404,7 +404,7 @@ export default function ProductDetailPage({
           <div className="flex flex-wrap items-center justify-center gap-4">
             <button
               onClick={() => onChoosePackage?.(localizedProduct)}
-              className="px-8 py-4 rounded-2xl font-bold text-sm text-white bg-brand-primary hover:bg-brand-link shadow-lg shadow-brand-primary/30 transition-all hover:scale-105 active:scale-95 cursor-pointer flex items-center gap-2"
+              className="public-dark-action px-8 py-4 rounded-2xl font-bold text-sm text-white bg-brand-primary hover:bg-brand-link shadow-lg shadow-brand-primary/30 transition-all hover:scale-105 active:scale-95 cursor-pointer flex items-center gap-2"
             >
               <span>{t('productChooseYourPackage')}</span>
               <ArrowRight className="w-4 h-4" />
@@ -414,7 +414,7 @@ export default function ProductDetailPage({
               onClick={() => onRequestCustomize?.(localizedProduct)}
               className={`px-7 py-4 rounded-2xl font-bold text-sm cursor-pointer transition-all hover:scale-105 active:scale-95 border ${
                 isDark
-                  ? 'bg-slate-900 text-slate-200 border-slate-700 hover:bg-slate-800'
+                  ? 'public-dark-action bg-slate-900 text-slate-200 border-slate-700 hover:bg-slate-800'
                   : 'bg-slate-100 text-slate-800 border-slate-300 hover:bg-slate-200'
               }`}
             >

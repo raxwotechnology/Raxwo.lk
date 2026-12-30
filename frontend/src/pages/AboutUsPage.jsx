@@ -643,7 +643,7 @@ function LegacyAboutUsPage({
               <button
                 type="button"
                 onClick={onExploreProducts}
-                className="px-6 py-3 rounded-xl font-bold text-xs text-white bg-brand-primary hover:bg-brand-link shadow-sm transition-all cursor-pointer hover:scale-105"
+                className="public-dark-action px-6 py-3 rounded-xl font-bold text-xs text-white bg-brand-primary hover:bg-brand-link shadow-sm transition-all cursor-pointer hover:scale-105"
               >
                 {isSi ? 'මෘදුකාංග 14 බලන්න' : isTa ? 'தயாரிப்புகளை ஆராய்க' : 'Explore Ready ERPs'}
               </button>
@@ -663,7 +663,7 @@ function LegacyAboutUsPage({
                 onClick={onContactClick}
                 className={`px-6 py-3 rounded-xl font-bold text-xs transition-all cursor-pointer border ${
                   isDark
-                    ? 'text-slate-200 hover:text-white bg-slate-800/80 hover:bg-slate-700 border-slate-700'
+                    ? 'public-dark-action text-slate-200 hover:text-white bg-slate-800/80 hover:bg-slate-700 border-slate-700'
                     : 'text-slate-800 hover:text-brand-ink bg-slate-100 hover:bg-slate-200 border-slate-300'
                 }`}
               >

@@ -275,7 +275,7 @@ export default function CheckoutPaymentPage({
                 onClick={onBack}
                 className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
                   isDark
-                    ? 'bg-[#11172e]/60 border-slate-800 text-slate-300 hover:text-white hover:border-slate-700'
+                    ? 'public-dark-action bg-[#11172e]/60 border-slate-800 text-slate-300 hover:text-white hover:border-slate-700'
                     : 'bg-slate-100 border-slate-300 text-slate-700 hover:text-brand-ink'
                 }`}
               >
@@ -287,7 +287,7 @@ export default function CheckoutPaymentPage({
                 type="button"
                 onClick={handleOrderSubmit}
                 disabled={placingOrder}
-                className="flex items-center gap-2 px-7 py-3 rounded-2xl font-semibold text-xs sm:text-sm text-white bg-brand-primary hover:bg-brand-link cursor-pointer transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
+                className="public-dark-action flex items-center gap-2 px-7 py-3 rounded-2xl font-semibold text-xs sm:text-sm text-white bg-brand-primary hover:bg-brand-link cursor-pointer transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
               >
                 <ShieldCheck className="w-4 h-4" />
                 <span>{placingOrder ? 'Placing order…' : 'Place Order'}</span>

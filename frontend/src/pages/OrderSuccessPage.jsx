@@ -145,7 +145,7 @@ export default function OrderSuccessPage({
         <button
           type="button"
           onClick={onViewMyOrders}
-          className="flex items-center gap-2 px-7 py-3 rounded-2xl font-semibold text-xs sm:text-sm text-white bg-brand-primary hover:bg-brand-link cursor-pointer transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
+          className="public-dark-action flex items-center gap-2 px-7 py-3 rounded-2xl font-semibold text-xs sm:text-sm text-white bg-brand-primary hover:bg-brand-link cursor-pointer transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
         >
           <Package className="w-4 h-4" />
           <span>View My Orders</span>
@@ -159,7 +159,7 @@ export default function OrderSuccessPage({
           }}
           className={`flex items-center gap-2 px-6 py-3 rounded-2xl font-semibold text-xs sm:text-sm border transition-colors cursor-pointer ${
             isDark
-              ? 'bg-[#11172e]/80 border-slate-800 text-slate-200 hover:text-white hover:border-slate-700'
+              ? 'public-dark-action bg-[#11172e]/80 border-slate-800 text-slate-200 hover:text-white hover:border-slate-700'
               : 'bg-slate-100 border-slate-300 text-slate-800 hover:text-brand-ink'
           }`}
         >

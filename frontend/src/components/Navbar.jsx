@@ -1,5 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { Briefcase, Check, FolderOpen, Globe, House, Info, Layers, LogOut, Menu, MessageSquare, Package, Settings, ShieldCheck, Tag, Users, X } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Briefcase, FolderOpen, House, Info, Layers, LogOut, Menu, MessageSquare, Package, Settings, ShieldCheck, Tag, Users, X } from 'lucide-react';
 import AdminAccountSettings from './AdminAccountSettings';
 import { getTranslation } from '../i18n/translations';
 import { isPlainClick, isServiceRoute, routePath, startsBelowHeader } from '../routes';
@@ -20,12 +20,10 @@ export default function Navbar({
   onLogout,
   onAdminCredentialsSaved
 }) {
-  const [langDropdown, setLangDropdown] = useState(false);
   const [userDropdown, setUserDropdown] = useState(false);
   const [accountSettingsOpen, setAccountSettingsOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const languageSelectorRef = useRef(null);
 
   useEffect(() => {
     const updateScroll = () => setIsScrolled(window.scrollY > 60);
@@ -33,24 +31,6 @@ export default function Navbar({
     window.addEventListener('scroll', updateScroll, { passive: true });
     return () => window.removeEventListener('scroll', updateScroll);
   }, []);
-
-  useEffect(() => {
-    if (!langDropdown) return undefined;
-
-    const closeOnOutsidePointer = (event) => {
-      if (!languageSelectorRef.current?.contains(event.target)) setLangDropdown(false);
-    };
-    const closeOnEscape = (event) => {
-      if (event.key === 'Escape') setLangDropdown(false);
-    };
-
-    document.addEventListener('pointerdown', closeOnOutsidePointer);
-    document.addEventListener('keydown', closeOnEscape);
-    return () => {
-      document.removeEventListener('pointerdown', closeOnOutsidePointer);
-      document.removeEventListener('keydown', closeOnEscape);
-    };
-  }, [langDropdown]);
 
   const isDark = theme === 'dark';
   const hasDarkHeader = isScrolled || currentRoute === 'product-detail' || startsBelowHeader(currentRoute);
@@ -74,8 +54,8 @@ export default function Navbar({
   ];
 
   const languages = [
-    { code: 'en', label: 'English' },
-    ...(!isAdminDashboard ? [{ code: 'si', label: 'සිංහල' }] : []),
+    { code: 'en', label: 'EN', name: 'English' },
+    ...(!isAdminDashboard ? [{ code: 'si', label: 'සිං', name: 'සිංහල' }] : []),
   ];
 
   const handleLinkClick = (event, link) => {
@@ -134,41 +114,23 @@ export default function Navbar({
         <div className="site-nav-actions ml-auto flex items-center justify-end gap-2">
           
           {/* Language Selector */}
-          <div ref={languageSelectorRef} className="relative">
-            <button
-              aria-label={currentLang === 'si' ? 'භාෂාව තෝරන්න' : 'Select language'}
-              onClick={() => {
-                setLangDropdown(isOpen => !isOpen);
-                setUserDropdown(false);
-              }}
-              className={`site-language-toggle flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-sm font-medium cursor-pointer transition-colors ${
-                isDark 
-                  ? 'text-slate-300 hover:text-white hover:bg-slate-800/60' 
-                  : 'text-white hover:text-white hover:bg-white/10 border border-brand-border'
-              }`}
-            >
-              <Globe className={`w-3.5 h-3.5 ${isDark ? 'text-slate-400' : 'text-slate-200'}`} />
-              <span>{languages.find(l => l.code === currentLang)?.label || 'English'}</span>
-            </button>
-            {langDropdown && (
-              <div className="site-language-menu absolute right-0 top-full z-50 w-36" role="group" aria-label="Languages">
-                {languages.map(l => (
-                  <button
-                    key={l.code}
-                    type="button"
-                    aria-pressed={currentLang === l.code}
-                    onClick={() => {
-                      if (!isAdminDashboard) onLangChange(l.code);
-                      setLangDropdown(false);
-                    }}
-                    className={`site-language-option ${currentLang === l.code ? 'site-language-option-selected' : ''}`}
-                  >
-                    <span>{l.label}</span>
-                    {currentLang === l.code && <Check size={15} aria-hidden="true" />}
-                  </button>
-                ))}
-              </div>
-            )}
+          <div className="site-language-switch" role="group" aria-label={currentLang === 'si' ? 'භාෂාව තෝරන්න' : 'Select language'}>
+            {languages.map(language => (
+              <button
+                key={language.code}
+                type="button"
+                lang={language.code}
+                aria-label={language.name}
+                aria-pressed={currentLang === language.code}
+                onClick={() => {
+                  if (!isAdminDashboard) onLangChange(language.code);
+                  setUserDropdown(false);
+                }}
+                className="site-language-option"
+              >
+                {language.label}
+              </button>
+            ))}
           </div>
 
 

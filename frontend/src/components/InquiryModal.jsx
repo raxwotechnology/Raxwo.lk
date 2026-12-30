@@ -116,7 +116,7 @@ export default function InquiryModal({
             </p>
             <button
               onClick={onClose}
-              className="mt-4 px-6 py-2 rounded-full text-xs font-semibold bg-brand-ink hover:bg-brand-link text-white transition-colors"
+              className="public-dark-action mt-4 px-6 py-2 rounded-full text-xs font-semibold bg-brand-ink hover:bg-brand-link text-white transition-colors"
             >
               {copy('Close Window', 'කවුළුව වසන්න')}
             </button>
@@ -182,7 +182,7 @@ export default function InquiryModal({
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full py-3.5 rounded-xl font-semibold text-sm text-white bg-brand-primary hover:bg-brand-link transition-all flex items-center justify-center gap-2 hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50 mt-2 cursor-pointer"
+              className="public-dark-action w-full py-3.5 rounded-xl font-semibold text-sm text-white bg-brand-primary hover:bg-brand-link transition-all flex items-center justify-center gap-2 hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50 mt-2 cursor-pointer"
             >
               <Send className="w-4 h-4" />
               <span>{isSubmitting ? "Connecting..." : "Request Live Demo & Quotation"}</span>

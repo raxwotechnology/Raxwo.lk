@@ -270,7 +270,7 @@ export default function CheckoutCustomerPage({
 
                 <button
                   type="submit"
-                  className="flex items-center gap-2 px-6 py-3.5 rounded-2xl font-semibold text-xs sm:text-sm text-white bg-brand-primary hover:bg-brand-link cursor-pointer transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
+                  className="public-dark-action flex items-center gap-2 px-6 py-3.5 rounded-2xl font-semibold text-xs sm:text-sm text-white bg-brand-primary hover:bg-brand-link cursor-pointer transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
                 >
                   <span>Continue to Payment</span>
                   <ArrowRight className="w-4 h-4" />

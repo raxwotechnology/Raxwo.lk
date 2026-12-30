@@ -255,7 +255,7 @@ export default function SandboxModal({ isOpen, onClose, initialProduct, theme = 
                           ? 'opacity-40 border-slate-800 bg-slate-900/30 cursor-not-allowed' 
                           : 'opacity-50 border-brand-border bg-slate-100 cursor-not-allowed'
                         : isDark 
-                          ? 'bg-slate-900/60 border-slate-800 hover:border-blue-500/50 hover:bg-slate-900' 
+                          ? 'public-dark-action bg-slate-900/60 border-slate-800 hover:border-blue-500/50 hover:bg-slate-900'
                           : 'bg-white border-brand-border hover:border-blue-500 hover:shadow-sm'
                     }`}
                   >
@@ -414,7 +414,7 @@ export default function SandboxModal({ isOpen, onClose, initialProduct, theme = 
                       ? isDark 
                         ? 'bg-slate-800 text-brand-muted cursor-not-allowed border border-slate-700/50'
                         : 'bg-slate-200 text-slate-400 cursor-not-allowed border border-brand-border'
-                      : 'bg-brand-primary hover:bg-brand-link text-white cursor-pointer shadow-md shadow-brand-primary/25 active:scale-[0.99]'
+                      : 'public-dark-action bg-brand-primary hover:bg-brand-link text-white cursor-pointer shadow-md shadow-brand-primary/25 active:scale-[0.99]'
                   }`}
                 >
                   <Printer className="w-4 h-4" />

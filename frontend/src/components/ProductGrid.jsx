@@ -80,7 +80,7 @@ export default function ProductGrid({
                       className={`px-2.5 py-1.5 rounded-lg text-[10px] font-bold flex items-center gap-1 border transition-all cursor-pointer backdrop-blur-md ${
                         isComparing
                           ? 'bg-cyan-500/90 text-white border-cyan-400'
-                          : 'bg-black/60 text-white border-white/20 hover:bg-black/90'
+                          : 'public-dark-action bg-black/60 text-white border-white/20 hover:bg-black/90'
                       }`}
                     >
                       <Layers className="w-3 h-3" />
@@ -181,7 +181,7 @@ export default function ProductGrid({
                       event.preventDefault();
                       onSelectProduct(product);
                     }}
-                    className="product-card-action px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap flex items-center gap-1.5 cursor-pointer transition-all bg-brand-primary hover:bg-brand-link text-white shadow-md shadow-blue-500/25 hover:shadow-lg hover:scale-[1.02]"
+                    className="public-dark-action product-card-action px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap flex items-center gap-1.5 cursor-pointer transition-all bg-brand-primary hover:bg-brand-link text-white shadow-md shadow-blue-500/25 hover:shadow-lg hover:scale-[1.02]"
                   >
                     <span>{t('viewDetails')}</span>
                     <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
@@ -230,7 +230,7 @@ export default function ProductGrid({
             </button>
             <button
               onClick={() => onOpenCompare && onOpenCompare(compareList)}
-              className="px-4 py-2 rounded-xl text-xs font-bold bg-brand-primary hover:bg-brand-primary text-white shadow-md shadow-blue-500/25 flex items-center gap-1.5 cursor-pointer"
+              className="public-dark-action px-4 py-2 rounded-xl text-xs font-bold bg-brand-primary hover:bg-brand-primary text-white shadow-md shadow-blue-500/25 flex items-center gap-1.5 cursor-pointer"
             >
               <Layers className="w-3.5 h-3.5" />
               <span>{t('productCompareMatrix')}</span>

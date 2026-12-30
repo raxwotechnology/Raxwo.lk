@@ -137,7 +137,7 @@ export default function ContactSection({
                 {translate('Project Requirements / Message', 'ව්‍යාපෘති අවශ්‍යතා / පණිවිඩය', 'திட்டத் தேவைகள் / செய்தி')} *
                 <textarea className={field} name="requirements" rows={4} placeholder={translate('Tell us about your project requirements, goals, or timeline…', 'ඔබගේ ව්‍යාපෘති අවශ්‍යතා, ඉලක්ක හෝ කාලසීමාව ගැන අපට කියන්න…', 'உங்கள் திட்டத் தேவைகள், இலக்குகள் அல்லது காலக்கெடுவைப் பற்றிச் சொல்லுங்கள்…')} required />
               </label>
-              <button type="submit" disabled={isSubmitting} className="mt-1 flex w-full items-center justify-center gap-2 rounded-xl bg-brand-primary px-4 py-3 font-bold text-white shadow-lg hover:bg-brand-primary disabled:opacity-60 sm:col-span-2">
+              <button type="submit" disabled={isSubmitting} className="public-dark-action mt-1 flex w-full items-center justify-center gap-2 rounded-xl bg-brand-primary px-4 py-3 font-bold text-white shadow-lg hover:bg-brand-primary disabled:opacity-60 sm:col-span-2">
                 {isSubmitting ? translate('Sending…', 'යවමින්…', 'அனுப்புகிறது…') : translate('Send Message', 'Message එක යවන්න', 'செய்தி அனுப்பவும்')}
                 <Send size={17} aria-hidden="true" />
               </button>

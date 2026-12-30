@@ -241,7 +241,7 @@ export default function ProductsSection({
                       onClick={() => onSelectProduct(erp)}
                       className={`w-full py-2.5 rounded-xl text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer ${
                         isDark 
-                          ? 'bg-slate-800/90 hover:bg-slate-700 text-slate-200 hover:text-white' 
+                          ? 'public-dark-action bg-slate-800/90 hover:bg-slate-700 text-slate-200 hover:text-white'
                           : 'bg-slate-100 hover:bg-slate-200 text-slate-800'
                       }`}
                     >

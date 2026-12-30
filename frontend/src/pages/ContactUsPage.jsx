@@ -293,7 +293,7 @@ export default function ContactUsPage({
                         setFormData({ name: '', email: '', phone: '', product: 'mobixa', message: '' });
                       }}
                       className={`px-5 py-3 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
-                        isDark ? 'bg-slate-800 text-slate-200 border-slate-700 hover:bg-slate-700' : 'bg-slate-100 text-slate-800 border-slate-300 hover:bg-slate-200'
+                        isDark ? 'public-dark-action bg-slate-800 text-slate-200 border-slate-700 hover:bg-slate-700' : 'bg-slate-100 text-slate-800 border-slate-300 hover:bg-slate-200'
                       }`}
                     >
                       {lang === 'si' ? 'තවත් පණිවිඩයක් එවන්න' : lang === 'ta' ? 'மற்றொரு செய்தி அனுப்பவும்' : 'Send Another Message'}
@@ -581,7 +581,7 @@ export default function ContactUsPage({
                   rel="noopener noreferrer"
                   className={`px-4 py-2 rounded-xl text-xs font-bold border transition-all text-center self-start sm:self-auto cursor-pointer shadow-sm ${
                     isDark 
-                      ? 'bg-slate-900 hover:bg-slate-800 text-white border-slate-700 hover:border-slate-600' 
+                      ? 'public-dark-action bg-slate-900 hover:bg-slate-800 text-white border-slate-700 hover:border-slate-600'
                       : 'bg-white hover:bg-brand-tint text-slate-800 border-slate-300 hover:border-slate-400'
                   }`}
                 >

@@ -402,7 +402,7 @@ export default function CustomizePage({
 
               <button
                 onClick={handleNextStep}
-                className="flex items-center gap-2 px-6 py-3.5 rounded-2xl font-semibold text-xs sm:text-sm text-white bg-brand-primary hover:bg-brand-link cursor-pointer transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
+                className="public-dark-action flex items-center gap-2 px-6 py-3.5 rounded-2xl font-semibold text-xs sm:text-sm text-white bg-brand-primary hover:bg-brand-link cursor-pointer transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
               >
                 <span>
                   {currentStep === 4 
@@ -470,7 +470,7 @@ export default function CustomizePage({
                 rel="noreferrer"
                 className={`w-full py-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 border transition-colors ${
                   isDark 
-                    ? 'bg-slate-900 hover:bg-slate-800 text-white border-slate-700/80' 
+                    ? 'public-dark-action bg-slate-900 hover:bg-slate-800 text-white border-slate-700/80'
                     : 'bg-white hover:bg-slate-100 text-slate-800 border-slate-300'
                 }`}
               >
