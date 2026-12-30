@@ -16,9 +16,11 @@ const { router: authRouter, provisionAdmin } = require('./routes/auth');
 const adminRouter = require('./routes/admin');
 const ordersRouter = require('./routes/orders');
 const { verifyToken, requireRole } = require('./middleware/auth');
-const { inMemoryInquiries, addInquiry, updateProductOverride, getPortfolioLinks, getFooterProductIds, getSeasonalPromotion } = require('./store');
+const { inMemoryInquiries, addInquiry, updateProductOverride, getFooterProductIds, getSeasonalPromotion } = require('./store');
+const { getSetting, getPortfolioLinks } = require('./siteSettings');
 
-const { buildEntry, listEntries, listFallbackProducts, publishEntry } = require('./catalogPublishing');
+const { buildEntry, prepareEntryImages, listEntries, listFallbackProducts, publishEntry } = require('./catalogPublishing');
+const { uploadDataImages } = require('./cloudinaryStorage');
 
 const { validateProductDetailPage } = require('./productDetailPage');
 const { erpProducts, defaultProductImages } = require('./productDefaults');
@@ -74,16 +76,25 @@ for (const [path, list, present] of [
   });
 }
 
-app.get('/api/seasonal-promotion', (req, res) => {
-  res.set('Cache-Control', 'no-store').json({ settings: getSeasonalPromotion() });
+app.get('/api/seasonal-promotion', async (req, res, next) => {
+  try {
+    const settings = await getSetting('seasonalPromotion', getSeasonalPromotion);
+    res.set('Cache-Control', 'no-store').json({ settings });
+  } catch (error) { next(error); }
 });
 
-app.get('/api/footer-products', (req, res) => {
-  res.set('Cache-Control', 'no-store').json({ productIds: getFooterProductIds() });
+app.get('/api/footer-products', async (req, res, next) => {
+  try {
+    const productIds = await getSetting('footerProductIds', getFooterProductIds);
+    res.set('Cache-Control', 'no-store').json({ productIds });
+  } catch (error) { next(error); }
 });
 
-app.get('/api/portfolio-links', (req, res) => {
-  res.set('Cache-Control', 'no-store').json({ success: true, data: Object.fromEntries(Object.entries(getPortfolioLinks()).map(([id, links]) => [id, typeof links === 'string' ? links : links.detailsUrl])) });
+app.get('/api/portfolio-links', async (req, res, next) => {
+  try {
+    const links = await getPortfolioLinks();
+    res.set('Cache-Control', 'no-store').json({ success: true, data: Object.fromEntries(Object.entries(links).map(([id, value]) => [id, typeof value === 'string' ? value : value.detailsUrl])) });
+  } catch (error) { next(error); }
 });
 
 for (const [path, kind] of [['portfolio-projects', 'portfolio'], ['pricing-plans', 'plan']]) {
@@ -288,19 +299,19 @@ app.put('/api/products/:id', verifyToken, requireRole(['super_admin', 'sales_adm
     try {
       if (/^data:/i.test(source)) parsePhoto(source);
       else if (source.length > 2048) throw new TypeError('Enter a valid product image.');
+      updates.image = /^data:/i.test(source) ? await uploadDataImages(source, 'raxwo/products') : source;
     } catch (error) {
-      return res.status(400).json({ success: false, message: error.message });
+      return res.status(error instanceof TypeError ? 400 : 502).json({ success: false, message: error.message });
     }
-    updates.image = source;
   }
   if (detailPage !== undefined) {
     if (req.user.role !== 'super_admin') {
       return res.status(403).json({ success: false, message: 'Only Super Administrators can change product details.' });
     }
     try {
-      updates.detailPage = validateProductDetailPage(detailPage);
+      updates.detailPage = await uploadDataImages(validateProductDetailPage(detailPage), 'raxwo/product-details');
     } catch (error) {
-      return res.status(400).json({ success: false, message: error.message });
+      return res.status(error instanceof TypeError ? 400 : 502).json({ success: false, message: error.message });
     }
   }
   if (!Object.keys(updates).length) return res.status(400).json({ success: false, message: 'Enter a price, image, or product detail.' });
@@ -327,9 +338,9 @@ app.put('/api/products/:id', verifyToken, requireRole(['super_admin', 'sales_adm
 app.post('/api/products', verifyToken, requireRole(['super_admin']), async (req, res, next) => {
   let product;
   try {
-    product = buildEntry('product', req.body);
+    product = await prepareEntryImages('product', buildEntry('product', req.body));
   } catch (error) {
-    return res.status(400).json({ success: false, message: error.message });
+    return res.status(error instanceof TypeError ? 400 : 502).json({ success: false, message: error.message });
   }
   try {
     if (!await publishEntry('product', product)) {

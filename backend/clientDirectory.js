@@ -1,6 +1,7 @@
 const { createHash, randomUUID } = require('node:crypto');
 const mongoose = require('mongoose');
 const ClientDirectoryEntry = require('./models/ClientDirectoryEntry');
+const { uploadImageToCloudinary } = require('./cloudinaryStorage');
 const { getClientDirectory, updateClientDirectory } = require('./store');
 
 const defaults = Array.from({ length: 60 }, (_, index) => {
@@ -59,50 +60,6 @@ function publicClient({ id, name, photo }) {
   return { id, name, logo: photo ? (photo.url || `/api/client-directory/${encodeURIComponent(id)}/photo?v=${photo.version || '1'}`) : null };
 }
 
-async function uploadPhotoToCloudinary(photo, clientId) {
-  let cloudName = process.env.CLOUDINARY_CLOUD_NAME;
-  let apiKey = process.env.CLOUDINARY_API_KEY;
-  let apiSecret = process.env.CLOUDINARY_API_SECRET;
-  if (process.env.CLOUDINARY_URL) {
-    try {
-      const cloudinaryUrl = new URL(process.env.CLOUDINARY_URL);
-      if (cloudinaryUrl.protocol === 'cloudinary:') {
-        cloudName = cloudinaryUrl.hostname;
-        apiKey = decodeURIComponent(cloudinaryUrl.username);
-        apiSecret = decodeURIComponent(cloudinaryUrl.password);
-      }
-    } catch {
-      throw new Error('CLOUDINARY_URL is not a valid Cloudinary connection URL.');
-    }
-  }
-  if (!cloudName || !apiKey || !apiSecret) {
-    throw new Error('Cloudinary is not configured. Set CLOUDINARY_URL or all three CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, and CLOUDINARY_API_SECRET values on the server.');
-  }
-  const timestamp = Math.floor(Date.now() / 1000);
-  const folder = 'raxwo/client-logos';
-  const publicId = `${clientId}-${randomUUID()}`;
-  const signed = { folder, public_id: publicId, timestamp };
-  const signature = createHash('sha1')
-    .update(`${Object.keys(signed).sort().map(key => `${key}=${signed[key]}`).join('&')}${apiSecret}`)
-    .digest('hex');
-  const body = new URLSearchParams({
-    ...signed,
-    api_key: apiKey,
-    signature,
-    file: photo,
-  });
-  const response = await fetch(`https://api.cloudinary.com/v1_1/${encodeURIComponent(cloudName)}/image/upload`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body,
-  });
-  const result = await response.json();
-  if (!response.ok || !result.secure_url) {
-    throw new Error(result.error?.message || 'Cloudinary could not store this client logo.');
-  }
-  return { url: result.secure_url, publicId: result.public_id, version: String(result.version) };
-}
-
 function parsePhoto(photo) {
   if (photo === null) return null;
   const match = typeof photo === 'string' && photo.length <= 65_536 &&
@@ -130,7 +87,7 @@ async function saveClient(id, body) {
     const uploadPayload = typeof body?.photo === 'string'
       ? body.photo
       : `data:${photo.type};base64,${photo.base64}`;
-    photo = await uploadPhotoToCloudinary(uploadPayload, clientId);
+    photo = await uploadImageToCloudinary(uploadPayload, 'raxwo/client-logos', clientId);
   }
   const client = { id: clientId, name, photo, hidden: existing?.hidden === true };
   await saveClients(existing ? entries.map(entry => entry.id === id ? client : entry) : [...entries, client]);

@@ -6,13 +6,14 @@ const Inquiry = require('../models/Inquiry');
 const Order = require('../models/Order');
 const User = require('../models/User');
 const { verifyToken, requireRole } = require('../middleware/auth');
-const { inMemoryOrders, inMemoryInquiries, saveStore, updatePortfolioLink, updateFooterProductIds, updateSeasonalPromotion } = require('../store');
+const { inMemoryOrders, inMemoryInquiries, saveStore, updateFooterProductIds, updateSeasonalPromotion } = require('../store');
+const { updatePortfolioLink, setSetting } = require('../siteSettings');
 
 const { saveHomepageProductLogo, removeHomepageProductLogo } = require('../homepageProductLogos');
 const { saveLeader, removeLeader } = require('../leadershipDirectory');
 const { getClients, publicClient, saveClient, updateClientAction, removeClient } = require('../clientDirectory');
 const { validateSeasonalPromotion } = require('../seasonalPromotion');
-const { buildEntry, isManagedId, listManagedEntries, publishEntry, changeEntry } = require('../catalogPublishing');
+const { buildEntry, prepareEntryImages, isManagedId, listManagedEntries, publishEntry, changeEntry } = require('../catalogPublishing');
 
 function isDBConnected() {
   return mongoose.connection && mongoose.connection.readyState === 1;
@@ -72,7 +73,7 @@ router.delete(`/${path}/:id`, superAdminOnly, async (req, res, next) => {
   });
 }
 
-router.put('/seasonal-promotion', superAdminOnly, (req, res, next) => {
+router.put('/seasonal-promotion', superAdminOnly, async (req, res, next) => {
   let settings;
   try {
     settings = validateSeasonalPromotion(req.body);
@@ -80,14 +81,14 @@ router.put('/seasonal-promotion', superAdminOnly, (req, res, next) => {
     return res.status(400).json({ message: error.message });
   }
   try {
-    updateSeasonalPromotion(settings);
+    await setSetting('seasonalPromotion', settings, updateSeasonalPromotion);
     return res.json({ settings });
   } catch (error) {
     return next(error);
   }
 });
 
-router.put('/footer-products', superAdminOnly, (req, res, next) => {
+router.put('/footer-products', superAdminOnly, async (req, res, next) => {
   const { productIds } = req.body ?? {};
   if (!Array.isArray(productIds) || productIds.length > 500 ||
       productIds.some(id => typeof id !== 'string' || !id.trim() || id.length > 128) ||
@@ -96,7 +97,7 @@ router.put('/footer-products', superAdminOnly, (req, res, next) => {
   }
 
   try {
-    updateFooterProductIds(productIds);
+    await setSetting('footerProductIds', productIds, updateFooterProductIds);
     return res.json({ productIds });
   } catch (error) {
     return next(error);
@@ -125,9 +126,9 @@ async function saveEntry(req, res, next, kind) {
   let entry;
   if (!deleting) {
     try {
-      entry = buildEntry(kind, req.body, id);
+      entry = await prepareEntryImages(kind, buildEntry(kind, req.body, id));
     } catch (error) {
-      return res.status(400).json({ success: false, message: error.message });
+      return res.status(error instanceof TypeError ? 400 : 502).json({ success: false, message: error.message });
     }
   }
 
@@ -178,7 +179,7 @@ router.put('/portfolio-links/:projectId', async (req, res, next) => {
     const project = (await listManagedEntries('portfolio')).find(entry => entry.id === projectId);
     if (!project) return res.status(404).json({ success: false, message: 'Portfolio project not found.' });
     const links = { websiteUrl: project.websiteUrl ?? '', ...updates };
-    updatePortfolioLink(projectId, links);
+    await updatePortfolioLink(projectId, links);
     return res.json({ success: true, data: { ...links, ...(legacy && { url: links.detailsUrl }) } });
   } catch (error) {
     return next(error);
