@@ -11,7 +11,7 @@ export const isServiceRoute = (route) => Object.hasOwn(servicePaths, route);
 
 const routesBelowHeader = new Set([
   'admin', 'admin-signin', 'order', 'checkout-customer', 'checkout-payment', 'order-success',
-  'my-orders',
+  'my-orders', 'customize',
 ]);
 
 export const startsBelowHeader = (route) => routesBelowHeader.has(route);
